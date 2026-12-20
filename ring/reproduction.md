@@ -22,3 +22,9 @@ The opening fork and first rejection also passed standalone `python3 -B -m ring.
 A second fresh clone at [1ad4ccc](https://github.com/CheickDiakite-yikes/recursive-hardware/commit/1ad4ccc) passed `make ring-smoke`, `make minimal`, `make audit`, `make ring-paper` and `make ring-demo`. The report, interactive HTML, tables and generated TeX were byte-identical. A fixed timestamp and cached TeX dependencies were used. All 25 tests passed.
 
 In local headless Chrome, desktop and phone viewports (1200 × 1000 and 390 × 880) passed start, pause, scrubbing, case switches, end, deadline, fault toggle, stress delays, bank width and reset checks. There was no horizontal overflow. These are simulated viewports, not a physical phone test.
+
+## Final archive checks
+
+A fresh public clone at [d089b13](https://github.com/CheickDiakite-yikes/recursive-hardware/commit/d089b13) passed `make ring-smoke` (29 tests), `make ring-paper` and `make ring-demo`. There were no changes to tracked files. Both the PDF and HTML matched the working copy byte for byte. From the repository root, run `shasum -a 256 -c ring/evidence/SHA256SUMS` to check the inputs and deliverables against the published inventory.
+
+A first live run in that clean directory stopped before simulation because its own ignored .local/ tool installation was absent. With the original tool environment sourced **before** changing directories, `python3 -B -m ring.demo.live --seed 10037 --live` matched the four transcripts and transaction hashes, proved the rebuilt parent and detected the deliberate fault. This second enabled-only stream discovered rule 87 from rule 33. The enabled path needed 498,195 cycles and software needed 596,931 for the same work. The fixed unit needed 398,829. The host, toolchain and study inputs were shared.

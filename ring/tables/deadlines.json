@@ -1,0 +1,23 @@
+{
+  "strict_bank_then_enabled_then_software": 91,
+  "checked_grid_points": 57,
+  "admitted": 91,
+  "assignments": 96,
+  "max_success_difference": 52,
+  "maximizing_deadlines_inclusive": [
+    [
+      321590,
+      323975
+    ],
+    [
+      325008,
+      325604
+    ]
+  ],
+  "min_success_difference": 0,
+  "difference_at_500k": 2,
+  "cycle_area_to_500k": 4628227,
+  "cycle_area_all": 5661760,
+  "all_complete_at": 955767,
+  "bank_never_behind_on": true
+}

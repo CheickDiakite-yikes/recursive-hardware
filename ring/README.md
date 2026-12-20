@@ -68,3 +68,11 @@ The actual new study archive was written under runs/ then moved to evidence by [
 * [Literature](../research/prior_art.md), [session record](STATUS.md), [per-placement measurements](tables/routes.csv), [raw metrics](tables/work.csv), [deployment scenario](tables/deployment.csv), [portable aggregate](tables/summary.json) and [firmware tuning](tables/compiler.csv) support the report.
 
 PicoRV32 retains its original permissive notice. The QiMeng fixture and earlier three-operation pilot are outside this study. No peer review, independent laboratory or silicon measurement is implied.
+
+## Why a deadline can change the apparent result
+
+The frozen deadline yielded **two extra successes**. A retrospective analyst could have reported **52 extra successes** from those same traces simply by choosing a different cutoff. The largest gaps occur at 321,590–323,975 and 325,008–325,604 cycles, inclusive. By 955,767 cycles all three policies have finished the same 91 eligible cases. The five rejected candidates never count. These are counterfactual cuts of fixed-work traces, with no new samples or change to the primary decision.
+
+The comparison with fixed hardware is stronger. On each of the 91 eligible primary searches, the fixed programmable unit finished before the inherited path, which finished before software. Thus no common deadline can give staging a strictly higher success count than the fixed unit on these traces under common admission. This argument covers all nonnegative deadlines, including those outside the plotted range.
+
+Run `python3 -B -m ring.results.deadlines` for the [exact calculation](tables/deadlines.json). For any deadline B, summing the difference in on-time counts over integer deadlines 0 through B−1 gives the total capped cycle saving. A completion at t contributes max(0, B−t) to this sum. At the locked cutoff this recovers 4,628,227 cycles divided by 96 × 500,000 for the reported mean fraction. The script compares changes at event times with a dense integer sweep and checks all 57 earlier grid points.
