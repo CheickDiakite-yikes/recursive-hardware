@@ -1,0 +1,8 @@
+{
+ "phase":"development", "name":"packed-1",
+ "lineages":[11,42,126,615,306,847,357,906],
+ "mode":"swar-screen", "depths":[13,4,4], "validation_depths":[3,5],
+ "transfer_depth":7,"noise_pct":8, "max_errors":512, "utility":0.05,
+ "seeds":[7,19,41], "order_seed":85777, "budgets":[4000000,500000,700000],
+ "stop_hours":2, "max_disk_GiB":1
+}
