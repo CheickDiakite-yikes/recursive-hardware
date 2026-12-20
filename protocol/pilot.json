@@ -1,0 +1,8 @@
+{
+  "version":"pilot-1", "date":"2026-12-20", "confirmatory":false,
+  "parents":[173,401,919], "task_count":4, "stage_stride":10000,
+  "validation":[32311,32312,32313], "placements":[7,19,41],
+  "cycle_budget":140000, "min_gain":0.02, "adjudications":1,
+  "min_clock_MHz":25, "limits":{"TRELLIS_COMB":2400,"TRELLIS_FF":650,"DP16KD":16,"MULT18X18D":0,"ALU54B":0},
+  "target":"ECP5-25k CABGA381 speed 6", "sham_seed":6421, "random_seed":4005
+}
