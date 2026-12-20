@@ -1,0 +1,79 @@
+{
+  "aggregate_crossing": 37.68340428696251,
+  "anchors": 36508832,
+  "crossing_max": 43.97156398104266,
+  "crossing_median": 37.966133308563016,
+  "crossing_min": 31.94994786235662,
+  "grid": [
+    {
+      "cycles": 30427748,
+      "delay": 0,
+      "faster": 96,
+      "max_event_error": 0,
+      "max_transaction_error": 0,
+      "ratio": 0.8334352630070444,
+      "reduction": 0.1665647369929556
+    },
+    {
+      "cycles": 30589121,
+      "delay": 1,
+      "faster": 96,
+      "max_event_error": 0,
+      "max_transaction_error": 0,
+      "ratio": 0.8378553715440691,
+      "reduction": 0.16214462845593092
+    },
+    {
+      "cycles": 31073240,
+      "delay": 4,
+      "faster": 96,
+      "max_event_error": 0,
+      "max_transaction_error": 0,
+      "ratio": 0.8511156971551431,
+      "reduction": 0.14888430284485688
+    },
+    {
+      "cycles": 31718732,
+      "delay": 8,
+      "faster": 96,
+      "max_event_error": 0,
+      "max_transaction_error": 0,
+      "ratio": 0.868796131303242,
+      "reduction": 0.13120386869675804
+    },
+    {
+      "cycles": 33009716,
+      "delay": 16,
+      "faster": 96,
+      "max_event_error": 0,
+      "max_transaction_error": 0,
+      "ratio": 0.9041569995994394,
+      "reduction": 0.0958430004005606
+    },
+    {
+      "cycles": 35591684,
+      "delay": 32,
+      "faster": 91,
+      "max_event_error": 0,
+      "max_transaction_error": 0,
+      "ratio": 0.9748787361918343,
+      "reduction": 0.025121263808165706
+    },
+    {
+      "cycles": 40755620,
+      "delay": 64,
+      "faster": 0,
+      "max_event_error": 0,
+      "max_transaction_error": 0,
+      "ratio": 1.1163222093766243,
+      "reduction": -0.1163222093766243
+    }
+  ],
+  "mae": 0.0,
+  "max_error": 0,
+  "max_op_error": 0,
+  "measured": 768,
+  "n": 96,
+  "restricted_fraction": 0.015910444637572258,
+  "restricted_saving": 484119
+}
