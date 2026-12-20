@@ -17,3 +17,52 @@ python3 -B -m unittest discover -s tests -v
 The two Python paths use bit-parallel enumeration and ordered decision diagrams. To run the Verilog miter with Yosys and Icarus installed, use `python3 -B tools/miter.py runs/local-miter`. Supply an unused directory. The checker proves agreement and then requires a counterexample for a wiring fault and replays it in simulation.
 
 See [fixture provenance](fixtures/qimeng-bit88/README.md) for the earlier generator run and its limitations. Retain attribution and CC BY-SA 4.0 terms for the supplied fixture and derivatives. The symbolic check follows [Bryant (1986)](https://doi.org/10.1109/TC.1986.1676819).
+
+## Original experiment
+
+[Read the five-page interim paper](output/pdf/main.pdf) · [Current status](STATUS.md) · [All pairs](analysis/pairs.csv) · [Hardware](analysis/hardware.csv) · [Prior work](research/prior_art.md) · [Review](research/reviewer.md)
+
+Run from the repository root. Python 3.10+, a C11 compiler named `cc`, POSIX process controls and Make are sufficient for the offline minimum.
+
+```sh
+make minimal
+make demo
+```
+
+The demo checks the evidence hashes, recomputes admissions and prints a concrete decision. On the pinned Verilator toolchain, `make live` builds a fresh simulator, restores a shared checkpoint, and requires all four traces to match byte for byte. Run `python3 -B analysis/demo.py --seed 441` for an adverse case. Use `. tools/env.sh` first and append `--live` for a fresh simulation of that case.
+
+| Adaptive first fork, seed 693 | Cycles through emission | Custom operations | Before 180,000 |
+|---|---:|---:|---|
+| Inherited population count | 117,664 | 1,260 | Yes |
+| Same core, optimized packed software | 183,297 | 0 | No |
+| Fixed XOR-count plus AND-count | 112,613 | 1,260 | Yes |
+
+The first two arms chose the same AND-count successor under equal work. Adding it improved the 12-task validation workload by 3.05%. On the next step, adding XOR-count fell short of 2%. Across ten revised comparisons the fixed pair used 582,603 cycles versus 601,247 for the staged path. Those comparisons include one counterfactual branch after rejection. The six first-stage streams yielded just two parent designs. These are descriptive pilots. The study did not measure a physical FPGA or run a locked test. The strongest objection is executable in [adaptive/classifier.inc](adaptive/classifier.inc). A faster software predictor recovers the same instruction ranking while skipping the circuit answers.
+
+### Commands and dependencies
+
+| Command | Purpose |
+|---|---|
+| `make env` | Check the local compiler and HDL tools |
+| `make miter` | Prove fixture equivalence, mutate and simulate the SAT witness |
+| `make pilot` | Build RV32I, prove, simulate, synthesize and route eight configurations, with three placement seeds each |
+| `make adaptive TAG=trial1` | Resume the pilot and run the revised workloads, software predictors and fixed controls under a new tag |
+| `make formal` | Reuse the pilot hardware for a 42-step bounded check and negative witnesses |
+| `make audit` | Check the published evidence and rebuild CSVs and schedule estimates |
+| `make paper` | Regenerate the tables and PDF from saved evidence without rerunning the study |
+
+Use a new tag for each adaptive replay. The serial pilot verifies stage hashes before resuming and preserves interrupted attempt directories. Keep a run directory tied to one checkout and toolchain. Saved simulators and checkpoints are build-specific. Rebuild from source for a different platform. The archived evidence is immutable input to the audit. New runs stay under ignored `runs/`. See [manifest](MANIFEST.md) for the origin of each artifact. No cloud services are required for the study.
+
+Test host was a 12-core Apple M4 Pro with 24 GiB RAM, macOS 26.7.4, Python 3.14.6 and Apple Clang 21.0.0. The first complete serial sweep spent 117.2 s in recorded subprocesses. The largest reported peak per child was 234.4 MiB. That figure does not measure simultaneous system memory. Reserve about 3 GiB for dependencies and a few hundred MiB for fresh study outputs. The checkout contains no tool installations or host executables.
+
+For Apple Silicon, install Xcode command line tools, Python and uv, then run these commands if the pinned tools are absent. Check the [OSS CAD Suite release](https://github.com/YosysHQ/oss-cad-suite-build/releases/tag/2026-12-20) and [version log](evidence/start/versions.txt) for provenance. Other platforms require corresponding binaries. The suite includes Yosys, Icarus, Verilator, nextpnr, SBY and Bitwuzla. The RISC-V driver is Zig 0.14.1 with Clang 19.1.7. The Python scripts use the standard library.
+
+```sh
+mkdir -p .local
+curl -fLsS https://github.com/YosysHQ/oss-cad-suite-build/releases/download/2026-12-20/oss-cad-suite-darwin-arm64-20261220.tgz -o .local/oss.tgz
+echo '8646351b93f4ab0f1487f81e46dd227c5c934168f02e47c1456b0c7cd5fdf41c  .local/oss.tgz' | shasum -a 256 -c - && tar -xzf .local/oss.tgz -C .local
+uv pip install --no-cache --target .local/compiler ziglang==0.14.1
+make env
+```
+
+For paper builds, install Tectonic 0.17.0. Run `tectonic -o output/pdf paper/main.tex` once with network access to cache TeX dependencies. Subsequent `make paper` uses only the cache with a fixed build timestamp. The original PicoRV32 notice is in [vendor/picorv32.v](vendor/picorv32.v). No project-wide license is inferred from third-party files.

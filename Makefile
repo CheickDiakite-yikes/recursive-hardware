@@ -31,4 +31,4 @@ audit:
 paper:
 	python3 -B analysis/paper.py
 	mkdir -p output/pdf
-	tectonic --only-cached -o output/pdf paper/main.tex
+	SOURCE_DATE_EPOCH=1797799680 tectonic --only-cached -o output/pdf paper/main.tex

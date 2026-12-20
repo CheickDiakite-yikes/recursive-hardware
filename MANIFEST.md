@@ -1,0 +1,22 @@
+# Reproduction manifest
+
+The publication subset lives under `evidence/`. Raw paths in records start with `runs/`. Replace that prefix with `evidence/` for exported files. Export excludes host executables, linker intermediates, local assembly, bulky netlists and unrelated environment details. `evidence/hashes.json` contains per-file SHA-256 values. When home, temporary or checkout paths were normalized, a second digest records the local source. `analysis/export.py` created this subset in a fresh directory. `analysis/host.csv` indexes 310 serial commands with process timings, RSS and stage names. The high-level invocations below establish the lineage.
+
+| Invocation from root | Output and interpretation |
+|---|---|
+| `sh tools/starter.sh runs/start/native` | All three original commands, stdout, exit codes and stderr including native time accounting. Additional aborted sandbox attempt stayed local. |
+| `python3 -B tools/miter.py runs/miter01` | Original and mutant SAT results, renamed modules, simulator witness. SHA-256 public source cross-check in start/public.v. |
+| `python3 -B tools/smoke.py runs/smoke01` | Native deterministic trace and row oracle, including the bad expression. |
+| `DEBUG=1 python3 -B tools/probe.py runs/probe01 0` and `python3 -B tools/probe.py runs/probe02 1` | Bare-metal smoke, SW then P. Different inherited knowledge, no fork inference. |
+| `python3 -B tools/pilot.py runs/pilot01` | Inputs, source lock, per-stage attempt logs, all proposals, accepted and rejected masks, timeouts, clock and area. |
+| `python3 -B adaptive/run.py runs/pilot01 runs/adapt01` | Recompiled search, static shortcuts, variable profiles and all adaptive pairs. |
+| `python3 -B adaptive/controls.py runs/pilot01 runs/adapt01 runs/controls01` | Prediction-only and fixed mask 6 controls, native C batches. |
+| `python3 -B analysis/reclock.py runs/pilot01 runs/adapt01 runs/reclock01` | Fixed masks 5 and 7 on the same streams. |
+| `sby -d runs/formal01/bmc formal/check.sby` and `python3 -B formal/negative.py runs/fault01` | PA integration, logic mutation and dead/stalled traces. The first command was wrapped by tools/record.py to capture sby.out. |
+| `make audit` and `make paper` | CSVs, schedule, generated TeX, claims and report. The claim ledger is manually maintained. |
+
+Run HDL commands after `. tools/env.sh`. The exact initial filenames assume an empty local runs directory. For ordinary replay use the Make targets, which avoid overwriting existing pilot evidence. Generated validation and study inputs are in each initial.json, with the complete loaded memory in image.bin. The mode is supplied only after restoring checkpoint. No RNG advances after generation. Inputs use LSB-first row order with variable a toggling fastest. E rows hold event type, value and time. Type 2 starts measurement, 3 reports a circuit, 4 and 5 are counts, 6 packs operation ID and score, 7 reports the choice. X records acceptance and retirement cycles, PC, operation, operands, value and destination. M reports elapsed cycles, two counter readings, retirements, accepted and retired custom operations, data reads, writes, fetches and PCPI waits.
+
+Masks use bits P=1, X=2, A=4. Zero is software or no addition. For each stage, `coreM/attempt0/` provides extension.v, proof.out, synth.out, placement reports and critical paths. The physical target uses the same loadable RAM interface. The harness writes contents before execution. Deployment excludes RVFI instrumentation. Fixed work replays always run before a new pair with a deadline. For stage two only the last inherited addition is disabled. A rejected addition costs the deadline even if it appears early. The pseudo-random fixed comparator drawn in pilot01 was mask 6. The exact area is reported, without an exact area match requirement in this pilot.
+
+The native bench uses an observable volatile accumulator and a warmed in-process C loop. Wall times mix tool startup and execution. The pipeline does not isolate every in-process Python operation, generate a board bitstream or measure reconfiguration. Only synthesis, combinational SAT and three routes enter the optimistic setup model. The stimulus and proof assumptions are in the checked-in source. Direct mapping to the evidence for substantive conclusions is in [paper/claims.csv](paper/claims.csv).
