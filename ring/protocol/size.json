@@ -1,0 +1,15 @@
+{
+  "id":"ring-size-1",
+  "phase":"exploratory",
+  "lineages":[11,42,126,615,306,847,357,906],
+  "depth":4,
+  "noise_pct":8,
+  "validation_depth":4,
+  "seeds":[7,19,41],
+  "sample_seed":8092,
+  "mode":"swar",
+  "deadlines":[1200000,1200000,1800000],
+  "utility":0.05,
+  "max_errors":512,
+  "validate_count":2
+}
