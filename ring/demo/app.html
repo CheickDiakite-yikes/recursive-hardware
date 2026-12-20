@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The next rule · A shared checkpoint experiment</title>
+<style>
+*{box-sizing:border-box}body{--paper:#f7f6f0;--ink:#122c36;--water:#007966;--oxide:#ba4722;--violet:#675aa3;--muted:#50656b;--line:#cdd4ce;background:var(--paper);color:var(--ink);font:15px/1.46 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;margin:0}
+main{max-width:1100px;padding:24px clamp(16px,4vw,50px);margin:auto}
+nav,header,.bar,.controls,.readout,.details,.stack,.selectrow{display:flex;align-items:center;gap:15px;justify-content:space-between}
+nav{border-bottom:1px solid var(--ink);padding-bottom:11px;letter-spacing:.12em;font-size:11px;text-transform:uppercase;font-weight:700}
+.brand{display:flex;align-items:center;gap:8px}.glyph{display:grid;grid-template-columns:repeat(4,5px);gap:2px}.glyph b{display:block;height:5px;background:var(--water)}
+h1{font:normal clamp(40px,6.3vw,74px)/1 Georgia,serif;letter-spacing:-.055em;margin:18px 0 10px}
+.lead{margin:0 0 18px;color:var(--muted);max-width:580px;font-size:16px}
+button,select{border:1px solid #a6b4ae;border-radius:5px;padding:9px 12px;font-weight:500;font-family:inherit;font-size:13px;background:transparent;color:inherit;cursor:pointer}
+button:hover,select:hover{border-color:var(--water);color:var(--water)}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #059b85;outline-offset:3px}
+#play{min-width:93px;background:var(--ink);color:white;border-color:var(--ink)}.selectrow{justify-content:flex-start;gap:6px;flex-wrap:wrap}
+#case{font-weight:600;background:white;max-width:100%}.small,small{color:var(--muted);font-size:12px}
+.mono,output,strong{font-variant-numeric:tabular-nums}code,.mono,output{font-family:ui-monospace,Menlo,monospace}code{overflow-wrap:anywhere}
+#verdict{font-weight:650;color:var(--water)}
+.surface{background:#fffefa;border:1px solid var(--line);border-radius:9px;margin:12px 0 16px;padding:16px 22px 13px}
+.readout{align-items:stretch;gap:0}.readout>div{width:33.333%;border-left:1px solid var(--line);padding-left:18px}
+.readout>div:first-child{border:none;padding-left:0}.readout strong{display:block;font:600 clamp(15px,2.5vw,26px)/1.23 ui-monospace,Menlo,monospace;letter-spacing:-.045em;margin:5px 0}
+.readout div:nth-child(1){color:var(--water)}.readout div:nth-child(2){color:var(--oxide)}.readout div:nth-child(3){color:var(--violet)}
+legend,label{font-size:13px}.lbl{font-weight:600;font-size:14px}.lbl::before{content:"";display:inline-block;width:9px;height:9px;background:currentColor;margin:0 7px 1px 0;border-radius:50%}
+#plot{display:block;width:100%;height:clamp(225px,25vw,290px);margin-top:8px}
+#cursor{flex:1;min-width:50px;accent-color:var(--ink)}
+.controls{border-top:1px solid var(--line);padding-top:12px;gap:10px}
+output{font-size:13px;font-weight:bold;white-space:nowrap}
+.details{align-items:start;margin-top:14px;gap:30px}.details>article{flex:1;min-width:0}
+article{border-top:1px solid var(--ink);padding:12px 0}
+h2{font:normal 25px/1.1 Georgia,serif;letter-spacing:-.028em;margin:4px 0 10px}
+p{margin:6px 0 9px}.stack{gap:7px;justify-content:flex-start;flex-wrap:wrap}#trace{font-size:13px;min-height:21px;margin:10px 0 0;color:var(--muted)}
+#population{font-size:13px;text-align:right;max-width:280px;color:var(--muted)}
+#population strong{font:normal 37px/1.2 Georgia,serif;display:block;color:var(--ink)}
+summary{cursor:pointer;font-weight:600}details p{font-size:12px}.note{font-size:13px;color:var(--muted)}
+#faulttext{background:#f9eae1;color:#732911;padding:10px;border-left:3px solid var(--oxide);font-size:14px}
+footer{border-top:1px solid var(--line);margin-top:16px;padding:12px 0}a{color:var(--water)}
+@media(max-width:720px){main{padding-top:12px}.surface{padding:12px 9px}.readout>div{padding-left:7px}.readout small{font-size:11px}.lbl{font-size:12px}.lbl::before{margin-right:4px;width:6px;height:6px}
+header,.bar,.details{display:block}#population{text-align:left;max-width:none;margin-bottom:12px}#population strong{display:inline;font-size:23px;margin-right:6px}
+#verdict{display:block;margin-top:9px}.controls{gap:5px;flex-wrap:wrap}#cursor{order:-2;flex:1 1 60%}#clock{order:-1}.controls button{flex:1}#play{min-width:75px}output{font-size:11px}nav{letter-spacing:.05em;font-size:10px}.brand{gap:4px}
+#trace{font-size:12px}button,select{padding:9px 8px}.selectrow{gap:4px}button{font-size:12px}
+}
+</style>
+<main>
+<nav><span class="brand"><span class="glyph" aria-hidden="true"><b></b><b></b><i></i><b></b><i></i><b></b><b></b><i></i></span> Processor design lab</span><span id="phase"></span></nav>
+<header><div><h1>The next rule</h1><p class="lead">Can a processor use a rule it discovered to find another one sooner? Replay the same search from one saved machine state.</p></div><div id="population"></div></header>
+<div class="bar"><div class="selectrow"><select id="case" aria-label="Select lineage"></select><button id="cross">Deadline crossing</button><button id="adverse">Adverse case</button></div><span id="verdict"></span></div>
+<section class="surface" aria-label="Replay of logged decisions">
+<div class="readout">
+<div><span class="lbl">Inherited</span><strong id="on"></strong><small id="on2"></small></div>
+<div><span class="lbl">Software</span><strong id="off"></strong><small id="off2"></small></div>
+<div><span class="lbl">Fixed bank</span><strong id="bank"></strong><small id="bank2"></small></div></div>
+<svg id="plot" role="img" aria-label="Completed candidate decisions against guest cycles"></svg>
+<div class="controls"><button id="play">Replay</button><input id="cursor" aria-label="Guest cycle" type="range" min="0" step="1"><output for="cursor" id="clock"></output><button id="deadline">At deadline</button><button id="end">Full work</button></div>
+<div id="trace"></div>
+</section>
+<div class="details">
+<article><h2>What the guest found</h2><p id="pair"></p><div class="small mono" id="expr"></div><p id="admit"></p><p id="timing" class="note"></p></article>
+<article><h2>What the host checked</h2><p id="proof"></p><details><summary>Evidence hashes</summary><p id="hash"></p></details>
+<p><button id="fault">Show a deliberate wiring fault</button></p><p id="faulttext" hidden></p>
+</article></div>
+<footer class="note">Logged PicoRV32 simulation · 25 MHz common target · no physical board. The two primary arms restore one checkpoint. The opening example is the first enabled-only success in assignment order. The adverse example is the first rejected pair, or the smallest effect if all were eligible. The bank runs the same binary on separate, fixed programmable hardware. All three curves include the initial screening pass before the first candidate decision. The replay clock is illustrative. <a href="https://github.com/CheickDiakite-yikes/recursive-hardware/tree/main/ring">Methods and data</a></footer>
+</main>
+<script>
+const dataset=/*RECORDS*/null;
+const $=id=>document.getElementById(id),fmt=x=>x.toLocaleString("en-US"),pct=x=>(x*100).toFixed(2)+"%";
+const colors=["#007966","#ba4722","#675aa3"],arms=["on","off","bank"],labels=["Inherited","Software","Fixed bank"];
+const main=$("case"),range=$("cursor"),svg=$("plot"),ns="http://www.w3.org/2000/svg";
+let item,t=0,maxT=1,anim=0,from=0,start=0,markers=[],guide,px,py;
+function draw(tag,attrs,label){
+ const n=document.createElementNS(ns,tag);for(const k in attrs)n.setAttribute(k,attrs[k]);if(label!==undefined)n.textContent=label;svg.append(n);return n
+}
+function chart(){
+ const w=svg.clientWidth,h=svg.clientHeight,l=35,r=14,b=32,y=25;
+ px=v=>l+(w-l-r)*v/maxT;py=v=>y+(h-b-y)*(1-v/256);svg.replaceChildren();
+ function text(x,y,s,a="start",c="#50656b"){return draw("text",{x,y,"text-anchor":a,fill:c,"font-size":11,"font-family":"ui-monospace, monospace"},s)}
+ for(let n=0;n<=256;n+=64){draw("line",{x1:l,y1:py(n),x2:w-r,y2:py(n),stroke:"#d8ded9"});text(l-7,py(n)+4,n,"end")}
+ text(l,13,"Decisions");let step=maxT/(w<500?3:6);
+ step=Math.ceil(step/50000)*50000;
+ for(let k=0;k<maxT*.96;k+=step)text(px(k),h-13,k?Math.round(k/1000)+"k":0,k?"middle":"start");
+ text(w-r,h-1,"guest cycles","end");
+ const dl=px(item.B);draw("line",{x1:dl,y1:y-5,x2:dl,y2:py(0),stroke:"#122c36","stroke-dasharray":"4 4"});
+ text(dl,13,"500k limit",dl>w-56?"end":"middle","#122c36");
+ markers=[];
+ for(let i of [2,1,0]){
+   const ts=item.times[i];let path="M"+px(0)+" "+py(0);
+   for(let j=1;j<ts.length;j++)path+=" H"+px(ts[j])+" V"+py(Math.min(j,256));
+   draw("path",{d:path,stroke:colors[i],"stroke-width":2.1,fill:"none","stroke-linejoin":"round"});
+   draw("circle",{cx:px(ts[257]),cy:py(256),r:4,fill:colors[i]});
+ }
+ guide=draw("line",{x1:0,y1:y-5,x2:0,y2:py(0),stroke:"#233840",opacity:.65});
+ for(let i=0;i<3;i++)markers.push(draw("circle",{cx:0,cy:0,r:5,fill:colors[i],stroke:"#fff","stroke-width":1.4}));
+ at(t)
+}
+function at(val){
+ t=Math.max(0,Math.min(maxT,Math.round(val)));range.value=t;$("clock").value=fmt(t)+" cycles";
+ guide.setAttribute("x1",px(t));guide.setAttribute("x2",px(t));
+ for(let i=0;i<3;i++){
+   const ts=item.times[i],j=t>=ts[257]?257:ts.findIndex(u=>u>t)-1;
+   $(arms[i]).textContent=j===257?fmt(ts[257]):j+" / 256";
+   $(arms[i]+"2").textContent=j===257?"cycles · rule "+item.new:t>=item.B?"no emission yet":"decisions logged";
+   markers[i].setAttribute("cx",px(Math.min(t,ts[257])));markers[i].setAttribute("cy",py(Math.min(j,256)));
+   if(!i){
+     let v=item.payloads[j];$("trace").textContent=j===0?"Waiting for the first inherited decision. All 256 rules are screened first.":j===257?"Inherited search finished after "+fmt(item.ops[j])+" custom retirements. Software used zero.":"Last inherited decision · rule "+(v>>>24)+" · "+((v>>>23)&1?"new leader":"discarded")+" · error ≥ "+(v&65535)+" · "+fmt(item.ops[j])+" custom retirements";
+   }
+ }
+}
+function stop(){cancelAnimationFrame(anim);anim=0;$("play").textContent="Replay"}
+function choose(id){
+ stop();item=dataset.trials.find(r=>r.seed===Number(id));main.value=id;
+ maxT=Math.ceil(1.05*Math.max(item.B,...item.times.map(x=>x[257]))/10000)*10000;range.max=maxT;t=item.B;
+ $("verdict").textContent=item.effect===0?"Tie on the primary endpoint":pct(Math.abs(item.effect))+" of deadline "+(item.effect>0?"saved":"lost");
+ $("pair").textContent="Rule "+item.old+" was fitted first. All paths choose rule "+item.new+" at full work. Its error is "+item.loss+" of 2,048 bits. The runner-up has "+item.second+".";
+ $("expr").textContent="Rule "+item.new+" = "+item.newExpr+" XOR previous";
+ $("admit").textContent=(item.eligible?"Qualified.":"Rejected for "+item.reason+".")+(item.gain===undefined?"":" Validation saving was "+pct(item.gain)+".");
+ $("timing").textContent="Charged cycles · "+fmt(item.C[0])+" inherited and "+fmt(item.C[1])+" software. A rejection or missing emission costs the full deadline.";
+ const c=item.core;
+ $("proof").textContent=c?"The child passed the full operand SAT check. It used "+fmt(c.cells)+" of 2,400 logic cells and reached "+c.mhz+" MHz in the slowest placement estimate. "+(c.fits?"All hardware limits passed.":"A hardware limit failed."):"The duplicate rule stopped the chain before a new implementation.";
+ $("hash").innerHTML="Shared checkpoint<br><code>"+item.checkpoint+"</code><br>Ordered decisions<br><code>"+item.semantic+"</code>"+(c?"<br>Child RTL<br><code>"+c.rtl+"</code><br>Portable SAT log<br><code>"+c.proof+"</code>":"");
+ chart()
+}
+function frame(now){at(from+(now-start)*maxT/6500);if(t<maxT)anim=requestAnimationFrame(frame);else stop()}
+$("play").onclick=()=>{if(anim)return stop();from=t===item.B||t>=maxT?0:t;start=performance.now();$("play").textContent="Pause";anim=requestAnimationFrame(frame)};
+range.oninput=()=>{stop();at(+range.value)};$("deadline").onclick=()=>{stop();at(item.B)};$("end").onclick=()=>{stop();at(maxT)};
+$("cross").onclick=()=>choose(dataset.first);$("adverse").onclick=()=>choose(dataset.adverse);
+$("fault").onclick=()=>{let el=$("faulttext"),f=dataset.fault;el.hidden=!el.hidden;$("fault").textContent=el.hidden?"Show a deliberate wiring fault":"Hide fault";
+ el.textContent="A separate SAT test shifted the wraparound wire by one cell. With bank rule "+f.rule+", current "+fmt(f.inputs.cur)+" and previous "+fmt(f.inputs.old)+", the correct output is "+f.expected+" and the faulty output is "+f.wrong+"."};
+for(let r of dataset.trials){let o=document.createElement("option");o.value=r.seed;o.textContent="Lineage "+r.seed;main.append(o)}
+main.onchange=()=>choose(main.value);let p=dataset.primary;$("phase").textContent=dataset.phase+" · "+dataset.trials.length+" lineages";
+$("population").innerHTML=p?"<strong>"+pct(p.mean)+"</strong>mean deadline saved · 95% interval "+p.ci.map(pct).join(" to "):"Development data · no confirmatory inference";
+choose(dataset.first);window.addEventListener("resize",chart)
+</script></html>
