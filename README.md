@@ -1,5 +1,23 @@
 # Can a processor help design its own successor?
 
+## New result · 96 paired processor lineages
+
+[Read the nine-page report](output/pdf/ring.pdf) · [Download the interactive replay](https://raw.githubusercontent.com/CheickDiakite-yikes/recursive-hardware/main/output/replay.html) · [Methods and evidence](ring/README.md) · [Status](STATUS.md)
+
+A simulated RISC-V processor used a rule it had discovered to speed its search for a different rule. Across 96 assigned lineages, enabling that instruction saved **9.64% of a 500,000-cycle deadline** on average. The paired 95% interval was 8.78% to 10.46%. A late or rejected successor cost the entire deadline.
+
+| Mapping | Verified G2 by the deadline | Cost over 88 fully admitted chains |
+|---|---:|---:|
+| Optimized software | 82 / 96 | 123,896,458 cycles |
+| Staged hardware | 84 / 96 | 108,576,634 cycles |
+| Fixed programmable unit | 88 / 96 | 82,647,507 cycles |
+
+The fixed design won all 264 individual fixed-work searches in that subset. Reducing its width to four output cells per cycle still saved 15.21% over staging. The tasks deliberately reuse earlier rules. The data support a local benefit of inherited computation. They give no evidence that repeated physical redesign was necessary or economical.
+
+Save [replay.html](output/replay.html) and open it locally. Try the adverse case and the hardware stress controls. For a terminal replay use `make ring-replay`. With the [tools installed](#commands-and-dependencies), run `make ring-live` for a fresh proof and RTL replay, `make ring-audit` for independent checks or `make ring-paper` to rebuild the PDF. Cache the fonts once with `tectonic -o output/pdf ring/paper/ring.tex`.
+
+## Earlier three-operation pilot
+
 An exploratory study of bounded processor specialization. A simulated PicoRV32 guest searches Boolean circuits, counts the operations it uses, and proposes one of three instruction forms. A host builds and checks the hardware. Both arms of a replay start from the same saved machine state.
 
 **Interim finding.** An inherited instruction shortened the search in a narrow simulated experiment. A fixed pair of fused instructions beat the staged implementation on every adaptive workload comparison so far. There is no evidence here of compounding or an end-to-end win.

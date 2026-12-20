@@ -1,5 +1,9 @@
 # Reproduction manifest
 
+The 96-lineage study has a separate [command and artifact manifest](ring/README.md#original-execution-manifest), [archive schema](ring/results/README.md) and [claim ledger](ring/paper/claims.csv).
+
+## Earlier pilot
+
 The publication subset lives under `evidence/`. Raw paths in records start with `runs/`. Replace that prefix with `evidence/` for exported files. Export excludes host executables, linker intermediates, local assembly, bulky netlists and unrelated environment details. `evidence/hashes.json` contains per-file SHA-256 values. When home, temporary or checkout paths were normalized, a second digest records the local source. `analysis/export.py` created this subset in a fresh directory. `analysis/host.csv` indexes 310 serial commands with process timings, RSS and stage names. The high-level invocations below establish the lineage.
 
 | Invocation from root | Output and interpretation |
