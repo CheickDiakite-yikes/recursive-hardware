@@ -1,0 +1,146 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=0.88in,top=0.83in,bottom=0.84in]{geometry}
+\usepackage{xcolor,booktabs,graphicx}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\definecolor{teal}{RGB}{0,105,98}
+\definecolor{ink}{RGB}{23,43,62}
+\definecolor{rust}{RGB}{172,74,32}
+\definecolor{quiet}{RGB}{228,238,238}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\renewcommand{\arraystretch}{1.18}
+\newcommand{\band}[2]{\noindent{\sffamily\small\color{teal}\bfseries #1\hfill #2}\par\vspace{5pt}{\color{teal}\hrule}\vspace{9pt}}
+\newcommand{\topic}[1]{\par\vspace{4pt}{\large\sffamily\bfseries\color{ink}#1}\par\nobreak}
+\newcommand{\note}[1]{{\small\color{ink}#1\par}}
+\newcommand{\arr}{$\rightarrow$}
+\newcommand{\pairbars}[2]{\shortstack[l]{\textcolor{teal}{\rule{#1pt}{4pt}}\\[-1pt]\textcolor{rust}{\rule{#2pt}{4pt}}}}
+\makeatletter\let\rowsfile\@@input\makeatother
+\input{values}
+\begin{document}
+\color{ink}
+\band{PROCESSOR DESIGN \ \ / \ \ INTERIM TECHNICAL REPORT}{20 DECEMBER 2026}
+{\sffamily\bfseries\fontsize{23}{26}\selectfont A fixed instruction pair beat staged\\ specialization in a small design search\par}
+\vspace{4pt}
+{\large A shared-checkpoint experiment on simulated RISC-V hardware\par}
+\vspace{6pt}
+\textbf{Finding.} Across ten exploratory replays with data-dependent search, a fixed pair of fused operations took \valFixed{} guest cycles against \valStaged{} for staged hardware, a \valDiff\% reduction at a common clock. The fixed pair won all ten comparisons. Yet disabling an inherited instruction on the very same core delayed a qualifying successor past the deadline in two of six first forks. Both observations can hold because a useful primitive can be selected up front.
+
+\topic{What the processor actually did}
+The simulated PicoRV32 guest received five-input truth tables without the generating expressions. It searched a bounded circuit family, profiled candidate operations, scored additions and emitted a winning ID or zero. A host translated the ID to an RTL instance, built and verified it, and ran the guest again. The guest could select three predefined forms, P for population count, X for population count of XOR, and A for population count of AND. It could combine these by retaining existing instructions. A host-authored grammar limits the scope of discovery.
+
+\smallskip
+\colorbox{quiet}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\small\sffamily
+\textbf{Guest}\quad Tables \arr{} circuit search \arr{} counts \arr{} marginal scores \arr{} one ID\\[3pt]
+\textbf{Host}\quad ID \arr{} RTL \arr{} SAT check \arr{} whole-core route \arr{} guest validation\\[3pt]
+\textbf{Fork}\quad One serialized processor and RAM image \arr{} enabled or fallback mapping}}
+\smallskip
+
+\topic{One fork in detail}
+For seed 693 the guest chose P at generation zero. Two restorations of the next checkpoint selected different mappings before timing began. With P, the guest retired 1,260 custom instructions and emitted A at cycle 117,664. Software retired zero and emitted A at 183,297 in the fixed-work run. The decisions and scores matched. In separate deadline runs software reached 180,000 cycles without an emission. Both arms faced the same validation rule. Adding A to P reduced validation cycles from 114,725 to 111,225, clearing the 2\% threshold.
+
+The enabled arm saved 34.63\% of that deadline after censoring. Fixed XA finished the identical work in 112,613 cycles. Even this comparison overstates the work needed to pick the instruction alone. An RV32I predictor reproduced all ranking data in 12,866 cycles while omitting the circuit answers. This distinction is central to attributing a benefit to the designer.
+
+\topic{Scope of the evidence}
+These are simulation and routing measurements from deliberately chosen development mixtures. The six streams produced only two first designs. We cannot estimate a population effect from independent parent lineages, establish a repeated redesign advantage, or claim measured silicon performance. No public preregistration or locked evaluation took place. The main contribution is a replayable way to separate earlier emission, useful redesign and the necessity of the accelerated computation.
+\newpage
+\band{01 \ \ / \ \ EXPERIMENT}{SEARCH AND CAUSAL CONTROLS}
+\topic{Exact search in a bounded circuit family}
+The bank contains five variables and AND, OR and XOR for each unordered pair, giving 35 distinct truth vectors. A circuit selects one variable and two bank entries. The independent evaluator exhausts $5\cdot35^2=6{,}125$ descriptions, including equivalent circuits. The guest instead minimizes errors independently on the two halves for each selector. For a leaf $a$, target $t$ and mask $s$, write $D=|a\oplus t|$ and $H=|(a\oplus t)\land s|$, where bars count set bits. Low-half error is $D-H$. Each bit is an entire row's result. Tie order is selector, high index, low index. A four-variable smoke test duplicating the 16 rows into both word halves recovered $d?(a\oplus b):(b\land c)$. Replacing XOR by OR failed on rows 11 and 15.
+
+\topic{Why the first experiment was inadequate}
+The initial policy computes 35 distances and 175 masked counts per table. The guest scores new P at 15 times the number of uncovered sites, and each fusion at 16 times its site's count, reduced to one when P is already present. Known operations score zero. Ties favor P then X then A. These weights approximate saved instructions, with no fitted timing model. For $n$ tables with no inherited hardware the scores are $3150n$, $560n$ and $2800n$. With P, A wins $175n$ to $35n$. Thus the entire ranking is independent of the truth tables.
+
+All three initial forks saved exactly 47,060 cycles of 140,000. Their G2 improved validation by 4.36\%. The final addition saved just four cycles on 184,177, failing the threshold in every stream. A length-only guest reproduced the census, scores and winner in 698 cycles or fewer. These repeated savings measure the loop schedule. They cannot establish that a costly ranking computation was necessary.
+
+\topic{A data-dependent revision and a second shortcut}
+The revision minimizes Hamming error plus a penalty of three for using a multiplexer. A leaf with at most three errors prunes the split search because the simpler leaf wins ties. Let $h$ be the number of expanded tasks. The counts become $35n$ and $175h$. With P alone, X wins exactly when $n\geq5h$. Thus actual hardware results affect which proposal wins. Nevertheless $h$ is a sufficient statistic. For each leaf, applying $x\gets x\land(x-1)$ three times to the residual tests whether it had at most three set bits. Stop at the first such leaf. This software control matched every revised ranking and took 94,118 cycles in total. It cannot substitute for the full solver when circuit answers are required.
+
+\topic{Measurement and admission}
+The 32 KiB synchronous RAM and both optimized paths are present in each fork. Verilator saves the initialized processor before mode selection. Timing runs from the start-marker store handshake through the proposal store. The guest has no pending randomness. A seeded permutation orders the arms. A fixed-work check precedes fresh restores for deadline trials. We charge $C=\min(B,t)$ for a verified, admitted emission at $t$ and $B$ otherwise. One proposal is allowed. We require exact answers, a verified operation, a feasible route at every seed and at least 2\% fewer cycles on the separate 12-table validation workload. Validation holds the ranking state at zero across mappings. Identical mappings in the initial sham took 64,389 cycles apiece.
+\newpage
+\band{02 \ \ / \ \ RESULTS}{ALL SIX ADAPTIVE FIRST FORKS}
+\topic{A timing win can coexist with a rejected proposal}
+Each stream used six tables per stage. The probability of drawing a uniform random table instead of a leaf with one to three flipped bits was 0, .10, .20, .35, .65 and 1 in row order. Both mappings used the same inherited knowledge. The disabled mapping used packed software. On a tuning stream it took 105,244 cycles against 119,110 with a byte lookup table. The fixed XA comparator was chosen on validation, breaking a cycle tie by fewer opcodes.
+
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+Seed & Parent & Add & On & Off & Fixed XA & Gain (\%) & Saved (\%)\\
+\midrule\rowsfile forks.tex 
+\bottomrule
+\end{tabular*}
+\end{center}
+\note{Table 1. On, off and fixed are uncensored cycles through the decision. Gain measures the proposed addition on validation relative to its parent. Saved uses $(C_{\rm off}-C_{\rm on})/B$ with $B=180{,}000$. A dash means no addition.}
+
+\topic{Charged times include every failure}
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrl@{}}
+\toprule
+Seed & \textcolor{teal}{Enabled} / \textcolor{rust}{disabled} & $C_{\rm on}$ & $C_{\rm off}$ & Admitted by $B$\\
+\midrule\rowsfile outcomes.tex 
+\bottomrule
+\end{tabular*}
+\end{center}
+\note{Figure 1. A full bar charges the deadline, including cases that emitted early but failed qualification. Three pairs tied with both unsuccessful. Both paths admitted a successor in one pair.}
+
+The enabled path succeeded in three of six runs and software in one. The descriptive mean was \valMean\% of the deadline. Seed 441 is a useful adverse case. An early X proposal improved validation only 1.46\%. Seeds 228 and 312 had no remaining operations worth adding under the heuristic. These observations share parents, and the six mixtures have no sampling distribution specified for inference. A paired 95\% population interval is therefore withheld.
+
+\topic{What happened in the following generation}
+In all three streams with admitted PA, turning on the latest addition reduced fixed-work time. The next candidate X improved validation only 1.52\% relative to PA. All three pairs received full deadline charges on both sides. A diagnostic run continuing from the rejected PX of seed 441 produced an admissible A. That branch is counterfactual and excluded from evidence of an unbroken sequence. The ten fixed comparisons on page 1 include it and all four attempted later forks. They compare equal work with inherited information held constant. They do not charge the fixed design for an equivalent discovery budget. A direct test of cumulative redesign value remains open.
+\newpage
+\setlength{\parskip}{3pt}
+\band{03 \ \ / \ \ FEASIBILITY}{AREA, TIMING AND COST}
+\topic{Choosing the clock changes the ranking}
+Yosys and nextpnr targeted ECP5-25K, CABGA381, speed grade 6, with the same RAM and unconstrained pin placement. The whole-system cap was 2,400 combinational cells, 650 flip-flops, 16 block RAMs and zero DSP multipliers. All variants used 16 blocks, no multipliers and no debug ports. All passed 25 MHz on seeds 7, 19 and 41. Timing covers internal paths.
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+Core & Comb & FF & MHz range & ns & Initial & Revised & ms\\
+\midrule\rowsfile area.tex 
+\bottomrule
+\end{tabular*}
+\end{center}
+\note{Table 2. Comb counts TRELLIS\_COMB sites. The slowest placed internal path is shown in ns. Initial and revised columns give validation cycles on different task sets. The final column projects revised execution at each design's median routed frequency. SW denotes software.}
+
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrr@{}}
+\toprule
+Core & Revised validation & Cycles & 25 MHz (ms) & Own clock (ms)\\
+\midrule\rowsfile perf.tex 
+\bottomrule
+\end{tabular*}
+\end{center}
+\note{Figure 2. At 25 MHz, XA and PXA tie. At median routed frequency PA wins. On the ten replay workloads, XA projects to \valReversal{} ms, slower than the staged \valProjected{} ms. Fixed PA projects to \valReclocked{} ms. No board was used.}
+
+\topic{How many uses pay for the second build?}
+Starting from P, repeat the revised suite at 25 MHz. Building PA took \valProofTime{} s for combinational proof, \valSynthTime{} s for synthesis and \valRouteTime{} s for three routes. Using their unrounded sum of about \valCost{} s and a saving of 3,500 cycles ($140\ \mu$s) per suite, the optimistic threshold is \valUses{} uses before reconfiguration. The table uses the ceiling of setup plus delay divided by the saving.
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Assumed reconfiguration delay & Break-even suites\\
+\midrule\rowsfile cost.tex 
+\bottomrule
+\end{tabular}
+\end{center}
+This excludes search, programming, additional checks, data transfer and rejected trials. Simulation is a separate host cost. A warmed M4 Pro loop took a median \valNative{} $\mu$s per suite across seven batches, excluding process startup and external I/O. Against this loop or fixed XA at 25 MHz, positive extra cost has no finite payback.
+\newpage
+\setlength{\parskip}{5pt}
+\band{04 \ \ / \ \ AUDIT}{REPRODUCIBILITY AND RELATED WORK}
+\topic{Where the evidence ends}
+The decision is constrained to audited instruction forms. The compiler already contains mappings for every subset. The program counts annotated sites, and it cannot invent arbitrary expression graphs. No hidden validation labels are in the guest. The validation set selects fixed comparators and admits candidates, so it cannot also establish generalization. Tables were unique as bit strings, with related templates shared across development stages. Host qualification deduplicates identical masks. No blinded human adjudication or independent laboratory replication occurred.
+
+The hardware front end checks a separate combinational specification for every input, reset and decoder combination. A 42-step bounded check of PA with symbolic loaded words exercises two loads, A, P and an ordinary dependent XOR. The memory responds with a fixed latency. This cannot establish correctness for arbitrary programs, stalls or the complete ISA. The monitor matched PCPI acceptances to retired register writes. Mutations replacing AND by OR, suppressing a response and holding the coprocessor busy each failed a check.
+
+\topic{Closest precedents}
+Cheng et al. report cluster-based generation and subsequent execution of operating systems and benchmarks on the resulting processor \cite{cheng,qi2}. A fixed FPGA evolution engine already accelerates circuit search \cite{cgp}. Warp processing moves hot regions into reconfigurable logic \cite{warp}. CIDRE explicitly balances execution cost with synthesis-derived clocks \cite{cidre}. Our enumeration is restricted to eight configurations. ArchAgent's missing writes illustrate why scores alone are unsafe \cite{arch}. Redwood reports generated verification and FPGA deployment \cite{redwood}. We found no matched successor fork in these reports. The survey is incomplete.
+
+\topic{Replay and provenance}
+Run \texttt{make minimal} for offline checks and the native smoke test, \texttt{make live} for the RTL replay, and \texttt{make paper} for regeneration from saved logs. The repository contains source, task words, state images, trace hashes, routing reports and a claim ledger. Pilot and adaptive protocols are development records. The next test must distinguish lineages, hide new template families, equalize development budgets, and beat an optimized ranking-only predictor if the endpoint is instruction discovery alone.
+
+The independent QiMeng exercise concerns one two-state output with supplied memory data. The archived files are attributed to Cheng and coauthors under CC BY-SA 4.0 as recorded in the fixture. PicoRV32 carries its original permissive notice. Codex implemented, ran, analyzed and drafted this report under the research owner's direction. No authorship, external review or experimental validation by the cited groups is implied.
+
+\begingroup\footnotesize
+\setlength{\parskip}{0pt}
+\renewcommand{\refname}{\normalsize Sources inspected}
+\input{references}
+\endgroup
+\end{document}

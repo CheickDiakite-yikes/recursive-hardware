@@ -1,0 +1,14 @@
+statement,evidence,regenerate,comparator,uncertainty,scope,alternative
+"Single-bit equivalence + detectable miswire",evidence/miter01/result.json,make miter,published vs archived regenerated,two-state SAT and simulator replay,output 88 only,shared bug
+"Smoke 16 rows match and mutants fail on 11 and 15",evidence/smoke01/result.json,make minimal,scalar oracle,exhaustive,one duplicated truth table,tiny grammar
+"Initial effect 47060 cycles each",analysis/pairs.csv,make audit,disabled P,one effective parent,three development forks,length-only ranking
+"Initial predictions in 698 cycles or fewer",evidence/adapt01/skip_p173_g1/run.out,make audit,full solver,all six logged in pairs.csv,decisions only,omits circuit outputs
+"Enabled 3 of 6 vs software 1 of 6 and 15.99 percent of deadline saved",analysis/pairs.csv,make audit,paired SWAR,two distinct parent masks no population CI,adaptive first forks,dispatch code and workload mix
+"Seed 693 accelerated A to 117664 cycles",evidence/adapt01/p693_g1/fixed_on.out,make live,183297 SWAR cycles,exact trace replay,one parent,accelerated mandatory profiling
+"All ten executable comparisons favor fixed XA by 3.10 percent pooled",analysis/fixed.csv,make audit,XA vs staged,validation selected and includes counterfactual,common 25 MHz,three curated operations and unequal tuning budgets
+"All adaptive ranks predictable without circuit answers",evidence/controls01/results.json,make audit,guest RV32I threshold classifier,deterministic on ten streams,annotated grammar,omitted answers are valuable
+"Three admitted PA parents produced zero qualifying PXA additions",analysis/pairs.csv,make audit,2 percent validation threshold,one shared configuration,conditional downstream attempts,fusion has little marginal value
+"All eight masks pass cap with ranking reversal by routed clock",analysis/hardware.csv,make audit,three matched placement seeds,pre-board estimated Fmax,ECP5-25K without pin constraints,design-dependent critical paths
+"PA contract and 42-step progress check",evidence/formal01/sby.out,make formal,rtl/spec.v and dependent XOR,bounded core and all-input combinational,short ROM with fixed memory,other programs could fail
+"81877 uses to amortize PA over P",analysis/summary.json,make audit,25 MHz and one proof synthesis three routes,one Mac setup observation,optimistic schedule,excludes rejected proposals and reconfiguration
+"Median host time 1.423 microseconds",evidence/controls01/native.out,make audit,Mac native C loop,seven warmed batches,validation kernel excluding IO,different runtime and clocks
