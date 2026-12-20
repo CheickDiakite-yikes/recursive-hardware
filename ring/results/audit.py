@@ -5,6 +5,7 @@ from ring.results.archive import (Archive,Reference,name,require,parse,generate_
     sha,sha_bytes,sources,load,inputs,schedules,payload,verify_ops,LIMITS,ALL)
 from ring.packed.backend import check_log
 from ring.infer import primary
+from ring.results.export import keep
 
 def verify_bundle(a):
     require(len(a.z.namelist())==len(set(a.z.namelist())),'duplicate archive entry')
@@ -21,6 +22,7 @@ def verify_bundle(a):
         require(sha_bytes(doc)==item['sha'],'receipt drift')
         files=json.loads(doc)['files']
         for k,h in files.items():
+            require(not keep(item['step'],k) or folder+k in a.z.NameToInfo,'missing archive member '+folder+k)
             if folder+k not in a.z.NameToInfo:continue
             if k in ('route7.json','route19.json','route41.json','proof.out'):continue # local path redaction
             require(h==sha_bytes(a.raw(folder+k)),'changed archive member '+folder+k)
