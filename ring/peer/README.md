@@ -1,0 +1,9 @@
+# Active, unrelated instruction control
+
+This is a post hoc mechanism check on the same 96 tasks. It follows the internal review. An irrelevant coprocessor left disabled would be a weak control. Every search evaluates every suffix, so a different one-rule processor can execute its one matching candidate. Use the already-built physical designs in RTL simulation. No FPGA board is involved.
+
+For each task take the other 95 first-rule cores. Require equal FF, block RAM and DSP use, the same clock, and at most 20 combinational cells of difference (less than 1% of each whole core). Favor exact matches where available. Sample one uniformly with replacement across tasks, using a deterministic task-local seed 711700 plus the stream ID. Never use loss, proposal, cycle cost, teacher or validation information to assign a peer. Assignments need not be unique. This is an area-matched sample from the observed population of first instructions. It is not uniform over the 256-rule grammar.
+
+Compile one binary that also contains a dispatch table for the peer. Run the original prefix-enabled mode on its native first-rule design. On the peer design take a fresh checkpoint, then run software and peer modes separately. Only the peer's matching suffix can invoke its instruction. Check all bounds, gradients of the operation counter, operation IDs, operand results and decisions. Software and inherited costs must match the original firmware despite the new table. Measure full-work costs at 25 MHz. This does not add independent lineages or replace the frozen fork.
+
+A large difference would identify a mechanism. The planted prefix recurs throughout search, while a random unrelated operation accelerates a single suffix. It would be inappropriate to interpret this as an advantage over a universal fixed unit or as evidence of open-ended improvement.

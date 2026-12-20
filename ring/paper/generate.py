@@ -83,6 +83,9 @@ def generate():
       Room=pct(delay['restricted_fraction']),FaultRule=witness['rule'],FaultBefore=witness['expected'],FaultAfter=witness['wrong'],
       InputA=num(witness['inputs']['cur']),InputB=num(witness['inputs']['old']))
     compiler=load(T/'compiler.json')
+    peer=load(T/'peer.json')
+    val.update(PeerExact=peer['exact'],PeerUnique=peer['distinct'],PeerGap=peer['max_difference'],
+       PeerCalls=num(peer['peer_uses']),PeerSaving=f"{peer['reduction']*100:.3f}"+r'\%')
     val.update(SwTuned=pct(compiler['sw_reduction']),InheritTuned=pct(compiler['inherited_reduction']),
                FixedTuned=pct(compiler['bank_reduction']),CrossTuned=pct(compiler['cross_compiler']),
                BankWins=p['successes']['bank_success'],FixedSetup=f"{cost['bank_setup_s']:.2f}",

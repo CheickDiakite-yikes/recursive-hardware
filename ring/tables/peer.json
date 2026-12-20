@@ -1,0 +1,14 @@
+{
+  "distinct": 69,
+  "exact": 66,
+  "faster_than_parent": 0,
+  "faster_than_software": 96,
+  "inherited": 30427748,
+  "max_difference": 20,
+  "n": 96,
+  "parent_uses": 161373,
+  "peer": 36496896,
+  "peer_uses": 872,
+  "reduction": 0.0003269345894166102,
+  "software": 36508832
+}

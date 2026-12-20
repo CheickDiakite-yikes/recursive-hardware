@@ -172,6 +172,9 @@ Extra cycles & Total cycles & Saving vs.\ SW & Faster / 96 & Max error\\
 
 Across \vWaitRuns{} replays including software controls, maximum event error was \vMaxError{} cycles and mean absolute error was \vMAE{}. The maximum issue or retirement prediction error was \vMaxOp{} cycles. The aggregate continuous crossover is \vCross{} extra cycles per operation, ranging from \vCrossMin{} to \vCrossMax{} by task. The enabled path won all 96 fixed-work comparisons at 16 added cycles and none at 64. The intervention checks discrete settings. The crossover uses the model between settings.
 
+\topic{Can an unrelated operation help as much?}
+In a post hoc control we sampled a different first-rule implementation from the other lineages, preferring exact logic matches. All shared register and memory counts. Of 96 assignments, \vPeerExact{} matched combinational usage exactly and none differed by more than \vPeerGap{} cells. We used \vPeerUnique{} distinct alternatives. Each executed the matching suffix in the same candidate search. A new common binary preserved the original inherited and software timings. The alternatives retired \vPeerCalls{} custom operations against \vGateCount{} inherited calls. They saved \vPeerSaving{} against software. The planted prefix's repeated use explains why the learned rule can matter so much more.
+
 \topic{Remaining headroom under a restricted schedule}
 For every custom retirement, measure the interval since the previous retired instruction. Reduce only those intervals to one cycle while keeping all other gaps and the tail fixed. This optimistic schedule saves \vRoom{} of the zero-delay primary cycles. Instruction removal, a new instruction mix or a different core can change the other gaps. We do not interpret this number as hardware utilization or a general performance ceiling.
 \newpage
@@ -255,7 +258,7 @@ On a 24 GiB Apple M4 Pro, the serial study recorded \vElapsed{} minutes in compl
 
 An independent C implementation reconstructed \vCandidateCount{} candidate objectives on \vTaskCount{} tasks. An offline checker recomputed \vGateCount{} primary enabled retirements. Combinational SAT checks cover all operands per unit. A 42-step integration check exercises two symbolic rules, two loads and a dependent XOR under fixed memory timing. Dead, stalled and missing-write controls must fail. A wrong wrap wire on bank rule \vFaultRule{} changes the output on words \vInputA{} and \vInputB{} from \vFaultBefore{} to \vFaultAfter{}. These checks do not establish an unbounded CPU proof.
 
-A fresh clone rebuilt stream 10012, matching all three stage outcomes, 171 files and 15 placements. This checks implementation reproducibility on the original host. The software and smaller-bank studies reused observations and cannot supply fresh statistical confirmation.
+A public clone rebuilt stream 10012 and all five rejected cases, matching 18 stage outcomes, 1,026 files and 90 placements. This checks implementation reproducibility on the original host. The software, unrelated-instruction and smaller-bank studies reused observations and cannot supply fresh statistical confirmation.
 
 Use \texttt{make ring-audit}, \texttt{make ring-live} and \texttt{make ring-paper} in the \repo{}. The methods include tool versions, all paired outcomes and the hash-bound measurement protocol. PicoRV32 retains its original permissive notice. No QiMeng fixture data enter this study. Codex designed and implemented these experiments, executed the analyses and drafted the report under the research owner's direction. This technical report has no external peer review or independent laboratory replication.
 

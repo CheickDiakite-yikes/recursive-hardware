@@ -44,6 +44,7 @@ ring-smoke: test
 ring-audit:
 	python3 -B -m ring.results.analyze $(STUDY) $(RINGTABLES) ring/evidence/native.json
 	python3 -B -m ring.results.diagnose $(STUDY) $(RINGTABLES)
+	python3 -B -m ring.peer.analyze $(STUDY) ring/evidence/peer.zip $(RINGTABLES)
 	python3 -B -m ring.sensitivity.analyze $(STUDY) ring/evidence/compiler.zip $(RINGTABLES)
 	python3 -B -m ring.latency.analyze $(STUDY) ring/evidence/latency.zip $(RINGTABLES)
 	python3 -B -m ring.folded.analyze $(STUDY) ring/evidence/folded.zip $(RINGTABLES)/folded.csv

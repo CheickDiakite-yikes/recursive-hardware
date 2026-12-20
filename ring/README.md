@@ -63,6 +63,7 @@ The actual new study archive was written under runs/ then moved to evidence by [
 
 * [Independent timing model](protocol/latency.md) and [measured delay results](tables/delay.csv) use seven delay settings and disabled controls.
 * [Reduced-width alternatives](folded/README.md) and [compiler sensitivity](sensitivity/reproduce.md) are post hoc and use the same tasks. They do not supply independent inferential replication.
+* [Active unrelated instructions](peer/reproduce.md) saved 0.033% against optimized software. [Six clean rebuilds](reproduction.md) document trace and placement identity.
 * [Finite identifiability results](theory/RESULTS.md) use exhaustive population calculations with no sampled outcomes. [Adverse matches](tables/alias.csv) and [alternative deadline cuts](tables/budget.csv) are explanatory diagnostics.
 * [Literature](../research/prior_art.md), [session record](STATUS.md), [per-placement measurements](tables/routes.csv), [raw metrics](tables/work.csv), [deployment scenario](tables/deployment.csv), [portable aggregate](tables/summary.json) and [firmware tuning](tables/compiler.csv) support the report.
 

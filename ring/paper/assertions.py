@@ -34,6 +34,16 @@ def check():
     require(s['routes']['bank']['cells_max']==2398 and s['all_fit_bank'],'bank limit')
     require(s['deployment']['bank_setup_s']<s['deployment']['setup_total_s'] and
             s['deployment']['bank_at25_s']<s['deployment']['on_at25_s'],'deployment statement')
+    receipt=load('ring/evidence/rebuilt.json')
+    require(receipt['archive']==s['sha'] and {x['seed'] for x in receipt['hardware']}==
+        {10012}|{x['seed'] for x in rows if not x['eligible']},'reproduction subset')
+    require(sum(x['matching_placements'] for x in receipt['hardware'])==90 and
+        sum(x['matching_rows'] for x in receipt['hardware'])==18 and
+        sum(len(x['files']) for x in receipt['hardware'])==1026,'rebuild totals')
+    for r in receipt['hardware']:
+        for key,digest in r['files'].items():
+            k=next(k for k in a.keys if key.startswith(k+'/'))
+            require(a.get(k+'/done.json')['files'][key[len(k)+1:]]==digest,'rebuild digest')
     delay=load('ring/tables/delay.json')
     require(delay['measured']==768 and delay['max_error']==delay['max_op_error']==0,'delay prediction')
     f={int(r['width']):r for r in records('folded')}
