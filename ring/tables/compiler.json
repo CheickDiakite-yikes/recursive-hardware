@@ -1,0 +1,53 @@
+{
+  "bank_reduction": 0.2161574881420607,
+  "bank_wins": 96,
+  "cross_compiler": 0.07667213836316722,
+  "development": {
+    "constant-byte": {
+      "bank": 2246328,
+      "bytes": 111288,
+      "off": 3347116,
+      "on": 2803456
+    },
+    "constant-swar": {
+      "bank": 2207122,
+      "bytes": 109720,
+      "off": 3293774,
+      "on": 2750114
+    },
+    "dynamic-byte": {
+      "bank": 2322066,
+      "bytes": 112152,
+      "off": 3414806,
+      "on": 2871146
+    },
+    "dynamic-swar": {
+      "bank": 2294102,
+      "bytes": 111096,
+      "off": 3384882,
+      "on": 2841222
+    },
+    "unrolled-byte": {
+      "bank": 1991730,
+      "bytes": 116728,
+      "off": 3076734,
+      "on": 2542770
+    },
+    "unrolled-swar": {
+      "bank": 1961694,
+      "bytes": 115576,
+      "off": 3046698,
+      "on": 2512734
+    }
+  },
+  "inherited_reduction": 0.1805381278726217,
+  "measured": {
+    "bank": 21167591,
+    "bytes": 1389176,
+    "off": 32954435,
+    "on": 27004903
+  },
+  "selected": "unrolled-swar",
+  "sw_reduction": 0.09735718195531429,
+  "wins": 96
+}
