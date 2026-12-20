@@ -1,0 +1,12 @@
+[options]
+mode bmc
+depth 42
+[engines]
+smtbmc bitwuzla
+[script]
+read -formal -D RISCV_FORMAL picorv32.v extension.v trace.v
+prep -top trace
+[files]
+vendor/picorv32.v
+@RTL@
+ring/formal/trace.v
