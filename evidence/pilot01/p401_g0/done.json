@@ -1,0 +1,18 @@
+{
+  "data": {
+    "cycles": 111412,
+    "semantic": "92716f1a50ed48687a2cc6be425fba5215f78183934ed9a46c440dc5e5bbed7b",
+    "winner": 1
+  },
+  "files": {
+    "attempt0/checkpoint": "4c5d6a284bc997131f569880254c2a6b3e0ab9dee39168c7ba7252df9f4e8507",
+    "attempt0/events.jsonl": "28bbcd284a246affa24ea6c99e40495084577a18c1a52b1ac503a1dd84417f3b",
+    "attempt0/image.bin": "19e16380bd88e019770af0509a456b2e0210bfece5de186c215ab19c9cb8f54c",
+    "attempt0/initial.json": "61d405855e8b649bbd3fa41f0466781887664951e616c9477f12bcc35f8f98d4",
+    "attempt0/run.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "attempt0/run.json": "be880d71d101a0d6e34a4bb5ba05d4d7b9a56b91c81dd04fd8b7431b5f068259",
+    "attempt0/run.out": "65b9d2e5497e0db0115d2ade1d398a61652511314a2cd871932aa7afebf062fd",
+    "attempt0/save.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "attempt0/save.out": "ac4417a6cf53b13b991022dcfcf013177f48cd8007683d32c2aae45df0761e11"
+  }
+}

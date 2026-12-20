@@ -1,0 +1,289 @@
+mkdir: <home>/.config/yosyshq: Operation not permitted
+mkdir: <home>/.local/share/yosyshq: Operation not permitted
+
+
+Info: Logic utilisation before packing:
+Info:     Total LUT4s:      2031/24288     8%
+Info:         logic LUTs:   1549/24288     6%
+Info:         carry LUTs:    290/24288     1%
+Info:           RAM LUTs:    128/ 3036     4%
+Info:          RAMW LUTs:     64/ 6072     1%
+
+Info:      Total DFFs:       509/24288     2%
+
+Info: Packing IOs..
+Info: Packing constants..
+Info: Packing carries...
+Info: Packing LUTs...
+Info: Packing LUT5-7s...
+Info: Packing FFs...
+Info:     423 FFs paired with LUTs.
+Info: Generating derived timing constraints...
+Info: Promoting globals...
+Info:     promoting clock net clk$TRELLIS_IO_IN to global network
+Info: Checksum: 0xab300bdc
+
+Info: Device utilisation:
+Info: 	          TRELLIS_IO:      88/    197    44%
+Info: 	                DCCA:       1/     56     1%
+Info: 	              DP16KD:      16/     56    28%
+Info: 	          MULT18X18D:       0/     28     0%
+Info: 	              ALU54B:       0/     14     0%
+Info: 	             EHXPLLL:       0/      2     0%
+Info: 	             EXTREFB:       0/      1     0%
+Info: 	           PCSCLKDIV:       0/      2     0%
+Info: 	             IOLOGIC:       0/    128     0%
+Info: 	            SIOLOGIC:       0/     69     0%
+Info: 	                 GSR:       0/      1     0%
+Info: 	               JTAGG:       0/      1     0%
+Info: 	                OSCG:       0/      1     0%
+Info: 	               SEDGA:       0/      1     0%
+Info: 	                 DTR:       0/      1     0%
+Info: 	             USRMCLK:       0/      1     0%
+Info: 	             CLKDIVF:       0/      4     0%
+Info: 	           ECLKSYNCB:       0/     10     0%
+Info: 	             DLLDELD:       0/      8     0%
+Info: 	              DDRDLL:       0/      4     0%
+Info: 	             DQSBUFM:       0/      8     0%
+Info: 	     TRELLIS_ECLKBUF:       0/      8     0%
+Info: 	        ECLKBRIDGECS:       0/      2     0%
+Info: 	                DCSC:       0/      2     0%
+Info: 	                 GND:       1/      1   100%
+Info: 	          TRELLIS_FF:     509/  24288     2%
+Info: 	                 VCC:       1/      1   100%
+Info: 	        TRELLIS_COMB:    2073/  24288     8%
+Info: 	        TRELLIS_RAMW:      32/   3036     1%
+
+Info: Placed 2 cells based on constraints.
+Info: Creating initial analytic placement for 1521 cells, random placement wirelen = 107413.
+Info:     at initial placer iter 0, wirelen = 5658
+Info:     at initial placer iter 1, wirelen = 4856
+Info:     at initial placer iter 2, wirelen = 4632
+Info:     at initial placer iter 3, wirelen = 4582
+Info: Running main analytical placer, max placement attempts per cell = 925480.
+Info:     at iteration #1, type ALL: wirelen solved = 4607, spread = 23015, legal = 23206; time = 0.02s
+Info:     at iteration #2, type ALL: wirelen solved = 5313, spread = 20819, legal = 21811; time = 0.02s
+Info:     at iteration #3, type ALL: wirelen solved = 5913, spread = 19146, legal = 19524; time = 0.02s
+Info:     at iteration #4, type ALL: wirelen solved = 6588, spread = 18391, legal = 18795; time = 0.02s
+Info:     at iteration #5, type ALL: wirelen solved = 7514, spread = 17005, legal = 17382; time = 0.02s
+Info:     at iteration #6, type ALL: wirelen solved = 7659, spread = 17032, legal = 17499; time = 0.02s
+Info:     at iteration #7, type ALL: wirelen solved = 8412, spread = 16632, legal = 17049; time = 0.02s
+Info:     at iteration #8, type ALL: wirelen solved = 8885, spread = 17467, legal = 17854; time = 0.02s
+Info:     at iteration #9, type ALL: wirelen solved = 10173, spread = 16497, legal = 16958; time = 0.02s
+Info:     at iteration #10, type ALL: wirelen solved = 10296, spread = 16349, legal = 16622; time = 0.02s
+Info:     at iteration #11, type ALL: wirelen solved = 10673, spread = 16559, legal = 16962; time = 0.02s
+Info:     at iteration #12, type ALL: wirelen solved = 11066, spread = 16400, legal = 16835; time = 0.02s
+Info:     at iteration #13, type ALL: wirelen solved = 11533, spread = 16217, legal = 16684; time = 0.02s
+Info:     at iteration #14, type ALL: wirelen solved = 11500, spread = 15841, legal = 16469; time = 0.02s
+Info:     at iteration #15, type ALL: wirelen solved = 11626, spread = 15679, legal = 16231; time = 0.02s
+Info:     at iteration #16, type ALL: wirelen solved = 11611, spread = 15536, legal = 16366; time = 0.02s
+Info:     at iteration #17, type ALL: wirelen solved = 11802, spread = 15866, legal = 16167; time = 0.01s
+Info:     at iteration #18, type ALL: wirelen solved = 12188, spread = 15325, legal = 15976; time = 0.02s
+Info:     at iteration #19, type ALL: wirelen solved = 11856, spread = 15754, legal = 16523; time = 0.02s
+Info:     at iteration #20, type ALL: wirelen solved = 12392, spread = 15747, legal = 16442; time = 0.02s
+Info:     at iteration #21, type ALL: wirelen solved = 12232, spread = 15835, legal = 16300; time = 0.02s
+Info:     at iteration #22, type ALL: wirelen solved = 12488, spread = 15779, legal = 16371; time = 0.02s
+Info:     at iteration #23, type ALL: wirelen solved = 12447, spread = 15729, legal = 16479; time = 0.02s
+Info: HeAP Placer Time: 0.48s
+Info:   of which solving equations: 0.32s
+Info:   of which spreading cells: 0.05s
+Info:   of which strict legalisation: 0.04s
+
+Info: Running simulated annealing placer for refinement.
+Info:   at iteration #1: temp = 0.000000, timing cost = 211, wirelen = 15976
+Info:   at iteration #5: temp = 0.000000, timing cost = 269, wirelen = 14433
+Info:   at iteration #10: temp = 0.000000, timing cost = 247, wirelen = 13984
+Info:   at iteration #12: temp = 0.000000, timing cost = 273, wirelen = 13850 
+Info: SA placement time 0.67s
+
+Info: Estimated post-place max frequency for clock '$glbnet$clk$TRELLIS_IO_IN': 75.41 MHz (PASS at 25.00 MHz)
+
+Info: Estimated post-place max delay <async>                           -> posedge $glbnet$clk$TRELLIS_IO_IN: 12.46 ns
+Info: Estimated post-place max delay posedge $glbnet$clk$TRELLIS_IO_IN -> <async>                          : 9.16 ns
+
+Info: Slack histogram:
+Info:  legend: times are in ps
+Info:          * represents 6 endpoint(s)
+Info:          + represents [1,6) endpoint(s)
+Info: [ 26739,  27365) |**+
+Info: [ 27365,  27991) |*+
+Info: [ 27991,  28617) |*+
+Info: [ 28617,  29243) |*+
+Info: [ 29243,  29869) |*+
+Info: [ 29869,  30495) |*****+
+Info: [ 30495,  31121) |*********+
+Info: [ 31121,  31747) |*******+
+Info: [ 31747,  32373) |*****+
+Info: [ 32373,  32999) |***********+
+Info: [ 32999,  33625) |************************+
+Info: [ 33625,  34251) |*****************************+
+Info: [ 34251,  34877) |***************************+
+Info: [ 34877,  35503) |**********************+
+Info: [ 35503,  36129) |***************************************+
+Info: [ 36129,  36755) |*********************************************************+
+Info: [ 36755,  37381) |************************************************************ 
+Info: [ 37381,  38007) |********+
+Info: [ 38007,  38633) |**+
+Info: [ 38633,  39259) |*+
+Info: Checksum: 0x203951f4
+Info: Routing globals...
+Info:     routing clock net $glbnet$clk$TRELLIS_IO_IN using global 8
+
+Info: Routing..
+Info: Setting up routing queue.
+Info: Routing 8887 arcs.
+Info:            |   (re-)routed arcs  |   delta    | remaining|       time spent     |
+Info:    IterCnt |  w/ripup   wo/ripup |  w/r  wo/r |      arcs| batch(sec) total(sec)|
+Info:       1000 |      204        795 |  204   795 |      8168|       0.12       0.12|
+Info:       2000 |      371       1628 |  167   833 |      7420|       0.08       0.21|
+Info:       3000 |      514       2485 |  143   857 |      6610|       0.07       0.28|
+Info:       4000 |      724       3275 |  210   790 |      5868|       0.08       0.36|
+Info:       5000 |     1033       3966 |  309   691 |      5207|       0.08       0.44|
+Info:       6000 |     1338       4661 |  305   695 |      4575|       0.08       0.52|
+Info:       7000 |     1603       5349 |  265   688 |      3891|       0.07       0.60|
+Info:       8000 |     1964       5973 |  361   624 |      3291|       0.09       0.68|
+Info:       9000 |     2256       6611 |  292   638 |      2646|       0.07       0.76|
+Info:      10000 |     2472       7336 |  216   725 |      1884|       0.07       0.82|
+Info:      11000 |     2653       8093 |  181   757 |      1093|       0.06       0.88|
+Info:      12000 |     2697       8985 |   44   892 |       144|       0.07       0.95|
+Info:      12145 |     2699       9123 |    2   138 |         0|       0.02       0.97|
+Info: Routing complete.
+Info: Router1 time 0.97s
+Info: Checksum: 0x98b0c316
+
+Info: Critical path report for clock '$glbnet$clk$TRELLIS_IO_IN' (posedge -> posedge):
+Info:       type curr  total name
+Info:   clk-to-q  5.61  5.61 Source ram.0.11.DOA1
+Info:    routing  2.32  7.93 Net q[23] (28,25) -> (14,14)
+Info:                          Sink core.mem_rdata_q_TRELLIS_FF_Q_DI_LUT4_Z_1.D
+Info:                          Defined in:
+Info:                               rtl/system.v:14.12-14.13
+Info:      logic  0.24  8.16 Source core.mem_rdata_q_TRELLIS_FF_Q_DI_LUT4_Z_1.F
+Info:    routing  0.48  8.64 Net core.mem_rdata_q_TRELLIS_FF_Q_DI[1] (14,14) -> (13,14)
+Info:                          Sink core.reg_out_TRELLIS_FF_Q_2_DI_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S1_LUT4_Z_2_D_LUT4_Z_1.B
+Info:                          Defined in:
+Info:                               <project>/.local/oss-cad-suite/libexec/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.24  8.88 Source core.reg_out_TRELLIS_FF_Q_2_DI_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S1_LUT4_Z_2_D_LUT4_Z_1.F
+Info:    routing  0.42  9.30 Net core.reg_out_TRELLIS_FF_Q_2_DI_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S1_LUT4_Z_2_D[2] (13,14) -> (13,14)
+Info:                          Sink core.reg_out_TRELLIS_FF_Q_2_DI_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S1_LUT4_Z_2.D
+Info:                          Defined in:
+Info:                               <project>/.local/oss-cad-suite/libexec/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.24  9.53 Source core.reg_out_TRELLIS_FF_Q_2_DI_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S1_LUT4_Z_2.F
+Info:    routing  0.04  9.57 Net core.reg_out_TRELLIS_FF_Q_2_DI_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S1[4] (13,14) -> (13,14)
+Info:                          Sink core.latched_is_lb_LUT4_C.D
+Info:                          Defined in:
+Info:                               <project>/.local/oss-cad-suite/libexec/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.24  9.81 Source core.latched_is_lb_LUT4_C.F
+Info:    routing  0.80  10.61 Net core.latched_is_lb_LUT4_C_Z[2] (13,14) -> (14,11)
+Info:                          Sink core.latched_is_lh_LUT4_B_Z_LUT4_Z_1.D
+Info:                          Defined in:
+Info:                               <project>/.local/oss-cad-suite/libexec/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.24  10.85 Source core.latched_is_lh_LUT4_B_Z_LUT4_Z_1.F
+Info:    routing  0.86  11.71 Net core.latched_is_lh_LUT4_B_Z[3] (14,11) -> (12,11)
+Info:                          Sink core.reg_out_TRELLIS_FF_Q_2_DI_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S0_LUT4_Z.D
+Info:                          Defined in:
+Info:                               <project>/.local/oss-cad-suite/libexec/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.24  11.94 Source core.reg_out_TRELLIS_FF_Q_2_DI_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S0_LUT4_Z.F
+Info:    routing  0.50  12.44 Net core.reg_out_TRELLIS_FF_Q_2_DI_LUT4_Z_D_CCU2C_S1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S0[3] (12,11) -> (12,11)
+Info:                          Sink core.reg_out_TRELLIS_FF_Q_27_DI_LUT4_Z.D
+Info:                          Defined in:
+Info:                               <project>/.local/oss-cad-suite/libexec/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.24  12.67 Source core.reg_out_TRELLIS_FF_Q_27_DI_LUT4_Z.F
+Info:    routing  0.13  12.80 Net core.reg_out_TRELLIS_FF_Q_27_DI (12,11) -> (12,11)
+Info:                          Sink core.reg_out_TRELLIS_FF_Q_27.DI
+Info:      setup  0.00  12.80 Source core.reg_out_TRELLIS_FF_Q_27.DI
+Info: 7.26 ns logic, 5.54 ns routing
+
+Info: Critical path report for cross-domain path '<async>' -> 'posedge $glbnet$clk$TRELLIS_IO_IN':
+Info:       type curr  total name
+Info:     source  0.00  0.00 Source resetn$tr_io.O
+Info:    routing  3.54  3.54 Net resetn$TRELLIS_IO_IN (72,14) -> (26,14)
+Info:                          Sink core.cpu_state_TRELLIS_FF_Q_1_DI_LUT4_Z_C_LUT4_Z_C_LUT4_D_Z_LUT4_Z_D_LUT4_Z.C
+Info:                          Defined in:
+Info:                               runs/pilot01/core1/attempt0/extension.v:1.24-1.30
+Info:      logic  0.24  3.78 Source core.cpu_state_TRELLIS_FF_Q_1_DI_LUT4_Z_C_LUT4_Z_C_LUT4_D_Z_LUT4_Z_D_LUT4_Z.F
+Info:    routing  0.42  4.20 Net core.cpu_state_TRELLIS_FF_Q_1_DI_LUT4_Z_C_LUT4_Z_C_LUT4_D_Z_LUT4_Z_D[3] (26,14) -> (26,14)
+Info:                          Sink core.cpu_state_TRELLIS_FF_Q_1_DI_LUT4_Z_C_LUT4_Z_C_LUT4_D_Z_LUT4_Z.D
+Info:                          Defined in:
+Info:                               <project>/.local/oss-cad-suite/libexec/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.24  4.44 Source core.cpu_state_TRELLIS_FF_Q_1_DI_LUT4_Z_C_LUT4_Z_C_LUT4_D_Z_LUT4_Z.F
+Info:    routing  0.94  5.37 Net core.cpu_state_TRELLIS_FF_Q_1_DI_LUT4_Z_C_LUT4_Z_C_LUT4_D_Z[4] (26,14) -> (27,12)
+Info:                          Sink core.mem_do_prefetch_LUT4_C_1.D
+Info:                          Defined in:
+Info:                               <project>/.local/oss-cad-suite/libexec/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.24  5.61 Source core.mem_do_prefetch_LUT4_C_1.F
+Info:    routing  0.62  6.23 Net core.mem_do_prefetch_LUT4_C_1_Z[4] (27,12) -> (27,12)
+Info:                          Sink core.instr_lw_LUT4_D_Z_LUT4_C_Z_LUT4_Z_1.D
+Info:                          Defined in:
+Info:                               <project>/.local/oss-cad-suite/libexec/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.24  6.47 Source core.instr_lw_LUT4_D_Z_LUT4_C_Z_LUT4_Z_1.F
+Info:    routing  1.01  7.48 Net core.instr_lw_LUT4_D_Z_LUT4_C_Z[3] (27,12) -> (24,11)
+Info:                          Sink core.mem_do_prefetch_LUT4_C_1_Z_LUT4_C_D_LUT4_Z.D
+Info:                          Defined in:
+Info:                               <project>/.local/oss-cad-suite/libexec/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.24  7.71 Source core.mem_do_prefetch_LUT4_C_1_Z_LUT4_C_D_LUT4_Z.F
+Info:    routing  1.10  8.81 Net core.mem_do_prefetch_LUT4_C_1_Z_LUT4_C_D[3] (24,11) -> (18,6)
+Info:                          Sink core.mem_do_prefetch_LUT4_C_1_Z_LUT4_C.D
+Info:                          Defined in:
+Info:                               <project>/.local/oss-cad-suite/libexec/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.24  9.05 Source core.mem_do_prefetch_LUT4_C_1_Z_LUT4_C.F
+Info:    routing  1.52  10.57 Net core.mem_do_prefetch_LUT4_C_1_Z_LUT4_C_Z (18,6) -> (5,4)
+Info:                          Sink unit0.a_TRELLIS_FF_Q_13.CE
+Info:      setup  0.00  10.57 Source unit0.a_TRELLIS_FF_Q_13.CE
+Info: 1.42 ns logic, 9.15 ns routing
+
+Info: Critical path report for cross-domain path 'posedge $glbnet$clk$TRELLIS_IO_IN' -> '<async>':
+Info:       type curr  total name
+Info:   clk-to-q  0.52  0.52 Source core.dbg_mem_wstrb_TRELLIS_FF_Q_2.Q
+Info:    routing  0.89  1.41 Net core.dbg_mem_wstrb[1] (21,15) -> (21,15)
+Info:                          Sink event_id_LUT4_Z_D_LUT4_Z_D_LUT4_Z.B
+Info:                          Defined in:
+Info:                               <project>/.local/oss-cad-suite/libexec/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.24  1.65 Source event_id_LUT4_Z_D_LUT4_Z_D_LUT4_Z.F
+Info:    routing  0.81  2.46 Net event_id_LUT4_Z_D_LUT4_Z_D[2] (21,15) -> (21,15)
+Info:                          Sink event_id_LUT4_Z_D_LUT4_Z.D
+Info:                          Defined in:
+Info:                               <project>/.local/oss-cad-suite/libexec/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.24  2.70 Source event_id_LUT4_Z_D_LUT4_Z.F
+Info:    routing  0.73  3.43 Net event_id_LUT4_Z_D[1] (21,15) -> (27,14)
+Info:                          Sink event_id_LUT4_Z_1.D
+Info:                          Defined in:
+Info:                               <project>/.local/oss-cad-suite/libexec/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.24  3.67 Source event_id_LUT4_Z_1.F
+Info:    routing  2.68  6.34 Net event_id[3]$TRELLIS_IO_OUT (27,14) -> (72,14)
+Info:                          Sink event_id[3]$tr_io.I
+Info:                          Defined in:
+Info:                               rtl/system.v:2.47-2.55
+Info: 1.23 ns logic, 5.11 ns routing
+
+Info: Max frequency for clock '$glbnet$clk$TRELLIS_IO_IN': 78.10 MHz (PASS at 25.00 MHz)
+
+Info: Max delay <async>                           -> posedge $glbnet$clk$TRELLIS_IO_IN: 10.57 ns
+Info: Max delay posedge $glbnet$clk$TRELLIS_IO_IN -> <async>                          : 6.34 ns
+
+Info: Slack histogram:
+Info:  legend: times are in ps
+Info:          * represents 6 endpoint(s)
+Info:          + represents [1,6) endpoint(s)
+Info: [ 27196,  27786) |*+
+Info: [ 27786,  28376) |*+
+Info: [ 28376,  28966) |**+
+Info: [ 28966,  29556) |+
+Info: [ 29556,  30146) |+
+Info: [ 30146,  30736) |***+
+Info: [ 30736,  31326) |****+
+Info: [ 31326,  31916) |********+
+Info: [ 31916,  32506) |*****+
+Info: [ 32506,  33096) |****+
+Info: [ 33096,  33686) |********+
+Info: [ 33686,  34276) |****************+
+Info: [ 34276,  34866) |*****************+
+Info: [ 34866,  35456) |**********************+
+Info: [ 35456,  36046) |**************************+
+Info: [ 36046,  36636) |***************************+
+Info: [ 36636,  37226) |*************************************+
+Info: [ 37226,  37816) |************************************************************ 
+Info: [ 37816,  38406) |******************************+
+Info: [ 38406,  38996) |**+
+
+Info: Program finished normally.

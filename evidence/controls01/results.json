@@ -1,0 +1,75 @@
+{
+  "controls": [
+    {
+      "case": "p228_g1",
+      "fixed": 13758,
+      "predict": 7014,
+      "staged": 13796
+    },
+    {
+      "case": "p312_g1",
+      "fixed": 13794,
+      "predict": 5216,
+      "staged": 13832
+    },
+    {
+      "case": "p441_g1",
+      "fixed": 30233,
+      "predict": 7663,
+      "staged": 31784
+    },
+    {
+      "case": "p441_g2",
+      "fixed": 30292,
+      "predict": 8697,
+      "staged": 31003
+    },
+    {
+      "case": "p530_g1",
+      "fixed": 79813,
+      "predict": 11686,
+      "staged": 83464
+    },
+    {
+      "case": "p530_g2",
+      "fixed": 46786,
+      "predict": 10214,
+      "staged": 47637
+    },
+    {
+      "case": "p693_g1",
+      "fixed": 112613,
+      "predict": 12866,
+      "staged": 117664
+    },
+    {
+      "case": "p693_g2",
+      "fixed": 30283,
+      "predict": 5032,
+      "staged": 31134
+    },
+    {
+      "case": "p797_g1",
+      "fixed": 112591,
+      "predict": 12866,
+      "staged": 117642
+    },
+    {
+      "case": "p797_g2",
+      "fixed": 112440,
+      "predict": 12864,
+      "staged": 113291
+    }
+  ],
+  "fixed": "6",
+  "host_ns_per_suite": [
+    2144.8,
+    1754.5,
+    1523.9,
+    1423.2,
+    1334.5,
+    1308.7,
+    1237.5
+  ],
+  "median_ns": 1423.2
+}

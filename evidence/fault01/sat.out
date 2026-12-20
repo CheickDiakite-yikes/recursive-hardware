@@ -1,0 +1,466 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.72+34 (git sha1 f91aacab1, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)
+
+-- Running command `read_verilog runs/fault01/wrong.v rtl/spec.v; chparam -set MASK 5 contract; prep -top contract -flatten; sat -falsify -prove bad 0 -show-inputs -dump_json runs/fault01/fault.json' --
+
+1. Executing Verilog-2005 frontend: runs/fault01/wrong.v
+Parsing Verilog input from `runs/fault01/wrong.v' to AST representation.
+Generating RTLIL representation for module `\extension'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: rtl/spec.v
+Parsing Verilog input from `rtl/spec.v' to AST representation.
+Generating RTLIL representation for module `\contract'.
+Successfully finished Verilog frontend.
+Parameter \MASK = 5
+
+3. Executing AST frontend in derive mode using pre-parsed AST for module `\contract'.
+Parameter \MASK = 5
+Generating RTLIL representation for module `$paramod\contract\MASK=s32'00000000000000000000000000000101'.
+
+4. Executing PREP pass.
+
+4.1. Executing HIERARCHY pass (managing design hierarchy).
+
+4.1.1. Analyzing design hierarchy..
+Top module:  \contract
+Used module:     \extension
+
+4.1.2. Analyzing design hierarchy..
+Top module:  \contract
+Used module:     \extension
+Removed 0 unused modules.
+Mapping positional arguments of cell contract.e (extension).
+
+4.2. Executing PROC pass (convert processes to netlists).
+
+4.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+4.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 1 switch rules as full_case in process $rtl/spec.v:10$proc$99 in module contract.
+Removed a total of 0 dead cases.
+
+4.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 4 assignments to connections.
+
+4.2.4. Executing PROC_INIT pass (extract init attributes).
+
+4.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+4.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~1 debug messages>
+
+4.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\contract.$rtl/spec.v:10$proc$99'.
+     1/2: $1\selected[31:0]
+     2/2: $1\legal[0:0]
+
+4.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\contract.\selected' from process `\contract.$rtl/spec.v:10$proc$99'.
+No latch inferred for signal `\contract.\legal' from process `\contract.$rtl/spec.v:10$proc$99'.
+No latch inferred for signal `\contract.\j' from process `\contract.$rtl/spec.v:10$proc$99'.
+No latch inferred for signal `\contract.\total' from process `\contract.$rtl/spec.v:10$proc$99'.
+
+4.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+4.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+4.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `\contract.$rtl/spec.v:10$proc$99'.
+Removing empty process `contract.$rtl/spec.v:10$proc$99'.
+Cleaned up 1 empty switch.
+
+4.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module contract.
+<suppressed ~1 debug messages>
+Optimizing module extension.
+<suppressed ~1 debug messages>
+
+4.3. Executing CHECK pass (checking for obvious problems).
+Checking module contract...
+Checking module extension...
+Found and reported 0 problems.
+
+4.4. Executing FLATTEN pass (flatten design).
+Deleting now unused module extension.
+<suppressed ~1 debug messages>
+
+4.5. Executing FUTURE pass.
+
+4.6. Executing OPT_EXPR pass (perform const folding).
+Optimizing module contract.
+<suppressed ~1 debug messages>
+
+4.7. Executing CHECK pass (checking for obvious problems).
+Checking module contract...
+Found and reported 0 problems.
+
+4.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \contract..
+Removed 0 unused cells and 17 unused wires.
+<suppressed ~1 debug messages>
+
+4.9. Executing OPT pass (performing simple optimizations).
+
+4.9.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module contract.
+
+4.9.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\contract'.
+Computing hashes of 102 cells of `\contract'.
+Finding duplicate cells in `\contract'.
+Computing hashes of 96 cells of `\contract'.
+Finding duplicate cells in `\contract'.
+<suppressed ~18 debug messages>
+Removed a total of 6 cells.
+
+4.9.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \contract..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~11 debug messages>
+
+4.9.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \contract.
+    New ctrl vector for $pmux cell $procmux$156: $auto$opt_reduce.cc:137:opt_pmux$161
+  Optimizing cells in module \contract.
+Performed a total of 1 changes.
+
+4.9.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\contract'.
+Computing hashes of 97 cells of `\contract'.
+Finding duplicate cells in `\contract'.
+Removed a total of 0 cells.
+
+4.9.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \contract..
+Removed 0 unused cells and 6 unused wires.
+<suppressed ~1 debug messages>
+
+4.9.7. Executing OPT_EXPR pass (perform const folding).
+Optimizing module contract.
+<suppressed ~1 debug messages>
+
+4.9.8. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.9.9. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \contract..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~11 debug messages>
+
+4.9.10. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \contract.
+Performed a total of 0 changes.
+
+4.9.11. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\contract'.
+Computing hashes of 96 cells of `\contract'.
+Finding duplicate cells in `\contract'.
+Removed a total of 0 cells.
+
+4.9.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \contract..
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
+
+4.9.13. Executing OPT_EXPR pass (perform const folding).
+Optimizing module contract.
+
+4.9.14. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.9.15. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \contract..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~11 debug messages>
+
+4.9.16. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \contract.
+Performed a total of 0 changes.
+
+4.9.17. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\contract'.
+Computing hashes of 96 cells of `\contract'.
+Finding duplicate cells in `\contract'.
+Removed a total of 0 cells.
+
+4.9.18. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \contract..
+
+4.9.19. Executing OPT_EXPR pass (perform const folding).
+Optimizing module contract.
+
+4.9.20. Finished fast OPT passes. (There is nothing left to do.)
+
+4.10. Executing WREDUCE pass (reducing word size of cells).
+Removed top 31 bits (of 32) from port A of cell contract.$rtl/spec.v:18$add$109 ($add).
+Removed top 30 bits (of 32) from port Y of cell contract.$rtl/spec.v:18$add$109 ($add).
+Removed top 30 bits (of 32) from port A of cell contract.$rtl/spec.v:18$add$110 ($add).
+Removed top 29 bits (of 32) from port Y of cell contract.$rtl/spec.v:18$add$110 ($add).
+Removed top 29 bits (of 32) from port A of cell contract.$rtl/spec.v:18$add$111 ($add).
+Removed top 28 bits (of 32) from port Y of cell contract.$rtl/spec.v:18$add$111 ($add).
+Removed top 28 bits (of 32) from port A of cell contract.$rtl/spec.v:18$add$112 ($add).
+Removed top 27 bits (of 32) from port Y of cell contract.$rtl/spec.v:18$add$112 ($add).
+Removed top 27 bits (of 32) from port A of cell contract.$rtl/spec.v:18$add$113 ($add).
+Removed top 26 bits (of 32) from port Y of cell contract.$rtl/spec.v:18$add$113 ($add).
+Removed top 26 bits (of 32) from port A of cell contract.$rtl/spec.v:18$add$114 ($add).
+Removed top 25 bits (of 32) from port Y of cell contract.$rtl/spec.v:18$add$114 ($add).
+Removed top 25 bits (of 32) from port A of cell contract.$rtl/spec.v:18$add$115 ($add).
+Removed top 24 bits (of 32) from port Y of cell contract.$rtl/spec.v:18$add$115 ($add).
+Removed top 24 bits (of 32) from port A of cell contract.$rtl/spec.v:18$add$116 ($add).
+Removed top 23 bits (of 32) from port Y of cell contract.$rtl/spec.v:18$add$116 ($add).
+Removed top 23 bits (of 32) from port A of cell contract.$rtl/spec.v:18$add$117 ($add).
+Removed top 22 bits (of 32) from port Y of cell contract.$rtl/spec.v:18$add$117 ($add).
+Removed top 22 bits (of 32) from port A of cell contract.$rtl/spec.v:18$add$118 ($add).
+Removed top 21 bits (of 32) from port Y of cell contract.$rtl/spec.v:18$add$118 ($add).
+Removed top 21 bits (of 32) from port A of cell contract.$rtl/spec.v:18$add$119 ($add).
+Removed top 20 bits (of 32) from port Y of cell contract.$rtl/spec.v:18$add$119 ($add).
+Removed top 20 bits (of 32) from port A of cell contract.$rtl/spec.v:18$add$120 ($add).
+Removed top 19 bits (of 32) from port Y of cell contract.$rtl/spec.v:18$add$120 ($add).
+Removed top 19 bits (of 32) from port A of cell contract.$rtl/spec.v:18$add$121 ($add).
+Removed top 18 bits (of 32) from port Y of cell contract.$rtl/spec.v:18$add$121 ($add).
+Removed top 18 bits (of 32) from port A of cell contract.$rtl/spec.v:18$add$122 ($add).
+Removed top 17 bits (of 32) from port Y of cell contract.$rtl/spec.v:18$add$122 ($add).
+Removed top 17 bits (of 32) from port A of cell contract.$rtl/spec.v:18$add$123 ($add).
+Removed top 16 bits (of 32) from port Y of cell contract.$rtl/spec.v:18$add$123 ($add).
+Removed top 16 bits (of 32) from port A of cell contract.$rtl/spec.v:18$add$124 ($add).
+Removed top 15 bits (of 32) from port Y of cell contract.$rtl/spec.v:18$add$124 ($add).
+Removed top 15 bits (of 32) from port A of cell contract.$rtl/spec.v:18$add$125 ($add).
+Removed top 14 bits (of 32) from port Y of cell contract.$rtl/spec.v:18$add$125 ($add).
+Removed top 14 bits (of 32) from port A of cell contract.$rtl/spec.v:18$add$126 ($add).
+Removed top 13 bits (of 32) from port Y of cell contract.$rtl/spec.v:18$add$126 ($add).
+Removed top 13 bits (of 32) from port A of cell contract.$rtl/spec.v:18$add$127 ($add).
+Removed top 12 bits (of 32) from port Y of cell contract.$rtl/spec.v:18$add$127 ($add).
+Removed top 12 bits (of 32) from port A of cell contract.$rtl/spec.v:18$add$128 ($add).
+Removed top 11 bits (of 32) from port Y of cell contract.$rtl/spec.v:18$add$128 ($add).
+Removed top 11 bits (of 32) from port A of cell contract.$rtl/spec.v:18$add$129 ($add).
+Removed top 10 bits (of 32) from port Y of cell contract.$rtl/spec.v:18$add$129 ($add).
+Removed top 10 bits (of 32) from port A of cell contract.$rtl/spec.v:18$add$130 ($add).
+Removed top 9 bits (of 32) from port Y of cell contract.$rtl/spec.v:18$add$130 ($add).
+Removed top 9 bits (of 32) from port A of cell contract.$rtl/spec.v:18$add$131 ($add).
+Removed top 8 bits (of 32) from port Y of cell contract.$rtl/spec.v:18$add$131 ($add).
+Removed top 8 bits (of 32) from port A of cell contract.$rtl/spec.v:18$add$132 ($add).
+Removed top 7 bits (of 32) from port Y of cell contract.$rtl/spec.v:18$add$132 ($add).
+Removed top 7 bits (of 32) from port A of cell contract.$rtl/spec.v:18$add$133 ($add).
+Removed top 6 bits (of 32) from port Y of cell contract.$rtl/spec.v:18$add$133 ($add).
+Removed top 6 bits (of 32) from port A of cell contract.$rtl/spec.v:18$add$134 ($add).
+Removed top 5 bits (of 32) from port Y of cell contract.$rtl/spec.v:18$add$134 ($add).
+Removed top 5 bits (of 32) from port A of cell contract.$rtl/spec.v:18$add$135 ($add).
+Removed top 4 bits (of 32) from port Y of cell contract.$rtl/spec.v:18$add$135 ($add).
+Removed top 4 bits (of 32) from port A of cell contract.$rtl/spec.v:18$add$136 ($add).
+Removed top 3 bits (of 32) from port Y of cell contract.$rtl/spec.v:18$add$136 ($add).
+Removed top 3 bits (of 32) from port A of cell contract.$rtl/spec.v:18$add$137 ($add).
+Removed top 2 bits (of 32) from port Y of cell contract.$rtl/spec.v:18$add$137 ($add).
+Removed top 2 bits (of 32) from port A of cell contract.$rtl/spec.v:18$add$138 ($add).
+Removed top 1 bits (of 32) from port Y of cell contract.$rtl/spec.v:18$add$138 ($add).
+Removed top 1 bits (of 32) from port A of cell contract.$rtl/spec.v:18$add$139 ($add).
+Removed top 8 bits (of 17) from port B of cell contract.$procmux$153_CMP0 ($eq).
+Removed top 9 bits (of 17) from port B of cell contract.$procmux$154_CMP0 ($eq).
+Removed top 7 bits (of 17) from port B of cell contract.$procmux$157_CMP0 ($eq).
+Removed top 5 bits (of 6) from port A of cell contract.$flatten\e.$runs/fault01/wrong.v:7$add$41 ($add).
+Removed top 5 bits (of 6) from port B of cell contract.$flatten\e.$runs/fault01/wrong.v:7$add$41 ($add).
+Removed top 4 bits (of 6) from port Y of cell contract.$flatten\e.$runs/fault01/wrong.v:7$add$41 ($add).
+Removed top 5 bits (of 6) from port A of cell contract.$flatten\e.$runs/fault01/wrong.v:7$add$40 ($add).
+Removed top 5 bits (of 6) from port B of cell contract.$flatten\e.$runs/fault01/wrong.v:7$add$40 ($add).
+Removed top 4 bits (of 6) from port Y of cell contract.$flatten\e.$runs/fault01/wrong.v:7$add$40 ($add).
+Removed top 5 bits (of 6) from port A of cell contract.$flatten\e.$runs/fault01/wrong.v:7$add$38 ($add).
+Removed top 5 bits (of 6) from port B of cell contract.$flatten\e.$runs/fault01/wrong.v:7$add$38 ($add).
+Removed top 4 bits (of 6) from port Y of cell contract.$flatten\e.$runs/fault01/wrong.v:7$add$38 ($add).
+Removed top 5 bits (of 6) from port A of cell contract.$flatten\e.$runs/fault01/wrong.v:7$add$37 ($add).
+Removed top 5 bits (of 6) from port B of cell contract.$flatten\e.$runs/fault01/wrong.v:7$add$37 ($add).
+Removed top 4 bits (of 6) from port Y of cell contract.$flatten\e.$runs/fault01/wrong.v:7$add$37 ($add).
+Removed top 5 bits (of 6) from port A of cell contract.$flatten\e.$runs/fault01/wrong.v:7$add$34 ($add).
+Removed top 5 bits (of 6) from port B of cell contract.$flatten\e.$runs/fault01/wrong.v:7$add$34 ($add).
+Removed top 4 bits (of 6) from port Y of cell contract.$flatten\e.$runs/fault01/wrong.v:7$add$34 ($add).
+Removed top 5 bits (of 6) from port A of cell contract.$flatten\e.$runs/fault01/wrong.v:7$add$33 ($add).
+Removed top 5 bits (of 6) from port B of cell contract.$flatten\e.$runs/fault01/wrong.v:7$add$33 ($add).
+Removed top 4 bits (of 6) from port Y of cell contract.$flatten\e.$runs/fault01/wrong.v:7$add$33 ($add).
+Removed top 5 bits (of 6) from port A of cell contract.$flatten\e.$runs/fault01/wrong.v:7$add$31 ($add).
+Removed top 5 bits (of 6) from port B of cell contract.$flatten\e.$runs/fault01/wrong.v:7$add$31 ($add).
+Removed top 4 bits (of 6) from port Y of cell contract.$flatten\e.$runs/fault01/wrong.v:7$add$31 ($add).
+Removed top 5 bits (of 6) from port A of cell contract.$flatten\e.$runs/fault01/wrong.v:7$add$30 ($add).
+Removed top 5 bits (of 6) from port B of cell contract.$flatten\e.$runs/fault01/wrong.v:7$add$30 ($add).
+Removed top 4 bits (of 6) from port Y of cell contract.$flatten\e.$runs/fault01/wrong.v:7$add$30 ($add).
+Removed top 5 bits (of 6) from port A of cell contract.$flatten\e.$runs/fault01/wrong.v:7$add$26 ($add).
+Removed top 5 bits (of 6) from port B of cell contract.$flatten\e.$runs/fault01/wrong.v:7$add$26 ($add).
+Removed top 4 bits (of 6) from port Y of cell contract.$flatten\e.$runs/fault01/wrong.v:7$add$26 ($add).
+Removed top 5 bits (of 6) from port A of cell contract.$flatten\e.$runs/fault01/wrong.v:7$add$25 ($add).
+Removed top 5 bits (of 6) from port B of cell contract.$flatten\e.$runs/fault01/wrong.v:7$add$25 ($add).
+Removed top 4 bits (of 6) from port Y of cell contract.$flatten\e.$runs/fault01/wrong.v:7$add$25 ($add).
+Removed top 5 bits (of 6) from port A of cell contract.$flatten\e.$runs/fault01/wrong.v:7$add$23 ($add).
+Removed top 5 bits (of 6) from port B of cell contract.$flatten\e.$runs/fault01/wrong.v:7$add$23 ($add).
+Removed top 4 bits (of 6) from port Y of cell contract.$flatten\e.$runs/fault01/wrong.v:7$add$23 ($add).
+Removed top 5 bits (of 6) from port A of cell contract.$flatten\e.$runs/fault01/wrong.v:7$add$22 ($add).
+Removed top 5 bits (of 6) from port B of cell contract.$flatten\e.$runs/fault01/wrong.v:7$add$22 ($add).
+Removed top 4 bits (of 6) from port Y of cell contract.$flatten\e.$runs/fault01/wrong.v:7$add$22 ($add).
+Removed top 5 bits (of 6) from port A of cell contract.$flatten\e.$runs/fault01/wrong.v:7$add$19 ($add).
+Removed top 5 bits (of 6) from port B of cell contract.$flatten\e.$runs/fault01/wrong.v:7$add$19 ($add).
+Removed top 4 bits (of 6) from port Y of cell contract.$flatten\e.$runs/fault01/wrong.v:7$add$19 ($add).
+Removed top 5 bits (of 6) from port A of cell contract.$flatten\e.$runs/fault01/wrong.v:7$add$18 ($add).
+Removed top 5 bits (of 6) from port B of cell contract.$flatten\e.$runs/fault01/wrong.v:7$add$18 ($add).
+Removed top 4 bits (of 6) from port Y of cell contract.$flatten\e.$runs/fault01/wrong.v:7$add$18 ($add).
+Removed top 5 bits (of 6) from port A of cell contract.$flatten\e.$runs/fault01/wrong.v:7$add$16 ($add).
+Removed top 5 bits (of 6) from port B of cell contract.$flatten\e.$runs/fault01/wrong.v:7$add$16 ($add).
+Removed top 4 bits (of 6) from port Y of cell contract.$flatten\e.$runs/fault01/wrong.v:7$add$16 ($add).
+Removed top 5 bits (of 6) from port A of cell contract.$flatten\e.$runs/fault01/wrong.v:7$add$15 ($add).
+Removed top 5 bits (of 6) from port B of cell contract.$flatten\e.$runs/fault01/wrong.v:7$add$15 ($add).
+Removed top 4 bits (of 6) from port Y of cell contract.$flatten\e.$runs/fault01/wrong.v:7$add$15 ($add).
+Removed top 2 bits (of 3) from port B of cell contract.$flatten\e.$runs/fault01/wrong.v:3$eq$6 ($eq).
+Removed top 1 bits (of 7) from port B of cell contract.$flatten\e.$runs/fault01/wrong.v:3$eq$2 ($eq).
+Removed top 26 bits (of 32) from mux cell contract.$flatten\e.$runs/fault01/wrong.v:8$ternary$46 ($mux).
+Removed top 4 bits (of 6) from wire contract.$flatten\e.$runs/fault01/wrong.v:7$add$15_Y.
+Removed top 4 bits (of 6) from wire contract.$flatten\e.$runs/fault01/wrong.v:7$add$16_Y.
+Removed top 4 bits (of 6) from wire contract.$flatten\e.$runs/fault01/wrong.v:7$add$18_Y.
+Removed top 4 bits (of 6) from wire contract.$flatten\e.$runs/fault01/wrong.v:7$add$19_Y.
+Removed top 4 bits (of 6) from wire contract.$flatten\e.$runs/fault01/wrong.v:7$add$22_Y.
+Removed top 4 bits (of 6) from wire contract.$flatten\e.$runs/fault01/wrong.v:7$add$23_Y.
+Removed top 4 bits (of 6) from wire contract.$flatten\e.$runs/fault01/wrong.v:7$add$25_Y.
+Removed top 4 bits (of 6) from wire contract.$flatten\e.$runs/fault01/wrong.v:7$add$26_Y.
+Removed top 4 bits (of 6) from wire contract.$flatten\e.$runs/fault01/wrong.v:7$add$30_Y.
+Removed top 4 bits (of 6) from wire contract.$flatten\e.$runs/fault01/wrong.v:7$add$31_Y.
+Removed top 4 bits (of 6) from wire contract.$flatten\e.$runs/fault01/wrong.v:7$add$33_Y.
+Removed top 4 bits (of 6) from wire contract.$flatten\e.$runs/fault01/wrong.v:7$add$34_Y.
+Removed top 4 bits (of 6) from wire contract.$flatten\e.$runs/fault01/wrong.v:7$add$37_Y.
+Removed top 4 bits (of 6) from wire contract.$flatten\e.$runs/fault01/wrong.v:7$add$38_Y.
+Removed top 4 bits (of 6) from wire contract.$flatten\e.$runs/fault01/wrong.v:7$add$40_Y.
+Removed top 4 bits (of 6) from wire contract.$flatten\e.$runs/fault01/wrong.v:7$add$41_Y.
+Removed top 1 bits (of 32) from wire contract.$rtl/spec.v:18$add$138_Y.
+Removed top 2 bits (of 32) from wire contract.$rtl/spec.v:18$add$137_Y.
+Removed top 3 bits (of 32) from wire contract.$rtl/spec.v:18$add$136_Y.
+Removed top 4 bits (of 32) from wire contract.$rtl/spec.v:18$add$135_Y.
+Removed top 5 bits (of 32) from wire contract.$rtl/spec.v:18$add$134_Y.
+Removed top 6 bits (of 32) from wire contract.$rtl/spec.v:18$add$133_Y.
+Removed top 7 bits (of 32) from wire contract.$rtl/spec.v:18$add$132_Y.
+Removed top 8 bits (of 32) from wire contract.$rtl/spec.v:18$add$131_Y.
+Removed top 9 bits (of 32) from wire contract.$rtl/spec.v:18$add$130_Y.
+Removed top 10 bits (of 32) from wire contract.$rtl/spec.v:18$add$129_Y.
+Removed top 11 bits (of 32) from wire contract.$rtl/spec.v:18$add$128_Y.
+Removed top 12 bits (of 32) from wire contract.$rtl/spec.v:18$add$127_Y.
+Removed top 13 bits (of 32) from wire contract.$rtl/spec.v:18$add$126_Y.
+Removed top 14 bits (of 32) from wire contract.$rtl/spec.v:18$add$125_Y.
+Removed top 15 bits (of 32) from wire contract.$rtl/spec.v:18$add$124_Y.
+Removed top 16 bits (of 32) from wire contract.$rtl/spec.v:18$add$123_Y.
+Removed top 17 bits (of 32) from wire contract.$rtl/spec.v:18$add$122_Y.
+Removed top 18 bits (of 32) from wire contract.$rtl/spec.v:18$add$121_Y.
+Removed top 19 bits (of 32) from wire contract.$rtl/spec.v:18$add$120_Y.
+Removed top 20 bits (of 32) from wire contract.$rtl/spec.v:18$add$119_Y.
+Removed top 21 bits (of 32) from wire contract.$rtl/spec.v:18$add$118_Y.
+Removed top 22 bits (of 32) from wire contract.$rtl/spec.v:18$add$117_Y.
+Removed top 23 bits (of 32) from wire contract.$rtl/spec.v:18$add$116_Y.
+Removed top 24 bits (of 32) from wire contract.$rtl/spec.v:18$add$115_Y.
+Removed top 25 bits (of 32) from wire contract.$rtl/spec.v:18$add$114_Y.
+Removed top 26 bits (of 32) from wire contract.$rtl/spec.v:18$add$113_Y.
+Removed top 27 bits (of 32) from wire contract.$rtl/spec.v:18$add$112_Y.
+Removed top 28 bits (of 32) from wire contract.$rtl/spec.v:18$add$111_Y.
+Removed top 29 bits (of 32) from wire contract.$rtl/spec.v:18$add$110_Y.
+Removed top 30 bits (of 32) from wire contract.$rtl/spec.v:18$add$109_Y.
+Removed top 26 bits (of 32) from wire contract.actual.
+
+4.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \contract..
+Removed 0 unused cells and 47 unused wires.
+<suppressed ~1 debug messages>
+
+4.12. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+4.13. Executing OPT pass (performing simple optimizations).
+
+4.13.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module contract.
+
+4.13.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\contract'.
+Computing hashes of 96 cells of `\contract'.
+Finding duplicate cells in `\contract'.
+Removed a total of 0 cells.
+
+4.13.3. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \contract..
+
+4.13.4. Finished fast OPT passes.
+
+4.14. Executing SORT pass.
+
+4.15. Printing statistics.
+
+=== contract ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      112 wires
+     1884 wire bits
+       26 public wires
+      377 public wire bits
+        6 ports
+       99 port bits
+       96 cells
+       63   $add
+        2   $and
+        6   $eq
+        6   $logic_and
+        1   $logic_not
+        2   $logic_or
+        5   $mux
+        2   $ne
+        4   $not
+        2   $or
+        1   $pmux
+        1   $reduce_or
+        1   $scopeinfo
+
+4.16. Executing CHECK pass (checking for obvious problems).
+Checking module contract...
+Found and reported 0 problems.
+
+5. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up SAT problem:
+Final constraint equation: { } = { }
+Imported 96 cells to SAT database.
+Import proof-constraint: \bad = 1'0
+Final proof equation: \bad = 1'0
+Import show expression: \ins
+Import show expression: \rst_n
+Import show expression: \v
+Import show expression: \x
+Import show expression: \y
+
+Solving problem with 8954 variables and 24473 clauses..
+SAT proof finished - model found: FAIL!
+
+   ______                   ___       ___       _ _            _ _ 
+  (_____ \                 / __)     / __)     (_) |          | | |
+   _____) )___ ___   ___ _| |__    _| |__ _____ _| | _____  __| | |
+  |  ____/ ___) _ \ / _ (_   __)  (_   __|____ | | || ___ |/ _  |_|
+  | |   | |  | |_| | |_| || |       | |  / ___ | | || ____( (_| |_ 
+  |_|   |_|   \___/ \___/ |_|       |_|  \_____|_|\_)_____)\____|_|
+
+
+  Signal Name             Dec       Hex                                 Bin
+  --------------- ----------- --------- -----------------------------------
+  \ins                  16427      402b    00000000000000000100000000101011
+  \rst_n                    1         1                                   1
+  \v                        1         1                                   1
+  \x              -1083712001  bf67ddff    10111111011001111101110111111111
+  \y              -1084231681  bf5fefff    10111111010111111110111111111111
+Dumping SAT model to WaveJSON file 'runs/fault01/fault.json'.
+
+End of script. Logfile hash: 2db9cdc25d, time: 0.04s, user: 0.04s, system: 0.02s, MEM: 29.38 MB peak
+Yosys 0.72+34 (git sha1 f91aacab1, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)
+Time spent: 47% 1x sat (0 sec), 9% 3x check (0 sec), ...

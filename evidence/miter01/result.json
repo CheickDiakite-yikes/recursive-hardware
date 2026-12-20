@@ -1,0 +1,13 @@
+{
+  "ones": [
+    88,
+    1696,
+    1700,
+    1714,
+    1719,
+    1726,
+    1727,
+    1785
+  ],
+  "replay": "published XOR regenerated = 0, published XOR mutant = 1\nruns/miter01/tb.v:5: $finish called at 1 (1s)\n"
+}

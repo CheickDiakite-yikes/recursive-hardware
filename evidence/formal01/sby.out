@@ -1,0 +1,104 @@
+SBY 15:38:17 [runs/formal01/bmc] Copy '<project>/vendor/picorv32.v' to '<project>/runs/formal01/bmc/src/picorv32.v'.
+SBY 15:38:17 [runs/formal01/bmc] Copy '<project>/runs/pilot01/core5/attempt0/extension.v' to '<project>/runs/formal01/bmc/src/extension.v'.
+SBY 15:38:17 [runs/formal01/bmc] Copy '<project>/formal/trace.v' to '<project>/runs/formal01/bmc/src/trace.v'.
+SBY 15:38:17 [runs/formal01/bmc] engine_0: smtbmc bitwuzla
+SBY 15:38:17 [runs/formal01/bmc] base: starting process "cd runs/formal01/bmc/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 15:38:17 [runs/formal01/bmc] base: finished (returncode=0)
+SBY 15:38:17 [runs/formal01/bmc] prep: starting process "cd runs/formal01/bmc/model; yosys -ql design_prep.log design_prep.ys"
+SBY 15:38:17 [runs/formal01/bmc] prep: finished (returncode=0)
+SBY 15:38:17 [runs/formal01/bmc] smt2: starting process "cd runs/formal01/bmc/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY 15:38:17 [runs/formal01/bmc] smt2: finished (returncode=0)
+SBY 15:38:17 [runs/formal01/bmc] engine_0: starting process "cd runs/formal01/bmc; yosys-smtbmc -s bitwuzla --presat --unroll --noprogress -t 42  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY 15:38:18 [runs/formal01/bmc] engine_0: ##   0:00:00  Solver: bitwuzla
+SBY 15:38:18 [runs/formal01/bmc] engine_0: ##   0:00:00  Checking assumptions in step 0..
+SBY 15:38:18 [runs/formal01/bmc] engine_0: ##   0:00:00  Checking assertions in step 0..
+SBY 15:38:18 [runs/formal01/bmc] engine_0: ##   0:00:00  Checking assumptions in step 1..
+SBY 15:38:18 [runs/formal01/bmc] engine_0: ##   0:00:00  Checking assertions in step 1..
+SBY 15:38:18 [runs/formal01/bmc] engine_0: ##   0:00:00  Checking assumptions in step 2..
+SBY 15:38:18 [runs/formal01/bmc] engine_0: ##   0:00:00  Checking assertions in step 2..
+SBY 15:38:18 [runs/formal01/bmc] engine_0: ##   0:00:00  Checking assumptions in step 3..
+SBY 15:38:18 [runs/formal01/bmc] engine_0: ##   0:00:00  Checking assertions in step 3..
+SBY 15:38:18 [runs/formal01/bmc] engine_0: ##   0:00:00  Checking assumptions in step 4..
+SBY 15:38:18 [runs/formal01/bmc] engine_0: ##   0:00:00  Checking assertions in step 4..
+SBY 15:38:18 [runs/formal01/bmc] engine_0: ##   0:00:00  Checking assumptions in step 5..
+SBY 15:38:18 [runs/formal01/bmc] engine_0: ##   0:00:00  Checking assertions in step 5..
+SBY 15:38:18 [runs/formal01/bmc] engine_0: ##   0:00:00  Checking assumptions in step 6..
+SBY 15:38:18 [runs/formal01/bmc] engine_0: ##   0:00:00  Checking assertions in step 6..
+SBY 15:38:18 [runs/formal01/bmc] engine_0: ##   0:00:00  Checking assumptions in step 7..
+SBY 15:38:18 [runs/formal01/bmc] engine_0: ##   0:00:00  Checking assertions in step 7..
+SBY 15:38:18 [runs/formal01/bmc] engine_0: ##   0:00:00  Checking assumptions in step 8..
+SBY 15:38:18 [runs/formal01/bmc] engine_0: ##   0:00:00  Checking assertions in step 8..
+SBY 15:38:18 [runs/formal01/bmc] engine_0: ##   0:00:00  Checking assumptions in step 9..
+SBY 15:38:19 [runs/formal01/bmc] engine_0: ##   0:00:00  Checking assertions in step 9..
+SBY 15:38:19 [runs/formal01/bmc] engine_0: ##   0:00:00  Checking assumptions in step 10..
+SBY 15:38:19 [runs/formal01/bmc] engine_0: ##   0:00:00  Checking assertions in step 10..
+SBY 15:38:19 [runs/formal01/bmc] engine_0: ##   0:00:00  Checking assumptions in step 11..
+SBY 15:38:19 [runs/formal01/bmc] engine_0: ##   0:00:00  Checking assertions in step 11..
+SBY 15:38:19 [runs/formal01/bmc] engine_0: ##   0:00:00  Checking assumptions in step 12..
+SBY 15:38:19 [runs/formal01/bmc] engine_0: ##   0:00:00  Checking assertions in step 12..
+SBY 15:38:19 [runs/formal01/bmc] engine_0: ##   0:00:00  Checking assumptions in step 13..
+SBY 15:38:19 [runs/formal01/bmc] engine_0: ##   0:00:00  Checking assertions in step 13..
+SBY 15:38:19 [runs/formal01/bmc] engine_0: ##   0:00:00  Checking assumptions in step 14..
+SBY 15:38:19 [runs/formal01/bmc] engine_0: ##   0:00:00  Checking assertions in step 14..
+SBY 15:38:19 [runs/formal01/bmc] engine_0: ##   0:00:00  Checking assumptions in step 15..
+SBY 15:38:19 [runs/formal01/bmc] engine_0: ##   0:00:00  Checking assertions in step 15..
+SBY 15:38:19 [runs/formal01/bmc] engine_0: ##   0:00:00  Checking assumptions in step 16..
+SBY 15:38:19 [runs/formal01/bmc] engine_0: ##   0:00:00  Checking assertions in step 16..
+SBY 15:38:19 [runs/formal01/bmc] engine_0: ##   0:00:00  Checking assumptions in step 17..
+SBY 15:38:19 [runs/formal01/bmc] engine_0: ##   0:00:00  Checking assertions in step 17..
+SBY 15:38:19 [runs/formal01/bmc] engine_0: ##   0:00:00  Checking assumptions in step 18..
+SBY 15:38:19 [runs/formal01/bmc] engine_0: ##   0:00:00  Checking assertions in step 18..
+SBY 15:38:19 [runs/formal01/bmc] engine_0: ##   0:00:00  Checking assumptions in step 19..
+SBY 15:38:19 [runs/formal01/bmc] engine_0: ##   0:00:00  Checking assertions in step 19..
+SBY 15:38:19 [runs/formal01/bmc] engine_0: ##   0:00:00  Checking assumptions in step 20..
+SBY 15:38:19 [runs/formal01/bmc] engine_0: ##   0:00:00  Checking assertions in step 20..
+SBY 15:38:19 [runs/formal01/bmc] engine_0: ##   0:00:00  Checking assumptions in step 21..
+SBY 15:38:19 [runs/formal01/bmc] engine_0: ##   0:00:00  Checking assertions in step 21..
+SBY 15:38:19 [runs/formal01/bmc] engine_0: ##   0:00:00  Checking assumptions in step 22..
+SBY 15:38:19 [runs/formal01/bmc] engine_0: ##   0:00:00  Checking assertions in step 22..
+SBY 15:38:19 [runs/formal01/bmc] engine_0: ##   0:00:00  Checking assumptions in step 23..
+SBY 15:38:19 [runs/formal01/bmc] engine_0: ##   0:00:00  Checking assertions in step 23..
+SBY 15:38:19 [runs/formal01/bmc] engine_0: ##   0:00:00  Checking assumptions in step 24..
+SBY 15:38:19 [runs/formal01/bmc] engine_0: ##   0:00:00  Checking assertions in step 24..
+SBY 15:38:19 [runs/formal01/bmc] engine_0: ##   0:00:00  Checking assumptions in step 25..
+SBY 15:38:19 [runs/formal01/bmc] engine_0: ##   0:00:00  Checking assertions in step 25..
+SBY 15:38:19 [runs/formal01/bmc] engine_0: ##   0:00:01  Checking assumptions in step 26..
+SBY 15:38:19 [runs/formal01/bmc] engine_0: ##   0:00:01  Checking assertions in step 26..
+SBY 15:38:19 [runs/formal01/bmc] engine_0: ##   0:00:01  Checking assumptions in step 27..
+SBY 15:38:19 [runs/formal01/bmc] engine_0: ##   0:00:01  Checking assertions in step 27..
+SBY 15:38:19 [runs/formal01/bmc] engine_0: ##   0:00:01  Checking assumptions in step 28..
+SBY 15:38:19 [runs/formal01/bmc] engine_0: ##   0:00:01  Checking assertions in step 28..
+SBY 15:38:19 [runs/formal01/bmc] engine_0: ##   0:00:01  Checking assumptions in step 29..
+SBY 15:38:19 [runs/formal01/bmc] engine_0: ##   0:00:01  Checking assertions in step 29..
+SBY 15:38:19 [runs/formal01/bmc] engine_0: ##   0:00:01  Checking assumptions in step 30..
+SBY 15:38:19 [runs/formal01/bmc] engine_0: ##   0:00:01  Checking assertions in step 30..
+SBY 15:38:19 [runs/formal01/bmc] engine_0: ##   0:00:01  Checking assumptions in step 31..
+SBY 15:38:19 [runs/formal01/bmc] engine_0: ##   0:00:01  Checking assertions in step 31..
+SBY 15:38:19 [runs/formal01/bmc] engine_0: ##   0:00:01  Checking assumptions in step 32..
+SBY 15:38:19 [runs/formal01/bmc] engine_0: ##   0:00:01  Checking assertions in step 32..
+SBY 15:38:19 [runs/formal01/bmc] engine_0: ##   0:00:01  Checking assumptions in step 33..
+SBY 15:38:19 [runs/formal01/bmc] engine_0: ##   0:00:01  Checking assertions in step 33..
+SBY 15:38:19 [runs/formal01/bmc] engine_0: ##   0:00:01  Checking assumptions in step 34..
+SBY 15:38:19 [runs/formal01/bmc] engine_0: ##   0:00:01  Checking assertions in step 34..
+SBY 15:38:19 [runs/formal01/bmc] engine_0: ##   0:00:01  Checking assumptions in step 35..
+SBY 15:38:19 [runs/formal01/bmc] engine_0: ##   0:00:01  Checking assertions in step 35..
+SBY 15:38:19 [runs/formal01/bmc] engine_0: ##   0:00:01  Checking assumptions in step 36..
+SBY 15:38:19 [runs/formal01/bmc] engine_0: ##   0:00:01  Checking assertions in step 36..
+SBY 15:38:19 [runs/formal01/bmc] engine_0: ##   0:00:01  Checking assumptions in step 37..
+SBY 15:38:19 [runs/formal01/bmc] engine_0: ##   0:00:01  Checking assertions in step 37..
+SBY 15:38:19 [runs/formal01/bmc] engine_0: ##   0:00:01  Checking assumptions in step 38..
+SBY 15:38:19 [runs/formal01/bmc] engine_0: ##   0:00:01  Checking assertions in step 38..
+SBY 15:38:19 [runs/formal01/bmc] engine_0: ##   0:00:01  Checking assumptions in step 39..
+SBY 15:38:19 [runs/formal01/bmc] engine_0: ##   0:00:01  Checking assertions in step 39..
+SBY 15:38:19 [runs/formal01/bmc] engine_0: ##   0:00:01  Checking assumptions in step 40..
+SBY 15:38:19 [runs/formal01/bmc] engine_0: ##   0:00:01  Checking assertions in step 40..
+SBY 15:38:19 [runs/formal01/bmc] engine_0: ##   0:00:01  Checking assumptions in step 41..
+SBY 15:38:19 [runs/formal01/bmc] engine_0: ##   0:00:01  Checking assertions in step 41..
+SBY 15:38:19 [runs/formal01/bmc] engine_0: ##   0:00:01  Status: passed
+SBY 15:38:19 [runs/formal01/bmc] engine_0: finished (returncode=0)
+SBY 15:38:19 [runs/formal01/bmc] engine_0: Status returned by engine: pass
+SBY 15:38:19 [runs/formal01/bmc] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:02 (2)
+SBY 15:38:19 [runs/formal01/bmc] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:01 (1)
+SBY 15:38:19 [runs/formal01/bmc] summary: engine_0 (smtbmc bitwuzla) returned pass
+SBY 15:38:19 [runs/formal01/bmc] summary: engine_0 did not produce any traces
+SBY 15:38:19 [runs/formal01/bmc] DONE (PASS, rc=0)

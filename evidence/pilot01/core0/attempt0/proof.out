@@ -1,0 +1,342 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.72+34 (git sha1 f91aacab1, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)
+
+-- Running command `read_verilog runs/pilot01/core0/attempt0/extension.v rtl/spec.v; chparam -set MASK 0 contract; prep -top contract -flatten; opt; techmap; opt; abc -g AND; sat -verify -prove bad 0 -show-inputs -dump_json runs/pilot01/core0/attempt0/cex.json' --
+
+1. Executing Verilog-2005 frontend: runs/pilot01/core0/attempt0/extension.v
+Parsing Verilog input from `runs/pilot01/core0/attempt0/extension.v' to AST representation.
+Generating RTLIL representation for module `\extension'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: rtl/spec.v
+Parsing Verilog input from `rtl/spec.v' to AST representation.
+Generating RTLIL representation for module `\contract'.
+Successfully finished Verilog frontend.
+Parameter \MASK = 0
+
+3. Executing AST frontend in derive mode using pre-parsed AST for module `\contract'.
+Parameter \MASK = 0
+Generating RTLIL representation for module `$paramod\contract\MASK=s32'00000000000000000000000000000000'.
+
+4. Executing PREP pass.
+
+4.1. Executing HIERARCHY pass (managing design hierarchy).
+
+4.1.1. Analyzing design hierarchy..
+Top module:  \contract
+Used module:     \extension
+
+4.1.2. Analyzing design hierarchy..
+Top module:  \contract
+Used module:     \extension
+Removed 0 unused modules.
+Mapping positional arguments of cell contract.e (extension).
+
+4.2. Executing PROC pass (convert processes to netlists).
+
+4.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+4.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 1 switch rules as full_case in process $rtl/spec.v:10$proc$91 in module contract.
+Removed a total of 0 dead cases.
+
+4.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 4 assignments to connections.
+
+4.2.4. Executing PROC_INIT pass (extract init attributes).
+
+4.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+4.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~1 debug messages>
+
+4.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\contract.$rtl/spec.v:10$proc$91'.
+     1/2: $1\selected[31:0]
+     2/2: $1\legal[0:0]
+
+4.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\contract.\selected' from process `\contract.$rtl/spec.v:10$proc$91'.
+No latch inferred for signal `\contract.\legal' from process `\contract.$rtl/spec.v:10$proc$91'.
+No latch inferred for signal `\contract.\j' from process `\contract.$rtl/spec.v:10$proc$91'.
+No latch inferred for signal `\contract.\total' from process `\contract.$rtl/spec.v:10$proc$91'.
+
+4.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+4.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+4.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `\contract.$rtl/spec.v:10$proc$91'.
+Removing empty process `contract.$rtl/spec.v:10$proc$91'.
+Cleaned up 1 empty switch.
+
+4.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module contract.
+<suppressed ~7 debug messages>
+Optimizing module extension.
+<suppressed ~34 debug messages>
+
+4.3. Executing CHECK pass (checking for obvious problems).
+Checking module contract...
+Checking module extension...
+Found and reported 0 problems.
+
+4.4. Executing FLATTEN pass (flatten design).
+Deleting now unused module extension.
+<suppressed ~1 debug messages>
+
+4.5. Executing FUTURE pass.
+
+4.6. Executing OPT_EXPR pass (perform const folding).
+Optimizing module contract.
+<suppressed ~4 debug messages>
+
+4.7. Executing CHECK pass (checking for obvious problems).
+Checking module contract...
+Found and reported 0 problems.
+
+4.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \contract..
+Removed 49 unused cells and 100 unused wires.
+<suppressed ~52 debug messages>
+
+4.9. Executing OPT pass (performing simple optimizations).
+
+4.9.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module contract.
+
+4.9.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\contract'.
+Computing hashes of 1 cells of `\contract'.
+Finding duplicate cells in `\contract'.
+Removed a total of 0 cells.
+
+4.9.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \contract..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+4.9.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \contract.
+Performed a total of 0 changes.
+
+4.9.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\contract'.
+Computing hashes of 1 cells of `\contract'.
+Finding duplicate cells in `\contract'.
+Removed a total of 0 cells.
+
+4.9.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \contract..
+
+4.9.7. Executing OPT_EXPR pass (perform const folding).
+Optimizing module contract.
+
+4.9.8. Finished fast OPT passes. (There is nothing left to do.)
+
+4.10. Executing WREDUCE pass (reducing word size of cells).
+
+4.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \contract..
+
+4.12. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+4.13. Executing OPT pass (performing simple optimizations).
+
+4.13.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module contract.
+
+4.13.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\contract'.
+Computing hashes of 1 cells of `\contract'.
+Finding duplicate cells in `\contract'.
+Removed a total of 0 cells.
+
+4.13.3. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \contract..
+
+4.13.4. Finished fast OPT passes.
+
+4.14. Executing SORT pass.
+
+4.15. Printing statistics.
+
+=== contract ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       24 wires
+      339 wire bits
+       24 public wires
+      339 public wire bits
+        6 ports
+       99 port bits
+        1 cells
+        1   $scopeinfo
+
+4.16. Executing CHECK pass (checking for obvious problems).
+Checking module contract...
+Found and reported 0 problems.
+
+5. Executing OPT pass (performing simple optimizations).
+
+5.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module contract.
+
+5.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\contract'.
+Computing hashes of 1 cells of `\contract'.
+Finding duplicate cells in `\contract'.
+Removed a total of 0 cells.
+
+5.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \contract..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+5.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \contract.
+Performed a total of 0 changes.
+
+5.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\contract'.
+Computing hashes of 1 cells of `\contract'.
+Finding duplicate cells in `\contract'.
+Removed a total of 0 cells.
+
+5.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \contract..
+
+5.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module contract.
+
+5.9. Finished fast OPT passes. (There is nothing left to do.)
+
+6. Executing TECHMAP pass (map to technology primitives).
+
+6.1. Executing Verilog-2005 frontend: <project>/.local/oss-cad-suite/libexec/../share/yosys/techmap.v
+Parsing Verilog input from `<project>/.local/oss-cad-suite/libexec/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+6.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~77 debug messages>
+
+7. Executing OPT pass (performing simple optimizations).
+
+7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module contract.
+
+7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\contract'.
+Computing hashes of 1 cells of `\contract'.
+Finding duplicate cells in `\contract'.
+Removed a total of 0 cells.
+
+7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \contract..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \contract.
+Performed a total of 0 changes.
+
+7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\contract'.
+Computing hashes of 1 cells of `\contract'.
+Finding duplicate cells in `\contract'.
+Removed a total of 0 cells.
+
+7.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \contract..
+
+7.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module contract.
+
+7.9. Finished fast OPT passes. (There is nothing left to do.)
+
+8. Executing ABC pass (technology mapping using ABC).
+
+8.1. Summary of detected clock domains:
+  1 cells in clk={ }, en={ }, arst={ }, srst={ }
+
+8.2. Extracting gate netlist of module `\contract' to `<abc-temp-dir>/input.blif'..
+No matching clock domain found. Not extracting any FF cells.
+
+8.2.1. Executed ABC.
+Extracted 0 gates and 0 wires to a netlist network with 0 inputs and 0 outputs.
+Don't call ABC as there is nothing to map.
+Removing temp directory.
+Removing global temp directory.
+
+9. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up SAT problem:
+Final constraint equation: { } = { }
+Imported 1 cells to SAT database.
+Import proof-constraint: \bad = 1'0
+Final proof equation: \bad = 1'0
+Import show expression: \ins
+Import show expression: \rst_n
+Import show expression: \v
+Import show expression: \x
+Import show expression: \y
+
+Solving problem with 100 variables and 4 clauses..
+SAT proof finished - no model found: SUCCESS!
+
+                  /$$$$$$      /$$$$$$$$     /$$$$$$$    
+                 /$$__  $$    | $$_____/    | $$__  $$   
+                | $$  \ $$    | $$          | $$  \ $$   
+                | $$  | $$    | $$$$$       | $$  | $$   
+                | $$  | $$    | $$__/       | $$  | $$   
+                | $$/$$ $$    | $$          | $$  | $$   
+                |  $$$$$$/ /$$| $$$$$$$$ /$$| $$$$$$$//$$
+                 \____ $$$|__/|________/|__/|_______/|__/
+                       \__/                              
+
+End of script. Logfile hash: d9a9d57aec, time: 0.01s, user: 0.02s, system: 0.01s, MEM: 22.91 MB peak
+Yosys 0.72+34 (git sha1 f91aacab1, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)
+Time spent: 42% 4x read_verilog (0 sec), 11% 3x check (0 sec), ...

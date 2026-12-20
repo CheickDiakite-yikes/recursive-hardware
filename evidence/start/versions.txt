@@ -1,0 +1,21 @@
+Verilator 5.055 devel rev v5.054-666-g82c52b78e (mod)
+Yosys 0.72+34 (git sha1 f91aacab1, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)
+Icarus Verilog version 14.0 (devel) (s20260301-1684-g435daee2c-dirty)
+Unable to get version from "<project>/.local/oss-cad-suite/lib/ivl/ivlpp -V"
+Unable to get version from "<project>/.local/oss-cad-suite/lib/ivl/ivl -V -C"<temporary>" -C"<project>/.local/oss-cad-suite/lib/ivl/vvp.conf""
+mkdir: <home>/.config/yosyshq: Operation not permitted
+mkdir: <home>/.local/share/yosyshq: Operation not permitted
+"nextpnr-ecp5" -- Next Generation Place and Route (Version nextpnr-0.11.1-218-g0989c9d4)
+SBY v0.71-7-gb21f778
+0.14.1
+clang version 19.1.7 (https://github.com/ziglang/zig-bootstrap de1b01a8c1dddf75a560123ac1c2ab182b4830da)
+Target: aarch64-unknown-darwin25.6.0
+Thread model: posix
+InstalledDir: <project>/.local/compiler/ziglang
+Tectonic 0.17.0
+git version 2.54.0 (Apple Git-157)
+2.5G	.local
+399c2d2e00e4581ee4ef33034089992401e10c4e917a33cd363b80dfb283e964  vendor/README.md
+aac9c4a1faaec25bcc0000bd594a983b5fbc8f0b37c29c0b70355f6c04a0b151  vendor/pico.revision
+0836050971b3c6cdd28ac3b1e5719a67fb645161912bef1e472e63995ceb0622  vendor/picorv32.v
+3ce31517c80bd608ec5433bf32acb57feb99447b83853ef272352a5e64979475  .local/BSD.cpp

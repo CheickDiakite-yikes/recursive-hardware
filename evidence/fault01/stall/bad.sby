@@ -1,0 +1,13 @@
+[options]
+mode bmc
+expect fail
+depth 42
+[engines]
+smtbmc bitwuzla
+[script]
+read -formal -D RISCV_FORMAL picorv32.v extension.v trace.v
+prep -top trace
+[files]
+vendor/picorv32.v
+runs/fault01/stall/extension.v
+formal/trace.v

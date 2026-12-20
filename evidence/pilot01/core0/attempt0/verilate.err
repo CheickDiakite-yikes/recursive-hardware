@@ -1,0 +1,196 @@
+%Warning-PINMISSING: rtl/system.v:31:22: Instance has missing pin: 'mem_la_read'
+   31 |  .REGS_INIT_ZERO(1)) core(
+      |                      ^~~~
+                     vendor/picorv32.v:103:20: ... Location of port declaration
+  103 |  output            mem_la_read,
+      |                    ^~~~~~~~~~~
+                     ... For warning description see https://verilator.org/warn/PINMISSING?v=5.055
+                     ... Use "/* verilator lint_off PINMISSING */" and lint_on around source to disable this message.
+%Warning-PINMISSING: rtl/system.v:31:22: Instance has missing pin: 'mem_la_write'
+   31 |  .REGS_INIT_ZERO(1)) core(
+      |                      ^~~~
+                     vendor/picorv32.v:104:20: ... Location of port declaration
+  104 |  output            mem_la_write,
+      |                    ^~~~~~~~~~~~
+%Warning-PINMISSING: rtl/system.v:31:22: Instance has missing pin: 'mem_la_addr'
+   31 |  .REGS_INIT_ZERO(1)) core(
+      |                      ^~~~
+                     vendor/picorv32.v:105:20: ... Location of port declaration
+  105 |  output     [31:0] mem_la_addr,
+      |                    ^~~~~~~~~~~
+%Warning-PINMISSING: rtl/system.v:31:22: Instance has missing pin: 'mem_la_wdata'
+   31 |  .REGS_INIT_ZERO(1)) core(
+      |                      ^~~~
+                     vendor/picorv32.v:106:20: ... Location of port declaration
+  106 |  output reg [31:0] mem_la_wdata,
+      |                    ^~~~~~~~~~~~
+%Warning-PINMISSING: rtl/system.v:31:22: Instance has missing pin: 'mem_la_wstrb'
+   31 |  .REGS_INIT_ZERO(1)) core(
+      |                      ^~~~
+                     vendor/picorv32.v:107:20: ... Location of port declaration
+  107 |  output reg [ 3:0] mem_la_wstrb,
+      |                    ^~~~~~~~~~~~
+%Warning-PINMISSING: rtl/system.v:31:22: Instance has missing pin: 'eoi'
+   31 |  .REGS_INIT_ZERO(1)) core(
+      |                      ^~~~
+                     vendor/picorv32.v:121:20: ... Location of port declaration
+  121 |  output reg [31:0] eoi,
+      |                    ^~~
+%Warning-PINMISSING: rtl/system.v:31:22: Instance has missing pin: 'rvfi_order'
+   31 |  .REGS_INIT_ZERO(1)) core(
+      |                      ^~~~
+                     vendor/picorv32.v:125:20: ... Location of port declaration
+  125 |  output reg [63:0] rvfi_order,
+      |                    ^~~~~~~~~~
+%Warning-PINMISSING: rtl/system.v:31:22: Instance has missing pin: 'rvfi_trap'
+   31 |  .REGS_INIT_ZERO(1)) core(
+      |                      ^~~~
+                     vendor/picorv32.v:127:20: ... Location of port declaration
+  127 |  output reg        rvfi_trap,
+      |                    ^~~~~~~~~
+%Warning-PINMISSING: rtl/system.v:31:22: Instance has missing pin: 'rvfi_halt'
+   31 |  .REGS_INIT_ZERO(1)) core(
+      |                      ^~~~
+                     vendor/picorv32.v:128:20: ... Location of port declaration
+  128 |  output reg        rvfi_halt,
+      |                    ^~~~~~~~~
+%Warning-PINMISSING: rtl/system.v:31:22: Instance has missing pin: 'rvfi_intr'
+   31 |  .REGS_INIT_ZERO(1)) core(
+      |                      ^~~~
+                     vendor/picorv32.v:129:20: ... Location of port declaration
+  129 |  output reg        rvfi_intr,
+      |                    ^~~~~~~~~
+%Warning-PINMISSING: rtl/system.v:31:22: Instance has missing pin: 'rvfi_mode'
+   31 |  .REGS_INIT_ZERO(1)) core(
+      |                      ^~~~
+                     vendor/picorv32.v:130:20: ... Location of port declaration
+  130 |  output reg [ 1:0] rvfi_mode,
+      |                    ^~~~~~~~~
+%Warning-PINMISSING: rtl/system.v:31:22: Instance has missing pin: 'rvfi_ixl'
+   31 |  .REGS_INIT_ZERO(1)) core(
+      |                      ^~~~
+                     vendor/picorv32.v:131:20: ... Location of port declaration
+  131 |  output reg [ 1:0] rvfi_ixl,
+      |                    ^~~~~~~~
+%Warning-PINMISSING: rtl/system.v:31:22: Instance has missing pin: 'rvfi_rs1_addr'
+   31 |  .REGS_INIT_ZERO(1)) core(
+      |                      ^~~~
+                     vendor/picorv32.v:132:20: ... Location of port declaration
+  132 |  output reg [ 4:0] rvfi_rs1_addr,
+      |                    ^~~~~~~~~~~~~
+%Warning-PINMISSING: rtl/system.v:31:22: Instance has missing pin: 'rvfi_rs2_addr'
+   31 |  .REGS_INIT_ZERO(1)) core(
+      |                      ^~~~
+                     vendor/picorv32.v:133:20: ... Location of port declaration
+  133 |  output reg [ 4:0] rvfi_rs2_addr,
+      |                    ^~~~~~~~~~~~~
+%Warning-PINMISSING: rtl/system.v:31:22: Instance has missing pin: 'rvfi_pc_wdata'
+   31 |  .REGS_INIT_ZERO(1)) core(
+      |                      ^~~~
+                     vendor/picorv32.v:139:20: ... Location of port declaration
+  139 |  output reg [31:0] rvfi_pc_wdata,
+      |                    ^~~~~~~~~~~~~
+%Warning-PINMISSING: rtl/system.v:31:22: Instance has missing pin: 'rvfi_mem_addr'
+   31 |  .REGS_INIT_ZERO(1)) core(
+      |                      ^~~~
+                     vendor/picorv32.v:140:20: ... Location of port declaration
+  140 |  output reg [31:0] rvfi_mem_addr,
+      |                    ^~~~~~~~~~~~~
+%Warning-PINMISSING: rtl/system.v:31:22: Instance has missing pin: 'rvfi_mem_rmask'
+   31 |  .REGS_INIT_ZERO(1)) core(
+      |                      ^~~~
+                     vendor/picorv32.v:141:20: ... Location of port declaration
+  141 |  output reg [ 3:0] rvfi_mem_rmask,
+      |                    ^~~~~~~~~~~~~~
+%Warning-PINMISSING: rtl/system.v:31:22: Instance has missing pin: 'rvfi_mem_wmask'
+   31 |  .REGS_INIT_ZERO(1)) core(
+      |                      ^~~~
+                     vendor/picorv32.v:142:20: ... Location of port declaration
+  142 |  output reg [ 3:0] rvfi_mem_wmask,
+      |                    ^~~~~~~~~~~~~~
+%Warning-PINMISSING: rtl/system.v:31:22: Instance has missing pin: 'rvfi_mem_rdata'
+   31 |  .REGS_INIT_ZERO(1)) core(
+      |                      ^~~~
+                     vendor/picorv32.v:143:20: ... Location of port declaration
+  143 |  output reg [31:0] rvfi_mem_rdata,
+      |                    ^~~~~~~~~~~~~~
+%Warning-PINMISSING: rtl/system.v:31:22: Instance has missing pin: 'rvfi_mem_wdata'
+   31 |  .REGS_INIT_ZERO(1)) core(
+      |                      ^~~~
+                     vendor/picorv32.v:144:20: ... Location of port declaration
+  144 |  output reg [31:0] rvfi_mem_wdata,
+      |                    ^~~~~~~~~~~~~~
+%Warning-PINMISSING: rtl/system.v:31:22: Instance has missing pin: 'rvfi_csr_mcycle_rmask'
+   31 |  .REGS_INIT_ZERO(1)) core(
+      |                      ^~~~
+                     vendor/picorv32.v:146:20: ... Location of port declaration
+  146 |  output reg [63:0] rvfi_csr_mcycle_rmask,
+      |                    ^~~~~~~~~~~~~~~~~~~~~
+%Warning-PINMISSING: rtl/system.v:31:22: Instance has missing pin: 'rvfi_csr_mcycle_wmask'
+   31 |  .REGS_INIT_ZERO(1)) core(
+      |                      ^~~~
+                     vendor/picorv32.v:147:20: ... Location of port declaration
+  147 |  output reg [63:0] rvfi_csr_mcycle_wmask,
+      |                    ^~~~~~~~~~~~~~~~~~~~~
+%Warning-PINMISSING: rtl/system.v:31:22: Instance has missing pin: 'rvfi_csr_mcycle_rdata'
+   31 |  .REGS_INIT_ZERO(1)) core(
+      |                      ^~~~
+                     vendor/picorv32.v:148:20: ... Location of port declaration
+  148 |  output reg [63:0] rvfi_csr_mcycle_rdata,
+      |                    ^~~~~~~~~~~~~~~~~~~~~
+%Warning-PINMISSING: rtl/system.v:31:22: Instance has missing pin: 'rvfi_csr_mcycle_wdata'
+   31 |  .REGS_INIT_ZERO(1)) core(
+      |                      ^~~~
+                     vendor/picorv32.v:149:20: ... Location of port declaration
+  149 |  output reg [63:0] rvfi_csr_mcycle_wdata,
+      |                    ^~~~~~~~~~~~~~~~~~~~~
+%Warning-PINMISSING: rtl/system.v:31:22: Instance has missing pin: 'rvfi_csr_minstret_rmask'
+   31 |  .REGS_INIT_ZERO(1)) core(
+      |                      ^~~~
+                     vendor/picorv32.v:151:20: ... Location of port declaration
+  151 |  output reg [63:0] rvfi_csr_minstret_rmask,
+      |                    ^~~~~~~~~~~~~~~~~~~~~~~
+%Warning-PINMISSING: rtl/system.v:31:22: Instance has missing pin: 'rvfi_csr_minstret_wmask'
+   31 |  .REGS_INIT_ZERO(1)) core(
+      |                      ^~~~
+                     vendor/picorv32.v:152:20: ... Location of port declaration
+  152 |  output reg [63:0] rvfi_csr_minstret_wmask,
+      |                    ^~~~~~~~~~~~~~~~~~~~~~~
+%Warning-PINMISSING: rtl/system.v:31:22: Instance has missing pin: 'rvfi_csr_minstret_rdata'
+   31 |  .REGS_INIT_ZERO(1)) core(
+      |                      ^~~~
+                     vendor/picorv32.v:153:20: ... Location of port declaration
+  153 |  output reg [63:0] rvfi_csr_minstret_rdata,
+      |                    ^~~~~~~~~~~~~~~~~~~~~~~
+%Warning-PINMISSING: rtl/system.v:31:22: Instance has missing pin: 'rvfi_csr_minstret_wdata'
+   31 |  .REGS_INIT_ZERO(1)) core(
+      |                      ^~~~
+                     vendor/picorv32.v:154:20: ... Location of port declaration
+  154 |  output reg [63:0] rvfi_csr_minstret_wdata,
+      |                    ^~~~~~~~~~~~~~~~~~~~~~~
+%Warning-PINMISSING: rtl/system.v:31:22: Instance has missing pin: 'trace_valid'
+   31 |  .REGS_INIT_ZERO(1)) core(
+      |                      ^~~~
+                     vendor/picorv32.v:158:20: ... Location of port declaration
+  158 |  output reg        trace_valid,
+      |                    ^~~~~~~~~~~
+%Warning-PINMISSING: rtl/system.v:31:22: Instance has missing pin: 'trace_data'
+   31 |  .REGS_INIT_ZERO(1)) core(
+      |                      ^~~~
+                     vendor/picorv32.v:159:20: ... Location of port declaration
+  159 |  output reg [35:0] trace_data
+      |                    ^~~~~~~~~~
+%Warning-TIMESCALEMOD: rtl/system.v:1:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    1 | module system(input clk, resetn, load, input [12:0] index, input [31:0] data,
+      |        ^~~~~~
+                       vendor/picorv32.v:62:8: ... Location of module with timescale
+   62 | module picorv32 #(
+      |        ^~~~~~~~
+                       ... For warning description see https://verilator.org/warn/TIMESCALEMOD?v=5.055
+                       ... Use "/* verilator lint_off TIMESCALEMOD */" and lint_on around source to disable this message.
+%Warning-TIMESCALEMOD: runs/pilot01/core0/attempt0/extension.v:1:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    1 | module extension(input resetn,valid,input [31:0] op,a,b,
+      |        ^~~~~~~~~
+                       vendor/picorv32.v:62:8: ... Location of module with timescale
+   62 | module picorv32 #(
+      |        ^~~~~~~~

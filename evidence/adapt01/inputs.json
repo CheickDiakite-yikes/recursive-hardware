@@ -1,0 +1,10 @@
+{
+  "adaptive/README.md": "c34dda06226af2f9120273f8714ae46e3925679c1e8010db344e0771544c5c90",
+  "adaptive/plan.json": "5a193738500a763a4a7526d1e36b38124148f724cef4aa3ea1033be8038ac717",
+  "adaptive/run.py": "68b045cff2d0e66b088bb6e2822984643f2f6024f091e814671bab73374751ce",
+  "adaptive/search.inc": "f26385061bc91d4e9b3d714b931e68bd47aecdac4fa9662ebbbd37652e511a33",
+  "adaptive/shortcut.inc": "2c7c7725ebf5a0807440e56064fada832b74e852f770e29962ce9340557cb675",
+  "runs/pilot01/report.json": "fc64a70ab871acb34600bd419e5a43fb39b0720f1cc55d56fc2174f3284ed6bc",
+  "src/designer.c": "c8c0d7c0db9b51e23614dd58b7fee7d6f46aab2c67cc21371bac03c4bb254764",
+  "tools/firmware.sh": "90d13ac2f27d3f19cca7ecbe97c6fd093a54cfc9dee916daf44b261ccc89dfba"
+}

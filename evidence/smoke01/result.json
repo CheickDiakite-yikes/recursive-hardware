@@ -1,0 +1,108 @@
+{
+  "circuit": [
+    3,
+    7,
+    17
+  ],
+  "rows": [
+    {
+      "fault": 0,
+      "found": 0,
+      "row": 0,
+      "target": 0
+    },
+    {
+      "fault": 0,
+      "found": 0,
+      "row": 1,
+      "target": 0
+    },
+    {
+      "fault": 0,
+      "found": 0,
+      "row": 2,
+      "target": 0
+    },
+    {
+      "fault": 0,
+      "found": 0,
+      "row": 3,
+      "target": 0
+    },
+    {
+      "fault": 0,
+      "found": 0,
+      "row": 4,
+      "target": 0
+    },
+    {
+      "fault": 0,
+      "found": 0,
+      "row": 5,
+      "target": 0
+    },
+    {
+      "fault": 1,
+      "found": 1,
+      "row": 6,
+      "target": 1
+    },
+    {
+      "fault": 1,
+      "found": 1,
+      "row": 7,
+      "target": 1
+    },
+    {
+      "fault": 0,
+      "found": 0,
+      "row": 8,
+      "target": 0
+    },
+    {
+      "fault": 1,
+      "found": 1,
+      "row": 9,
+      "target": 1
+    },
+    {
+      "fault": 1,
+      "found": 1,
+      "row": 10,
+      "target": 1
+    },
+    {
+      "fault": 1,
+      "found": 0,
+      "row": 11,
+      "target": 0
+    },
+    {
+      "fault": 0,
+      "found": 0,
+      "row": 12,
+      "target": 0
+    },
+    {
+      "fault": 1,
+      "found": 1,
+      "row": 13,
+      "target": 1
+    },
+    {
+      "fault": 1,
+      "found": 1,
+      "row": 14,
+      "target": 1
+    },
+    {
+      "fault": 1,
+      "found": 0,
+      "row": 15,
+      "target": 0
+    }
+  ],
+  "source": "c8c0d7c0db9b51e23614dd58b7fee7d6f46aab2c67cc21371bac03c4bb254764",
+  "table": "0x66c0",
+  "trace_sha": "06aa8db9200ea66ca4a054a50bce75a3bc0938df85e3be53beae2186012fdc0d"
+}

@@ -1,0 +1,4 @@
+Reference link https://raw.githubusercontent.com/QiMeng-IPRC/QiMeng-cpu-v1/7a90772dd18e1ddafa69423a6771ca4abb429d8f/code/result/CPU/cluster_1/rtl/module_output_bit_88.v
+Independent load cases 163,840 | differences 0 | faulty wire differences 1,760
+Exhaustive projected loads 20,480 | differences 0
+Published vs regenerated | 22 referenced inputs | 4,194,304 combinations | 0 differences

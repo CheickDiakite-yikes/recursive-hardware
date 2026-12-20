@@ -1,0 +1,42 @@
+[
+  {
+    "variable_order": "ascending",
+    "referenced_input_bits": 22,
+    "covered_assignments": 4194304,
+    "same_root": true,
+    "nonterminal_nodes_per_reduced_graph": 121,
+    "load_mismatch_satisfiable": false,
+    "fault_witness": {
+      "one_indices_all_others_zero": [
+        1719,
+        1726,
+        1727,
+        1785
+      ],
+      "instruction": "0x00000103",
+      "expected": 0,
+      "regenerated": 0,
+      "miswired": 1
+    }
+  },
+  {
+    "variable_order": "descending",
+    "referenced_input_bits": 22,
+    "covered_assignments": 4194304,
+    "same_root": true,
+    "nonterminal_nodes_per_reduced_graph": 71,
+    "load_mismatch_satisfiable": false,
+    "fault_witness": {
+      "one_indices_all_others_zero": [
+        1719,
+        1726,
+        1727,
+        1784
+      ],
+      "instruction": "0x00000103",
+      "expected": 1,
+      "regenerated": 1,
+      "miswired": 0
+    }
+  }
+]

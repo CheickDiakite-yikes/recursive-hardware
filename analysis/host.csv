@@ -1,0 +1,311 @@
+run,stage,wall_s,rss,command
+adapt01,shortcutsw,0.4082338330335915,55525376,sh runs/adapt01/shortcutsw.sh runs/adapt01/shortcutsw -DSWAR
+adapt01,searchlut,0.2740933339809999,59047936,sh runs/adapt01/searchlut.sh runs/adapt01/searchlut
+adapt01,searchsw,0.26312416698783636,58753024,sh runs/adapt01/searchsw.sh runs/adapt01/searchsw -DSWAR
+adapt01/p228_g0,save,0.006350333918817341,2031616,runs/pilot01/core0/attempt0/obj/Vsystem runs/adapt01/p228_g0/state.tmp -1 0 runs/adapt01/p228_g0/image.bin
+adapt01/p228_g0,run,0.008914458099752665,2228224,runs/pilot01/core0/attempt0/obj/Vsystem runs/adapt01/p228_g0/checkpoint 0 2000000
+adapt01/p228_g1,save,0.006542749935761094,2048000,runs/pilot01/core2/attempt0/obj/Vsystem runs/adapt01/p228_g1/state.tmp -1 0 runs/adapt01/p228_g1/image.bin
+adapt01/p228_g1,fixed_off,0.008220499963499606,2211840,runs/pilot01/core2/attempt0/obj/Vsystem runs/adapt01/p228_g1/checkpoint 0 2000000
+adapt01/p228_g1,fixed_on,0.006510791019536555,2228224,runs/pilot01/core2/attempt0/obj/Vsystem runs/adapt01/p228_g1/checkpoint 2 2000000
+adapt01/p228_g1,timed_off,0.008656874997541308,2228224,runs/pilot01/core2/attempt0/obj/Vsystem runs/adapt01/p228_g1/checkpoint 0 180000
+adapt01/p228_g1,timed_on,0.006441708072088659,2228224,runs/pilot01/core2/attempt0/obj/Vsystem runs/adapt01/p228_g1/checkpoint 2 180000
+adapt01/p312_g0,save,0.0064272499876096845,2031616,runs/pilot01/core0/attempt0/obj/Vsystem runs/adapt01/p312_g0/state.tmp -1 0 runs/adapt01/p312_g0/image.bin
+adapt01/p312_g0,run,0.008806458907201886,2228224,runs/pilot01/core0/attempt0/obj/Vsystem runs/adapt01/p312_g0/checkpoint 0 2000000
+adapt01/p312_g1,save,0.006240583956241608,2031616,runs/pilot01/core2/attempt0/obj/Vsystem runs/adapt01/p312_g1/state.tmp -1 0 runs/adapt01/p312_g1/image.bin
+adapt01/p312_g1,fixed_off,0.008981540915556252,2211840,runs/pilot01/core2/attempt0/obj/Vsystem runs/adapt01/p312_g1/checkpoint 0 2000000
+adapt01/p312_g1,fixed_on,0.006705333013087511,2211840,runs/pilot01/core2/attempt0/obj/Vsystem runs/adapt01/p312_g1/checkpoint 2 2000000
+adapt01/p312_g1,timed_off,0.008781499927863479,2228224,runs/pilot01/core2/attempt0/obj/Vsystem runs/adapt01/p312_g1/checkpoint 0 180000
+adapt01/p312_g1,timed_on,0.006622542045079172,2244608,runs/pilot01/core2/attempt0/obj/Vsystem runs/adapt01/p312_g1/checkpoint 2 180000
+adapt01/p441_g0,save,0.006033000070601702,2031616,runs/pilot01/core0/attempt0/obj/Vsystem runs/adapt01/p441_g0/state.tmp -1 0 runs/adapt01/p441_g0/image.bin
+adapt01/p441_g0,run,0.01644399994984269,2228224,runs/pilot01/core0/attempt0/obj/Vsystem runs/adapt01/p441_g0/checkpoint 0 2000000
+adapt01/p441_g1,save,0.0065039589535444975,2031616,runs/pilot01/core1/attempt0/obj/Vsystem runs/adapt01/p441_g1/state.tmp -1 0 runs/adapt01/p441_g1/image.bin
+adapt01/p441_g1,fixed_on,0.008283833041787148,2228224,runs/pilot01/core1/attempt0/obj/Vsystem runs/adapt01/p441_g1/checkpoint 1 2000000
+adapt01/p441_g1,fixed_off,0.011659542098641396,2228224,runs/pilot01/core1/attempt0/obj/Vsystem runs/adapt01/p441_g1/checkpoint 0 2000000
+adapt01/p441_g1,timed_on,0.008806541911326349,2228224,runs/pilot01/core1/attempt0/obj/Vsystem runs/adapt01/p441_g1/checkpoint 1 180000
+adapt01/p441_g1,timed_off,0.01123141695279628,2228224,runs/pilot01/core1/attempt0/obj/Vsystem runs/adapt01/p441_g1/checkpoint 0 180000
+adapt01/p441_g2,save,0.006546416901983321,2031616,runs/pilot01/core3/attempt0/obj/Vsystem runs/adapt01/p441_g2/state.tmp -1 0 runs/adapt01/p441_g2/image.bin
+adapt01/p441_g2,fixed_off,0.008729832945391536,2228224,runs/pilot01/core3/attempt0/obj/Vsystem runs/adapt01/p441_g2/checkpoint 1 2000000
+adapt01/p441_g2,fixed_on,0.008838374982587993,2244608,runs/pilot01/core3/attempt0/obj/Vsystem runs/adapt01/p441_g2/checkpoint 3 2000000
+adapt01/p441_g2,timed_off,0.008625291986390948,2228224,runs/pilot01/core3/attempt0/obj/Vsystem runs/adapt01/p441_g2/checkpoint 1 180000
+adapt01/p441_g2,timed_on,0.008912374963983893,2244608,runs/pilot01/core3/attempt0/obj/Vsystem runs/adapt01/p441_g2/checkpoint 3 180000
+adapt01/p530_g0,save,0.006477124989032745,2031616,runs/pilot01/core0/attempt0/obj/Vsystem runs/adapt01/p530_g0/state.tmp -1 0 runs/adapt01/p530_g0/image.bin
+adapt01/p530_g0,run,0.016534750000573695,2228224,runs/pilot01/core0/attempt0/obj/Vsystem runs/adapt01/p530_g0/checkpoint 0 2000000
+adapt01/p530_g1,save,0.005808582995086908,2031616,runs/pilot01/core1/attempt0/obj/Vsystem runs/adapt01/p530_g1/state.tmp -1 0 runs/adapt01/p530_g1/image.bin
+adapt01/p530_g1,fixed_off,0.020988540956750512,2228224,runs/pilot01/core1/attempt0/obj/Vsystem runs/adapt01/p530_g1/checkpoint 0 2000000
+adapt01/p530_g1,fixed_on,0.014191042049787939,2228224,runs/pilot01/core1/attempt0/obj/Vsystem runs/adapt01/p530_g1/checkpoint 1 2000000
+adapt01/p530_g1,timed_off,0.018346457974985242,2244608,runs/pilot01/core1/attempt0/obj/Vsystem runs/adapt01/p530_g1/checkpoint 0 180000
+adapt01/p530_g1,timed_on,0.01368529093451798,2244608,runs/pilot01/core1/attempt0/obj/Vsystem runs/adapt01/p530_g1/checkpoint 1 180000
+adapt01/p530_g2,save,0.006418542005121708,2031616,runs/pilot01/core5/attempt0/obj/Vsystem runs/adapt01/p530_g2/state.tmp -1 0 runs/adapt01/p530_g2/image.bin
+adapt01/p530_g2,fixed_off,0.0113731250166893,2228224,runs/pilot01/core5/attempt0/obj/Vsystem runs/adapt01/p530_g2/checkpoint 1 2000000
+adapt01/p530_g2,fixed_on,0.011435833992436528,2228224,runs/pilot01/core5/attempt0/obj/Vsystem runs/adapt01/p530_g2/checkpoint 5 2000000
+adapt01/p530_g2,timed_off,0.013097041985020041,2244608,runs/pilot01/core5/attempt0/obj/Vsystem runs/adapt01/p530_g2/checkpoint 1 180000
+adapt01/p530_g2,timed_on,0.010800042073242366,2228224,runs/pilot01/core5/attempt0/obj/Vsystem runs/adapt01/p530_g2/checkpoint 5 180000
+adapt01/p693_g0,save,0.00634029193315655,2031616,runs/pilot01/core0/attempt0/obj/Vsystem runs/adapt01/p693_g0/state.tmp -1 0 runs/adapt01/p693_g0/image.bin
+adapt01/p693_g0,run,0.018638708046637475,2244608,runs/pilot01/core0/attempt0/obj/Vsystem runs/adapt01/p693_g0/checkpoint 0 2000000
+adapt01/p693_g1,save,0.006219375063665211,2031616,runs/pilot01/core1/attempt0/obj/Vsystem runs/adapt01/p693_g1/state.tmp -1 0 runs/adapt01/p693_g1/image.bin
+adapt01/p693_g1,fixed_on,0.021168499952182174,2244608,runs/pilot01/core1/attempt0/obj/Vsystem runs/adapt01/p693_g1/checkpoint 1 2000000
+adapt01/p693_g1,fixed_off,0.026326082996092737,2228224,runs/pilot01/core1/attempt0/obj/Vsystem runs/adapt01/p693_g1/checkpoint 0 2000000
+adapt01/p693_g1,timed_on,0.018273625057190657,2228224,runs/pilot01/core1/attempt0/obj/Vsystem runs/adapt01/p693_g1/checkpoint 1 180000
+adapt01/p693_g1,timed_off,0.026197000057436526,2244608,runs/pilot01/core1/attempt0/obj/Vsystem runs/adapt01/p693_g1/checkpoint 0 180000
+adapt01/p693_g2,save,0.006833291961811483,2031616,runs/pilot01/core5/attempt0/obj/Vsystem runs/adapt01/p693_g2/state.tmp -1 0 runs/adapt01/p693_g2/image.bin
+adapt01/p693_g2,fixed_on,0.009283625055104494,2228224,runs/pilot01/core5/attempt0/obj/Vsystem runs/adapt01/p693_g2/checkpoint 5 2000000
+adapt01/p693_g2,fixed_off,0.00882291595917195,2244608,runs/pilot01/core5/attempt0/obj/Vsystem runs/adapt01/p693_g2/checkpoint 1 2000000
+adapt01/p693_g2,timed_on,0.008847834076732397,2244608,runs/pilot01/core5/attempt0/obj/Vsystem runs/adapt01/p693_g2/checkpoint 5 180000
+adapt01/p693_g2,timed_off,0.008736958028748631,2244608,runs/pilot01/core5/attempt0/obj/Vsystem runs/adapt01/p693_g2/checkpoint 1 180000
+adapt01/p797_g0,save,0.006479292060248554,2031616,runs/pilot01/core0/attempt0/obj/Vsystem runs/adapt01/p797_g0/state.tmp -1 0 runs/adapt01/p797_g0/image.bin
+adapt01/p797_g0,run,0.0240354168927297,2228224,runs/pilot01/core0/attempt0/obj/Vsystem runs/adapt01/p797_g0/checkpoint 0 2000000
+adapt01/p797_g1,save,0.00695979199372232,2031616,runs/pilot01/core1/attempt0/obj/Vsystem runs/adapt01/p797_g1/state.tmp -1 0 runs/adapt01/p797_g1/image.bin
+adapt01/p797_g1,fixed_on,0.019105499959550798,2228224,runs/pilot01/core1/attempt0/obj/Vsystem runs/adapt01/p797_g1/checkpoint 1 2000000
+adapt01/p797_g1,fixed_off,0.0267565828980878,2228224,runs/pilot01/core1/attempt0/obj/Vsystem runs/adapt01/p797_g1/checkpoint 0 2000000
+adapt01/p797_g1,timed_on,0.018829709035344422,2228224,runs/pilot01/core1/attempt0/obj/Vsystem runs/adapt01/p797_g1/checkpoint 1 180000
+adapt01/p797_g1,timed_off,0.02400433295406401,2228224,runs/pilot01/core1/attempt0/obj/Vsystem runs/adapt01/p797_g1/checkpoint 0 180000
+adapt01/p797_g2,save,0.005924707977101207,2031616,runs/pilot01/core5/attempt0/obj/Vsystem runs/adapt01/p797_g2/state.tmp -1 0 runs/adapt01/p797_g2/image.bin
+adapt01/p797_g2,fixed_off,0.018734624958597124,2244608,runs/pilot01/core5/attempt0/obj/Vsystem runs/adapt01/p797_g2/checkpoint 1 2000000
+adapt01/p797_g2,fixed_on,0.018766833003610373,2228224,runs/pilot01/core5/attempt0/obj/Vsystem runs/adapt01/p797_g2/checkpoint 5 2000000
+adapt01/p797_g2,timed_off,0.018588916980661452,2244608,runs/pilot01/core5/attempt0/obj/Vsystem runs/adapt01/p797_g2/checkpoint 1 180000
+adapt01/p797_g2,timed_on,0.018876499962061644,2244608,runs/pilot01/core5/attempt0/obj/Vsystem runs/adapt01/p797_g2/checkpoint 5 180000
+adapt01/skip_p173_g1,save,0.006557209067977965,2031616,runs/pilot01/core0/attempt0/obj/Vsystem runs/adapt01/skip_p173_g1/state.tmp -1 0 runs/adapt01/skip_p173_g1/image.bin
+adapt01/skip_p173_g1,run,0.0038987499428912997,2228224,runs/pilot01/core0/attempt0/obj/Vsystem runs/adapt01/skip_p173_g1/checkpoint 0 2000000
+adapt01/skip_p173_g2,save,0.00610387499909848,2031616,runs/pilot01/core0/attempt0/obj/Vsystem runs/adapt01/skip_p173_g2/state.tmp -1 0 runs/adapt01/skip_p173_g2/image.bin
+adapt01/skip_p173_g2,run,0.006268625031225383,2244608,runs/pilot01/core0/attempt0/obj/Vsystem runs/adapt01/skip_p173_g2/checkpoint 0 2000000
+adapt01/skip_p401_g1,save,0.006309624994173646,2048000,runs/pilot01/core0/attempt0/obj/Vsystem runs/adapt01/skip_p401_g1/state.tmp -1 0 runs/adapt01/skip_p401_g1/image.bin
+adapt01/skip_p401_g1,run,0.006497540976852179,2244608,runs/pilot01/core0/attempt0/obj/Vsystem runs/adapt01/skip_p401_g1/checkpoint 0 2000000
+adapt01/skip_p401_g2,save,0.005894666071981192,2031616,runs/pilot01/core0/attempt0/obj/Vsystem runs/adapt01/skip_p401_g2/state.tmp -1 0 runs/adapt01/skip_p401_g2/image.bin
+adapt01/skip_p401_g2,run,0.005963042029179633,2228224,runs/pilot01/core0/attempt0/obj/Vsystem runs/adapt01/skip_p401_g2/checkpoint 0 2000000
+adapt01/skip_p919_g1,save,0.0062817089492455125,2031616,runs/pilot01/core0/attempt0/obj/Vsystem runs/adapt01/skip_p919_g1/state.tmp -1 0 runs/adapt01/skip_p919_g1/image.bin
+adapt01/skip_p919_g1,run,0.00631008401978761,2228224,runs/pilot01/core0/attempt0/obj/Vsystem runs/adapt01/skip_p919_g1/checkpoint 0 2000000
+adapt01/skip_p919_g2,save,0.005948625039309263,2031616,runs/pilot01/core0/attempt0/obj/Vsystem runs/adapt01/skip_p919_g2/state.tmp -1 0 runs/adapt01/skip_p919_g2/image.bin
+adapt01/skip_p919_g2,run,0.005835541989654303,2228224,runs/pilot01/core0/attempt0/obj/Vsystem runs/adapt01/skip_p919_g2/checkpoint 0 2000000
+adapt01/tunesearchlut,save,0.006367624970152974,2031616,runs/pilot01/core0/attempt0/obj/Vsystem runs/adapt01/tunesearchlut/state.tmp -1 0 runs/adapt01/tunesearchlut/image.bin
+adapt01/tunesearchlut,run,0.018760334001854062,2244608,runs/pilot01/core0/attempt0/obj/Vsystem runs/adapt01/tunesearchlut/checkpoint 0 2000000
+adapt01/tunesearchsw,save,0.006308958982117474,2048000,runs/pilot01/core0/attempt0/obj/Vsystem runs/adapt01/tunesearchsw/state.tmp -1 0 runs/adapt01/tunesearchsw/image.bin
+adapt01/tunesearchsw,run,0.016671249992214143,2244608,runs/pilot01/core0/attempt0/obj/Vsystem runs/adapt01/tunesearchsw/checkpoint 0 2000000
+adapt01/val0,save,0.005993125028908253,2048000,runs/pilot01/core0/attempt0/obj/Vsystem runs/adapt01/val0/state.tmp -1 0 runs/adapt01/val0/image.bin
+adapt01/val0,run,0.026193332974798977,2228224,runs/pilot01/core0/attempt0/obj/Vsystem runs/adapt01/val0/checkpoint 0 2000000
+adapt01/val1,save,0.006378083024173975,2048000,runs/pilot01/core1/attempt0/obj/Vsystem runs/adapt01/val1/state.tmp -1 0 runs/adapt01/val1/image.bin
+adapt01/val1,run,0.018843125086277723,2228224,runs/pilot01/core1/attempt0/obj/Vsystem runs/adapt01/val1/checkpoint 1 2000000
+adapt01/val2,save,0.005954541964456439,2031616,runs/pilot01/core2/attempt0/obj/Vsystem runs/adapt01/val2/state.tmp -1 0 runs/adapt01/val2/image.bin
+adapt01/val2,run,0.023575208033435047,2244608,runs/pilot01/core2/attempt0/obj/Vsystem runs/adapt01/val2/checkpoint 2 2000000
+adapt01/val3,save,0.0066260830499231815,2031616,runs/pilot01/core3/attempt0/obj/Vsystem runs/adapt01/val3/state.tmp -1 0 runs/adapt01/val3/image.bin
+adapt01/val3,run,0.019024833920411766,2228224,runs/pilot01/core3/attempt0/obj/Vsystem runs/adapt01/val3/checkpoint 3 2000000
+adapt01/val4,save,0.006347125046886504,2031616,runs/pilot01/core4/attempt0/obj/Vsystem runs/adapt01/val4/state.tmp -1 0 runs/adapt01/val4/image.bin
+adapt01/val4,run,0.0190633749589324,2228224,runs/pilot01/core4/attempt0/obj/Vsystem runs/adapt01/val4/checkpoint 4 2000000
+adapt01/val5,save,0.006397249992005527,2031616,runs/pilot01/core5/attempt0/obj/Vsystem runs/adapt01/val5/state.tmp -1 0 runs/adapt01/val5/image.bin
+adapt01/val5,run,0.018919541966170073,2228224,runs/pilot01/core5/attempt0/obj/Vsystem runs/adapt01/val5/checkpoint 5 2000000
+adapt01/val6,save,0.006346792099066079,2031616,runs/pilot01/core6/attempt0/obj/Vsystem runs/adapt01/val6/state.tmp -1 0 runs/adapt01/val6/image.bin
+adapt01/val6,run,0.018442500033415854,2228224,runs/pilot01/core6/attempt0/obj/Vsystem runs/adapt01/val6/checkpoint 6 2000000
+adapt01/val7,save,0.006161874975077808,2015232,runs/pilot01/core7/attempt0/obj/Vsystem runs/adapt01/val7/state.tmp -1 0 runs/adapt01/val7/image.bin
+adapt01/val7,run,0.018033750005997717,2211840,runs/pilot01/core7/attempt0/obj/Vsystem runs/adapt01/val7/checkpoint 7 2000000
+controls01,classifiersw,0.41666191699914634,56623104,sh runs/controls01/classifiersw.sh runs/controls01/classifiersw -DSWAR
+controls01,compile,0.45735675003379583,45875200,cc -O3 -DSWAR -DNATIVE runs/controls01/bench.c -o runs/controls01/host
+controls01,native,0.4054192500188947,1392640,runs/controls01/host c0c0c0c1 dfa2feaa 58547edd f7f7aaaa d0b2c036 fe40ff0 c4cdccc8 7c4e6390 e1a0a020 8c1b6468 3346baf4 3c2c3c3c
+controls01/fixed_p228_g1,save,0.0062790000811219215,2031616,runs/pilot01/core6/attempt0/obj/Vsystem runs/controls01/fixed_p228_g1/state.tmp -1 0 runs/controls01/fixed_p228_g1/image.bin
+controls01/fixed_p228_g1,run,0.007541458937339485,2228224,runs/pilot01/core6/attempt0/obj/Vsystem runs/controls01/fixed_p228_g1/checkpoint 6 2000000
+controls01/fixed_p312_g1,save,0.006500417017377913,2031616,runs/pilot01/core6/attempt0/obj/Vsystem runs/controls01/fixed_p312_g1/state.tmp -1 0 runs/controls01/fixed_p312_g1/image.bin
+controls01/fixed_p312_g1,run,0.006055333069525659,2211840,runs/pilot01/core6/attempt0/obj/Vsystem runs/controls01/fixed_p312_g1/checkpoint 6 2000000
+controls01/fixed_p441_g1,save,0.006162250065244734,2031616,runs/pilot01/core6/attempt0/obj/Vsystem runs/controls01/fixed_p441_g1/state.tmp -1 0 runs/controls01/fixed_p441_g1/image.bin
+controls01/fixed_p441_g1,run,0.00803754199296236,2211840,runs/pilot01/core6/attempt0/obj/Vsystem runs/controls01/fixed_p441_g1/checkpoint 6 2000000
+controls01/fixed_p441_g2,save,0.006246500066481531,2031616,runs/pilot01/core6/attempt0/obj/Vsystem runs/controls01/fixed_p441_g2/state.tmp -1 0 runs/controls01/fixed_p441_g2/image.bin
+controls01/fixed_p441_g2,run,0.00839137495495379,2211840,runs/pilot01/core6/attempt0/obj/Vsystem runs/controls01/fixed_p441_g2/checkpoint 6 2000000
+controls01/fixed_p530_g1,save,0.005491125048138201,2031616,runs/pilot01/core6/attempt0/obj/Vsystem runs/controls01/fixed_p530_g1/state.tmp -1 0 runs/controls01/fixed_p530_g1/image.bin
+controls01/fixed_p530_g1,run,0.013744040974415839,2228224,runs/pilot01/core6/attempt0/obj/Vsystem runs/controls01/fixed_p530_g1/checkpoint 6 2000000
+controls01/fixed_p530_g2,save,0.0062781659653410316,2031616,runs/pilot01/core6/attempt0/obj/Vsystem runs/controls01/fixed_p530_g2/state.tmp -1 0 runs/controls01/fixed_p530_g2/image.bin
+controls01/fixed_p530_g2,run,0.011233874945901334,2244608,runs/pilot01/core6/attempt0/obj/Vsystem runs/controls01/fixed_p530_g2/checkpoint 6 2000000
+controls01/fixed_p693_g1,save,0.006483959034085274,2031616,runs/pilot01/core6/attempt0/obj/Vsystem runs/controls01/fixed_p693_g1/state.tmp -1 0 runs/controls01/fixed_p693_g1/image.bin
+controls01/fixed_p693_g1,run,0.019016042002476752,2211840,runs/pilot01/core6/attempt0/obj/Vsystem runs/controls01/fixed_p693_g1/checkpoint 6 2000000
+controls01/fixed_p693_g2,save,0.006163708050735295,2031616,runs/pilot01/core6/attempt0/obj/Vsystem runs/controls01/fixed_p693_g2/state.tmp -1 0 runs/controls01/fixed_p693_g2/image.bin
+controls01/fixed_p693_g2,run,0.008875375031493604,2244608,runs/pilot01/core6/attempt0/obj/Vsystem runs/controls01/fixed_p693_g2/checkpoint 6 2000000
+controls01/fixed_p797_g1,save,0.006567541975528002,2048000,runs/pilot01/core6/attempt0/obj/Vsystem runs/controls01/fixed_p797_g1/state.tmp -1 0 runs/controls01/fixed_p797_g1/image.bin
+controls01/fixed_p797_g1,run,0.016293499968014657,2228224,runs/pilot01/core6/attempt0/obj/Vsystem runs/controls01/fixed_p797_g1/checkpoint 6 2000000
+controls01/fixed_p797_g2,save,0.005983416922390461,2031616,runs/pilot01/core6/attempt0/obj/Vsystem runs/controls01/fixed_p797_g2/state.tmp -1 0 runs/controls01/fixed_p797_g2/image.bin
+controls01/fixed_p797_g2,run,0.01626208401285112,2211840,runs/pilot01/core6/attempt0/obj/Vsystem runs/controls01/fixed_p797_g2/checkpoint 6 2000000
+controls01/predict_p228_g1,save,0.006619416992180049,2031616,runs/pilot01/core2/attempt0/obj/Vsystem runs/controls01/predict_p228_g1/state.tmp -1 0 runs/controls01/predict_p228_g1/image.bin
+controls01/predict_p228_g1,test,0.006237374967895448,2244608,runs/pilot01/core2/attempt0/obj/Vsystem runs/controls01/predict_p228_g1/checkpoint 0 2000000
+controls01/predict_p312_g1,save,0.006329541909508407,2031616,runs/pilot01/core2/attempt0/obj/Vsystem runs/controls01/predict_p312_g1/state.tmp -1 0 runs/controls01/predict_p312_g1/image.bin
+controls01/predict_p312_g1,test,0.0062941670184955,2228224,runs/pilot01/core2/attempt0/obj/Vsystem runs/controls01/predict_p312_g1/checkpoint 0 2000000
+controls01/predict_p441_g1,save,0.006629083072766662,2031616,runs/pilot01/core1/attempt0/obj/Vsystem runs/controls01/predict_p441_g1/state.tmp -1 0 runs/controls01/predict_p441_g1/image.bin
+controls01/predict_p441_g1,test,0.0062133329920470715,2228224,runs/pilot01/core1/attempt0/obj/Vsystem runs/controls01/predict_p441_g1/checkpoint 0 2000000
+controls01/predict_p441_g2,save,0.00637937500141561,2031616,runs/pilot01/core3/attempt0/obj/Vsystem runs/controls01/predict_p441_g2/state.tmp -1 0 runs/controls01/predict_p441_g2/image.bin
+controls01/predict_p441_g2,test,0.006185250007547438,2228224,runs/pilot01/core3/attempt0/obj/Vsystem runs/controls01/predict_p441_g2/checkpoint 0 2000000
+controls01/predict_p530_g1,save,0.0063017080537974834,2031616,runs/pilot01/core1/attempt0/obj/Vsystem runs/controls01/predict_p530_g1/state.tmp -1 0 runs/controls01/predict_p530_g1/image.bin
+controls01/predict_p530_g1,test,0.006011874997057021,2228224,runs/pilot01/core1/attempt0/obj/Vsystem runs/controls01/predict_p530_g1/checkpoint 0 2000000
+controls01/predict_p530_g2,save,0.006206084042787552,2031616,runs/pilot01/core5/attempt0/obj/Vsystem runs/controls01/predict_p530_g2/state.tmp -1 0 runs/controls01/predict_p530_g2/image.bin
+controls01/predict_p530_g2,test,0.006250708014704287,2228224,runs/pilot01/core5/attempt0/obj/Vsystem runs/controls01/predict_p530_g2/checkpoint 0 2000000
+controls01/predict_p693_g1,save,0.0062162079848349094,2048000,runs/pilot01/core1/attempt0/obj/Vsystem runs/controls01/predict_p693_g1/state.tmp -1 0 runs/controls01/predict_p693_g1/image.bin
+controls01/predict_p693_g1,test,0.0062060829950496554,2228224,runs/pilot01/core1/attempt0/obj/Vsystem runs/controls01/predict_p693_g1/checkpoint 0 2000000
+controls01/predict_p693_g2,save,0.006441875011660159,2031616,runs/pilot01/core5/attempt0/obj/Vsystem runs/controls01/predict_p693_g2/state.tmp -1 0 runs/controls01/predict_p693_g2/image.bin
+controls01/predict_p693_g2,test,0.006033416022546589,2228224,runs/pilot01/core5/attempt0/obj/Vsystem runs/controls01/predict_p693_g2/checkpoint 0 2000000
+controls01/predict_p797_g1,save,0.006639958941377699,2031616,runs/pilot01/core1/attempt0/obj/Vsystem runs/controls01/predict_p797_g1/state.tmp -1 0 runs/controls01/predict_p797_g1/image.bin
+controls01/predict_p797_g1,test,0.006337833008728921,2228224,runs/pilot01/core1/attempt0/obj/Vsystem runs/controls01/predict_p797_g1/checkpoint 0 2000000
+controls01/predict_p797_g2,save,0.006565832998603582,2031616,runs/pilot01/core5/attempt0/obj/Vsystem runs/controls01/predict_p797_g2/state.tmp -1 0 runs/controls01/predict_p797_g2/image.bin
+controls01/predict_p797_g2,test,0.0060518329264596105,2228224,runs/pilot01/core5/attempt0/obj/Vsystem runs/controls01/predict_p797_g2/checkpoint 0 2000000
+fault01,sat,0.0914587079314515,31064064,yosys -p read_verilog runs/fault01/wrong.v rtl/spec.v; chparam -set MASK 5 contract; prep -top contract -flatten; sat -falsify -prove bad 0 -show-inputs -dump_json runs/fault01/fault.json
+fault01,dead,1.3538152079563588,65699840,sby -d runs/fault01/dead/bmc runs/fault01/dead/bad.sby
+fault01,stall,1.3073059590533376,66093056,sby -d runs/fault01/stall/bmc runs/fault01/stall/bad.sby
+formal01,sby,2.5236911249812692,66846720,sby -d runs/formal01/bmc formal/check.sby
+miter01,okxor,0.09000429196748883,27967488,yosys -p read_verilog runs/miter01/miter.v; prep -top m -flatten; sat -verify -prove okxor 0
+miter01,badxor,0.05039574997499585,28065792,yosys -p read_verilog runs/miter01/miter.v; prep -top m -flatten; sat -falsify -show i -dump_json runs/miter01/witness.json -prove badxor 0
+miter01,compile,0.3822111659683287,7634944,iverilog -g2012 -s tb -o runs/miter01/sim runs/miter01/miter.v runs/miter01/tb.v
+miter01,replay,0.44081741699483246,6733824,vvp runs/miter01/sim
+pilot01/core0/attempt0,verilate,3.0182382919592783,238796800,verilator --cc --exe --build --savable -j 1 -DRISCV_FORMAL -Wno-fatal --top-module system --Mdir runs/pilot01/core0/attempt0/obj rtl/system.v runs/pilot01/core0/attempt0/extension.v vendor/picorv32.v src/sim.cpp
+pilot01/core0/attempt0,proof,0.03129541699308902,24281088,yosys -p read_verilog runs/pilot01/core0/attempt0/extension.v rtl/spec.v; chparam -set MASK 0 contract; prep -top contract -flatten; opt; techmap; opt; abc -g AND; sat -verify -prove bad 0 -show-inputs -dump_json runs/pilot01/core0/attempt0/cex.json
+pilot01/core0/attempt0,synth,1.3503025830723345,133300224,yosys -p read_verilog vendor/picorv32.v runs/pilot01/core0/attempt0/extension.v rtl/system.v; synth_ecp5 -top system -json runs/pilot01/core0/attempt0/net.json
+pilot01/core0/attempt0,pnr7,2.450220290920697,229801984,nextpnr-ecp5 --25k --package CABGA381 --speed 6 --freq 25 --seed 7 --threads 1 --json runs/pilot01/core0/attempt0/net.json --report runs/pilot01/core0/attempt0/route7.json --timing-allow-fail --lpf-allow-unconstrained
+pilot01/core0/attempt0,pnr19,2.460994708002545,234946560,nextpnr-ecp5 --25k --package CABGA381 --speed 6 --freq 25 --seed 19 --threads 1 --json runs/pilot01/core0/attempt0/net.json --report runs/pilot01/core0/attempt0/route19.json --timing-allow-fail --lpf-allow-unconstrained
+pilot01/core0/attempt0,pnr41,2.6434554170118645,229310464,nextpnr-ecp5 --25k --package CABGA381 --speed 6 --freq 25 --seed 41 --threads 1 --json runs/pilot01/core0/attempt0/net.json --report runs/pilot01/core0/attempt0/route41.json --timing-allow-fail --lpf-allow-unconstrained
+pilot01/core1/attempt0,verilate,3.0571679580025375,237387776,verilator --cc --exe --build --savable -j 1 -DRISCV_FORMAL -Wno-fatal --top-module system --Mdir runs/pilot01/core1/attempt0/obj rtl/system.v runs/pilot01/core1/attempt0/extension.v vendor/picorv32.v src/sim.cpp
+pilot01/core1/attempt0,proof,0.6543572910595685,67616768,yosys -p read_verilog runs/pilot01/core1/attempt0/extension.v rtl/spec.v; chparam -set MASK 1 contract; prep -top contract -flatten; opt; techmap; opt; abc -g AND; sat -verify -prove bad 0 -show-inputs -dump_json runs/pilot01/core1/attempt0/cex.json
+pilot01/core1/attempt0,synth,1.4770458330167457,138477568,yosys -p read_verilog vendor/picorv32.v runs/pilot01/core1/attempt0/extension.v rtl/system.v; synth_ecp5 -top system -json runs/pilot01/core1/attempt0/net.json
+pilot01/core1/attempt0,pnr7,2.3315821250434965,236650496,nextpnr-ecp5 --25k --package CABGA381 --speed 6 --freq 25 --seed 7 --threads 1 --json runs/pilot01/core1/attempt0/net.json --report runs/pilot01/core1/attempt0/route7.json --timing-allow-fail --lpf-allow-unconstrained
+pilot01/core1/attempt0,pnr19,2.232355499989353,234651648,nextpnr-ecp5 --25k --package CABGA381 --speed 6 --freq 25 --seed 19 --threads 1 --json runs/pilot01/core1/attempt0/net.json --report runs/pilot01/core1/attempt0/route19.json --timing-allow-fail --lpf-allow-unconstrained
+pilot01/core1/attempt0,pnr41,2.2725023339735344,236306432,nextpnr-ecp5 --25k --package CABGA381 --speed 6 --freq 25 --seed 41 --threads 1 --json runs/pilot01/core1/attempt0/net.json --report runs/pilot01/core1/attempt0/route41.json --timing-allow-fail --lpf-allow-unconstrained
+pilot01/core2/attempt0,verilate,3.1758808329468593,241090560,verilator --cc --exe --build --savable -j 1 -DRISCV_FORMAL -Wno-fatal --top-module system --Mdir runs/pilot01/core2/attempt0/obj rtl/system.v runs/pilot01/core2/attempt0/extension.v vendor/picorv32.v src/sim.cpp
+pilot01/core2/attempt0,proof,0.6821964170085266,67076096,yosys -p read_verilog runs/pilot01/core2/attempt0/extension.v rtl/spec.v; chparam -set MASK 2 contract; prep -top contract -flatten; opt; techmap; opt; abc -g AND; sat -verify -prove bad 0 -show-inputs -dump_json runs/pilot01/core2/attempt0/cex.json
+pilot01/core2/attempt0,synth,1.5426189589779824,145096704,yosys -p read_verilog vendor/picorv32.v runs/pilot01/core2/attempt0/extension.v rtl/system.v; synth_ecp5 -top system -json runs/pilot01/core2/attempt0/net.json
+pilot01/core2/attempt0,pnr7,2.4099304999690503,238747648,nextpnr-ecp5 --25k --package CABGA381 --speed 6 --freq 25 --seed 7 --threads 1 --json runs/pilot01/core2/attempt0/net.json --report runs/pilot01/core2/attempt0/route7.json --timing-allow-fail --lpf-allow-unconstrained
+pilot01/core2/attempt0,pnr19,2.666714583989233,239255552,nextpnr-ecp5 --25k --package CABGA381 --speed 6 --freq 25 --seed 19 --threads 1 --json runs/pilot01/core2/attempt0/net.json --report runs/pilot01/core2/attempt0/route19.json --timing-allow-fail --lpf-allow-unconstrained
+pilot01/core2/attempt0,pnr41,2.3718887499999255,242384896,nextpnr-ecp5 --25k --package CABGA381 --speed 6 --freq 25 --seed 41 --threads 1 --json runs/pilot01/core2/attempt0/net.json --report runs/pilot01/core2/attempt0/route41.json --timing-allow-fail --lpf-allow-unconstrained
+pilot01/core3/attempt0,verilate,3.039045082987286,238878720,verilator --cc --exe --build --savable -j 1 -DRISCV_FORMAL -Wno-fatal --top-module system --Mdir runs/pilot01/core3/attempt0/obj rtl/system.v runs/pilot01/core3/attempt0/extension.v vendor/picorv32.v src/sim.cpp
+pilot01/core3/attempt0,proof,1.3643920419272035,67026944,yosys -p read_verilog runs/pilot01/core3/attempt0/extension.v rtl/spec.v; chparam -set MASK 3 contract; prep -top contract -flatten; opt; techmap; opt; abc -g AND; sat -verify -prove bad 0 -show-inputs -dump_json runs/pilot01/core3/attempt0/cex.json
+pilot01/core3/attempt0,synth,1.588841582997702,152436736,yosys -p read_verilog vendor/picorv32.v runs/pilot01/core3/attempt0/extension.v rtl/system.v; synth_ecp5 -top system -json runs/pilot01/core3/attempt0/net.json
+pilot01/core3/attempt0,pnr7,2.5104508749209344,245776384,nextpnr-ecp5 --25k --package CABGA381 --speed 6 --freq 25 --seed 7 --threads 1 --json runs/pilot01/core3/attempt0/net.json --report runs/pilot01/core3/attempt0/route7.json --timing-allow-fail --lpf-allow-unconstrained
+pilot01/core3/attempt0,pnr19,3.251480874954723,244187136,nextpnr-ecp5 --25k --package CABGA381 --speed 6 --freq 25 --seed 19 --threads 1 --json runs/pilot01/core3/attempt0/net.json --report runs/pilot01/core3/attempt0/route19.json --timing-allow-fail --lpf-allow-unconstrained
+pilot01/core3/attempt0,pnr41,3.1719037499278784,245006336,nextpnr-ecp5 --25k --package CABGA381 --speed 6 --freq 25 --seed 41 --threads 1 --json runs/pilot01/core3/attempt0/net.json --report runs/pilot01/core3/attempt0/route41.json --timing-allow-fail --lpf-allow-unconstrained
+pilot01/core4/attempt0,verilate,3.589218584005721,237764608,verilator --cc --exe --build --savable -j 1 -DRISCV_FORMAL -Wno-fatal --top-module system --Mdir runs/pilot01/core4/attempt0/obj rtl/system.v runs/pilot01/core4/attempt0/extension.v vendor/picorv32.v src/sim.cpp
+pilot01/core4/attempt0,proof,0.872163207968697,70205440,yosys -p read_verilog runs/pilot01/core4/attempt0/extension.v rtl/spec.v; chparam -set MASK 4 contract; prep -top contract -flatten; opt; techmap; opt; abc -g AND; sat -verify -prove bad 0 -show-inputs -dump_json runs/pilot01/core4/attempt0/cex.json
+pilot01/core4/attempt0,synth,1.8150534159503877,143671296,yosys -p read_verilog vendor/picorv32.v runs/pilot01/core4/attempt0/extension.v rtl/system.v; synth_ecp5 -top system -json runs/pilot01/core4/attempt0/net.json
+pilot01/core4/attempt0,pnr7,3.7654728749766946,235585536,nextpnr-ecp5 --25k --package CABGA381 --speed 6 --freq 25 --seed 7 --threads 1 --json runs/pilot01/core4/attempt0/net.json --report runs/pilot01/core4/attempt0/route7.json --timing-allow-fail --lpf-allow-unconstrained
+pilot01/core4/attempt0,pnr19,3.1668121250113472,234012672,nextpnr-ecp5 --25k --package CABGA381 --speed 6 --freq 25 --seed 19 --threads 1 --json runs/pilot01/core4/attempt0/net.json --report runs/pilot01/core4/attempt0/route19.json --timing-allow-fail --lpf-allow-unconstrained
+pilot01/core4/attempt0,pnr41,2.8051418329123408,238059520,nextpnr-ecp5 --25k --package CABGA381 --speed 6 --freq 25 --seed 41 --threads 1 --json runs/pilot01/core4/attempt0/net.json --report runs/pilot01/core4/attempt0/route41.json --timing-allow-fail --lpf-allow-unconstrained
+pilot01/core5/attempt0,verilate,3.0416235419688746,237535232,verilator --cc --exe --build --savable -j 1 -DRISCV_FORMAL -Wno-fatal --top-module system --Mdir runs/pilot01/core5/attempt0/obj rtl/system.v runs/pilot01/core5/attempt0/extension.v vendor/picorv32.v src/sim.cpp
+pilot01/core5/attempt0,proof,1.1472393339499831,70189056,yosys -p read_verilog runs/pilot01/core5/attempt0/extension.v rtl/spec.v; chparam -set MASK 5 contract; prep -top contract -flatten; opt; techmap; opt; abc -g AND; sat -verify -prove bad 0 -show-inputs -dump_json runs/pilot01/core5/attempt0/cex.json
+pilot01/core5/attempt0,synth,1.5781512499088421,153337856,yosys -p read_verilog vendor/picorv32.v runs/pilot01/core5/attempt0/extension.v rtl/system.v; synth_ecp5 -top system -json runs/pilot01/core5/attempt0/net.json
+pilot01/core5/attempt0,pnr7,2.839452042011544,240222208,nextpnr-ecp5 --25k --package CABGA381 --speed 6 --freq 25 --seed 7 --threads 1 --json runs/pilot01/core5/attempt0/net.json --report runs/pilot01/core5/attempt0/route7.json --timing-allow-fail --lpf-allow-unconstrained
+pilot01/core5/attempt0,pnr19,3.0572512089274824,243007488,nextpnr-ecp5 --25k --package CABGA381 --speed 6 --freq 25 --seed 19 --threads 1 --json runs/pilot01/core5/attempt0/net.json --report runs/pilot01/core5/attempt0/route19.json --timing-allow-fail --lpf-allow-unconstrained
+pilot01/core5/attempt0,pnr41,2.840610457933508,238960640,nextpnr-ecp5 --25k --package CABGA381 --speed 6 --freq 25 --seed 41 --threads 1 --json runs/pilot01/core5/attempt0/net.json --report runs/pilot01/core5/attempt0/route41.json --timing-allow-fail --lpf-allow-unconstrained
+pilot01/core6/attempt0,verilate,3.8414199590915814,237355008,verilator --cc --exe --build --savable -j 1 -DRISCV_FORMAL -Wno-fatal --top-module system --Mdir runs/pilot01/core6/attempt0/obj rtl/system.v runs/pilot01/core6/attempt0/extension.v vendor/picorv32.v src/sim.cpp
+pilot01/core6/attempt0,proof,1.252930875052698,71663616,yosys -p read_verilog runs/pilot01/core6/attempt0/extension.v rtl/spec.v; chparam -set MASK 6 contract; prep -top contract -flatten; opt; techmap; opt; abc -g AND; sat -verify -prove bad 0 -show-inputs -dump_json runs/pilot01/core6/attempt0/cex.json
+pilot01/core6/attempt0,synth,1.786599833983928,151470080,yosys -p read_verilog vendor/picorv32.v runs/pilot01/core6/attempt0/extension.v rtl/system.v; synth_ecp5 -top system -json runs/pilot01/core6/attempt0/net.json
+pilot01/core6/attempt0,pnr7,3.5629562080139294,244416512,nextpnr-ecp5 --25k --package CABGA381 --speed 6 --freq 25 --seed 7 --threads 1 --json runs/pilot01/core6/attempt0/net.json --report runs/pilot01/core6/attempt0/route7.json --timing-allow-fail --lpf-allow-unconstrained
+pilot01/core6/attempt0,pnr19,3.2304758749669418,242302976,nextpnr-ecp5 --25k --package CABGA381 --speed 6 --freq 25 --seed 19 --threads 1 --json runs/pilot01/core6/attempt0/net.json --report runs/pilot01/core6/attempt0/route19.json --timing-allow-fail --lpf-allow-unconstrained
+pilot01/core6/attempt0,pnr41,3.339377291034907,224149504,nextpnr-ecp5 --25k --package CABGA381 --speed 6 --freq 25 --seed 41 --threads 1 --json runs/pilot01/core6/attempt0/net.json --report runs/pilot01/core6/attempt0/route41.json --timing-allow-fail --lpf-allow-unconstrained
+pilot01/core7/attempt0,verilate,3.183852333924733,237322240,verilator --cc --exe --build --savable -j 1 -DRISCV_FORMAL -Wno-fatal --top-module system --Mdir runs/pilot01/core7/attempt0/obj rtl/system.v runs/pilot01/core7/attempt0/extension.v vendor/picorv32.v src/sim.cpp
+pilot01/core7/attempt0,proof,1.422083833022043,68927488,yosys -p read_verilog runs/pilot01/core7/attempt0/extension.v rtl/spec.v; chparam -set MASK 7 contract; prep -top contract -flatten; opt; techmap; opt; abc -g AND; sat -verify -prove bad 0 -show-inputs -dump_json runs/pilot01/core7/attempt0/cex.json
+pilot01/core7/attempt0,synth,1.6481688750209287,151158784,yosys -p read_verilog vendor/picorv32.v runs/pilot01/core7/attempt0/extension.v rtl/system.v; synth_ecp5 -top system -json runs/pilot01/core7/attempt0/net.json
+pilot01/core7/attempt0,pnr7,2.8158426249865443,241336320,nextpnr-ecp5 --25k --package CABGA381 --speed 6 --freq 25 --seed 7 --threads 1 --json runs/pilot01/core7/attempt0/net.json --report runs/pilot01/core7/attempt0/route7.json --timing-allow-fail --lpf-allow-unconstrained
+pilot01/core7/attempt0,pnr19,3.0560026250313967,243793920,nextpnr-ecp5 --25k --package CABGA381 --speed 6 --freq 25 --seed 19 --threads 1 --json runs/pilot01/core7/attempt0/net.json --report runs/pilot01/core7/attempt0/route19.json --timing-allow-fail --lpf-allow-unconstrained
+pilot01/core7/attempt0,pnr41,2.8635602080030367,238977024,nextpnr-ecp5 --25k --package CABGA381 --speed 6 --freq 25 --seed 41 --threads 1 --json runs/pilot01/core7/attempt0/net.json --report runs/pilot01/core7/attempt0/route41.json --timing-allow-fail --lpf-allow-unconstrained
+pilot01/p173_g0/attempt0,save,0.004073124960996211,2031616,runs/pilot01/core0/attempt0/obj/Vsystem runs/pilot01/p173_g0/attempt0/state.tmp -1 0 runs/pilot01/p173_g0/attempt0/image.bin
+pilot01/p173_g0/attempt0,run,0.015933833085000515,2228224,runs/pilot01/core0/attempt0/obj/Vsystem runs/pilot01/p173_g0/attempt0/checkpoint 0 2000000
+pilot01/p173_g1/attempt0,save,0.15453137503936887,2031616,runs/pilot01/core1/attempt0/obj/Vsystem runs/pilot01/p173_g1/attempt0/state.tmp -1 0 runs/pilot01/p173_g1/attempt0/image.bin
+pilot01/p173_g1/attempt0,fixed_off,0.025681208004243672,2228224,runs/pilot01/core1/attempt0/obj/Vsystem runs/pilot01/p173_g1/attempt0/checkpoint 0 2000000
+pilot01/p173_g1/attempt0,fixed_on,0.012731416965834796,2228224,runs/pilot01/core1/attempt0/obj/Vsystem runs/pilot01/p173_g1/attempt0/checkpoint 1 2000000
+pilot01/p173_g1/attempt0,timed_off,0.018778666970320046,2228224,runs/pilot01/core1/attempt0/obj/Vsystem runs/pilot01/p173_g1/attempt0/checkpoint 0 140000
+pilot01/p173_g1/attempt0,timed_on,0.012960000080056489,2228224,runs/pilot01/core1/attempt0/obj/Vsystem runs/pilot01/p173_g1/attempt0/checkpoint 1 140000
+pilot01/p173_g2/attempt0,save,0.1861531250178814,2031616,runs/pilot01/core5/attempt0/obj/Vsystem runs/pilot01/p173_g2/attempt0/state.tmp -1 0 runs/pilot01/p173_g2/attempt0/image.bin
+pilot01/p173_g2/attempt0,fixed_on,0.016391125041991472,2228224,runs/pilot01/core5/attempt0/obj/Vsystem runs/pilot01/p173_g2/attempt0/checkpoint 5 2000000
+pilot01/p173_g2/attempt0,fixed_off,0.015440415940247476,2228224,runs/pilot01/core5/attempt0/obj/Vsystem runs/pilot01/p173_g2/attempt0/checkpoint 1 2000000
+pilot01/p173_g2/attempt0,timed_on,0.013179375091567636,2244608,runs/pilot01/core5/attempt0/obj/Vsystem runs/pilot01/p173_g2/attempt0/checkpoint 5 140000
+pilot01/p173_g2/attempt0,timed_off,0.01258266600780189,2228224,runs/pilot01/core5/attempt0/obj/Vsystem runs/pilot01/p173_g2/attempt0/checkpoint 1 140000
+pilot01/p401_g0/attempt0,save,0.007260999991558492,2031616,runs/pilot01/core0/attempt0/obj/Vsystem runs/pilot01/p401_g0/attempt0/state.tmp -1 0 runs/pilot01/p401_g0/attempt0/image.bin
+pilot01/p401_g0/attempt0,run,0.015926333027891815,2228224,runs/pilot01/core0/attempt0/obj/Vsystem runs/pilot01/p401_g0/attempt0/checkpoint 0 2000000
+pilot01/p401_g1/attempt0,save,0.003971416037529707,2031616,runs/pilot01/core1/attempt0/obj/Vsystem runs/pilot01/p401_g1/attempt0/state.tmp -1 0 runs/pilot01/p401_g1/attempt0/image.bin
+pilot01/p401_g1/attempt0,fixed_on,0.009900207980535924,2228224,runs/pilot01/core1/attempt0/obj/Vsystem runs/pilot01/p401_g1/attempt0/checkpoint 1 2000000
+pilot01/p401_g1/attempt0,fixed_off,0.015899416990578175,2228224,runs/pilot01/core1/attempt0/obj/Vsystem runs/pilot01/p401_g1/attempt0/checkpoint 0 2000000
+pilot01/p401_g1/attempt0,timed_on,0.011366541963070631,2228224,runs/pilot01/core1/attempt0/obj/Vsystem runs/pilot01/p401_g1/attempt0/checkpoint 1 140000
+pilot01/p401_g1/attempt0,timed_off,0.015856166020967066,2244608,runs/pilot01/core1/attempt0/obj/Vsystem runs/pilot01/p401_g1/attempt0/checkpoint 0 140000
+pilot01/p401_g2/attempt0,save,0.0040737909730523825,2031616,runs/pilot01/core5/attempt0/obj/Vsystem runs/pilot01/p401_g2/attempt0/state.tmp -1 0 runs/pilot01/p401_g2/attempt0/image.bin
+pilot01/p401_g2/attempt0,fixed_off,0.012516500079073012,2244608,runs/pilot01/core5/attempt0/obj/Vsystem runs/pilot01/p401_g2/attempt0/checkpoint 1 2000000
+pilot01/p401_g2/attempt0,fixed_on,0.009858167031779885,2244608,runs/pilot01/core5/attempt0/obj/Vsystem runs/pilot01/p401_g2/attempt0/checkpoint 5 2000000
+pilot01/p401_g2/attempt0,timed_off,0.009890667046420276,2228224,runs/pilot01/core5/attempt0/obj/Vsystem runs/pilot01/p401_g2/attempt0/checkpoint 1 140000
+pilot01/p401_g2/attempt0,timed_on,0.013335208059288561,2244608,runs/pilot01/core5/attempt0/obj/Vsystem runs/pilot01/p401_g2/attempt0/checkpoint 5 140000
+pilot01/p919_g0/attempt0,save,0.003999709035269916,2031616,runs/pilot01/core0/attempt0/obj/Vsystem runs/pilot01/p919_g0/attempt0/state.tmp -1 0 runs/pilot01/p919_g0/attempt0/image.bin
+pilot01/p919_g0/attempt0,run,0.015275167068466544,2228224,runs/pilot01/core0/attempt0/obj/Vsystem runs/pilot01/p919_g0/attempt0/checkpoint 0 2000000
+pilot01/p919_g1/attempt0,save,0.003945209085941315,2031616,runs/pilot01/core1/attempt0/obj/Vsystem runs/pilot01/p919_g1/attempt0/state.tmp -1 0 runs/pilot01/p919_g1/attempt0/image.bin
+pilot01/p919_g1/attempt0,fixed_on,0.009962124982848763,2228224,runs/pilot01/core1/attempt0/obj/Vsystem runs/pilot01/p919_g1/attempt0/checkpoint 1 2000000
+pilot01/p919_g1/attempt0,fixed_off,0.015935166971758008,2228224,runs/pilot01/core1/attempt0/obj/Vsystem runs/pilot01/p919_g1/attempt0/checkpoint 0 2000000
+pilot01/p919_g1/attempt0,timed_on,0.009824124979786575,2228224,runs/pilot01/core1/attempt0/obj/Vsystem runs/pilot01/p919_g1/attempt0/checkpoint 1 140000
+pilot01/p919_g1/attempt0,timed_off,0.01585070905275643,2228224,runs/pilot01/core1/attempt0/obj/Vsystem runs/pilot01/p919_g1/attempt0/checkpoint 0 140000
+pilot01/p919_g2/attempt0,save,0.007007000036537647,2031616,runs/pilot01/core5/attempt0/obj/Vsystem runs/pilot01/p919_g2/attempt0/state.tmp -1 0 runs/pilot01/p919_g2/attempt0/image.bin
+pilot01/p919_g2/attempt0,fixed_on,0.012053458020091057,2244608,runs/pilot01/core5/attempt0/obj/Vsystem runs/pilot01/p919_g2/attempt0/checkpoint 5 2000000
+pilot01/p919_g2/attempt0,fixed_off,0.009986417018808424,2228224,runs/pilot01/core5/attempt0/obj/Vsystem runs/pilot01/p919_g2/attempt0/checkpoint 1 2000000
+pilot01/p919_g2/attempt0,timed_on,0.009931999957188964,2228224,runs/pilot01/core5/attempt0/obj/Vsystem runs/pilot01/p919_g2/attempt0/checkpoint 5 140000
+pilot01/p919_g2/attempt0,timed_off,0.00995279208291322,2244608,runs/pilot01/core5/attempt0/obj/Vsystem runs/pilot01/p919_g2/attempt0/checkpoint 1 140000
+pilot01/sham/attempt0,save,0.003950083046220243,2031616,runs/pilot01/core1/attempt0/obj/Vsystem runs/pilot01/sham/attempt0/state.tmp -1 0 runs/pilot01/sham/attempt0/image.bin
+pilot01/sham/attempt0,fixed_on,0.012852750020101666,2228224,runs/pilot01/core1/attempt0/obj/Vsystem runs/pilot01/sham/attempt0/checkpoint 1 2000000
+pilot01/sham/attempt0,fixed_off,0.012392959091812372,2228224,runs/pilot01/core1/attempt0/obj/Vsystem runs/pilot01/sham/attempt0/checkpoint 1 2000000
+pilot01/sham/attempt0,timed_on,0.009936709073372185,2228224,runs/pilot01/core1/attempt0/obj/Vsystem runs/pilot01/sham/attempt0/checkpoint 1 140000
+pilot01/sham/attempt0,timed_off,0.012944499962031841,2228224,runs/pilot01/core1/attempt0/obj/Vsystem runs/pilot01/sham/attempt0/checkpoint 1 140000
+pilot01/tune/attempt0,lut,0.37646783411037177,58261504,sh tools/firmware.sh runs/pilot01/tune/attempt0/lut
+pilot01/tune/attempt0,swar,0.2397969999583438,58015744,sh tools/firmware.sh runs/pilot01/tune/attempt0/swar -DSWAR
+pilot01/tune/attempt0/lut_test,save,0.21187545789871365,2031616,runs/pilot01/core0/attempt0/obj/Vsystem runs/pilot01/tune/attempt0/lut_test/state.tmp -1 0 runs/pilot01/tune/attempt0/lut_test/image.bin
+pilot01/tune/attempt0/lut_test,test,0.01280941697768867,2244608,runs/pilot01/core0/attempt0/obj/Vsystem runs/pilot01/tune/attempt0/lut_test/checkpoint 0 2000000
+pilot01/tune/attempt0/swar_test,save,0.007143124938011169,2031616,runs/pilot01/core0/attempt0/obj/Vsystem runs/pilot01/tune/attempt0/swar_test/state.tmp -1 0 runs/pilot01/tune/attempt0/swar_test/image.bin
+pilot01/tune/attempt0/swar_test,test,0.006613292032852769,2228224,runs/pilot01/core0/attempt0/obj/Vsystem runs/pilot01/tune/attempt0/swar_test/checkpoint 0 2000000
+pilot01/val0/attempt0,save,0.004129208042286336,2031616,runs/pilot01/core0/attempt0/obj/Vsystem runs/pilot01/val0/attempt0/state.tmp -1 0 runs/pilot01/val0/attempt0/image.bin
+pilot01/val0/attempt0,run,0.039988209027796984,2228224,runs/pilot01/core0/attempt0/obj/Vsystem runs/pilot01/val0/attempt0/checkpoint 0 2000000
+pilot01/val1/attempt0,save,0.004304041969589889,2031616,runs/pilot01/core1/attempt0/obj/Vsystem runs/pilot01/val1/attempt0/state.tmp -1 0 runs/pilot01/val1/attempt0/image.bin
+pilot01/val1/attempt0,run,0.02495316695421934,2228224,runs/pilot01/core1/attempt0/obj/Vsystem runs/pilot01/val1/attempt0/checkpoint 1 2000000
+pilot01/val2/attempt0,save,0.18221441598143429,2031616,runs/pilot01/core2/attempt0/obj/Vsystem runs/pilot01/val2/attempt0/state.tmp -1 0 runs/pilot01/val2/attempt0/image.bin
+pilot01/val2/attempt0,run,0.05179024999961257,2211840,runs/pilot01/core2/attempt0/obj/Vsystem runs/pilot01/val2/attempt0/checkpoint 2 2000000
+pilot01/val3/attempt0,save,0.17406091699376702,2031616,runs/pilot01/core3/attempt0/obj/Vsystem runs/pilot01/val3/attempt0/state.tmp -1 0 runs/pilot01/val3/attempt0/image.bin
+pilot01/val3/attempt0,run,0.039099124958738685,2228224,runs/pilot01/core3/attempt0/obj/Vsystem runs/pilot01/val3/attempt0/checkpoint 3 2000000
+pilot01/val4/attempt0,save,0.18874304206110537,2048000,runs/pilot01/core4/attempt0/obj/Vsystem runs/pilot01/val4/attempt0/state.tmp -1 0 runs/pilot01/val4/attempt0/image.bin
+pilot01/val4/attempt0,run,0.03731470799539238,2228224,runs/pilot01/core4/attempt0/obj/Vsystem runs/pilot01/val4/attempt0/checkpoint 4 2000000
+pilot01/val5/attempt0,save,0.007280374993570149,2031616,runs/pilot01/core5/attempt0/obj/Vsystem runs/pilot01/val5/attempt0/state.tmp -1 0 runs/pilot01/val5/attempt0/image.bin
+pilot01/val5/attempt0,run,0.0248560830950737,2228224,runs/pilot01/core5/attempt0/obj/Vsystem runs/pilot01/val5/attempt0/checkpoint 5 2000000
+pilot01/val6/attempt0,save,0.2590583749115467,2031616,runs/pilot01/core6/attempt0/obj/Vsystem runs/pilot01/val6/attempt0/state.tmp -1 0 runs/pilot01/val6/attempt0/image.bin
+pilot01/val6/attempt0,run,0.03933108295314014,2211840,runs/pilot01/core6/attempt0/obj/Vsystem runs/pilot01/val6/attempt0/checkpoint 6 2000000
+pilot01/val7/attempt0,save,0.1789210420101881,2015232,runs/pilot01/core7/attempt0/obj/Vsystem runs/pilot01/val7/attempt0/state.tmp -1 0 runs/pilot01/val7/attempt0/image.bin
+pilot01/val7/attempt0,run,0.02416091598570347,2211840,runs/pilot01/core7/attempt0/obj/Vsystem runs/pilot01/val7/attempt0/checkpoint 7 2000000
+probe01,verilate,3.1355290421051905,237895680,verilator --cc --exe --build --savable -j 1 -DRISCV_FORMAL -Wno-fatal --top-module system --Mdir runs/probe01/obj rtl/system.v runs/probe01/extension.v vendor/picorv32.v src/sim.cpp
+probe01,compile,0.35547833296004683,58261504,sh tools/firmware.sh runs/probe01/fw
+probe01,save,0.20320620900020003,2048000,runs/probe01/obj/Vsystem runs/probe01/state.tmp -1 0 runs/probe01/image.bin
+probe01,smoke,0.013714374974370003,2228224,runs/probe01/obj/Vsystem runs/probe01/checkpoint 0 2000000
+probe02,verilate,3.047559916973114,239124480,verilator --cc --exe --build --savable -j 1 -DRISCV_FORMAL -Wno-fatal --top-module system --Mdir runs/probe02/obj rtl/system.v runs/probe02/extension.v vendor/picorv32.v src/sim.cpp
+probe02,compile,0.10310712503269315,32686080,sh tools/firmware.sh runs/probe02/fw
+probe02,save,0.18924279196653515,2031616,runs/probe02/obj/Vsystem runs/probe02/state.tmp -1 0 runs/probe02/image.bin
+probe02,smoke,0.010681041050702333,2228224,runs/probe02/obj/Vsystem runs/probe02/checkpoint 1 2000000
+reclock01/p228_g1_5,save,0.007550499984063208,2031616,runs/pilot01/core5/attempt0/obj/Vsystem runs/reclock01/p228_g1_5/state.tmp -1 0 runs/reclock01/p228_g1_5/image.bin
+reclock01/p228_g1_5,run,0.006402250030077994,2228224,runs/pilot01/core5/attempt0/obj/Vsystem runs/reclock01/p228_g1_5/checkpoint 5 2000000
+reclock01/p228_g1_7,save,0.00652950000949204,2015232,runs/pilot01/core7/attempt0/obj/Vsystem runs/reclock01/p228_g1_7/state.tmp -1 0 runs/reclock01/p228_g1_7/image.bin
+reclock01/p228_g1_7,run,0.0062637500232085586,2211840,runs/pilot01/core7/attempt0/obj/Vsystem runs/reclock01/p228_g1_7/checkpoint 7 2000000
+reclock01/p312_g1_5,save,0.005623208940960467,2031616,runs/pilot01/core5/attempt0/obj/Vsystem runs/reclock01/p312_g1_5/state.tmp -1 0 runs/reclock01/p312_g1_5/image.bin
+reclock01/p312_g1_5,run,0.0061472500674426556,2260992,runs/pilot01/core5/attempt0/obj/Vsystem runs/reclock01/p312_g1_5/checkpoint 5 2000000
+reclock01/p312_g1_7,save,0.006443333928473294,2031616,runs/pilot01/core7/attempt0/obj/Vsystem runs/reclock01/p312_g1_7/state.tmp -1 0 runs/reclock01/p312_g1_7/image.bin
+reclock01/p312_g1_7,run,0.006430750014260411,2211840,runs/pilot01/core7/attempt0/obj/Vsystem runs/reclock01/p312_g1_7/checkpoint 7 2000000
+reclock01/p441_g1_5,save,0.006680167047306895,2048000,runs/pilot01/core5/attempt0/obj/Vsystem runs/reclock01/p441_g1_5/state.tmp -1 0 runs/reclock01/p441_g1_5/image.bin
+reclock01/p441_g1_5,run,0.008986916043795645,2228224,runs/pilot01/core5/attempt0/obj/Vsystem runs/reclock01/p441_g1_5/checkpoint 5 2000000
+reclock01/p441_g1_7,save,0.006342624896205962,2015232,runs/pilot01/core7/attempt0/obj/Vsystem runs/reclock01/p441_g1_7/state.tmp -1 0 runs/reclock01/p441_g1_7/image.bin
+reclock01/p441_g1_7,run,0.008841624949127436,2211840,runs/pilot01/core7/attempt0/obj/Vsystem runs/reclock01/p441_g1_7/checkpoint 7 2000000
+reclock01/p441_g2_5,save,0.006382833002135158,2031616,runs/pilot01/core5/attempt0/obj/Vsystem runs/reclock01/p441_g2_5/state.tmp -1 0 runs/reclock01/p441_g2_5/image.bin
+reclock01/p441_g2_5,run,0.008793749962933362,2228224,runs/pilot01/core5/attempt0/obj/Vsystem runs/reclock01/p441_g2_5/checkpoint 5 2000000
+reclock01/p441_g2_7,save,0.0063700840109959245,2015232,runs/pilot01/core7/attempt0/obj/Vsystem runs/reclock01/p441_g2_7/state.tmp -1 0 runs/reclock01/p441_g2_7/image.bin
+reclock01/p441_g2_7,run,0.008996375021524727,2211840,runs/pilot01/core7/attempt0/obj/Vsystem runs/reclock01/p441_g2_7/checkpoint 7 2000000
+reclock01/p530_g1_5,save,0.006343042012304068,2031616,runs/pilot01/core5/attempt0/obj/Vsystem runs/reclock01/p530_g1_5/state.tmp -1 0 runs/reclock01/p530_g1_5/image.bin
+reclock01/p530_g1_5,run,0.01368716696742922,2260992,runs/pilot01/core5/attempt0/obj/Vsystem runs/reclock01/p530_g1_5/checkpoint 5 2000000
+reclock01/p530_g1_7,save,0.006157833966426551,2015232,runs/pilot01/core7/attempt0/obj/Vsystem runs/reclock01/p530_g1_7/state.tmp -1 0 runs/reclock01/p530_g1_7/image.bin
+reclock01/p530_g1_7,run,0.013754999963566661,2211840,runs/pilot01/core7/attempt0/obj/Vsystem runs/reclock01/p530_g1_7/checkpoint 7 2000000
+reclock01/p530_g2_5,save,0.006680791964754462,2048000,runs/pilot01/core5/attempt0/obj/Vsystem runs/reclock01/p530_g2_5/state.tmp -1 0 runs/reclock01/p530_g2_5/image.bin
+reclock01/p530_g2_5,run,0.010774541064165533,2228224,runs/pilot01/core5/attempt0/obj/Vsystem runs/reclock01/p530_g2_5/checkpoint 5 2000000
+reclock01/p530_g2_7,save,0.006655166973359883,2031616,runs/pilot01/core7/attempt0/obj/Vsystem runs/reclock01/p530_g2_7/state.tmp -1 0 runs/reclock01/p530_g2_7/image.bin
+reclock01/p530_g2_7,run,0.011509708012454212,2211840,runs/pilot01/core7/attempt0/obj/Vsystem runs/reclock01/p530_g2_7/checkpoint 7 2000000
+reclock01/p693_g1_5,save,0.0060842500533908606,2031616,runs/pilot01/core5/attempt0/obj/Vsystem runs/reclock01/p693_g1_5/state.tmp -1 0 runs/reclock01/p693_g1_5/image.bin
+reclock01/p693_g1_5,run,0.018840459058992565,2228224,runs/pilot01/core5/attempt0/obj/Vsystem runs/reclock01/p693_g1_5/checkpoint 5 2000000
+reclock01/p693_g1_7,save,0.006493500084616244,2031616,runs/pilot01/core7/attempt0/obj/Vsystem runs/reclock01/p693_g1_7/state.tmp -1 0 runs/reclock01/p693_g1_7/image.bin
+reclock01/p693_g1_7,run,0.018658709013834596,2211840,runs/pilot01/core7/attempt0/obj/Vsystem runs/reclock01/p693_g1_7/checkpoint 7 2000000
+reclock01/p693_g2_5,save,0.005509041016921401,2031616,runs/pilot01/core5/attempt0/obj/Vsystem runs/reclock01/p693_g2_5/state.tmp -1 0 runs/reclock01/p693_g2_5/image.bin
+reclock01/p693_g2_5,run,0.008619332918897271,2228224,runs/pilot01/core5/attempt0/obj/Vsystem runs/reclock01/p693_g2_5/checkpoint 5 2000000
+reclock01/p693_g2_7,save,0.006460125092417002,2031616,runs/pilot01/core7/attempt0/obj/Vsystem runs/reclock01/p693_g2_7/state.tmp -1 0 runs/reclock01/p693_g2_7/image.bin
+reclock01/p693_g2_7,run,0.008756291004829109,2211840,runs/pilot01/core7/attempt0/obj/Vsystem runs/reclock01/p693_g2_7/checkpoint 7 2000000
+reclock01/p797_g1_5,save,0.006375459022819996,2048000,runs/pilot01/core5/attempt0/obj/Vsystem runs/reclock01/p797_g1_5/state.tmp -1 0 runs/reclock01/p797_g1_5/image.bin
+reclock01/p797_g1_5,run,0.01771099993493408,2244608,runs/pilot01/core5/attempt0/obj/Vsystem runs/reclock01/p797_g1_5/checkpoint 5 2000000
+reclock01/p797_g1_7,save,0.006682291044853628,2015232,runs/pilot01/core7/attempt0/obj/Vsystem runs/reclock01/p797_g1_7/state.tmp -1 0 runs/reclock01/p797_g1_7/image.bin
+reclock01/p797_g1_7,run,0.0180900419363752,2244608,runs/pilot01/core7/attempt0/obj/Vsystem runs/reclock01/p797_g1_7/checkpoint 7 2000000
+reclock01/p797_g2_5,save,0.006476707989349961,2048000,runs/pilot01/core5/attempt0/obj/Vsystem runs/reclock01/p797_g2_5/state.tmp -1 0 runs/reclock01/p797_g2_5/image.bin
+reclock01/p797_g2_5,run,0.018564915983006358,2228224,runs/pilot01/core5/attempt0/obj/Vsystem runs/reclock01/p797_g2_5/checkpoint 5 2000000
+reclock01/p797_g2_7,save,0.006454208050854504,2015232,runs/pilot01/core7/attempt0/obj/Vsystem runs/reclock01/p797_g2_7/state.tmp -1 0 runs/reclock01/p797_g2_7/image.bin
+reclock01/p797_g2_7,run,0.018625959055498242,2211840,runs/pilot01/core7/attempt0/obj/Vsystem runs/reclock01/p797_g2_7/checkpoint 7 2000000
+smoke01,compile,0.46229766600299627,44793856,cc -std=c11 -DNATIVE -O3 -Wall -Werror src/designer.c -o runs/smoke01/native
+smoke01,trace1,0.226827459060587,1409024,runs/smoke01/native 0 0 66c066c0
+smoke01,trace2,0.0037389579229056835,1409024,runs/smoke01/native 0 0 66c066c0

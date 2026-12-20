@@ -1,0 +1,1 @@
+{"command": ["sby", "-d", "runs/formal01/bmc", "formal/check.sby"], "stage": "sby", "timeout_s": 100, "utc": "2026-12-20T20:38:17Z", "exit": 0, "wall_s": 2.5236911249812692, "peak_rss_bytes": 66846720, "stdout_sha": "06fcc7424ae6d77d386aa01dac72885fc9b5497ad40f318434876f192e12d8b9"}

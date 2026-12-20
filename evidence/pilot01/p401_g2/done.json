@@ -1,0 +1,45 @@
+{
+  "data": {
+    "custom": {
+      "off": 840,
+      "on": 840
+    },
+    "fixed": {
+      "off": 64403,
+      "on": 61603
+    },
+    "parent": 5,
+    "previous": 1,
+    "timed": {
+      "off": [
+        2,
+        64403
+      ],
+      "on": [
+        2,
+        61603
+      ]
+    },
+    "winner": 2
+  },
+  "files": {
+    "attempt0/checkpoint": "2747c69ad4cde54818991d29c2f2c1a7330662e532598858d055f921a71a514a",
+    "attempt0/events.jsonl": "d1e9e5653f1fe10c2db3958511ae488e40a926fd6e15477dff2bff026011f2ef",
+    "attempt0/fixed_off.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "attempt0/fixed_off.json": "a76f2e4eb2b3af0fd0e5a1c2a1a740aed10b919b7483b1d34e90251e44c73559",
+    "attempt0/fixed_off.out": "d464bc5d0b9a78255a34380465c78dacb64483299548054e899a7a48be6e21ef",
+    "attempt0/fixed_on.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "attempt0/fixed_on.json": "b38f8cf18b73ab15bc3f121791967b03797dd71b79e8b11f8c58b55122290afb",
+    "attempt0/fixed_on.out": "e602f3876c3762e74ff9b0ccd23b90a6c5ab2800fa2ec5f3f95391a96728f325",
+    "attempt0/image.bin": "6c712e0be7c91190f047f5df3b6313550c7dfdae9aabafb56ecdf4358fb1e4a3",
+    "attempt0/initial.json": "acb178aeaa3b6da6aadd0e49adf0ebff59722283a2e4af1d38fbe4a152e6d172",
+    "attempt0/save.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "attempt0/save.out": "ac4417a6cf53b13b991022dcfcf013177f48cd8007683d32c2aae45df0761e11",
+    "attempt0/timed_off.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "attempt0/timed_off.json": "e27d56ccbb8312f9829cf0da098e9fc8fc0b8f46e7c4e9556e4d0ac933174448",
+    "attempt0/timed_off.out": "d464bc5d0b9a78255a34380465c78dacb64483299548054e899a7a48be6e21ef",
+    "attempt0/timed_on.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "attempt0/timed_on.json": "8430ca577fc0494531f3f5dad83739a8394847eae701670ef18fe6c96274bfc9",
+    "attempt0/timed_on.out": "e602f3876c3762e74ff9b0ccd23b90a6c5ab2800fa2ec5f3f95391a96728f325"
+  }
+}

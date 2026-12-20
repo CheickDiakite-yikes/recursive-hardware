@@ -1,0 +1,2 @@
+published XOR regenerated = 0, published XOR mutant = 1
+runs/miter01/tb.v:5: $finish called at 1 (1s)

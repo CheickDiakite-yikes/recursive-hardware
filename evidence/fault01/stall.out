@@ -1,0 +1,77 @@
+SBY 15:38:37 [runs/fault01/stall/bmc] Copy '<project>/vendor/picorv32.v' to '<project>/runs/fault01/stall/bmc/src/picorv32.v'.
+SBY 15:38:37 [runs/fault01/stall/bmc] Copy '<project>/runs/fault01/stall/extension.v' to '<project>/runs/fault01/stall/bmc/src/extension.v'.
+SBY 15:38:37 [runs/fault01/stall/bmc] Copy '<project>/formal/trace.v' to '<project>/runs/fault01/stall/bmc/src/trace.v'.
+SBY 15:38:37 [runs/fault01/stall/bmc] engine_0: smtbmc bitwuzla
+SBY 15:38:37 [runs/fault01/stall/bmc] base: starting process "cd runs/fault01/stall/bmc/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 15:38:37 [runs/fault01/stall/bmc] base: finished (returncode=0)
+SBY 15:38:37 [runs/fault01/stall/bmc] prep: starting process "cd runs/fault01/stall/bmc/model; yosys -ql design_prep.log design_prep.ys"
+SBY 15:38:37 [runs/fault01/stall/bmc] prep: finished (returncode=0)
+SBY 15:38:37 [runs/fault01/stall/bmc] smt2: starting process "cd runs/fault01/stall/bmc/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY 15:38:37 [runs/fault01/stall/bmc] smt2: finished (returncode=0)
+SBY 15:38:37 [runs/fault01/stall/bmc] engine_0: starting process "cd runs/fault01/stall/bmc; yosys-smtbmc -s bitwuzla --presat --unroll --noprogress -t 42  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY 15:38:37 [runs/fault01/stall/bmc] engine_0: ##   0:00:00  Solver: bitwuzla
+SBY 15:38:37 [runs/fault01/stall/bmc] engine_0: ##   0:00:00  Checking assumptions in step 0..
+SBY 15:38:37 [runs/fault01/stall/bmc] engine_0: ##   0:00:00  Checking assertions in step 0..
+SBY 15:38:37 [runs/fault01/stall/bmc] engine_0: ##   0:00:00  Checking assumptions in step 1..
+SBY 15:38:37 [runs/fault01/stall/bmc] engine_0: ##   0:00:00  Checking assertions in step 1..
+SBY 15:38:37 [runs/fault01/stall/bmc] engine_0: ##   0:00:00  Checking assumptions in step 2..
+SBY 15:38:37 [runs/fault01/stall/bmc] engine_0: ##   0:00:00  Checking assertions in step 2..
+SBY 15:38:37 [runs/fault01/stall/bmc] engine_0: ##   0:00:00  Checking assumptions in step 3..
+SBY 15:38:37 [runs/fault01/stall/bmc] engine_0: ##   0:00:00  Checking assertions in step 3..
+SBY 15:38:37 [runs/fault01/stall/bmc] engine_0: ##   0:00:00  Checking assumptions in step 4..
+SBY 15:38:37 [runs/fault01/stall/bmc] engine_0: ##   0:00:00  Checking assertions in step 4..
+SBY 15:38:37 [runs/fault01/stall/bmc] engine_0: ##   0:00:00  Checking assumptions in step 5..
+SBY 15:38:37 [runs/fault01/stall/bmc] engine_0: ##   0:00:00  Checking assertions in step 5..
+SBY 15:38:37 [runs/fault01/stall/bmc] engine_0: ##   0:00:00  Checking assumptions in step 6..
+SBY 15:38:37 [runs/fault01/stall/bmc] engine_0: ##   0:00:00  Checking assertions in step 6..
+SBY 15:38:37 [runs/fault01/stall/bmc] engine_0: ##   0:00:00  Checking assumptions in step 7..
+SBY 15:38:37 [runs/fault01/stall/bmc] engine_0: ##   0:00:00  Checking assertions in step 7..
+SBY 15:38:37 [runs/fault01/stall/bmc] engine_0: ##   0:00:00  Checking assumptions in step 8..
+SBY 15:38:37 [runs/fault01/stall/bmc] engine_0: ##   0:00:00  Checking assertions in step 8..
+SBY 15:38:37 [runs/fault01/stall/bmc] engine_0: ##   0:00:00  Checking assumptions in step 9..
+SBY 15:38:37 [runs/fault01/stall/bmc] engine_0: ##   0:00:00  Checking assertions in step 9..
+SBY 15:38:37 [runs/fault01/stall/bmc] engine_0: ##   0:00:00  Checking assumptions in step 10..
+SBY 15:38:37 [runs/fault01/stall/bmc] engine_0: ##   0:00:00  Checking assertions in step 10..
+SBY 15:38:37 [runs/fault01/stall/bmc] engine_0: ##   0:00:00  Checking assumptions in step 11..
+SBY 15:38:37 [runs/fault01/stall/bmc] engine_0: ##   0:00:00  Checking assertions in step 11..
+SBY 15:38:37 [runs/fault01/stall/bmc] engine_0: ##   0:00:00  Checking assumptions in step 12..
+SBY 15:38:37 [runs/fault01/stall/bmc] engine_0: ##   0:00:00  Checking assertions in step 12..
+SBY 15:38:37 [runs/fault01/stall/bmc] engine_0: ##   0:00:00  Checking assumptions in step 13..
+SBY 15:38:37 [runs/fault01/stall/bmc] engine_0: ##   0:00:00  Checking assertions in step 13..
+SBY 15:38:37 [runs/fault01/stall/bmc] engine_0: ##   0:00:00  Checking assumptions in step 14..
+SBY 15:38:37 [runs/fault01/stall/bmc] engine_0: ##   0:00:00  Checking assertions in step 14..
+SBY 15:38:37 [runs/fault01/stall/bmc] engine_0: ##   0:00:00  Checking assumptions in step 15..
+SBY 15:38:37 [runs/fault01/stall/bmc] engine_0: ##   0:00:00  Checking assertions in step 15..
+SBY 15:38:38 [runs/fault01/stall/bmc] engine_0: ##   0:00:00  Checking assumptions in step 16..
+SBY 15:38:38 [runs/fault01/stall/bmc] engine_0: ##   0:00:00  Checking assertions in step 16..
+SBY 15:38:38 [runs/fault01/stall/bmc] engine_0: ##   0:00:00  Checking assumptions in step 17..
+SBY 15:38:38 [runs/fault01/stall/bmc] engine_0: ##   0:00:00  Checking assertions in step 17..
+SBY 15:38:38 [runs/fault01/stall/bmc] engine_0: ##   0:00:00  Checking assumptions in step 18..
+SBY 15:38:38 [runs/fault01/stall/bmc] engine_0: ##   0:00:00  Checking assertions in step 18..
+SBY 15:38:38 [runs/fault01/stall/bmc] engine_0: ##   0:00:00  Checking assumptions in step 19..
+SBY 15:38:38 [runs/fault01/stall/bmc] engine_0: ##   0:00:00  Checking assertions in step 19..
+SBY 15:38:38 [runs/fault01/stall/bmc] engine_0: ##   0:00:00  Checking assumptions in step 20..
+SBY 15:38:38 [runs/fault01/stall/bmc] engine_0: ##   0:00:00  Checking assertions in step 20..
+SBY 15:38:38 [runs/fault01/stall/bmc] engine_0: ##   0:00:00  Checking assumptions in step 21..
+SBY 15:38:38 [runs/fault01/stall/bmc] engine_0: ##   0:00:00  Checking assertions in step 21..
+SBY 15:38:38 [runs/fault01/stall/bmc] engine_0: ##   0:00:00  Checking assumptions in step 22..
+SBY 15:38:38 [runs/fault01/stall/bmc] engine_0: ##   0:00:00  Checking assertions in step 22..
+SBY 15:38:38 [runs/fault01/stall/bmc] engine_0: ##   0:00:00  BMC failed!
+SBY 15:38:38 [runs/fault01/stall/bmc] engine_0: ##   0:00:00  Value for anyconst trace.x (trace.v:7.27-7.28): 4294967295
+SBY 15:38:38 [runs/fault01/stall/bmc] engine_0: ##   0:00:00  Value for anyconst trace.y (trace.v:7.29-7.30): 4294967295
+SBY 15:38:38 [runs/fault01/stall/bmc] engine_0: ##   0:00:00  Assert failed in trace: trace.v:37.2-37.15 (_witness_.check_trace_v_37_assert_17)
+SBY 15:38:38 [runs/fault01/stall/bmc] engine_0: ##   0:00:00  Assert failed in trace: trace.v:39.4-39.35 (_witness_.check_trace_v_39_assert_19)
+SBY 15:38:38 [runs/fault01/stall/bmc] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace.vcd
+SBY 15:38:38 [runs/fault01/stall/bmc] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace_tb.v
+SBY 15:38:38 [runs/fault01/stall/bmc] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace.smtc
+SBY 15:38:38 [runs/fault01/stall/bmc] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace.yw
+SBY 15:38:38 [runs/fault01/stall/bmc] engine_0: ##   0:00:00  Status: failed
+SBY 15:38:38 [runs/fault01/stall/bmc] engine_0: finished (returncode=1)
+SBY 15:38:38 [runs/fault01/stall/bmc] engine_0: Status returned by engine: FAIL
+SBY 15:38:38 [runs/fault01/stall/bmc] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:01 (1)
+SBY 15:38:38 [runs/fault01/stall/bmc] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:01 (1)
+SBY 15:38:38 [runs/fault01/stall/bmc] summary: engine_0 (smtbmc bitwuzla) returned FAIL
+SBY 15:38:38 [runs/fault01/stall/bmc] summary: counterexample trace: runs/fault01/stall/bmc/engine_0/trace.vcd
+SBY 15:38:38 [runs/fault01/stall/bmc] summary:   failed assertion trace._witness_.check_trace_v_37_assert_17 at trace.v:37.2-37.15 step 22
+SBY 15:38:38 [runs/fault01/stall/bmc] summary:   failed assertion trace._witness_.check_trace_v_39_assert_19 at trace.v:39.4-39.35 step 22
+SBY 15:38:38 [runs/fault01/stall/bmc] DONE (FAIL, rc=0)

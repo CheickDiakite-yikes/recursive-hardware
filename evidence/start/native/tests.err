@@ -1,0 +1,31 @@
+test_damaged_circuit_fails_even_without_digest_check (test_pilot.PilotTests.test_damaged_circuit_fails_even_without_digest_check) ... ok
+test_gate_semantics (test_pilot.PilotTests.test_gate_semantics) ... ok
+test_missing_or_tampered_input_fails (test_pilot.PilotTests.test_missing_or_tampered_input_fails) ... ok
+test_original_replay (test_pilot.PilotTests.test_original_replay) ... ok
+test_symbolic_and_control (test_pilot.PilotTests.test_symbolic_and_control) ... ok
+test_unsupported_syntax_fails (test_pilot.PilotTests.test_unsupported_syntax_fails) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.337s
+
+OK
+real 0.42
+user 0.35
+sys 0.03
+           133660672  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               15680  page reclaims
+                 148  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                 131  voluntary context switches
+                  99  involuntary context switches
+           748784097  instructions retired
+           289116051  cycles elapsed
+            20300208  peak memory footprint
