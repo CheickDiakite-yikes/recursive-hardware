@@ -1,0 +1,267 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=0.87in,top=0.84in,bottom=0.82in]{geometry}
+\usepackage{xcolor,booktabs,graphicx}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\definecolor{teal}{RGB}{0,108,92}
+\definecolor{ink}{RGB}{19,45,58}
+\definecolor{rust}{RGB}{170,66,32}
+\definecolor{gold}{RGB}{178,126,45}
+\definecolor{pale}{RGB}{202,216,215}
+\definecolor{tint}{RGB}{235,244,242}
+\linespread{1.045}\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\renewcommand{\arraystretch}{1.17}
+\newcommand{\band}[2]{\noindent{\sffamily\small\color{teal}\bfseries #1\hfill #2}\par\vspace{3pt}{\color{teal}\hrule}\vspace{8pt}}
+\newcommand{\topic}[1]{\par\vspace{4pt}{\large\sffamily\bfseries\color{ink}#1}\par\nobreak}
+\newcommand{\note}[1]{{\small\color{ink}#1\par}}
+\newcommand{\panel}[1]{\par\smallskip\colorbox{tint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\small\sffamily #1}}\par\smallskip}
+\newcommand{\repo}{\href{https://github.com/CheickDiakite-yikes/recursive-hardware/tree/main/ring}{repository}}
+\makeatletter\let\rowsfile\@@input\makeatother
+\input{values}
+\begin{document}
+\color{ink}
+\band{PROCESSOR DESIGN \ \ / \ \ TECHNICAL REPORT}{20 DECEMBER 2026}
+{\sffamily\bfseries\fontsize{23}{26}\selectfont Fixed hardware beats repeated redesign\\in a search that benefits from inheritance\par}
+\vspace{4pt}
+{\large A paired experiment on 96 simulated RISC-V processor lineages\par}
+\topic{Finding}
+In a search problem constructed to reuse earlier solutions, a processor found a qualifying successor within budget in \vOn{} of 96 enabled runs and \vOff{} of 96 software controls. Enabling the inherited operation saved a mean \textbf{\vMean{} of the 500,000-cycle deadline} (paired 95\% interval \vLow{} to \vHigh{}), charging failures the full deadline. Both arms started from the same processor state and produced identical ordered decisions for equal work.
+
+One fixed programmable implementation could also execute every allowed rule. Across \vChain{} complete, admitted chains, it took \vReduction{} fewer fixed-work cycles than staged hardware at the common clock. Its ability to emulate the specialized designs exactly at that clock limits what any redesign policy can achieve in this particular family. This result rules out a need for repeated hardware redesign in the tested implementation at the common clock.
+
+\topic{What is being designed?}
+The simulated guest fits a three-input Boolean function from an observed trajectory endpoint. There are 256 choices. Each choice defines a distinct full-register instruction. A Mac generates a hardware implementation of the winning function, proves it against a separate specification and attaches it to the processor. In the next fit the guest executes that instruction inside the calculation used to rank competing successors.
+
+\panel{\textbf{Guest}\quad Observed outputs $\rightarrow$ evaluate 256 rules $\rightarrow$ select one ID\\[4pt]
+\textbf{Host}\quad Generate RTL $\rightarrow$ prove and route $\rightarrow$ load updated designer\\[4pt]
+\textbf{Test}\quad Freeze CPU and memory $\rightarrow$ restore twice $\rightarrow$ change one mapping}
+
+\topic{One reproducible fork}
+In stream \vSeed{}, the first emitted rule was \vFirst{}. The next search used it \vActs{} times. Both full runs selected rule \vSecond{} with \vScore{} bit errors against \vRunner{} for the nearest competitor. The enabled path emitted at cycle \vAtOn{}, the disabled path at \vAtOff{}. Only the former beat the deadline. The successor used \vCells{} logic cells and cut future validation cycles by \vGain{}. A fixed bank finished the same search at cycle \vAtBank{}.
+
+\begin{center}
+\input{fork}
+\end{center}
+\note{Guest cycles to final emission. The two primary arms share checkpoint \texttt{\vHash\ldots} and identical decision sequences. At the deadline software had logged 221 of 256 candidate decisions. The universal unit uses a separately built system with the same firmware.}
+
+\note{This example is the first enabled-only success in assignment order. The \repo{} includes every pair, a trace explorer, the full test protocol and scripts to rebuild the example. No physical board was used. The system did not synthesize an unconstrained processor or modify its own verification machinery.}
+\newpage
+
+\band{01 \ \ / \ \ MECHANISM}{GUEST SEARCH AND HOST VERIFICATION}
+\topic{A bounded circuit grammar}
+An eight-cell binary ring has current state $x$ and previous state $b$. A local rule $r$ is an eight-bit table. At each cell $i$ the neighborhood index is $4x_{i-1}+2x_i+x_{i+1}$, with indices taken modulo eight. Reading bit $r$ at each index gives $F_r(x)$. One reversible step sends
+\[
+     (b,x) \longmapsto (x, b \oplus F_r(x)).
+\]
+This is a standard second-order construction \cite{cam,reso}. We denote the recovered rules in order by G1, G2 and G3. We pack four independent rings across a pair of 32-bit registers. Bit $4i+j$ is cell $i$ of lane $j$. Two rotations by four provide all neighbors. A host compiler enumerates Boolean expressions by tree cost over constants, projections, NOT, AND, OR and XOR. The guest sees the entire library. Its contribution is choosing which truth function to implement, within an architecture and mapping designed in advance.
+
+\topic{Task streams and the location of the search}
+A hidden sequence starts with an essential, nonaffine three-input function. Every fit appends a new teacher rule. From $b=0$ we evolve all 256 starts for 13 repetitions of the first rule, then for four repetitions of each longer sequence in separate tasks. Each distinct rotational degree of freedom of the output is corrupted with probability 0.08. Rotations share their corruption. The guest receives a repetition count and eleven packed output words, 48 bytes total. Its earlier emissions become the known prefix, even when a fit differs from its teacher.
+
+The RV32I program scores all 256 possible next rules. It folds the initial states into 36 rotation classes, weights each by multiplicity and screens the first group of four starts for every rule. It evaluates the best initial bound first, reuses that work, and prunes a proposal only if its current loss and ID cannot improve on the incumbent. A separate host implementation checks every bound against the full truth tables. Software uses inline expressions for the prefix and packed arithmetic for population count. On the initial eight four-period development streams this strategy used 4,159,844 software cycles against 5,475,550 for serial evaluation with the same arithmetic.
+
+\topic{The machine boundary}
+We target the PicoRV32 coprocessor interface. The opcode is \texttt{0x2b} with bits 14 and 13 zero. Bit 12 and bits 31 through 25 encode the rule. The software equivalent of rule 104 is $(C\land R)\oplus(L\land(C\lor R))$ followed by XOR with the previous word. All bitwise operations act on packed words. The hardware executes only after earlier emissions have determined the allowed subset. The fixed bank can instead interpret any immediate.
+
+\topic{A decision, then an implementation}
+Only the last emission is eligible. The minimizer must be unique, distinct from the prefix, and have at most 512 bit errors among 2,048. Independent checks cover all register pairs, reset and decoding. Both architectures must meet the hardware cap. On two new continuation tasks at depths three and five, the child must reduce the sum of full search cycles by at least 5\% against its parent with the new operation in software. A third continuation at depth seven measures transfer after each admission is sealed. These continuations are hidden from the guest. Qualification is shared across arms and has no timing-arm input.
+
+\panel{\textbf{A favorable environment.} Every successor search needs the previously fitted prefix by construction. The hidden rule is an inference target. Recovering it and choosing the best hardware for general workloads are separate goals.}
+\newpage
+
+\band{02 \ \ / \ \ PAIRED TEST}{PRIMARY ENDPOINT}
+\topic{One baseline, two restorations}
+The experimental unit is a whole lineage. We drew 96 distinct teacher roots without replacement from 208 remaining after development. Other rules are drawn without repetition within a stream. The test commitment binds 12 generated tables per stream to an analysis and source revision. We locked the protocol locally and pushed commit \href{https://github.com/CheickDiakite-yikes/recursive-hardware/commit/4811cbc}{4811cbc} before evaluating the batch. There was no registry submission.
+
+We restored a complete guest snapshot twice. Both branches contain the learned G1 hardware. One calls it and one computes the same prefix in optimized software. A mode is selected before the common time marker. A deterministic shuffle randomized execution order. The enabled branch ran first in \vOnFirst{} pairs. Setup, screening and event stores are timed. Neither host verification nor subsequent routing affects the timestamp. Full-work traces were checked before each deadline run. The sham replay matched the original enabled branch. The disabled primary path retires zero custom operations.
+
+For arm $a$, let $C_a$ be the first independently qualifying G2 emission cycle, or $B=500{,}000$ for failure, including disqualified parents. The endpoint is $D=(C_{\rm off}-C_{\rm on})/B$. A tie at the deadline can hide substantial uncensored differences.
+
+\topic{Every assigned pair}
+\begin{center}
+\input{effects}
+\end{center}
+\note{Figure 1. Percentage of deadline saved by lineage in assignment order. Teal indicates positive values. Zero markers distinguish rejected candidates or parents (dark) from eligible dual timeouts (ochre). Small bars have a minimum visible thickness.}
+
+There were \vWins{} positive pairs, \vLosses{} negative and \vTies{} ties. Among the ties, \vRejected{} pairs were disqualified and \vLate{} had eligible designs arriving late in both arms. The enabled path alone succeeded in \vOne{} pairs, software alone in \vOpposite{}. The mean charged difference was \vTotalCost{} cycles. Over all primary searches the equal-work reduction was \vFull{} of total software cycles. This denominator differs from the primary deadline fraction. The two discordant success outcomes alone give little precision on the probability of crossing the deadline.
+
+\topic{Uncertainty and prespecified decision}
+The paired percentile interval uses 20,000 resamples of entire lineages. Clustering instead by the \vDistinct{} recovered parent IDs gives \vClusterLow{} to \vClusterHigh{}. These are approximate intervals for this generator. We used a conservative planning SD of 0.12, a four-point practical target and 96 streams, above the normal approximation of 71 for 80\% power versus zero. Related inputs, finite sampling and shared implementations limit interpretation. The lower endpoint exceeds the prespecified four-point threshold. No truth-table row or placement seed supplies a new replication.
+\newpage
+
+\band{03 \ \ / \ \ COMPARATORS}{THE FIXED HARDWARE OBJECTION}
+\topic{The advantage of knowing the family}
+A fixed PCPI unit takes the rule directly from eight instruction bits, using a programmable ternary lookup at every cell. It implements all 256 functions. The family resembles immediate-indexed ternary Boolean operations \cite{lop}. Our implementation combines fixed neighbor wiring, a previous-state XOR and interface logic. We gave this comparator the entire hardware allowance from the outset.
+
+\textbf{Emulation argument.} For a fixed legal program that requests only the specialized subset, both units reply on the same cycle with the same result. Given identical processor and memory state, the transition functions of the surrounding system therefore produce the same next architectural state and timing. Induction gives identical behavior for the program. This argument assumes the same clock and memory, no unsupported opcode, and no additional stalls. We tested the implication by replaying each fitted subset on the universal core and comparing timestamps and transaction digests. We then let the fixed implementation accelerate every candidate suffix as well.
+
+\topic{Where improvements occur}
+\begin{center}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrr}
+\toprule
+Fit & Tried & Local & Chain & Exact & On & Bank & Validation & Transfer\\
+\midrule\rowsfile stages.tex
+\bottomrule
+\end{tabular*}
+\end{center}
+\note{Table 1. Local admission, admission through all previous stages, agreement of the newly fitted ID with the planted ID, and deadline successes under enabled and fixed policies. G1 has no inherited operation. Validation shows median saving and transfer shows pooled saving over the previous mapping among chain admissions. Later diagnostics include counterfactual continuations after rejection. The protocol stops on a duplicate. No stream triggered that rule.}
+
+The third search turns off G2 while retaining G1. Adding G2 saved \vNext{} of aggregate fixed-work cycles over this control across \vPairs{} attempted third searches. All \vEligible{} admitted G2 successors also cleared 5\% savings on the separate transfer target within this same task family.
+
+\begin{center}
+\begin{tabular}{lrl}
+\toprule
+Mapping & Guest cycles & Same work, common clock\\
+\midrule\rowsfile work.tex
+\bottomrule
+\end{tabular}
+\end{center}
+\note{Figure 2. Three fixed-work searches per fully admitted chain. The persistent policy accelerates G1 only. G1, G2 and G3 use deadlines of 4 million, 500,000 and 700,000 guest cycles respectively. The fixed bank wins \vCheaper{} of \vTasks{} individual comparisons. Admission selects this subset. Stopping each lineage after its first failure instead gives the bank a \vEarly{} reduction.}
+
+Of the \vChain{} complete accepted chains, \vAllDead{} met all enabled deadlines. Staging saved \vChainDelta{} cycles compared with leaving G1 as the only inherited instruction. On the primary deadline the fixed bank succeeded \vBankWins{} times using the common successor qualification. Later increments over a persistent G1 can coexist with a loss against a fixed design. No cumulative redesign advantage follows from the primary test.
+\newpage
+
+\band{04 \ \ / \ \ IMPLEMENTATION}{AREA, CLOCK AND DEPLOYMENT}
+\topic{One common hardware allowance}
+We synthesized the complete PicoRV32, PCPI logic and 32 KiB memory using Yosys and routed each unique design with nextpnr for ECP5-25K, CABGA381, speed grade 6, seeds 7, 19 and 41. Each placement had to meet an internal 25 MHz constraint with at most 2,400 combinational cells, 650 flip-flops, 16 memory blocks and no DSP units. External pins were unconstrained. Simulation includes retirement instrumentation. Deployment RTL omits those ports.
+
+\begin{center}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr}
+\toprule
+Operations & Fit / built & Cells & FF max & RAM max & MHz range\\
+\midrule\rowsfile placement.tex
+\bottomrule
+\end{tabular*}
+\end{center}
+\note{Table 2. Ranges include failed candidates. Identical opcode sets share a build. The universal unit has just two cells of slack. A change in tooling or memory implementation could reverse feasibility. The cap is common, while usage varies.}
+
+Dividing each full-work cycle count by its own median routed frequency projects a fixed-bank advantage in \vMhzWins{} of 96 primary searches. These are timing estimates. No board speed, power, external I/O margin or manufacturing cost was measured.
+
+\topic{The price of buying G1}
+Consider commissioning each first-stage core independently to repeat its full G2 workload. Charge RTL generation, combinational proof, synthesis and all three routes on the host. Share the software platform and dual-path firmware. At 25 MHz one round across 96 assigned streams saves \vSaved{} seconds against pure software for \vSetup{} seconds of extra setup. With additional delay $d$ seconds per build, a positive saving $s$ per round gives
+\[
+   n_{\mathrm{break\mbox{-}even}}=\left\lceil(\mathrm{setup}+96d)/s\right\rceil .
+\]
+The corresponding counts are \vUses{} rounds for zero delay, \vShort{} at 10 ms and \vLong{} at one second. These are optimistic sensitivity estimates. They exclude programming, additional assurance, workload transfer, wasted demand and the possibility of caching prior solutions. The primary fork itself uses an already-built core. Its switch has no such setup charge. The fixed bank cost \vFixedSetup{} s to prepare once. With lower total execution cost and lower setup cost than this schedule, there is no positive break-even for staged deployment against it.
+
+\topic{Would the Mac be faster?}
+The same algorithm in native optimized C produced the disabled guest's decisions. Across tasks, the median of nine warmed per-task batch estimates was \vNative{} $\mu$s per search. The sum of per-task medians was \vNativeTotal{} ms. The staged and bank runs project to \vOnTotal{} and \vBankTotal{} ms respectively at 25 MHz. A native checksum replaces event stores. These comparisons provide a deployment reference. The native and guest implementations have different instrumentation.
+\newpage
+
+\band{05 \ \ / \ \ STRESS TEST}{AN INDEPENDENT TIMING PREDICTION}
+\topic{Can waiting erase the gain?}
+A project report from OpenAI and Etched distinguishes performance relative to a compute and bandwidth estimate from speedup over an optimized implementation \cite{etched}. Our workload has a different bottleneck. We test a specific prediction for a serial processor and an identical stream of work. This diagnostic was defined after the primary freeze, before examining the primary outcomes, in commit \href{https://github.com/CheickDiakite-yikes/recursive-hardware/commit/9d6302c}{9d6302c}. It leaves the primary test unchanged.
+
+Let $T_0(e)$ be the time of guest event $e$ and $N(e)$ its cumulative number of custom retirements. For an extra wait of $L$ cycles per operation, the predicted event time is
+\[
+              T_L(e)=T_0(e)+L N(e).
+\]
+We rebuilt the programmable comparator with a ready/wait adapter, restricted the firmware to its inherited rule, and restored a new common snapshot for each delay. Zero delay must reproduce the original specialized trace. The software control gets the largest delay setting but never enters the coprocessor. We require stable requests, the same decisions and the same operands and results.
+
+\begin{center}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrr}
+\toprule
+Extra cycles & Total cycles & Saving vs.\ SW & Faster / 96 & Max error\\
+\midrule\rowsfile wait.tex
+\bottomrule
+\end{tabular*}
+\end{center}
+\note{Table 3. Full-work replays with measured guest cycles at each delay. Error is in cycles at logged events. These interventions do not rerun candidate admission.}
+
+Across \vWaitRuns{} replays including software controls, maximum event error was \vMaxError{} cycles and mean absolute error was \vMAE{}. The maximum issue or retirement prediction error was \vMaxOp{} cycles. The aggregate continuous crossover is \vCross{} extra cycles per operation, ranging from \vCrossMin{} to \vCrossMax{} by task. The enabled path won all 96 fixed-work comparisons at 16 added cycles and none at 64. The intervention checks discrete settings. The crossover uses the model between settings.
+
+\topic{Remaining headroom under a restricted schedule}
+For every custom retirement, measure the interval since the previous retired instruction. Reduce only those intervals to one cycle while keeping all other gaps and the tail fixed. This optimistic schedule saves \vRoom{} of the zero-delay primary cycles. Instruction removal, a new instruction mix or a different core can change the other gaps. We do not interpret this number as hardware utilization or a general performance ceiling.
+\newpage
+
+\band{06 \ \ / \ \ ROBUSTNESS}{EXPLORATORY REPLAYS AFTER THE FREEZE}
+\topic{Will a smaller fixed bank still win?}
+The universal core uses 2,398 of 2,400 permitted combinational cells. After seeing this result we built five smaller versions. Each computes $w$ of the 32 output bits at a time and retains partial results while the processor holds its request stable. We simulated 288 searches for each width, including rejected continuations. A bounded symbolic check covered a complete stable transaction with arbitrary instruction and operands, from reset through idle. Three placements per design used the original constraints.
+
+\begin{center}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrrrr}
+\toprule
+Width & Wait & Cells & FF & Min MHz & Cycles & Saving & Wins\\
+\midrule\rowsfile folded.tex
+\bottomrule
+\end{tabular*}
+\end{center}
+\note{Table 4. Width is the number of output bits served per cycle. The full-width row repeats the original reference. Totals and wins cover the same \vTasks{} searches as Figure 2. A negative saving favors staging. Each design used 16 memory blocks and zero DSP units.}
+
+Width four kept a 222-cell margin and won every comparison. Width two used more logic and ran slower. Width one lost throughout. The cost of sharing logic depends on multiplexing and state. Shrinking a datapath does not guarantee a smaller implementation. These variants were not optimized under a new common development budget.
+
+\topic{What if software knows the search depth?}
+The original guest accepts variable depth. We crossed variable, constant and explicitly unrolled implementations with two population counts, then selected by full software cycles on eight development streams. Unrolled packed arithmetic won. On the 96 reused tasks it reduced software time by \vSwTuned{}. With the same compiler improvement for each arm, inheritance saved \vInheritTuned{} against software and the bank saved \vFixedTuned{} against inheritance. Even original inherited code saved \vCrossTuned{} over improved software. This comparison uses full work on the programmable core. It does not requalify successors.
+
+\topic{Deadline sensitivity}
+\begin{center}
+\small
+\begin{tabular}{rrrrr}
+\toprule
+Limit & Enabled & Software & Fixed & Mean fraction saved\\
+\midrule\rowsfile budgets.tex
+\bottomrule
+\end{tabular}
+\end{center}
+\note{Table 5. Success counts and the primary contrast under alternate cuts of fixed-work traces. Only 500,000 cycles was prespecified and run as an actual deadline. At a long enough deadline every eligible candidate arrives and the difference in success counts disappears.}
+\newpage
+
+\band{07 \ \ / \ \ IDENTIFIABILITY}{WHEN CORRECT SEARCH CANNOT RECOVER THE TEACHER}
+\topic{An optimal fit can be ambiguous}
+Of 96 primary searches, \vSolved{} recovered the first two teacher IDs and all \vEligible{} admitted pairs matched both teacher IDs. The correctness statement in this study concerns the objective and its implementation. A wrong teacher can minimize noisy empirical loss. Inverting a delayed observation is also ambiguous without any noise.
+
+For a single rule, the depth-four observation on all 256 starts has only 230 distinct maps. One class contains 17 different rules. Depth 13 is the first single depth greater than one where all 256 are distinct. Four inputs suffice there, for instance 0, 11, 85 and 127. No three suffice. Rotation commutes with every step. Thus we need consider only 36 representative starts. Two implementations enumerated the representatives and all sets through size four, one by pair coverage and one by comparing output tuples. At one step, start 23 contains all eight neighborhoods and reveals a single rule directly.
+
+\topic{What can knowing the parent buy?}
+Let $F$ be a known parent and $G$ the suffix. Define $x_t$ at period boundaries and $b_t$ as the preceding intermediate word, with $b_0=0$. For one period,
+\[
+ b_{t+1}=b_t\oplus F(x_t),\qquad x_{t+1}=x_t\oplus G(b_{t+1}).
+\]
+At any even period the two constant suffixes return the same $x_t=x_0$ for every $F$. No parent allows full identification of the entire grammar from such an endpoint. The ambiguity also affects nonconstant teachers.
+
+\textbf{Trajectory criterion.} Given all noiseless $x_t$, induction recovers $b_{t+1}$ and the image $G(b_{t+1})$. If these data visit $k$ distinct three-bit neighborhoods, there are exactly $2^{8-k}$ compatible suffixes. Each visited entry is determined. Every completion of the remaining entries preserves the same observations by induction. To test eventual coverage, follow each start until all entries are known or the initial state pair repeats. Invertibility bounds a trajectory by $2^{16}$ periods.
+
+\begin{center}
+\small
+\begin{tabular}{lrr}
+\toprule
+Observations of all starts & Unique in grammar & Teacher classes\\
+\midrule
+Period 4 only & 41,312 & 42,759\\
+Periods 1 and 2 & 42,463 & 43,457\\
+Periods 1 through 4 & 43,381 & 43,897\\
+Entire trajectory & 43,523 & 43,957\\
+\bottomrule
+\end{tabular}
+\end{center}
+\note{Table 6. Separate exact calculation for $208\times215=44{,}720$ possible ordered teacher pairs. The parent is known and included in each class key. Independent reachable-set saturation verified every eventual coverage mask. Even unlimited observations leave 1,197 pairs with alternatives in the full grammar. These counts do not increase the processor sample.}
+
+\textbf{Adverse case.} In stream 10008 the true pair was 126 then 32. Six suffixes (0, 4, 32, 223, 251, 255) predict the same noiseless output. All six attained 104 errors under the sampled corruption. The guest chose 0 by tie-break. Even though both arms finished early, neither earned credit. The full minimizer set agreed with the teacher's exact class in all 96 pairs. This last comparison was post hoc.
+
+With controlled initialization, set $x_0=0$ and $b_0=F(0)\oplus23$. Then $b_1=23$, so a single noiseless $x_1$ reveals every entry of $G$. This intervention changes the information available. It suggests a calibration test for future experiments.
+\newpage
+
+\band{08 \ \ / \ \ REPRODUCIBILITY}{LIMITATIONS AND SOURCES}
+\topic{What could still explain the result?}
+We chose a grammar and planted a prefix that every exact candidate evaluation uses. Reuse is ordinary specialization. A different algorithm might avoid repeated simulation. The fixed bank already covers the entire family, and gains might disappear under a less favorable clock, tighter area allowance or less predictable tasks. A study of true redesign advantage should force a choice among useful operations that cannot all fit and compare against a well-funded static design before any new evaluation.
+
+Existing work includes cluster-designed processors \cite{cheng}, fixed accelerators for evolution \cite{cgp}, dynamic partitioning \cite{warp}, and automatic instruction selection \cite{cidre}. Partial observation and trajectory-dependent rule identification are established questions \cite{bolt,nichele}. We claim neither a new general accelerator primitive nor priority for hardware feedback.
+
+\topic{Reproducibility appendix}
+On a 24 GiB Apple M4 Pro, the serial study recorded \vElapsed{} minutes in completed stages. The largest individual child-process peak was \vPeak{} MiB. Total host times included \vProof{} s in proof, \vSynth{} s in synthesis, \vPnr{} s in \vRoutes{} placements, \vBuild{} s in simulator builds and \vSim{} s in simulation excluding boots. No cloud synthesis or board run was used.
+
+An independent C implementation reconstructed \vCandidateCount{} candidate objectives on \vTaskCount{} tasks. An offline checker recomputed \vGateCount{} primary enabled retirements. Combinational SAT checks cover all operands per unit. A 42-step integration check exercises two symbolic rules, two loads and a dependent XOR under fixed memory timing. Dead, stalled and missing-write controls must fail. A wrong wrap wire on bank rule \vFaultRule{} changes the output on words \vInputA{} and \vInputB{} from \vFaultBefore{} to \vFaultAfter{}. These checks do not establish an unbounded CPU proof.
+
+A fresh clone rebuilt stream 10012, matching all three stage outcomes, 171 files and 15 placements. This checks implementation reproducibility on the original host. The software and smaller-bank studies reused observations and cannot supply fresh statistical confirmation.
+
+Use \texttt{make ring-audit}, \texttt{make ring-live} and \texttt{make ring-paper} in the \repo{}. The methods include tool versions, all paired outcomes and the hash-bound measurement protocol. PicoRV32 retains its original permissive notice. No QiMeng fixture data enter this study. Codex designed and implemented these experiments, executed the analyses and drafted the report under the research owner's direction. This technical report has no external peer review or independent laboratory replication.
+
+\begingroup\footnotesize
+\setlength{\parskip}{0pt}
+\renewcommand{\refname}{\normalsize Sources inspected}
+\input{references}
+\endgroup
+\end{document}

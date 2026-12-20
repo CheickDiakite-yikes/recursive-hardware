@@ -32,3 +32,45 @@ paper:
 	python3 -B analysis/paper.py
 	mkdir -p output/pdf
 	SOURCE_DATE_EPOCH=1797799680 tectonic --only-cached -o output/pdf paper/main.tex
+
+STUDY = ring/evidence/study.zip
+RINGTABLES = ring/tables
+.PHONY: ring-env ring-smoke ring-audit ring-live ring-replay ring-demo ring-paper ring-theory ring-formal ring-batch ring-replicate
+ring-env: env
+	python3 -B -c 'from ring.packed.study import sources,load,require; require(sources()==load("ring/protocol/freeze.json")["inputs"]["sources"],"frozen source drift")'
+ring-smoke: test
+	python3 -B -m ring.demo.live
+	python3 -B -m ring.demo.live --adverse
+ring-audit:
+	python3 -B -m ring.results.analyze $(STUDY) $(RINGTABLES) ring/evidence/native.json
+	python3 -B -m ring.results.diagnose $(STUDY) $(RINGTABLES)
+	python3 -B -m ring.sensitivity.analyze $(STUDY) ring/evidence/compiler.zip $(RINGTABLES)
+	python3 -B -m ring.latency.analyze $(STUDY) ring/evidence/latency.zip $(RINGTABLES)
+	python3 -B -m ring.folded.analyze $(STUDY) ring/evidence/folded.zip $(RINGTABLES)/folded.csv
+	python3 -B -m ring.formal.export ring/evidence
+ring-live:
+	. tools/env.sh && python3 -B -m ring.demo.live --live
+ring-replay:
+	python3 -B -m ring.demo.live
+ring-demo:
+	mkdir -p output
+	python3 -B -m ring.demo.build $(STUDY) output/replay.html ring/evidence/witness.json
+ring-theory:
+	mkdir -p tmp
+	python3 -B -m ring.theory.check ring/evidence/cover.json
+	python3 -B -m ring.theory.suffix tmp/suffix.json
+	python3 -B -m ring.theory.paths tmp/paths.json
+	python3 -B -m ring.theory.reach tmp/paths.json
+	cmp tmp/suffix.json ring/evidence/suffix.json
+	cmp tmp/paths.json ring/evidence/paths.json
+ring-formal:
+	. tools/env.sh && python3 -B -m ring.formal.check runs/ring/controls-$$(date +%s)
+ring-paper: ring-audit
+	python3 -B -m ring.paper.assertions
+	python3 -B -m ring.paper.generate
+	mkdir -p output/pdf
+	SOURCE_DATE_EPOCH=1797799680 tectonic --only-cached -o output/pdf ring/paper/ring.tex
+ring-batch:
+	. tools/env.sh && python3 -B -m ring.packed.study runs/ring/study-$(TAG) ring/protocol/confirm.json
+ring-replicate:
+	. tools/env.sh && python3 -B -m ring.replicate $(STUDY) runs/ring/replica-$(TAG) 10012
