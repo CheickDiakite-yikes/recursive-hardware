@@ -1,0 +1,340 @@
+{
+  "all_fit_bank": true,
+  "chains": {
+    "all_correct": 88,
+    "all_deadlines": 81,
+    "all_fixed": {
+      "bank": 82647507,
+      "bank_faster": 264,
+      "bank_reduction": 0.23880945692237987,
+      "n": 264,
+      "on": 108576634,
+      "software": 123896458,
+      "staged_faster": 0,
+      "sw_reduction": 0.12365021766804662
+    },
+    "g2_saving": 4954736,
+    "halt_at_failure": {
+      "bank": 89455043,
+      "bank_faster": 283,
+      "bank_reduction": 0.23924262329972124,
+      "n": 283,
+      "on": 117586823,
+      "software": 133855875,
+      "staged_faster": 0,
+      "sw_reduction": 0.12154156102599156
+    },
+    "median_placement": {
+      "bank_faster": 264,
+      "bank_us": 1000200.1769341439,
+      "n": 264,
+      "on_us": 1324673.5420219882
+    },
+    "n": 88,
+    "once_only_cycles": 113531370
+  },
+  "correct_primary_chain": 92,
+  "deployment": {
+    "bank_at25_s": 0.98549904,
+    "bank_setup_s": 10.067482914892025,
+    "break_even": [
+      3859,
+      3863,
+      4254
+    ],
+    "native_median_us": 5.921,
+    "native_total_s": 0.000622437,
+    "no_finite": 0,
+    "on_at25_s": 1.21710992,
+    "seconds_per_round": 0.24324336,
+    "setup_total_s": 938.5612243688665
+  },
+  "guest_subprocesses_including_builds": 9512,
+  "host": {
+    "boot": 71.97585977998096,
+    "compile": 78.76218825380784,
+    "extract": 7.390269871102646,
+    "peak_child_bytes": 253493248,
+    "pnr": 2341.9407871232834,
+    "proof": 40.33105679333676,
+    "simulation": 217.4308578252094,
+    "step_bytes": 2482124578,
+    "step_wall_s": 4303.171274137218,
+    "synth": 459.05839540599845,
+    "verilate": 997.3542250406463
+  },
+  "host_counts": {
+    "boot": 2880,
+    "compile": 289,
+    "extract": 289,
+    "pnr": 867,
+    "proof": 289,
+    "simulation": 4320,
+    "synth": 289,
+    "verilate": 289
+  },
+  "primary": {
+    "both_fail": 12,
+    "censored_mean_cycles": {
+      "off": 359695.7708333333,
+      "on": 311485.0729166667
+    },
+    "ci": [
+      0.08775295833333333,
+      0.10459854166666667
+    ],
+    "cluster_ci": [
+      0.08775295833333333,
+      0.10459854166666667
+    ],
+    "distinct_parents": 96,
+    "eligible": 91,
+    "losses": 0,
+    "lower_exceeds_practical": true,
+    "mean": 0.09642139583333334,
+    "n": 96,
+    "parent_ok": 96,
+    "point_meets_practical": true,
+    "reduction": true,
+    "successes": {
+      "bank_success": 88,
+      "success_off": 82,
+      "success_on": 84
+    },
+    "ties": 12,
+    "wins": 84
+  },
+  "primary_both_late": 7,
+  "primary_both_reject": 5,
+  "primary_correct_admitted": 91,
+  "primary_fmax": {
+    "bank_faster": 96,
+    "bank_us": 298162.7486284701,
+    "n": 96,
+    "on_us": 385167.158899449
+  },
+  "primary_order": {
+    "off": 46,
+    "on": 50
+  },
+  "routes": {
+    "bank": {
+      "cells_max": 2398,
+      "cells_min": 2398,
+      "dsp_max": 0,
+      "ff_max": 509,
+      "fits": 1,
+      "mhz_max": 82.795166015625,
+      "mhz_min": 80.74935150146484,
+      "n": 1,
+      "ram_max": 16
+    },
+    "empty": {
+      "cells_max": 1948,
+      "cells_min": 1948,
+      "dsp_max": 0,
+      "ff_max": 492,
+      "fits": 1,
+      "mhz_max": 87.95075225830078,
+      "mhz_min": 79.4344253540039,
+      "n": 1,
+      "ram_max": 16
+    },
+    "pair": {
+      "cells_max": 2328,
+      "cells_min": 2071,
+      "dsp_max": 0,
+      "ff_max": 509,
+      "fits": 95,
+      "mhz_max": 88.33922576904297,
+      "mhz_min": 70.37297821044922,
+      "n": 95,
+      "ram_max": 16
+    },
+    "single": {
+      "cells_max": 2286,
+      "cells_min": 2044,
+      "dsp_max": 0,
+      "ff_max": 509,
+      "fits": 96,
+      "mhz_max": 88.198974609375,
+      "mhz_min": 71.1237564086914,
+      "n": 96,
+      "ram_max": 16
+    },
+    "triple": {
+      "cells_max": 2514,
+      "cells_min": 2115,
+      "dsp_max": 0,
+      "ff_max": 509,
+      "fits": 93,
+      "mhz_max": 86.5126724243164,
+      "mhz_min": 71.55123138427734,
+      "n": 96,
+      "ram_max": 16
+    }
+  },
+  "sha": "3cf4f1df2c294d1966a2341f2e909878f56c3c1bd247a658689b771e7bba9107",
+  "stages": {
+    "0": {
+      "admitted_fixed": {
+        "bank": 44080820,
+        "bank_faster": 96,
+        "bank_reduction": 0.28442985005740196,
+        "n": 96,
+        "on": 61602374,
+        "software": 61602374,
+        "staged_faster": 0,
+        "sw_reduction": 0.0
+      },
+      "admitted_teacher_hits": 96,
+      "bank_success": 96,
+      "eligible": 96,
+      "fixed": {
+        "bank": 44080820,
+        "bank_faster": 96,
+        "bank_reduction": 0.28442985005740196,
+        "n": 96,
+        "on": 61602374,
+        "software": 61602374,
+        "staged_faster": 0,
+        "sw_reduction": 0.0
+      },
+      "held": {
+        "bank": 30460412,
+        "child": 40080124,
+        "parent": 51396520,
+        "software": 51396520
+      },
+      "held_bank_faster": 96,
+      "held_gain": 0.2201782533136485,
+      "held_sw_reduction": 0.2201782533136485,
+      "held_under_threshold": 0,
+      "held_worse": 0,
+      "local_ok": 96,
+      "n": 96,
+      "prior_ok": 96,
+      "reasons": {},
+      "successes": 96,
+      "teacher_hits": 96,
+      "validation_median": 0.16571548557247362
+    },
+    "1": {
+      "admitted_fixed": {
+        "bank": 22956031,
+        "bank_faster": 91,
+        "bank_reduction": 0.18983825761675766,
+        "n": 91,
+        "on": 28335121,
+        "software": 33996881,
+        "staged_faster": 0,
+        "sw_reduction": 0.1665376303196755
+      },
+      "admitted_teacher_hits": 91,
+      "bank_success": 88,
+      "both_fail": 12,
+      "common_faster": 96,
+      "eligible": 91,
+      "fixed": {
+        "bank": 24637476,
+        "bank_faster": 96,
+        "bank_reduction": 0.19029577870830272,
+        "n": 96,
+        "on": 30427748,
+        "software": 36508832,
+        "staged_faster": 0,
+        "sw_reduction": 0.1665647369929556
+      },
+      "held": {
+        "bank": 26730327,
+        "child": 35131377,
+        "parent": 45113737,
+        "software": 54926113
+      },
+      "held_bank_faster": 91,
+      "held_gain": 0.22127096232351573,
+      "held_sw_reduction": 0.36038843673500076,
+      "held_under_threshold": 0,
+      "held_worse": 0,
+      "local_ok": 91,
+      "mean_conditional": 0.10171927472527473,
+      "mean_effect": 0.09642139583333334,
+      "n": 96,
+      "off": 36508832,
+      "off_fixed_reduction": 0.1665647369929556,
+      "off_only": 0,
+      "off_success": 82,
+      "on_only": 2,
+      "prior_ok": 96,
+      "reasons": {
+        "gain": 1,
+        "nonunique": 5
+      },
+      "slower": 0,
+      "successes": 84,
+      "teacher_hits": 92,
+      "validation_median": 0.16610252294378336
+    },
+    "2": {
+      "admitted_fixed": {
+        "bank": 19968886,
+        "bank_faster": 88,
+        "bank_reduction": 0.18849385078101155,
+        "n": 88,
+        "on": 24607190,
+        "software": 34423462,
+        "staged_faster": 0,
+        "sw_reduction": 0.2851622535815834
+      },
+      "admitted_teacher_hits": 88,
+      "bank_success": 88,
+      "both_fail": 8,
+      "common_faster": 96,
+      "eligible": 88,
+      "fixed": {
+        "bank": 24213993,
+        "bank_faster": 96,
+        "bank_reduction": 0.19191467919413974,
+        "n": 96,
+        "on": 29964649,
+        "software": 41682910,
+        "staged_faster": 0,
+        "sw_reduction": 0.28112866879975507
+      },
+      "held": {
+        "bank": 26536940,
+        "child": 34536644,
+        "parent": 43909020,
+        "software": 62636084
+      },
+      "held_bank_faster": 88,
+      "held_gain": 0.2134499016375223,
+      "held_sw_reduction": 0.44861425244911546,
+      "held_under_threshold": 0,
+      "held_worse": 0,
+      "local_ok": 89,
+      "mean_conditional": 0.0785927435064935,
+      "mean_effect": 0.07204334821428571,
+      "n": 96,
+      "off": 35886690,
+      "off_fixed_reduction": 0.16502054104181796,
+      "off_only": 0,
+      "off_success": 86,
+      "on_only": 2,
+      "prior_ok": 91,
+      "reasons": {
+        "accuracy": 4,
+        "capacity": 3,
+        "nonunique": 1
+      },
+      "slower": 0,
+      "successes": 88,
+      "teacher_hits": 92,
+      "validation_median": 0.15972034351288394
+    }
+  },
+  "tasks": 1152,
+  "unique_cores": 289,
+  "verified_lineages": 96,
+  "verified_primary_transactions": 161373
+}

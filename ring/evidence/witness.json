@@ -1,0 +1,10 @@
+{
+  "expected": 8,
+  "inputs": {
+    "cur": 134217864,
+    "old": 8,
+    "opcode": 4139
+  },
+  "rule": 128,
+  "wrong": 0
+}
