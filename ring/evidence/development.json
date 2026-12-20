@@ -1,0 +1,2579 @@
+{
+  "dry01/report": [
+    {
+      "C_on": 634217,
+      "bank": 454496,
+      "bank_success": true,
+      "budget": 4000000,
+      "cycles_off": null,
+      "cycles_on": 634217,
+      "eligible": true,
+      "gain": 0.1576056071225611,
+      "groups": 496,
+      "held": {
+        "cycles": {
+          "bank": 316225,
+          "child": 415371,
+          "parent": 526743,
+          "software": 526743
+        },
+        "id": 154,
+        "loss": 168
+      },
+      "issued": 0,
+      "latest_disabled_ops": null,
+      "local_ok": true,
+      "loss": 152,
+      "prefix": [],
+      "prior_ok": true,
+      "proposal": 135,
+      "reasons": [],
+      "second": 856,
+      "seed": 11,
+      "software": 634217,
+      "stage": 0,
+      "success_on": true,
+      "validation": [
+        {
+          "cycles": {
+            "child": 232813,
+            "parent": 266497
+          },
+          "id": 140,
+          "loss": 144
+        },
+        {
+          "cycles": {
+            "child": 300827,
+            "parent": 366983
+          },
+          "id": 152,
+          "loss": 144
+        }
+      ]
+    },
+    {
+      "C_off": 315559,
+      "C_on": 265747,
+      "bank": 216781,
+      "bank_success": true,
+      "budget": 500000,
+      "cycles_off": 315559,
+      "cycles_on": 265747,
+      "effect": 0.099624,
+      "eligible": true,
+      "gain": 0.14465614812735117,
+      "groups": 458,
+      "held": {
+        "cycles": {
+          "bank": 339342,
+          "child": 447812,
+          "parent": 555684,
+          "software": 676992
+        },
+        "id": 142,
+        "loss": 224
+      },
+      "issued": 1385,
+      "latest_disabled_ops": 0,
+      "local_ok": true,
+      "loss": 136,
+      "prefix": [
+        135
+      ],
+      "prior_ok": true,
+      "proposal": 168,
+      "reasons": [],
+      "second": 448,
+      "seed": 11,
+      "software": 315559,
+      "stage": 1,
+      "success_off": true,
+      "success_on": true,
+      "validation": [
+        {
+          "cycles": {
+            "child": 262190,
+            "parent": 296526
+          },
+          "id": 177,
+          "loss": 200
+        },
+        {
+          "cycles": {
+            "child": 341025,
+            "parent": 408705
+          },
+          "id": 58,
+          "loss": 192
+        }
+      ]
+    },
+    {
+      "C_off": 374273,
+      "C_on": 319777,
+      "bank": 258603,
+      "bank_success": true,
+      "budget": 700000,
+      "cycles_off": 374273,
+      "cycles_on": 319777,
+      "effect": 0.07785142857142857,
+      "eligible": true,
+      "gain": 0.17453515649549622,
+      "groups": 564,
+      "held": {
+        "cycles": {
+          "bank": 293196,
+          "child": 381590,
+          "parent": 491950,
+          "software": 679514
+        },
+        "id": 189,
+        "loss": 136
+      },
+      "issued": 3406,
+      "latest_disabled_ops": 1703,
+      "local_ok": true,
+      "loss": 216,
+      "prefix": [
+        135,
+        168
+      ],
+      "prior_ok": true,
+      "proposal": 232,
+      "reasons": [],
+      "second": 760,
+      "seed": 11,
+      "software": 435533,
+      "stage": 2,
+      "success_off": true,
+      "success_on": true,
+      "validation": [
+        {
+          "cycles": {
+            "child": 252326,
+            "parent": 292766
+          },
+          "id": 57,
+          "loss": 160
+        },
+        {
+          "cycles": {
+            "child": 391265,
+            "parent": 486905
+          },
+          "id": 239,
+          "loss": 232
+        }
+      ]
+    },
+    {
+      "C_on": 646933,
+      "bank": 463110,
+      "bank_success": true,
+      "budget": 4000000,
+      "cycles_off": null,
+      "cycles_on": 646933,
+      "eligible": true,
+      "gain": 0.16920221655958567,
+      "groups": 506,
+      "held": {
+        "cycles": {
+          "bank": 293951,
+          "child": 385733,
+          "parent": 488681,
+          "software": 488681
+        },
+        "id": 33,
+        "loss": 160
+      },
+      "issued": 0,
+      "latest_disabled_ops": null,
+      "local_ok": true,
+      "loss": 160,
+      "prefix": [],
+      "prior_ok": true,
+      "proposal": 191,
+      "reasons": [],
+      "second": 656,
+      "seed": 42,
+      "software": 646933,
+      "stage": 0,
+      "success_on": true,
+      "validation": [
+        {
+          "cycles": {
+            "child": 234818,
+            "parent": 268934
+          },
+          "id": 222,
+          "loss": 152
+        },
+        {
+          "cycles": {
+            "child": 521257,
+            "parent": 641125
+          },
+          "id": 84,
+          "loss": 192
+        }
+      ]
+    },
+    {
+      "C_off": 500000,
+      "C_on": 500000,
+      "bank": 446296,
+      "bank_success": true,
+      "budget": 500000,
+      "cycles_off": 669066,
+      "cycles_on": 557694,
+      "effect": 0.0,
+      "eligible": true,
+      "gain": 0.1598303719636064,
+      "groups": 1028,
+      "held": {
+        "cycles": {
+          "bank": 344799,
+          "child": 455145,
+          "parent": 578661,
+          "software": 702129
+        },
+        "id": 203,
+        "loss": 216
+      },
+      "issued": 3095,
+      "latest_disabled_ops": 0,
+      "local_ok": true,
+      "loss": 256,
+      "prefix": [
+        191
+      ],
+      "prior_ok": true,
+      "proposal": 36,
+      "reasons": [],
+      "second": 344,
+      "seed": 42,
+      "software": 669066,
+      "stage": 1,
+      "success_off": false,
+      "success_on": false,
+      "validation": [
+        {
+          "cycles": {
+            "child": 284124,
+            "parent": 326424
+          },
+          "id": 75,
+          "loss": 168
+        },
+        {
+          "cycles": {
+            "child": 349069,
+            "parent": 427225
+          },
+          "id": 70,
+          "loss": 200
+        }
+      ]
+    },
+    {
+      "C_off": 700000,
+      "C_on": 700000,
+      "bank": 199426,
+      "bank_success": false,
+      "budget": 700000,
+      "cycles_off": 290464,
+      "cycles_on": 244600,
+      "effect": 0.0,
+      "eligible": false,
+      "gain": 0.15419625896474698,
+      "groups": 421,
+      "held": {
+        "cycles": {
+          "bank": 234791,
+          "child": 303977,
+          "parent": 382133,
+          "software": 538397
+        },
+        "id": 163,
+        "loss": 120
+      },
+      "issued": 2548,
+      "latest_disabled_ops": 1274,
+      "local_ok": false,
+      "loss": 144,
+      "prefix": [
+        191,
+        36
+      ],
+      "prior_ok": true,
+      "proposal": 9,
+      "reasons": [
+        "capacity"
+      ],
+      "second": 680,
+      "seed": 42,
+      "software": 336280,
+      "stage": 2,
+      "success_off": false,
+      "success_on": false,
+      "validation": [
+        {
+          "cycles": {
+            "child": 216807,
+            "parent": 247659
+          },
+          "id": 43,
+          "loss": 144
+        },
+        {
+          "cycles": {
+            "child": 268966,
+            "parent": 326674
+          },
+          "id": 220,
+          "loss": 128
+        }
+      ]
+    },
+    {
+      "C_on": 1180924,
+      "bank": 835595,
+      "bank_success": true,
+      "budget": 4000000,
+      "cycles_off": null,
+      "cycles_on": 1180924,
+      "eligible": true,
+      "gain": 0.15205827268926553,
+      "groups": 949,
+      "held": {
+        "cycles": {
+          "bank": 341015,
+          "child": 448869,
+          "parent": 569961,
+          "software": 569961
+        },
+        "id": 142,
+        "loss": 208
+      },
+      "issued": 0,
+      "latest_disabled_ops": null,
+      "local_ok": true,
+      "loss": 144,
+      "prefix": [],
+      "prior_ok": true,
+      "proposal": 172,
+      "reasons": [],
+      "second": 488,
+      "seed": 126,
+      "software": 1180924,
+      "stage": 0,
+      "success_on": true,
+      "validation": [
+        {
+          "cycles": {
+            "child": 262266,
+            "parent": 300558
+          },
+          "id": 179,
+          "loss": 176
+        },
+        {
+          "cycles": {
+            "child": 236668,
+            "parent": 287848
+          },
+          "id": 137,
+          "loss": 120
+        }
+      ]
+    },
+    {
+      "C_off": 355457,
+      "C_on": 299057,
+      "bank": 242843,
+      "bank_success": true,
+      "budget": 500000,
+      "cycles_off": 355457,
+      "cycles_on": 299057,
+      "effect": 0.1128,
+      "eligible": true,
+      "gain": 0.1722348427015331,
+      "groups": 519,
+      "held": {
+        "cycles": {
+          "bank": 280414,
+          "child": 368136,
+          "parent": 477536,
+          "software": 575948
+        },
+        "id": 71,
+        "loss": 144
+      },
+      "issued": 1568,
+      "latest_disabled_ops": 0,
+      "local_ok": true,
+      "loss": 184,
+      "prefix": [
+        172
+      ],
+      "prior_ok": true,
+      "proposal": 22,
+      "reasons": [],
+      "second": 792,
+      "seed": 126,
+      "software": 355457,
+      "stage": 1,
+      "success_off": true,
+      "success_on": true,
+      "validation": [
+        {
+          "cycles": {
+            "child": 243065,
+            "parent": 282625
+          },
+          "id": 76,
+          "loss": 152
+        },
+        {
+          "cycles": {
+            "child": 293672,
+            "parent": 365792
+          },
+          "id": 194,
+          "loss": 136
+        }
+      ]
+    },
+    {
+      "C_off": 338797,
+      "C_on": 279917,
+      "bank": 227303,
+      "bank_success": true,
+      "budget": 700000,
+      "cycles_off": 338797,
+      "cycles_on": 279917,
+      "effect": 0.08411428571428571,
+      "eligible": true,
+      "gain": 0.17258953682603895,
+      "groups": 487,
+      "held": {
+        "cycles": {
+          "bank": 330695,
+          "child": 431409,
+          "parent": 556889,
+          "software": 795253
+        },
+        "id": 49,
+        "loss": 184
+      },
+      "issued": 2944,
+      "latest_disabled_ops": 1472,
+      "local_ok": true,
+      "loss": 152,
+      "prefix": [
+        172,
+        22
+      ],
+      "prior_ok": true,
+      "proposal": 173,
+      "reasons": [],
+      "second": 784,
+      "seed": 126,
+      "software": 391741,
+      "stage": 2,
+      "success_off": true,
+      "success_on": true,
+      "validation": [
+        {
+          "cycles": {
+            "child": 257743,
+            "parent": 299143
+          },
+          "id": 54,
+          "loss": 168
+        },
+        {
+          "cycles": {
+            "child": 362421,
+            "parent": 450381
+          },
+          "id": 141,
+          "loss": 216
+        }
+      ]
+    },
+    {
+      "C_on": 919218,
+      "bank": 654960,
+      "bank_success": true,
+      "budget": 4000000,
+      "cycles_off": null,
+      "cycles_on": 919218,
+      "eligible": true,
+      "gain": 0.14709707670237293,
+      "groups": 734,
+      "held": {
+        "cycles": {
+          "bank": 430637,
+          "child": 568563,
+          "parent": 708259,
+          "software": 708259
+        },
+        "id": 104,
+        "loss": 160
+      },
+      "issued": 0,
+      "latest_disabled_ops": null,
+      "local_ok": true,
+      "loss": 192,
+      "prefix": [],
+      "prior_ok": true,
+      "proposal": 72,
+      "reasons": [],
+      "second": 336,
+      "seed": 615,
+      "software": 919218,
+      "stage": 0,
+      "success_on": true,
+      "validation": [
+        {
+          "cycles": {
+            "child": 436138,
+            "parent": 496026
+          },
+          "id": 198,
+          "loss": 152
+        },
+        {
+          "cycles": {
+            "child": 480632,
+            "parent": 578856
+          },
+          "id": 54,
+          "loss": 176
+        }
+      ]
+    },
+    {
+      "C_off": 500000,
+      "C_on": 476390,
+      "bank": 381120,
+      "bank_success": true,
+      "budget": 500000,
+      "cycles_off": 559734,
+      "cycles_on": 476390,
+      "effect": 0.04722,
+      "eligible": true,
+      "gain": 0.17330881309594226,
+      "groups": 865,
+      "held": {
+        "cycles": {
+          "bank": 208261,
+          "child": 271259,
+          "parent": 350659,
+          "software": 414131
+        },
+        "id": 117,
+        "loss": 112
+      },
+      "issued": 2606,
+      "latest_disabled_ops": 0,
+      "local_ok": true,
+      "loss": 168,
+      "prefix": [
+        72
+      ],
+      "prior_ok": true,
+      "proposal": 115,
+      "reasons": [],
+      "second": 232,
+      "seed": 615,
+      "software": 559734,
+      "stage": 1,
+      "success_off": false,
+      "success_on": true,
+      "validation": [
+        {
+          "cycles": {
+            "child": 266342,
+            "parent": 310062
+          },
+          "id": 44,
+          "loss": 184
+        },
+        {
+          "cycles": {
+            "child": 322091,
+            "parent": 401731
+          },
+          "id": 239,
+          "loss": 152
+        }
+      ]
+    },
+    {
+      "C_off": 364088,
+      "C_on": 300528,
+      "bank": 243578,
+      "bank_success": true,
+      "budget": 700000,
+      "cycles_off": 364088,
+      "cycles_on": 300528,
+      "effect": 0.0908,
+      "eligible": true,
+      "gain": 0.15929554459652118,
+      "groups": 526,
+      "held": {
+        "cycles": {
+          "bank": 285919,
+          "child": 371429,
+          "parent": 467945,
+          "software": 660929
+        },
+        "id": 11,
+        "loss": 136
+      },
+      "issued": 3178,
+      "latest_disabled_ops": 1589,
+      "local_ok": true,
+      "loss": 200,
+      "prefix": [
+        72,
+        115
+      ],
+      "prior_ok": true,
+      "proposal": 26,
+      "reasons": [],
+      "second": 760,
+      "seed": 615,
+      "software": 414888,
+      "stage": 2,
+      "success_off": true,
+      "success_on": true,
+      "validation": [
+        {
+          "cycles": {
+            "child": 196494,
+            "parent": 224322
+          },
+          "id": 88,
+          "loss": 120
+        },
+        {
+          "cycles": {
+            "child": 337772,
+            "parent": 411176
+          },
+          "id": 231,
+          "loss": 160
+        }
+      ]
+    },
+    {
+      "C_on": 698882,
+      "bank": 500089,
+      "bank_success": true,
+      "budget": 4000000,
+      "cycles_off": null,
+      "cycles_on": 698882,
+      "eligible": true,
+      "gain": 0.1574889971506217,
+      "groups": 550,
+      "held": {
+        "cycles": {
+          "bank": 311663,
+          "child": 409549,
+          "parent": 519193,
+          "software": 519193
+        },
+        "id": 217,
+        "loss": 160
+      },
+      "issued": 0,
+      "latest_disabled_ops": null,
+      "local_ok": true,
+      "loss": 176,
+      "prefix": [],
+      "prior_ok": true,
+      "proposal": 130,
+      "reasons": [],
+      "second": 496,
+      "seed": 306,
+      "software": 698882,
+      "stage": 0,
+      "success_on": true,
+      "validation": [
+        {
+          "cycles": {
+            "child": 295927,
+            "parent": 339835
+          },
+          "id": 58,
+          "loss": 224
+        },
+        {
+          "cycles": {
+            "child": 330624,
+            "parent": 403836
+          },
+          "id": 86,
+          "loss": 160
+        }
+      ]
+    },
+    {
+      "C_off": 262939,
+      "C_on": 221875,
+      "bank": 182013,
+      "bank_success": true,
+      "budget": 500000,
+      "cycles_off": 262939,
+      "cycles_on": 221875,
+      "effect": 0.082128,
+      "eligible": true,
+      "gain": 0.17291515288005432,
+      "groups": 377,
+      "held": {
+        "cycles": {
+          "bank": 312415,
+          "child": 411113,
+          "parent": 534193,
+          "software": 644917
+        },
+        "id": 239,
+        "loss": 168
+      },
+      "issued": 1142,
+      "latest_disabled_ops": 0,
+      "local_ok": true,
+      "loss": 104,
+      "prefix": [
+        130
+      ],
+      "prior_ok": true,
+      "proposal": 157,
+      "reasons": [],
+      "second": 312,
+      "seed": 306,
+      "software": 262939,
+      "stage": 1,
+      "success_off": true,
+      "success_on": true,
+      "validation": [
+        {
+          "cycles": {
+            "child": 266289,
+            "parent": 310009
+          },
+          "id": 228,
+          "loss": 200
+        },
+        {
+          "cycles": {
+            "child": 317642,
+            "parent": 396002
+          },
+          "id": 186,
+          "loss": 152
+        }
+      ]
+    },
+    {
+      "C_off": 380297,
+      "C_on": 313617,
+      "bank": 253883,
+      "bank_success": true,
+      "budget": 700000,
+      "cycles_off": 380297,
+      "cycles_on": 313617,
+      "effect": 0.09525714285714286,
+      "eligible": true,
+      "gain": 0.14150287006435902,
+      "groups": 552,
+      "held": {
+        "cycles": {
+          "bank": 259455,
+          "child": 336425,
+          "parent": 413769,
+          "software": 597413
+        },
+        "id": 116,
+        "loss": 128
+      },
+      "issued": 3334,
+      "latest_disabled_ops": 1667,
+      "local_ok": true,
+      "loss": 216,
+      "prefix": [
+        130,
+        157
+      ],
+      "prior_ok": true,
+      "proposal": 234,
+      "reasons": [],
+      "second": 784,
+      "seed": 306,
+      "software": 440261,
+      "stage": 2,
+      "success_off": true,
+      "success_on": true,
+      "validation": [
+        {
+          "cycles": {
+            "child": 285208,
+            "parent": 322296
+          },
+          "id": 65,
+          "loss": 240
+        },
+        {
+          "cycles": {
+            "child": 346536,
+            "parent": 413576
+          },
+          "id": 125,
+          "loss": 184
+        }
+      ]
+    },
+    {
+      "C_on": 644648,
+      "bank": 461391,
+      "bank_success": true,
+      "budget": 4000000,
+      "cycles_off": null,
+      "cycles_on": 644648,
+      "eligible": true,
+      "gain": 0.17022497021398642,
+      "groups": 504,
+      "held": {
+        "cycles": {
+          "bank": 305408,
+          "child": 400718,
+          "parent": 519910,
+          "software": 519910
+        },
+        "id": 180,
+        "loss": 152
+      },
+      "issued": 0,
+      "latest_disabled_ops": null,
+      "local_ok": true,
+      "loss": 160,
+      "prefix": [],
+      "prior_ok": true,
+      "proposal": 118,
+      "reasons": [],
+      "second": 720,
+      "seed": 847,
+      "software": 644648,
+      "stage": 0,
+      "success_on": true,
+      "validation": [
+        {
+          "cycles": {
+            "child": 258464,
+            "parent": 300376
+          },
+          "id": 164,
+          "loss": 168
+        },
+        {
+          "cycles": {
+            "child": 285461,
+            "parent": 355133
+          },
+          "id": 232,
+          "loss": 136
+        }
+      ]
+    },
+    {
+      "C_off": 364980,
+      "C_on": 301708,
+      "bank": 244790,
+      "bank_success": true,
+      "budget": 500000,
+      "cycles_off": 364980,
+      "cycles_on": 301708,
+      "effect": 0.126544,
+      "eligible": true,
+      "gain": 0.1852987260712583,
+      "groups": 524,
+      "held": {
+        "cycles": {
+          "bank": 213220,
+          "child": 277506,
+          "parent": 367222,
+          "software": 440578
+        },
+        "id": 226,
+        "loss": 112
+      },
+      "issued": 1583,
+      "latest_disabled_ops": 0,
+      "local_ok": true,
+      "loss": 176,
+      "prefix": [
+        118
+      ],
+      "prior_ok": true,
+      "proposal": 121,
+      "reasons": [],
+      "second": 784,
+      "seed": 847,
+      "software": 364980,
+      "stage": 1,
+      "success_off": true,
+      "success_on": true,
+      "validation": [
+        {
+          "cycles": {
+            "child": 243183,
+            "parent": 286699
+          },
+          "id": 172,
+          "loss": 152
+        },
+        {
+          "cycles": {
+            "child": 283013,
+            "parent": 359177
+          },
+          "id": 94,
+          "loss": 136
+        }
+      ]
+    },
+    {
+      "C_off": 367825,
+      "C_on": 298437,
+      "bank": 241967,
+      "bank_success": true,
+      "budget": 700000,
+      "cycles_off": 367825,
+      "cycles_on": 298437,
+      "effect": 0.09912571428571429,
+      "eligible": true,
+      "gain": 0.15988339499943938,
+      "groups": 522,
+      "held": {
+        "cycles": {
+          "bank": 297617,
+          "child": 387271,
+          "parent": 488107,
+          "software": 712139
+        },
+        "id": 79,
+        "loss": 144
+      },
+      "issued": 3154,
+      "latest_disabled_ops": 1577,
+      "local_ok": true,
+      "loss": 192,
+      "prefix": [
+        118,
+        121
+      ],
+      "prior_ok": true,
+      "proposal": 56,
+      "reasons": [],
+      "second": 816,
+      "seed": 847,
+      "software": 424549,
+      "stage": 2,
+      "success_off": true,
+      "success_on": true,
+      "validation": [
+        {
+          "cycles": {
+            "child": 192316,
+            "parent": 219424
+          },
+          "id": 32,
+          "loss": 128
+        },
+        {
+          "cycles": {
+            "child": 347180,
+            "parent": 422744
+          },
+          "id": 31,
+          "loss": 192
+        }
+      ]
+    },
+    {
+      "C_on": 366872,
+      "bank": 266087,
+      "bank_success": true,
+      "budget": 4000000,
+      "cycles_off": null,
+      "cycles_on": 366872,
+      "eligible": true,
+      "gain": 0.15686741819395122,
+      "groups": 280,
+      "held": {
+        "cycles": {
+          "bank": 324611,
+          "child": 426641,
+          "parent": 541253,
+          "software": 541253
+        },
+        "id": 249,
+        "loss": 192
+      },
+      "issued": 0,
+      "latest_disabled_ops": null,
+      "local_ok": true,
+      "loss": 88,
+      "prefix": [],
+      "prior_ok": true,
+      "proposal": 57,
+      "reasons": [],
+      "second": 752,
+      "seed": 357,
+      "software": 366872,
+      "stage": 0,
+      "success_on": true,
+      "validation": [
+        {
+          "cycles": {
+            "child": 257218,
+            "parent": 294646
+          },
+          "id": 23,
+          "loss": 176
+        },
+        {
+          "cycles": {
+            "child": 308814,
+            "parent": 376698
+          },
+          "id": 49,
+          "loss": 152
+        }
+      ]
+    },
+    {
+      "C_off": 356530,
+      "C_on": 299914,
+      "bank": 243604,
+      "bank_success": true,
+      "budget": 500000,
+      "cycles_off": 356530,
+      "cycles_on": 299914,
+      "effect": 0.113232,
+      "eligible": true,
+      "gain": 0.15908789147063074,
+      "groups": 521,
+      "held": {
+        "cycles": {
+          "bank": 263200,
+          "child": 344986,
+          "parent": 436966,
+          "software": 518678
+        },
+        "id": 69,
+        "loss": 136
+      },
+      "issued": 1574,
+      "latest_disabled_ops": 0,
+      "local_ok": true,
+      "loss": 184,
+      "prefix": [
+        57
+      ],
+      "prior_ok": true,
+      "proposal": 114,
+      "reasons": [],
+      "second": 824,
+      "seed": 357,
+      "software": 356530,
+      "stage": 1,
+      "success_off": true,
+      "success_on": true,
+      "validation": [
+        {
+          "cycles": {
+            "child": 257151,
+            "parent": 294987
+          },
+          "id": 74,
+          "loss": 160
+        },
+        {
+          "cycles": {
+            "child": 325517,
+            "parent": 397913
+          },
+          "id": 83,
+          "loss": 152
+        }
+      ]
+    },
+    {
+      "C_off": 360300,
+      "C_on": 302664,
+      "bank": 245090,
+      "bank_success": true,
+      "budget": 700000,
+      "cycles_off": 360300,
+      "cycles_on": 302664,
+      "effect": 0.08233714285714286,
+      "eligible": true,
+      "gain": 0.169608564890114,
+      "groups": 530,
+      "held": {
+        "cycles": {
+          "bank": 260248,
+          "child": 336966,
+          "parent": 434126,
+          "software": 599250
+        },
+        "id": 236,
+        "loss": 128
+      },
+      "issued": 3202,
+      "latest_disabled_ops": 1601,
+      "local_ok": true,
+      "loss": 176,
+      "prefix": [
+        57,
+        114
+      ],
+      "prior_ok": true,
+      "proposal": 211,
+      "reasons": [],
+      "second": 336,
+      "seed": 357,
+      "software": 411484,
+      "stage": 2,
+      "success_off": true,
+      "success_on": true,
+      "validation": [
+        {
+          "cycles": {
+            "child": 265422,
+            "parent": 308182
+          },
+          "id": 44,
+          "loss": 184
+        },
+        {
+          "cycles": {
+            "child": 316606,
+            "parent": 392726
+          },
+          "id": 161,
+          "loss": 144
+        }
+      ]
+    },
+    {
+      "C_on": 808773,
+      "bank": 577015,
+      "bank_success": true,
+      "budget": 4000000,
+      "cycles_off": null,
+      "cycles_on": 808773,
+      "eligible": true,
+      "gain": 0.1642076088819131,
+      "groups": 641,
+      "held": {
+        "cycles": {
+          "bank": 398399,
+          "child": 528793,
+          "parent": 673213,
+          "software": 673213
+        },
+        "id": 87,
+        "loss": 160
+      },
+      "issued": 0,
+      "latest_disabled_ops": null,
+      "local_ok": true,
+      "loss": 232,
+      "prefix": [],
+      "prior_ok": true,
+      "proposal": 1,
+      "reasons": [],
+      "second": 424,
+      "seed": 906,
+      "software": 808773,
+      "stage": 0,
+      "success_on": true,
+      "validation": [
+        {
+          "cycles": {
+            "child": 264210,
+            "parent": 302790
+          },
+          "id": 233,
+          "loss": 160
+        },
+        {
+          "cycles": {
+            "child": 408872,
+            "parent": 502532
+          },
+          "id": 84,
+          "loss": 120
+        }
+      ]
+    },
+    {
+      "C_off": 500000,
+      "C_on": 418837,
+      "bank": 336655,
+      "bank_success": true,
+      "budget": 500000,
+      "cycles_off": 500617,
+      "cycles_on": 418837,
+      "effect": 0.162326,
+      "eligible": true,
+      "gain": 0.16274630879657692,
+      "groups": 754,
+      "held": {
+        "cycles": {
+          "bank": 286452,
+          "child": 376582,
+          "parent": 477418,
+          "software": 578206
+        },
+        "id": 121,
+        "loss": 144
+      },
+      "issued": 2273,
+      "latest_disabled_ops": 0,
+      "local_ok": true,
+      "loss": 192,
+      "prefix": [
+        1
+      ],
+      "prior_ok": true,
+      "proposal": 82,
+      "reasons": [],
+      "second": 200,
+      "seed": 906,
+      "software": 500617,
+      "stage": 1,
+      "success_off": false,
+      "success_on": true,
+      "validation": [
+        {
+          "cycles": {
+            "child": 229026,
+            "parent": 262398
+          },
+          "id": 26,
+          "loss": 152
+        },
+        {
+          "cycles": {
+            "child": 366217,
+            "parent": 448549
+          },
+          "id": 239,
+          "loss": 224
+        }
+      ]
+    },
+    {
+      "C_off": 349394,
+      "C_on": 293594,
+      "bank": 238180,
+      "bank_success": true,
+      "budget": 700000,
+      "cycles_off": 349394,
+      "cycles_on": 293594,
+      "effect": 0.07971428571428571,
+      "eligible": true,
+      "gain": 0.15518661754273555,
+      "groups": 513,
+      "held": {
+        "cycles": {
+          "bank": 342068,
+          "child": 446814,
+          "parent": 564066,
+          "software": 798522
+        },
+        "id": 104,
+        "loss": 216
+      },
+      "issued": 3100,
+      "latest_disabled_ops": 1550,
+      "local_ok": true,
+      "loss": 168,
+      "prefix": [
+        1,
+        82
+      ],
+      "prior_ok": true,
+      "proposal": 176,
+      "reasons": [],
+      "second": 616,
+      "seed": 906,
+      "software": 405146,
+      "stage": 2,
+      "success_off": true,
+      "success_on": true,
+      "validation": [
+        {
+          "cycles": {
+            "child": 272837,
+            "parent": 312545
+          },
+          "id": 213,
+          "loss": 216
+        },
+        {
+          "cycles": {
+            "child": 317843,
+            "parent": 386639
+          },
+          "id": 84,
+          "loss": 152
+        }
+      ]
+    }
+  ],
+  "size01/report": [
+    {
+      "bank": 495813,
+      "deadline": 1200000,
+      "disabled": null,
+      "enabled": 731509,
+      "gain": 0.19605087355569295,
+      "groups": 1131,
+      "loss": 152,
+      "prefix": [],
+      "qualifies": true,
+      "reason": "admitted",
+      "rule": 135,
+      "second": 736,
+      "seed": 11,
+      "stage": 0,
+      "validation": [
+        {
+          "errors": 144,
+          "off": 949375,
+          "on": 763863,
+          "winner": 152
+        },
+        {
+          "errors": 144,
+          "off": 1112600,
+          "on": 893860,
+          "winner": 177
+        }
+      ]
+    },
+    {
+      "C_off": 734798,
+      "C_on": 592810,
+      "bank": 405207,
+      "deadline": 1200000,
+      "disabled": 734798,
+      "effect": 0.11832333333333334,
+      "enabled": 592810,
+      "gain": 0.18143198789304338,
+      "groups": 907,
+      "loss": 136,
+      "prefix": [
+        135
+      ],
+      "qualifies": true,
+      "reason": "admitted",
+      "rule": 168,
+      "second": 448,
+      "seed": 11,
+      "stage": 1,
+      "success_off": true,
+      "success_on": true,
+      "validation": [
+        {
+          "errors": 200,
+          "off": 682423,
+          "on": 558519,
+          "winner": 58
+        },
+        {
+          "errors": 192,
+          "off": 663580,
+          "on": 543276,
+          "winner": 57
+        }
+      ]
+    },
+    {
+      "C_off": 1342663,
+      "C_on": 1092183,
+      "bank": 734789,
+      "deadline": 1800000,
+      "disabled": 1342663,
+      "effect": 0.13915555555555556,
+      "enabled": 1092183,
+      "gain": 0.20723449114137804,
+      "groups": 1736,
+      "loss": 216,
+      "prefix": [
+        135,
+        168
+      ],
+      "qualifies": true,
+      "reason": "admitted",
+      "rule": 232,
+      "second": 760,
+      "seed": 11,
+      "stage": 2,
+      "success_off": true,
+      "success_on": true,
+      "validation": [
+        {
+          "errors": 160,
+          "off": 1412233,
+          "on": 1118489,
+          "winner": 239
+        },
+        {
+          "errors": 232,
+          "off": 1079746,
+          "on": 857066,
+          "winner": 154
+        }
+      ]
+    },
+    {
+      "bank": 468927,
+      "deadline": 1200000,
+      "disabled": null,
+      "enabled": 690224,
+      "gain": 0.1934790966010974,
+      "groups": 1064,
+      "loss": 160,
+      "prefix": [],
+      "qualifies": true,
+      "reason": "admitted",
+      "rule": 191,
+      "second": 256,
+      "seed": 42,
+      "stage": 0,
+      "validation": [
+        {
+          "errors": 152,
+          "off": 717011,
+          "on": 578455,
+          "winner": 84
+        },
+        {
+          "errors": 192,
+          "off": 770881,
+          "on": 621561,
+          "winner": 75
+        }
+      ]
+    },
+    {
+      "C_off": 823947,
+      "C_on": 663395,
+      "bank": 453641,
+      "deadline": 1200000,
+      "disabled": 823947,
+      "effect": 0.13379333333333332,
+      "enabled": 663395,
+      "gain": 0.19352880275225326,
+      "groups": 1026,
+      "loss": 256,
+      "prefix": [
+        191
+      ],
+      "qualifies": true,
+      "reason": "admitted",
+      "rule": 36,
+      "second": 344,
+      "seed": 42,
+      "stage": 1,
+      "success_off": true,
+      "success_on": true,
+      "validation": [
+        {
+          "errors": 168,
+          "off": 716477,
+          "on": 577409,
+          "winner": 70
+        },
+        {
+          "errors": 200,
+          "off": 647351,
+          "on": 522479,
+          "winner": 43
+        }
+      ]
+    },
+    {
+      "C_off": 411110,
+      "C_on": 334598,
+      "bank": 232591,
+      "deadline": 1800000,
+      "disabled": 411110,
+      "effect": 0.042506666666666665,
+      "enabled": 334598,
+      "gain": 0.1931859814621839,
+      "groups": 487,
+      "loss": 144,
+      "prefix": [
+        191,
+        36
+      ],
+      "qualifies": true,
+      "reason": "admitted",
+      "rule": 9,
+      "second": 680,
+      "seed": 42,
+      "stage": 2,
+      "success_off": true,
+      "success_on": true,
+      "validation": [
+        {
+          "errors": 144,
+          "off": 1343279,
+          "on": 1080191,
+          "winner": 220
+        },
+        {
+          "errors": 128,
+          "off": 480021,
+          "on": 390873,
+          "winner": 33
+        }
+      ]
+    },
+    {
+      "bank": 478925,
+      "deadline": 1200000,
+      "disabled": null,
+      "enabled": 705195,
+      "gain": 0.1934659638855828,
+      "groups": 1089,
+      "loss": 144,
+      "prefix": [],
+      "qualifies": true,
+      "reason": "admitted",
+      "rule": 172,
+      "second": 456,
+      "seed": 126,
+      "stage": 0,
+      "validation": [
+        {
+          "errors": 176,
+          "off": 914203,
+          "on": 735711,
+          "winner": 137
+        },
+        {
+          "errors": 120,
+          "off": 573790,
+          "on": 464406,
+          "winner": 76
+        }
+      ]
+    },
+    {
+      "C_off": 537949,
+      "C_on": 435897,
+      "bank": 300903,
+      "deadline": 1200000,
+      "disabled": 537949,
+      "effect": 0.08504333333333333,
+      "enabled": 435897,
+      "gain": 0.20819815998868996,
+      "groups": 651,
+      "loss": 184,
+      "prefix": [
+        172
+      ],
+      "qualifies": true,
+      "reason": "admitted",
+      "rule": 22,
+      "second": 792,
+      "seed": 126,
+      "stage": 1,
+      "success_off": true,
+      "success_on": true,
+      "validation": [
+        {
+          "errors": 152,
+          "off": 1232402,
+          "on": 973266,
+          "winner": 194
+        },
+        {
+          "errors": 136,
+          "off": 642043,
+          "on": 510923,
+          "winner": 54
+        }
+      ]
+    },
+    {
+      "C_off": 1128953,
+      "C_on": 892161,
+      "bank": 602165,
+      "deadline": 1800000,
+      "disabled": 1128953,
+      "effect": 0.13155111111111112,
+      "enabled": 892161,
+      "gain": 0.2054845191086092,
+      "groups": 1406,
+      "loss": 152,
+      "prefix": [
+        172,
+        22
+      ],
+      "qualifies": true,
+      "reason": "admitted",
+      "rule": 173,
+      "second": 784,
+      "seed": 126,
+      "stage": 2,
+      "success_off": true,
+      "success_on": true,
+      "validation": [
+        {
+          "errors": 168,
+          "off": 1046038,
+          "on": 830582,
+          "winner": 141
+        },
+        {
+          "errors": 216,
+          "off": 919385,
+          "on": 730977,
+          "winner": 142
+        }
+      ]
+    },
+    {
+      "bank": 331767,
+      "deadline": 1200000,
+      "disabled": null,
+      "enabled": 482188,
+      "gain": -0.16794777661262983,
+      "groups": 726,
+      "loss": 192,
+      "prefix": [],
+      "qualifies": false,
+      "reason": "ambiguous,utility",
+      "rule": 0,
+      "second": 192,
+      "seed": 615,
+      "stage": 0,
+      "validation": [
+        {
+          "errors": 960,
+          "off": 1507677,
+          "on": 1760888,
+          "winner": 0
+        },
+        {
+          "errors": 552,
+          "off": 1507677,
+          "on": 1760888,
+          "winner": 0
+        }
+      ]
+    },
+    {
+      "C_off": 1200000,
+      "C_on": 1200000,
+      "bank": 1183825,
+      "deadline": 1200000,
+      "disabled": 1507677,
+      "effect": 0.0,
+      "enabled": 1760888,
+      "gain": 0,
+      "groups": 2816,
+      "loss": 928,
+      "prefix": [
+        0
+      ],
+      "qualifies": false,
+      "reason": "duplicate",
+      "rule": 0,
+      "second": 928,
+      "seed": 615,
+      "stage": 1,
+      "success_off": false,
+      "success_on": false
+    },
+    {
+      "bank": 361531,
+      "deadline": 1200000,
+      "disabled": null,
+      "enabled": 528401,
+      "gain": 0.19401608725184571,
+      "groups": 800,
+      "loss": 176,
+      "prefix": [],
+      "qualifies": true,
+      "reason": "admitted",
+      "rule": 130,
+      "second": 368,
+      "seed": 306,
+      "stage": 0,
+      "validation": [
+        {
+          "errors": 224,
+          "off": 806964,
+          "on": 650156,
+          "winner": 86
+        },
+        {
+          "errors": 160,
+          "off": 749175,
+          "on": 604067,
+          "winner": 228
+        }
+      ]
+    },
+    {
+      "C_off": 641484,
+      "C_on": 518528,
+      "bank": 355579,
+      "deadline": 1200000,
+      "disabled": 641484,
+      "effect": 0.10246333333333334,
+      "enabled": 518528,
+      "gain": 0.20849571195498828,
+      "groups": 785,
+      "loss": 104,
+      "prefix": [
+        130
+      ],
+      "qualifies": true,
+      "reason": "admitted",
+      "rule": 157,
+      "second": 312,
+      "seed": 306,
+      "stage": 1,
+      "success_off": true,
+      "success_on": true,
+      "validation": [
+        {
+          "errors": 200,
+          "off": 1213790,
+          "on": 958686,
+          "winner": 186
+        },
+        {
+          "errors": 152,
+          "off": 707132,
+          "on": 561732,
+          "winner": 65
+        }
+      ]
+    },
+    {
+      "C_off": 1385473,
+      "C_on": 1093073,
+      "bank": 735155,
+      "deadline": 1800000,
+      "disabled": 1385473,
+      "effect": 0.16244444444444445,
+      "enabled": 1093073,
+      "gain": 0.18260099176370959,
+      "groups": 1737,
+      "loss": 216,
+      "prefix": [
+        130,
+        157
+      ],
+      "qualifies": true,
+      "reason": "admitted",
+      "rule": 234,
+      "second": 784,
+      "seed": 306,
+      "stage": 2,
+      "success_off": true,
+      "success_on": true,
+      "validation": [
+        {
+          "errors": 240,
+          "off": 988509,
+          "on": 808877,
+          "winner": 125
+        },
+        {
+          "errors": 184,
+          "off": 1264447,
+          "on": 1032687,
+          "winner": 217
+        }
+      ]
+    },
+    {
+      "bank": 460873,
+      "deadline": 1200000,
+      "disabled": null,
+      "enabled": 678883,
+      "gain": 0.20742737812584777,
+      "groups": 1045,
+      "loss": 160,
+      "prefix": [],
+      "qualifies": true,
+      "reason": "admitted",
+      "rule": 118,
+      "second": 640,
+      "seed": 847,
+      "stage": 0,
+      "validation": [
+        {
+          "errors": 168,
+          "off": 879070,
+          "on": 697258,
+          "winner": 232
+        },
+        {
+          "errors": 136,
+          "off": 1022974,
+          "on": 810250,
+          "winner": 172
+        }
+      ]
+    },
+    {
+      "C_off": 938846,
+      "C_on": 744266,
+      "bank": 505639,
+      "deadline": 1200000,
+      "disabled": 938846,
+      "effect": 0.16215,
+      "enabled": 744266,
+      "gain": 0.21667853362006584,
+      "groups": 1155,
+      "loss": 176,
+      "prefix": [
+        118
+      ],
+      "qualifies": true,
+      "reason": "admitted",
+      "rule": 121,
+      "second": 784,
+      "seed": 847,
+      "stage": 1,
+      "success_off": true,
+      "success_on": true,
+      "validation": [
+        {
+          "errors": 152,
+          "off": 869360,
+          "on": 678832,
+          "winner": 94
+        },
+        {
+          "errors": 136,
+          "off": 515438,
+          "on": 405910,
+          "winner": 32
+        }
+      ]
+    },
+    {
+      "C_off": 729995,
+      "C_on": 571327,
+      "bank": 389753,
+      "deadline": 1800000,
+      "disabled": 729995,
+      "effect": 0.08814888888888889,
+      "enabled": 571327,
+      "gain": 0.19258316034899037,
+      "groups": 878,
+      "loss": 192,
+      "prefix": [
+        118,
+        121
+      ],
+      "qualifies": true,
+      "reason": "admitted",
+      "rule": 56,
+      "second": 816,
+      "seed": 847,
+      "stage": 2,
+      "success_off": true,
+      "success_on": true,
+      "validation": [
+        {
+          "errors": 128,
+          "off": 487577,
+          "on": 396869,
+          "winner": 31
+        },
+        {
+          "errors": 192,
+          "off": 1213444,
+          "on": 976564,
+          "winner": 180
+        }
+      ]
+    },
+    {
+      "bank": 286481,
+      "deadline": 1200000,
+      "disabled": null,
+      "enabled": 416014,
+      "gain": 0.1926525981131858,
+      "groups": 615,
+      "loss": 88,
+      "prefix": [],
+      "qualifies": true,
+      "reason": "admitted",
+      "rule": 57,
+      "second": 680,
+      "seed": 357,
+      "stage": 0,
+      "validation": [
+        {
+          "errors": 176,
+          "off": 653363,
+          "on": 527911,
+          "winner": 49
+        },
+        {
+          "errors": 152,
+          "off": 735645,
+          "on": 593501,
+          "winner": 74
+        }
+      ]
+    },
+    {
+      "C_off": 902021,
+      "C_on": 725869,
+      "bank": 493809,
+      "deadline": 1200000,
+      "disabled": 902021,
+      "effect": 0.14679333333333333,
+      "enabled": 725869,
+      "gain": 0.19236344577684705,
+      "groups": 1126,
+      "loss": 184,
+      "prefix": [
+        57
+      ],
+      "qualifies": true,
+      "reason": "admitted",
+      "rule": 114,
+      "second": 824,
+      "seed": 357,
+      "stage": 1,
+      "success_off": true,
+      "success_on": true,
+      "validation": [
+        {
+          "errors": 160,
+          "off": 696746,
+          "on": 561734,
+          "winner": 83
+        },
+        {
+          "errors": 152,
+          "off": 541535,
+          "on": 438347,
+          "winner": 44
+        }
+      ]
+    },
+    {
+      "C_off": 847049,
+      "C_on": 681305,
+      "bank": 462531,
+      "deadline": 1800000,
+      "disabled": 847049,
+      "effect": 0.09208,
+      "enabled": 681305,
+      "gain": 0.20766389832879084,
+      "groups": 1059,
+      "loss": 176,
+      "prefix": [
+        57,
+        114
+      ],
+      "qualifies": true,
+      "reason": "admitted",
+      "rule": 211,
+      "second": 336,
+      "seed": 357,
+      "stage": 2,
+      "success_off": true,
+      "success_on": true,
+      "validation": [
+        {
+          "errors": 184,
+          "off": 1149340,
+          "on": 911876,
+          "winner": 161
+        },
+        {
+          "errors": 144,
+          "off": 1496050,
+          "on": 1184162,
+          "winner": 249
+        }
+      ]
+    },
+    {
+      "bank": 277723,
+      "deadline": 1200000,
+      "disabled": null,
+      "enabled": 402796,
+      "gain": 0.19092272911521468,
+      "groups": 594,
+      "loss": 232,
+      "prefix": [],
+      "qualifies": true,
+      "reason": "admitted",
+      "rule": 1,
+      "second": 624,
+      "seed": 906,
+      "stage": 0,
+      "validation": [
+        {
+          "errors": 160,
+          "off": 705873,
+          "on": 569657,
+          "winner": 80
+        },
+        {
+          "errors": 128,
+          "off": 490632,
+          "on": 398408,
+          "winner": 26
+        }
+      ]
+    },
+    {
+      "C_off": 617132,
+      "C_on": 499012,
+      "bank": 343049,
+      "deadline": 1200000,
+      "disabled": 617132,
+      "effect": 0.09843333333333333,
+      "enabled": 499012,
+      "gain": 0.19887716330247696,
+      "groups": 754,
+      "loss": 192,
+      "prefix": [
+        1
+      ],
+      "qualifies": true,
+      "reason": "admitted",
+      "rule": 82,
+      "second": 200,
+      "seed": 906,
+      "stage": 1,
+      "success_off": true,
+      "success_on": true,
+      "validation": [
+        {
+          "errors": 152,
+          "off": 1347744,
+          "on": 1079508,
+          "winner": 239
+        },
+        {
+          "errors": 224,
+          "off": 1290930,
+          "on": 1034394,
+          "winner": 213
+        }
+      ]
+    },
+    {
+      "C_off": 1160743,
+      "C_on": 930883,
+      "bank": 627725,
+      "deadline": 1800000,
+      "disabled": 1160743,
+      "effect": 0.1277,
+      "enabled": 930883,
+      "gain": 0.1922871401180023,
+      "groups": 1470,
+      "loss": 168,
+      "prefix": [
+        1,
+        82
+      ],
+      "qualifies": true,
+      "reason": "admitted",
+      "rule": 176,
+      "second": 616,
+      "seed": 906,
+      "stage": 2,
+      "success_off": true,
+      "success_on": true,
+      "validation": [
+        {
+          "errors": 216,
+          "off": 829531,
+          "on": 669871,
+          "winner": 84
+        },
+        {
+          "errors": 152,
+          "off": 792980,
+          "on": 640652,
+          "winner": 87
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "dry_mean": 0.09298425,
+    "dry_sd": 0.05019896443368414,
+    "sizing_proxy": {
+      "d": [
+        0.099624,
+        0.0,
+        0.1128,
+        0.0,
+        0.082128,
+        0.126544,
+        0.113232,
+        0.162326
+      ],
+      "mean": 0.08708175,
+      "sd": 0.05844721712976834
+    },
+    "totals": {
+      "byte": {
+        "bank": 3950186,
+        "off": 5568566,
+        "on": 4987370
+      },
+      "byte-screen": {
+        "bank": 3113567,
+        "off": 4204546,
+        "on": 3883063
+      },
+      "swar": {
+        "bank": 3867414,
+        "off": 5475550,
+        "on": 4904598
+      },
+      "swar-full": {
+        "bank": 8375285,
+        "off": 12968030,
+        "on": 10920949
+      },
+      "swar-screen": {
+        "bank": 3073897,
+        "off": 4159844,
+        "on": 3841433
+      }
+    }
+  },
+  "tune01/tuning": [
+    {
+      "bank": 387032,
+      "groups": 907,
+      "off": 587448,
+      "on": 489144,
+      "parent": 135,
+      "policy": "swar",
+      "seed": 11,
+      "winner": 168
+    },
+    {
+      "bank": 395169,
+      "groups": 907,
+      "off": 595585,
+      "on": 497281,
+      "parent": 135,
+      "policy": "byte",
+      "seed": 11,
+      "winner": 168
+    },
+    {
+      "bank": 216781,
+      "groups": 458,
+      "off": 315559,
+      "on": 265747,
+      "parent": 135,
+      "policy": "swar-screen",
+      "seed": 11,
+      "winner": 168
+    },
+    {
+      "bank": 219240,
+      "groups": 458,
+      "off": 318263,
+      "on": 268451,
+      "parent": 135,
+      "policy": "byte-screen",
+      "seed": 11,
+      "winner": 168
+    },
+    {
+      "bank": 1046499,
+      "groups": 2816,
+      "off": 1669183,
+      "on": 1364707,
+      "parent": 135,
+      "policy": "swar-full",
+      "seed": 11,
+      "winner": 168
+    },
+    {
+      "bank": 433796,
+      "groups": 1026,
+      "off": 658456,
+      "on": 547300,
+      "parent": 191,
+      "policy": "swar",
+      "seed": 42,
+      "winner": 36
+    },
+    {
+      "bank": 443004,
+      "groups": 1026,
+      "off": 667664,
+      "on": 556508,
+      "parent": 191,
+      "policy": "byte",
+      "seed": 42,
+      "winner": 36
+    },
+    {
+      "bank": 446296,
+      "groups": 1028,
+      "off": 669066,
+      "on": 557694,
+      "parent": 191,
+      "policy": "swar-screen",
+      "seed": 42,
+      "winner": 36
+    },
+    {
+      "bank": 452175,
+      "groups": 1028,
+      "off": 675190,
+      "on": 563818,
+      "parent": 191,
+      "policy": "byte-screen",
+      "seed": 42,
+      "winner": 36
+    },
+    {
+      "bank": 1046677,
+      "groups": 2816,
+      "off": 1669361,
+      "on": 1364885,
+      "parent": 191,
+      "policy": "swar-full",
+      "seed": 42,
+      "winner": 36
+    },
+    {
+      "bank": 286209,
+      "groups": 651,
+      "off": 429569,
+      "on": 358913,
+      "parent": 172,
+      "policy": "swar",
+      "seed": 126,
+      "winner": 22
+    },
+    {
+      "bank": 292042,
+      "groups": 651,
+      "off": 435402,
+      "on": 364746,
+      "parent": 172,
+      "policy": "byte",
+      "seed": 126,
+      "winner": 22
+    },
+    {
+      "bank": 242843,
+      "groups": 519,
+      "off": 355457,
+      "on": 299057,
+      "parent": 172,
+      "policy": "swar-screen",
+      "seed": 126,
+      "winner": 22
+    },
+    {
+      "bank": 245668,
+      "groups": 519,
+      "off": 358527,
+      "on": 302127,
+      "parent": 172,
+      "policy": "byte-screen",
+      "seed": 126,
+      "winner": 22
+    },
+    {
+      "bank": 1046511,
+      "groups": 2816,
+      "off": 1669195,
+      "on": 1364719,
+      "parent": 172,
+      "policy": "swar-full",
+      "seed": 126,
+      "winner": 22
+    },
+    {
+      "bank": 1137320,
+      "groups": 2816,
+      "off": 1318508,
+      "on": 1455528,
+      "parent": 0,
+      "policy": "swar",
+      "seed": 615,
+      "winner": 0
+    },
+    {
+      "bank": 1162638,
+      "groups": 2816,
+      "off": 1354070,
+      "on": 1480846,
+      "parent": 0,
+      "policy": "byte",
+      "seed": 615,
+      "winner": 0
+    },
+    {
+      "bank": 1160915,
+      "groups": 2816,
+      "off": 1334696,
+      "on": 1476601,
+      "parent": 0,
+      "policy": "swar-screen",
+      "seed": 615,
+      "winner": 0
+    },
+    {
+      "bank": 1177522,
+      "groups": 2816,
+      "off": 1354620,
+      "on": 1493453,
+      "parent": 0,
+      "policy": "byte-screen",
+      "seed": 615,
+      "winner": 0
+    },
+    {
+      "bank": 1049538,
+      "groups": 2816,
+      "off": 1249659,
+      "on": 1367746,
+      "parent": 0,
+      "policy": "swar-full",
+      "seed": 615,
+      "winner": 0
+    },
+    {
+      "bank": 339032,
+      "groups": 785,
+      "off": 512640,
+      "on": 427512,
+      "parent": 130,
+      "policy": "swar",
+      "seed": 306,
+      "winner": 157
+    },
+    {
+      "bank": 346071,
+      "groups": 785,
+      "off": 519679,
+      "on": 434551,
+      "parent": 130,
+      "policy": "byte",
+      "seed": 306,
+      "winner": 157
+    },
+    {
+      "bank": 182013,
+      "groups": 377,
+      "off": 262939,
+      "on": 221875,
+      "parent": 130,
+      "policy": "swar-screen",
+      "seed": 306,
+      "winner": 157
+    },
+    {
+      "bank": 183986,
+      "groups": 377,
+      "off": 265157,
+      "on": 224093,
+      "parent": 130,
+      "policy": "byte-screen",
+      "seed": 306,
+      "winner": 157
+    },
+    {
+      "bank": 1046499,
+      "groups": 2816,
+      "off": 1669183,
+      "on": 1364707,
+      "parent": 130,
+      "policy": "swar-full",
+      "seed": 306,
+      "winner": 157
+    },
+    {
+      "bank": 484336,
+      "groups": 1155,
+      "off": 754256,
+      "on": 615264,
+      "parent": 118,
+      "policy": "swar",
+      "seed": 847,
+      "winner": 121
+    },
+    {
+      "bank": 494705,
+      "groups": 1155,
+      "off": 764625,
+      "on": 625633,
+      "parent": 118,
+      "policy": "byte",
+      "seed": 847,
+      "winner": 121
+    },
+    {
+      "bank": 244790,
+      "groups": 524,
+      "off": 364980,
+      "on": 301708,
+      "parent": 118,
+      "policy": "swar-screen",
+      "seed": 847,
+      "winner": 121
+    },
+    {
+      "bank": 247645,
+      "groups": 524,
+      "off": 368080,
+      "on": 304808,
+      "parent": 118,
+      "policy": "byte-screen",
+      "seed": 847,
+      "winner": 121
+    },
+    {
+      "bank": 1046523,
+      "groups": 2816,
+      "off": 1703043,
+      "on": 1364731,
+      "parent": 118,
+      "policy": "swar-full",
+      "seed": 847,
+      "winner": 121
+    },
+    {
+      "bank": 472866,
+      "groups": 1126,
+      "off": 721814,
+      "on": 599858,
+      "parent": 57,
+      "policy": "swar",
+      "seed": 357,
+      "winner": 114
+    },
+    {
+      "bank": 482974,
+      "groups": 1126,
+      "off": 731922,
+      "on": 609966,
+      "parent": 57,
+      "policy": "byte",
+      "seed": 357,
+      "winner": 114
+    },
+    {
+      "bank": 243604,
+      "groups": 521,
+      "off": 356530,
+      "on": 299914,
+      "parent": 57,
+      "policy": "swar-screen",
+      "seed": 357,
+      "winner": 114
+    },
+    {
+      "bank": 246441,
+      "groups": 521,
+      "off": 359612,
+      "on": 302996,
+      "parent": 57,
+      "policy": "byte-screen",
+      "seed": 357,
+      "winner": 114
+    },
+    {
+      "bank": 1046513,
+      "groups": 2816,
+      "off": 1669197,
+      "on": 1364721,
+      "parent": 57,
+      "policy": "swar-full",
+      "seed": 357,
+      "winner": 114
+    },
+    {
+      "bank": 326823,
+      "groups": 754,
+      "off": 492859,
+      "on": 411079,
+      "parent": 1,
+      "policy": "swar",
+      "seed": 906,
+      "winner": 82
+    },
+    {
+      "bank": 333583,
+      "groups": 754,
+      "off": 499619,
+      "on": 417839,
+      "parent": 1,
+      "policy": "byte",
+      "seed": 906,
+      "winner": 82
+    },
+    {
+      "bank": 336655,
+      "groups": 754,
+      "off": 500617,
+      "on": 418837,
+      "parent": 1,
+      "policy": "swar-screen",
+      "seed": 906,
+      "winner": 82
+    },
+    {
+      "bank": 340890,
+      "groups": 754,
+      "off": 505097,
+      "on": 423317,
+      "parent": 1,
+      "policy": "byte-screen",
+      "seed": 906,
+      "winner": 82
+    },
+    {
+      "bank": 1046525,
+      "groups": 2816,
+      "off": 1669209,
+      "on": 1364733,
+      "parent": 1,
+      "policy": "swar-full",
+      "seed": 906,
+      "winner": 82
+    }
+  ]
+}
