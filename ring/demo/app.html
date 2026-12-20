@@ -39,6 +39,10 @@ header,.bar,.details{display:block}#population{text-align:left;max-width:none;ma
 #verdict{display:block;margin-top:9px}.controls{gap:5px;flex-wrap:wrap}#cursor{order:-2;flex:1 1 60%}#clock{order:-1}.controls button{flex:1}#play{min-width:75px}output{font-size:11px}nav{letter-spacing:.05em;font-size:10px}.brand{gap:4px}
 #trace{font-size:12px}button,select{padding:9px 8px}.selectrow{gap:4px}button{font-size:12px}
 }
+.stress{border-top:1px solid var(--line);padding:10px 0 0;margin-top:10px}
+.stress summary{font-size:14px}.stress select{margin:0 6px;background:white;padding:5px 7px}
+.stress .stack{margin:12px 0 4px;gap:10px}
+.stress p{font-size:13px}
 </style>
 <main>
 <nav><span class="brand"><span class="glyph" aria-hidden="true"><b></b><b></b><i></i><b></b><i></i><b></b><b></b><i></i></span> Processor design lab</span><span id="phase"></span></nav>
@@ -52,6 +56,12 @@ header,.bar,.details{display:block}#population{text-align:left;max-width:none;ma
 <svg id="plot" role="img" aria-label="Completed candidate decisions against guest cycles"></svg>
 <div class="controls"><button id="play">Replay</button><input id="cursor" aria-label="Guest cycle" type="range" min="0" step="1"><output for="cursor" id="clock"></output><button id="deadline">At deadline</button><button id="end">Full work</button></div>
 <div id="trace"></div>
+<details class="stress" id="stress"><summary>Stress test · change the delay or bank width</summary>
+<div class="stack"><label>Extra wait per inherited call<select id="lag"></select></label>
+<label>Bank cells per cycle<select id="width"></select></label>
+<button id="base">Restore original</button></div>
+<p id="stressinfo"></p>
+<p class="small">These follow-up simulations use the same work. Added waits use a programmable unit restricted to the inherited rule. Each bank width was routed separately. Qualification and charged times below refer to the original fork.</p></details>
 </section>
 <div class="details">
 <article><h2>What the guest found</h2><p id="pair"></p><div class="small mono" id="expr"></div><p id="admit"></p><p id="timing" class="note"></p></article>
@@ -106,9 +116,15 @@ function at(val){
 }
 function stop(){cancelAnimationFrame(anim);anim=0;$("play").textContent="Replay"}
 function choose(id){
- stop();item=dataset.trials.find(r=>r.seed===Number(id));main.value=id;
+ stop();const trial=dataset.trials.find(r=>r.seed===Number(id));main.value=id;
+ const L=+$("lag").value,W=+$("width").value,alt=L!==0||W!==32;
+ item={...trial,times:[L?trial.delayed[L]:trial.times[0],trial.times[1],W===32?trial.times[2]:trial.folded[W]]};
+ if(dataset.extras.length){
+ const hw=dataset.extras.find(r=>+r.width===W),delta=item.times[1][257]-item.times[0][257],diff=item.times[0][257]-item.times[2][257];
+ $("stressinfo").textContent="At full work, the inherited path "+(delta<0?"loses ":"saves ")+fmt(Math.abs(delta))+" cycles versus software. The "+W+"-cell bank uses "+fmt(+hw.TRELLIS_COMB)+" logic cells and "+fmt(Math.abs(diff))+(diff<0?" more":" fewer")+" cycles than the inherited path.";
+ }
  maxT=Math.ceil(1.05*Math.max(item.B,...item.times.map(x=>x[257]))/10000)*10000;range.max=maxT;t=item.B;
- $("verdict").textContent=item.effect===0?"Tie on the primary endpoint":pct(Math.abs(item.effect))+" of deadline "+(item.effect>0?"saved":"lost");
+ $("verdict").textContent=alt?"Diagnostic · "+L+" extra cycles, width "+W:item.effect===0?"Tie on the primary endpoint":pct(Math.abs(item.effect))+" of deadline "+(item.effect>0?"saved":"lost");
  $("pair").textContent="Rule "+item.old+" was fitted first. All paths choose rule "+item.new+" at full work. Its error is "+item.loss+" of 2,048 bits. The runner-up has "+item.second+".";
  $("expr").textContent="Rule "+item.new+" = "+item.newExpr+" XOR previous";
  $("admit").textContent=(item.eligible?"Qualified.":"Rejected for "+item.reason+".")+(item.gain===undefined?"":" Validation saving was "+pct(item.gain)+".");
@@ -124,6 +140,11 @@ range.oninput=()=>{stop();at(+range.value)};$("deadline").onclick=()=>{stop();at
 $("cross").onclick=()=>choose(dataset.first);$("adverse").onclick=()=>choose(dataset.adverse);
 $("fault").onclick=()=>{let el=$("faulttext"),f=dataset.fault;el.hidden=!el.hidden;$("fault").textContent=el.hidden?"Show a deliberate wiring fault":"Hide fault";
  el.textContent="A separate SAT test shifted the wraparound wire by one cell. With bank rule "+f.rule+", current "+fmt(f.inputs.cur)+" and previous "+fmt(f.inputs.old)+", the correct output is "+f.expected+" and the faulty output is "+f.wrong+"."};
+for(let i of [0,1,4,8,16,32,64])$("lag").add(new Option(i+" cycles",i));
+for(let i of [32,16,8,4,2,1])$("width").add(new Option(String(i),i));
+if(!dataset.extras.length)$("stress").hidden=true;
+$("width").onchange=$("lag").onchange=()=>choose(main.value);
+$("base").onclick=()=>{$("width").value=32;$("lag").value=0;choose(main.value)};
 for(let r of dataset.trials){let o=document.createElement("option");o.value=r.seed;o.textContent="Lineage "+r.seed;main.append(o)}
 main.onchange=()=>choose(main.value);let p=dataset.primary;$("phase").textContent=dataset.phase+" · "+dataset.trials.length+" lineages";
 $("population").innerHTML=p?"<strong>"+pct(p.mean)+"</strong>mean deadline saved · 95% interval "+p.ci.map(pct).join(" to "):"Development data · no confirmatory inference";

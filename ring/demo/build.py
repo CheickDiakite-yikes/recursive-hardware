@@ -1,5 +1,5 @@
 """Compile a self-contained trace explorer. No network dependencies."""
-import json,sys
+import csv,json,sys,zipfile
 from pathlib import Path
 from ring.results.audit import Archive,name,audit,require,load
 from ring.packed.backend import sha_bytes
@@ -43,8 +43,20 @@ def build(bundle,endpoint,mutation):
     a=Archive(bundle)
     stats=audit(a)
     trials=cases(a)
+    extras=[]
+    if a.cfg['phase']=='confirmatory':
+        with zipfile.ZipFile('ring/evidence/latency.zip') as delay,zipfile.ZipFile('ring/evidence/folded.zip') as hardware:
+            extras=list(csv.DictReader(Path('ring/tables/folded.csv').open()))
+            def times(z,path):
+                ev=[list(map(int,x.split()[1:])) for x in z.read(path).splitlines() if x.startswith(b'E ')]
+                require(len(ev)==258 and [v[1] for v in ev]==trial['payloads'],'supplement mismatch')
+                return [v[2] for v in ev]
+            for trial in trials:
+                s=trial['seed']
+                trial['delayed']={k:times(delay,f'p{s}/on{k}.out') for k in [1,4,8,16,32,64]}
+                trial['folded']={w:times(hardware,f'w{w}/p{s}-g1/full.out') for w in [1,2,4,8,16]}
     pro,con=select(trials)
-    data=dict(trials=trials,first=pro['seed'],adverse=con['seed'],phase=a.cfg['phase'],
+    data=dict(trials=trials,extras=extras,first=pro['seed'],adverse=con['seed'],phase=a.cfg['phase'],
               primary=stats['primary'],fault=load(mutation))
     path=Path('ring/demo/app.html')
     page=path.read_text().replace('/*RECORDS*/null',json.dumps(data,separators=(',',':')))
