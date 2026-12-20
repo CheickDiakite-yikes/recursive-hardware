@@ -1,0 +1,168 @@
+400000
+The BSD at layer 0		Input bit this layer: x88
+BSD width this layer: 1
+Total Nodes: 1
+Total splid Nodes: 1		Finished Nodes weight = 0
+Total Training time = 3.976449s
+######################################################################
+400000
+The BSD at layer 1		Input bit this layer: x1722
+BSD width this layer: 2
+Total Nodes: 3
+Total splid Nodes: 3		Finished Nodes weight = 0
+Total Training time = 7.392307s
+######################################################################
+400000
+The BSD at layer 2		Input bit this layer: x1725
+BSD width this layer: 4
+Total Nodes: 7
+Total splid Nodes: 7		Finished Nodes weight = 0.5
+Total Training time = 11.59104s
+######################################################################
+400000
+The BSD at layer 3		Input bit this layer: x1723
+BSD width this layer: 4
+Total Nodes: 11
+Total splid Nodes: 11		Finished Nodes weight = 0.6875
+Total Training time = 15.38975s
+######################################################################
+400000
+The BSD at layer 4		Input bit this layer: x1721
+BSD width this layer: 5
+Total Nodes: 16
+Total splid Nodes: 16		Finished Nodes weight = 0.84375
+Total Training time = 19.605263s
+######################################################################
+400000
+The BSD at layer 5		Input bit this layer: x1784
+BSD width this layer: 5
+Total Nodes: 21
+Total splid Nodes: 20		Finished Nodes weight = 0.890625
+Total Training time = 23.793131s
+######################################################################
+400000
+The BSD at layer 6		Input bit this layer: x1716
+BSD width this layer: 5
+Total Nodes: 26
+Total splid Nodes: 25		Finished Nodes weight = 0.9453125
+Total Training time = 28.1294s
+######################################################################
+400000
+The BSD at layer 7		Input bit this layer: x1717
+BSD width this layer: 5
+Total Nodes: 31
+Total splid Nodes: 30		Finished Nodes weight = 0.97265625
+Total Training time = 32.560987s
+######################################################################
+400000
+The BSD at layer 8		Input bit this layer: x1718
+BSD width this layer: 5
+Total Nodes: 36
+Total splid Nodes: 35		Finished Nodes weight = 0.986328125
+Total Training time = 37.321535s
+######################################################################
+400000
+The BSD at layer 9		Input bit this layer: x1719
+BSD width this layer: 5
+Total Nodes: 41
+Total splid Nodes: 40		Finished Nodes weight = 0.9931640625
+Total Training time = 41.53725s
+######################################################################
+400000
+The BSD at layer 10		Input bit this layer: x1720
+BSD width this layer: 5
+Total Nodes: 46
+Total splid Nodes: 45		Finished Nodes weight = 0.99658203125
+Total Training time = 45.589951s
+######################################################################
+400000
+The BSD at layer 11		Input bit this layer: x1724
+BSD width this layer: 5
+Total Nodes: 51
+Total splid Nodes: 50		Finished Nodes weight = 0.998291015625
+Total Training time = 49.793585s
+######################################################################
+400000
+The BSD at layer 12		Input bit this layer: x1726
+BSD width this layer: 5
+Total Nodes: 56
+Total splid Nodes: 55		Finished Nodes weight = 0.999145507812
+Total Training time = 54.658781s
+######################################################################
+400000
+The BSD at layer 13		Input bit this layer: x1727
+BSD width this layer: 5
+Total Nodes: 61
+Total splid Nodes: 60		Finished Nodes weight = 0.999694824219
+Total Training time = 59.031906s
+######################################################################
+400000
+The BSD at layer 14		Input bit this layer: x1714
+BSD width this layer: 4
+Total Nodes: 65
+Total splid Nodes: 61		Finished Nodes weight = 0.999755859375
+Total Training time = 63.614683s
+######################################################################
+400000
+The BSD at layer 15		Input bit this layer: x1700
+BSD width this layer: 4
+Total Nodes: 69
+Total splid Nodes: 64		Finished Nodes weight = 0.999786376953
+Total Training time = 68.163854s
+######################################################################
+400000
+The BSD at layer 16		Input bit this layer: x1699
+BSD width this layer: 5
+Total Nodes: 74
+Total splid Nodes: 68		Finished Nodes weight = 0.999847412109
+Total Training time = 72.681468s
+######################################################################
+400000
+The BSD at layer 17		Input bit this layer: x1713
+BSD width this layer: 3
+Total Nodes: 77
+Total splid Nodes: 70		Finished Nodes weight = 0.999877929688
+Total Training time = 76.51704s
+######################################################################
+400000
+The BSD at layer 18		Input bit this layer: x1696
+BSD width this layer: 3
+Total Nodes: 80
+Total splid Nodes: 72		Finished Nodes weight = 0.999923706055
+Total Training time = 80.231718s
+######################################################################
+400000
+The BSD at layer 19		Input bit this layer: x1697
+BSD width this layer: 2
+Total Nodes: 82
+Total splid Nodes: 73		Finished Nodes weight = 0.999946594238
+Total Training time = 83.407028s
+######################################################################
+400000
+The BSD at layer 20		Input bit this layer: x1698
+BSD width this layer: 2
+Total Nodes: 84
+Total splid Nodes: 74		Finished Nodes weight = 0.999969482422
+Total Training time = 86.113556s
+######################################################################
+400000
+The BSD at layer 21		Input bit this layer: x1715
+BSD width this layer: 1
+Total Nodes: 85
+Total splid Nodes: 75		Finished Nodes weight = 1
+Total Training time = 88.372304s
+######################################################################
+0 0
+100000 0
+200000 0
+300000 0
+400000 0
+500000 0
+600000 0
+700000 0
+800000 0
+900000 0
+88 1722 1725 1723 1721 1784 1716 1717 1718 1719 1720 1724 1726 1727 1714 1700 1699 1713 1696 1697 1698 1715 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 
+0	Train accuracy = 1
+0	Test  accuracy = 1
+../../../result/CPU/cluster_1/rtl/module_output_bit_88.v

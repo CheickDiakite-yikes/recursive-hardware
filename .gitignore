@@ -1,0 +1,11 @@
+.local/
+__pycache__/
+*.pyc
+.DS_Store
+/runs/
+/tmp/
+/AGENTS.md
+/*.zip
+/paper/*.log
+/paper/*.aux
+/paper/*.out
