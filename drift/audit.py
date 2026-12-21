@@ -14,13 +14,21 @@ LOCK='c1c9b118b179a51d8fb23083315d91d63cc1990cddab4db5b91e2fa2afb32e86'
 class Bundle:
     def __init__(self,p):
         self.z=zipfile.ZipFile(p)
+        self.extra=None
+        if Path(p).name=='trials.zip' and Path(p).with_name('bank-ops.zip').exists():
+            self.extra=zipfile.ZipFile(Path(p).with_name('bank-ops.zip'))
+            require(len(self.extra.namelist())==len(self.extra.NameToInfo)
+                    and not self.z.NameToInfo.keys() & self.extra.NameToInfo.keys(),'bad second volume')
         require(len(self.z.namelist())==len(self.z.NameToInfo),'duplicate name')
     def raw(self,n):
+        if self.extra and n in self.extra.NameToInfo:return self.extra.read(n)
         require(n in self.z.NameToInfo,'missing '+n)
         return self.z.read(n)
     def get(self,n):return json.loads(self.raw(n))
     def events(self,n):return [json.loads(x) for x in self.raw(n).splitlines()]
-    def close(self):self.z.close()
+    def close(self):
+        self.z.close()
+        if self.extra:self.extra.close()
 
 def frozen():
     p='drift/protocol/confirm-lock.json'

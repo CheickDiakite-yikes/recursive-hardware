@@ -1,0 +1,169 @@
+{
+  "delay_cycles": 4760.0,
+  "delay_us": 190.4,
+  "distinct": {
+    "different": 32,
+    "finalists": 15,
+    "n": 96,
+    "off": 1576782,
+    "on": 1493262,
+    "saved": 83520
+  },
+  "fixed_us": 84607.8601015407,
+  "frequency_us": 74415.34589212407,
+  "ledger": {
+    "batch_wall": 231.85857871896587,
+    "child_peak": 2293760,
+    "child_wall": 202.08810865017585,
+    "custom": 3554880,
+    "run_bytes": 906719457,
+    "simulations": 15960
+  },
+  "net_cycles": {
+    "0": 609280,
+    "1": 606080,
+    "10": 577280,
+    "100": 289280,
+    "1000": -2590720,
+    "10000": -31390720
+  },
+  "primary": {
+    "losses": 0,
+    "plan": [
+      "u",
+      "u",
+      "u",
+      "u",
+      "u",
+      "u",
+      "u",
+      "u"
+    ],
+    "statistics": {
+      "fraction": {
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0
+      },
+      "order_gain": {
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0
+      },
+      "shuffled_fraction": {
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0
+      },
+      "vs_offline": {
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0
+      }
+    },
+    "ties": 32,
+    "totals": {
+      "adaptive": 2620832,
+      "direct": 5240672,
+      "expected": 2620832.0,
+      "fallback": 6307232,
+      "lower": 2620832,
+      "offline": 2620832,
+      "shuffled": 2620832,
+      "static": 2620832,
+      "switch_budget_cycles": 0.0,
+      "switches": 0
+    },
+    "wins": 0
+  },
+  "repeated": {
+    "different": 32,
+    "finalists": 256,
+    "n": 256,
+    "off": 4204820,
+    "on": 3221780,
+    "saved": 983040
+  },
+  "resident": {
+    "fixed": "d7",
+    "statistics": {
+      "fraction": {
+        "ci": [
+          0.09252947728015734,
+          0.11375376474317554
+        ],
+        "mean": 0.1031590293998969
+      },
+      "order_gain": {
+        "ci": [
+          0.09424207673691344,
+          0.10456929227661048
+        ],
+        "mean": 0.0994756051346513
+      },
+      "vs_offline": {
+        "ci": [
+          0.039158716932940846,
+          0.05155366270701986
+        ],
+        "mean": 0.04538915376707883
+      }
+    },
+    "totals": {
+      "adaptive": 5240672,
+      "expected": 5821472.0,
+      "offline": 5490912,
+      "static": 5849952,
+      "switches": 128
+    }
+  },
+  "single_losses": 0,
+  "single_ties": 0,
+  "single_wins": 32,
+  "software4": 12101792,
+  "software8": 12120992,
+  "synthetic": {
+    "bits": 1179648,
+    "bypass_loss": 161357,
+    "early": 873775,
+    "faster": 384,
+    "full_loss": 161357,
+    "miss": 0,
+    "n": 384,
+    "quick_worse": 0,
+    "quicker_better": 0,
+    "race_loss": 161357,
+    "raw": 212476,
+    "regret": 0,
+    "short_loss": 161357,
+    "standard": 2620832,
+    "switched": 0,
+    "worse": 0
+  },
+  "uci": {
+    "bits": 110592,
+    "bypass_loss": 19901,
+    "early": 82180,
+    "faster": 36,
+    "full_loss": 23558,
+    "miss": 6,
+    "n": 36,
+    "quick_worse": 8,
+    "quicker_better": 1,
+    "race_loss": 23924,
+    "raw": 19901,
+    "regret": 302,
+    "short_loss": 24416,
+    "standard": 245411,
+    "switched": 9,
+    "worse": 36
+  }
+}

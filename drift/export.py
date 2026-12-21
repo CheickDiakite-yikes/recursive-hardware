@@ -39,7 +39,7 @@ def export_trials(base,root,target):
     events=[json.loads(s) for s in (root/'progress.jsonl').read_text().splitlines()]
     require(len(events)==len(ver['tasks'])==len({e['batch'] for e in events}),'completion')
     checks={r['batch']:r['receipt'] for r in events}
-    with zipfile.ZipFile(target,'x') as z:
+    with zipfile.ZipFile(target,'x') as z, zipfile.ZipFile(target.with_name('bank-ops.zip'),'x') as banks:
         for name in ('run.json','machines.json','progress.jsonl'):
             add(z,name,(root/name).read_bytes())
         add(z,'ATTRIBUTION.md',Path('drift/sources.md').read_bytes())
@@ -58,7 +58,7 @@ def export_trials(base,root,target):
                     continue
                 if p.name=='image.bin' or p.name=='boot.out':continue
                 if p.name=='checkpoint' and not key.endswith('-00') and key!='uci00':continue
-                add(z,key+'/'+str(p.relative_to(folder/obj['attempt'])),data)
+                add(banks if p.name=='m3.ops' else z,key+'/'+str(p.relative_to(folder/obj['attempt'])),data)
 
 if __name__=='__main__':
     base=Path(sys.argv[1]);dest=Path(sys.argv[2])
