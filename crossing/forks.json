@@ -1,0 +1,162 @@
+{
+  "counts_cycles": 516588,
+  "firmware": 8572,
+  "pairs": [
+    {
+      "arms": [
+        {
+          "cycles": 1197470,
+          "operations": 15482,
+          "raw": "000ec90cc81f24ea3d249beec3ab8f0ad0098d2c908dd5157adedb0d94fe1fcb"
+        },
+        {
+          "cycles": 2469924,
+          "operations": 32022,
+          "raw": "6c9425956226d5fe30abbee5ecf8e8bc4926adbbe5f2fdeb82a806fa2d8eb77f"
+        }
+      ],
+      "case": [
+        28,
+        16,
+        15,
+        1
+      ],
+      "choice": 19,
+      "cycles_to_16": 772010,
+      "distance": 16,
+      "prefix_ops": 9955,
+      "prefix_sha": "e7453a1630f938cae40ab58b146a010ec380d1eb403d6027200137c575e79edb",
+      "probability": "8/9"
+    },
+    {
+      "arms": [
+        {
+          "cycles": 1289462,
+          "operations": 16592,
+          "raw": "d1accae52744e50b3ae1565c068d0363b72309aa8d39c88e4226a5db1c4b4265"
+        },
+        {
+          "cycles": 2614949,
+          "operations": 34070,
+          "raw": "949e535609c701d37dae8c78ab808c3b961939f5c6bbd1fdf3075badef462167"
+        }
+      ],
+      "case": [
+        36,
+        16,
+        15,
+        1
+      ],
+      "choice": 0,
+      "cycles_to_16": 897028,
+      "distance": 0,
+      "prefix_ops": 11600,
+      "prefix_sha": "e93049e23a5f779d90dfda53a999317d8aca8de73107d61ba8c2e27f864754f7",
+      "probability": "1/9"
+    },
+    {
+      "arms": [
+        {
+          "cycles": 1158854,
+          "operations": 14928,
+          "raw": "c3b3951d2cb940f86c634cc1d324b5bad5ebea49d8dcc27f457d74912bad6687"
+        },
+        {
+          "cycles": 2484341,
+          "operations": 32406,
+          "raw": "d1f2c138a8be0fd951944ceb8aae7b9154e3bf6d9b0c3cb688c64ff0fc25cf88"
+        }
+      ],
+      "case": [
+        28,
+        16,
+        1,
+        15
+      ],
+      "choice": 0,
+      "cycles_to_16": 766420,
+      "distance": 0,
+      "prefix_ops": 9936,
+      "prefix_sha": "c6fe05958c298aa3ae2b8eb9e301078b9f951b409af71cf040fdc1f8cb557991",
+      "probability": "1/9"
+    },
+    {
+      "arms": [
+        {
+          "cycles": 1328078,
+          "operations": 17146,
+          "raw": "02666ec401c047940926b1c38dff5b6b428c0125e9da9220e94d191a44fdd148"
+        },
+        {
+          "cycles": 2600532,
+          "operations": 33686,
+          "raw": "c7439a2c554b0322b7196378c81d61e66b09b2415261a93f96064e6297d7647f"
+        }
+      ],
+      "case": [
+        36,
+        16,
+        1,
+        15
+      ],
+      "choice": 19,
+      "cycles_to_16": 902618,
+      "distance": 16,
+      "prefix_ops": 11619,
+      "prefix_sha": "69238c37a22e92f7533b4a34fb032561661e76d841d95ed02830b46fe3a7beab",
+      "probability": "8/9"
+    },
+    {
+      "arms": [
+        {
+          "cycles": 1193391,
+          "operations": 15009,
+          "raw": "16d292260d6c6ea4c639bcddf59c57977824c58026456db7a4e1e81af8b05574"
+        },
+        {
+          "cycles": 2509930,
+          "operations": 32310,
+          "raw": "8ac87fe9bb5f989ea13d6e73a3a685d8d066a89274c59e567e886e0145d72dc0"
+        }
+      ],
+      "case": [
+        28,
+        998,
+        602,
+        396
+      ],
+      "choice": 4,
+      "cycles_to_16": 797271,
+      "distance": 4,
+      "prefix_ops": 9958,
+      "prefix_sha": "36cf1266f1ca6658b2995337a816c624873f219dd8cda0325e67eb3e7dc517e3",
+      "probability": "603/1000"
+    },
+    {
+      "arms": [
+        {
+          "cycles": 1219619,
+          "operations": 15372,
+          "raw": "91535de57e8e2b008638e4e97625147fbf056b4acfb289e4bd638534b1a56f97"
+        },
+        {
+          "cycles": 2501874,
+          "operations": 32072,
+          "raw": "18f7f6e673a00292113850f9690c5dca03bec01b578b8eb288a31772b08c145a"
+        }
+      ],
+      "case": [
+        28,
+        998,
+        604,
+        394
+      ],
+      "choice": 16,
+      "cycles_to_16": 802249,
+      "distance": 13,
+      "prefix_ops": 9978,
+      "prefix_sha": "0691b111e94ef271cea5fb065f4de4b26c39156ffb3e39a0aa305dfcea67c244",
+      "probability": "121/200"
+    }
+  ]
+}

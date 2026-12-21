@@ -185,3 +185,28 @@ turning-audit:
 turning-full:
 	. tools/env.sh && python3 -B -m turning.study runs/turning-$(TAG)
 	python3 -B -m turning.audit --compare runs/turning-$(TAG)
+
+.PHONY: crossing-audit crossing-raw crossing-live crossing-full
+crossing-audit:
+	python3 -B -m crossing.study check
+	python3 -B -m crossing.audit
+	python3 -B -m crossing.receipts
+	python3 -B -m crossing.boundary
+	python3 -B -m crossing.odds
+	python3 -B -m crossing.frontier runs/verify-$$(date +%s)-$$$$
+	mkdir -p tmp
+	c++ -O3 -std=c++17 crossing/attack.cpp -o tmp/cross-attack
+	tmp/cross-attack >tmp/cross-census.json
+	cmp tmp/cross-census.json crossing/census.json
+	python3 -B -m unittest discover -s tests -p test_crossing.py -v
+crossing-raw: crossing-audit
+	python3 -B -m crossing.audit --full
+crossing-live:
+	. tools/env.sh && python3 -B -m crossing.core runs/cross-fit-$(TAG)
+	. tools/env.sh && python3 -B -m crossing.counts runs/cross-odds-$(TAG) runs/cross-fit-$(TAG)
+	. tools/env.sh && python3 -B -m crossing.fork runs/cross-fork-$(TAG) runs/cross-fit-$(TAG)
+	python3 -B -m crossing.compare runs/cross-fork-$(TAG)
+crossing-full: crossing-live
+	. tools/env.sh && python3 -B -m crossing.replay runs/cross-live-$(TAG) runs/cross-fit-$(TAG) 51000 32 4 384
+	. tools/env.sh && python3 -B -m crossing.dispatch runs/cross-fast-$(TAG) runs/cross-fit-$(TAG) runs/cross-live-$(TAG)
+	python3 -B -m crossing.compare runs/cross-fork-$(TAG) runs/cross-live-$(TAG) runs/cross-fast-$(TAG)
