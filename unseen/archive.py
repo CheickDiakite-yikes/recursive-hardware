@@ -11,13 +11,13 @@ ARCHIVE=Path('unseen/evidence.zip')
 EARLIER=('dev','dev2','fast','hw','narrow','pilot','split','tree','vector')
 
 
-def export():
+def export(path=ARCHIVE,folders=EARLIER+('dev3','home','eval')):
     idx={}
-    with ZipFile(ARCHIVE.with_suffix('.part'),'w') as z:
+    with ZipFile(path.with_suffix('.part'),'w') as z:
         def add(name,data):
             require(not any(t in data for t in (b'/Users/',b'/private/',b'/var/folders/',b'ghp_',b'github_pat_')),name)
             z.writestr(ZipInfo(name),data,compress_type=ZIP_DEFLATED)
-        for key in EARLIER+('dev3','home','eval'):
+        for key in folders:
             folder=Path('runs/unseen-'+key)
             require(folder.is_dir(),'missing stage')
             for sub in sorted(folder.iterdir()):
@@ -40,15 +40,15 @@ def export():
                         add(name,data)
                 if buf:add(group+'/transactions.xz',encode(buf))
         add('index.json',json.dumps(idx,sort_keys=True).encode())
-    ARCHIVE.with_suffix('.part').replace(ARCHIVE)
-    ARCHIVE.with_suffix('.sha256').write_text(sha(ARCHIVE)+'  evidence.zip\n')
-    print(len(idx),ARCHIVE.stat().st_size)
+    path.with_suffix('.part').replace(path)
+    path.with_suffix('.sha256').write_text(sha(path)+'  '+path.name+'\n')
+    print(len(idx),path.stat().st_size)
 
 
 class Evidence:
-    def __init__(self):
-        require(sha(ARCHIVE)==ARCHIVE.with_suffix('.sha256').read_text().split()[0],'archive digest')
-        self.z=ZipFile(ARCHIVE)
+    def __init__(self,path=ARCHIVE):
+        require(sha(path)==path.with_suffix('.sha256').read_text().split()[0],'archive digest')
+        self.z=ZipFile(path)
         self.idx=json.loads(self.z.read('index.json'))
         self.group=None
 

@@ -1,0 +1,355 @@
+{
+  "cases": [
+    {
+      "charged": [
+        66273,
+        66273
+      ],
+      "comparisons": 26,
+      "pair": 0,
+      "unequal": 0
+    },
+    {
+      "charged": [
+        60541,
+        60541
+      ],
+      "comparisons": 26,
+      "pair": 1,
+      "unequal": 0
+    },
+    {
+      "charged": [
+        66532,
+        66532
+      ],
+      "comparisons": 26,
+      "pair": 2,
+      "unequal": 0
+    },
+    {
+      "charged": [
+        66575,
+        66575
+      ],
+      "comparisons": 26,
+      "pair": 3,
+      "unequal": 0
+    },
+    {
+      "charged": [
+        60145,
+        60145
+      ],
+      "comparisons": 26,
+      "pair": 4,
+      "unequal": 0
+    },
+    {
+      "charged": [
+        58303,
+        58303
+      ],
+      "comparisons": 26,
+      "pair": 5,
+      "unequal": 0
+    },
+    {
+      "charged": [
+        61436,
+        61436
+      ],
+      "comparisons": 26,
+      "pair": 6,
+      "unequal": 0
+    },
+    {
+      "charged": [
+        55742,
+        55742
+      ],
+      "comparisons": 26,
+      "pair": 7,
+      "unequal": 0
+    },
+    {
+      "charged": [
+        65114,
+        65114
+      ],
+      "comparisons": 26,
+      "pair": 8,
+      "unequal": 0
+    },
+    {
+      "charged": [
+        66602,
+        66602
+      ],
+      "comparisons": 26,
+      "pair": 9,
+      "unequal": 0
+    },
+    {
+      "charged": [
+        59521,
+        59521
+      ],
+      "comparisons": 26,
+      "pair": 10,
+      "unequal": 0
+    },
+    {
+      "charged": [
+        63695,
+        63695
+      ],
+      "comparisons": 26,
+      "pair": 11,
+      "unequal": 0
+    },
+    {
+      "charged": [
+        58848,
+        58848
+      ],
+      "comparisons": 26,
+      "pair": 12,
+      "unequal": 0
+    },
+    {
+      "charged": [
+        63224,
+        63224
+      ],
+      "comparisons": 26,
+      "pair": 13,
+      "unequal": 0
+    },
+    {
+      "charged": [
+        62024,
+        62024
+      ],
+      "comparisons": 26,
+      "pair": 14,
+      "unequal": 0
+    },
+    {
+      "charged": [
+        65618,
+        65618
+      ],
+      "comparisons": 26,
+      "pair": 15,
+      "unequal": 0
+    },
+    {
+      "charged": [
+        60605,
+        60605
+      ],
+      "comparisons": 26,
+      "pair": 16,
+      "unequal": 0
+    },
+    {
+      "charged": [
+        58499,
+        58499
+      ],
+      "comparisons": 26,
+      "pair": 17,
+      "unequal": 0
+    },
+    {
+      "charged": [
+        63289,
+        63289
+      ],
+      "comparisons": 26,
+      "pair": 18,
+      "unequal": 0
+    },
+    {
+      "charged": [
+        65278,
+        65278
+      ],
+      "comparisons": 26,
+      "pair": 19,
+      "unequal": 0
+    },
+    {
+      "charged": [
+        62770,
+        62770
+      ],
+      "comparisons": 26,
+      "pair": 20,
+      "unequal": 0
+    },
+    {
+      "charged": [
+        64093,
+        64093
+      ],
+      "comparisons": 26,
+      "pair": 21,
+      "unequal": 0
+    },
+    {
+      "charged": [
+        63802,
+        63802
+      ],
+      "comparisons": 26,
+      "pair": 22,
+      "unequal": 0
+    },
+    {
+      "charged": [
+        68665,
+        68665
+      ],
+      "comparisons": 26,
+      "pair": 23,
+      "unequal": 0
+    },
+    {
+      "charged": [
+        62114,
+        62114
+      ],
+      "comparisons": 26,
+      "pair": 24,
+      "unequal": 0
+    },
+    {
+      "charged": [
+        67003,
+        67003
+      ],
+      "comparisons": 26,
+      "pair": 25,
+      "unequal": 0
+    },
+    {
+      "charged": [
+        66760,
+        66760
+      ],
+      "comparisons": 26,
+      "pair": 26,
+      "unequal": 0
+    },
+    {
+      "charged": [
+        61028,
+        61028
+      ],
+      "comparisons": 26,
+      "pair": 27,
+      "unequal": 0
+    },
+    {
+      "charged": [
+        66850,
+        66850
+      ],
+      "comparisons": 26,
+      "pair": 28,
+      "unequal": 0
+    },
+    {
+      "charged": [
+        61579,
+        61579
+      ],
+      "comparisons": 26,
+      "pair": 29,
+      "unequal": 0
+    },
+    {
+      "charged": [
+        63543,
+        63543
+      ],
+      "comparisons": 26,
+      "pair": 30,
+      "unequal": 0
+    },
+    {
+      "charged": [
+        63257,
+        63257
+      ],
+      "comparisons": 26,
+      "pair": 31,
+      "unequal": 0
+    }
+  ],
+  "comparisons": 832,
+  "host": {
+    "calls": 768,
+    "failures": 0,
+    "peak_bytes": 2801664,
+    "wall_s": 14.458991931984201
+  },
+  "mismatches": {
+    "cycles": 0,
+    "emit": 0,
+    "exit": 0,
+    "fetch": 0,
+    "install_check": 0,
+    "loads": 0,
+    "ops": 0,
+    "read_calls": 0,
+    "retired": 0,
+    "search": 0,
+    "serve": 0,
+    "setup": 0,
+    "slot_reads": 0,
+    "slot_writes": 0,
+    "stores": 0,
+    "verify": 0
+  },
+  "witness": {
+    "final": [
+      44,
+      40
+    ],
+    "pair": 0,
+    "right": [
+      10056,
+      9622,
+      9840,
+      9067,
+      9840,
+      9067,
+      9624,
+      8512
+    ],
+    "scalar": [
+      10056,
+      9622,
+      9840,
+      9067,
+      9840,
+      9067,
+      9624,
+      8512
+    ],
+    "total": 66273,
+    "vector": [
+      4455,
+      4389,
+      4431,
+      4365,
+      4431,
+      4365,
+      4407,
+      4341
+    ]
+  }
+}

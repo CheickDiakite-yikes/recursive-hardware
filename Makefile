@@ -226,3 +226,11 @@ unseen-full:
 	. tools/env.sh && python3 -B -m unseen.board runs/unseen-board-$(TAG)
 	. tools/env.sh && python3 -B -m unseen.study run runs/unseen-full-$(TAG) runs/unseen-board-$(TAG)
 	python3 -B -m unseen.audit --live runs/unseen-full-$(TAG)
+
+.PHONY: unseen-twins unseen-twins-live
+unseen-twins:
+	python3 -B -m unseen.counterexample
+unseen-twins-live:
+	. tools/env.sh && python3 -B -m unseen.board runs/unseen-board-$(TAG)
+	. tools/env.sh && python3 -B -m unseen.twins runs/unseen-twins-$(TAG) runs/unseen-board-$(TAG)
+	python3 -B -m unseen.counterexample --live runs/unseen-twins-$(TAG)

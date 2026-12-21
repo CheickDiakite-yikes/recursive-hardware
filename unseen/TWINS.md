@@ -5,3 +5,14 @@
 Take candidates 44 and 40. Both start with the first parent and the same two new maps. One ends with the third parent and the other with the second. Find the first eleven distinct six-symbol demonstrations (including starting state) on which they agree and the first on which they differ. Give both runs these same inputs. Label them using their respective winners. Place the wrong finalist first, then the right one, and retain the other fifty in original relative order. The wrong candidate must fail at the very last observation in both worlds. This is an engineered witness. The proposal order and final label change together. No inference about prevalence or unconditioned behavior.
 
 Prediction before running this follow-up. Both worlds take **exactly the same cycles for every intervention** through fourth emission and exit, despite the difference in the ancestry of the winner. Test instructions, memory events and custom counts separately. Require that replacing the third parent by identity changes the winning function in one world and leaves it unchanged in the other. Verify each table on the guest as before. Evidence concerns aggregate measurements, including each mask separately. Inspecting the ordered trace and functional outputs can distinguish the worlds. The complete initial RAM snapshots are different.
+
+## Fault intervention after the timing test
+
+All 832 paired mask and strategy comparisons matched. A stronger question is whether the declared parent actually matters. With firmware, RAM and source RTL held fixed, make a separate simulator that can copy physical slot 2 into slot 3 without charging simulated time. A deliberately broken machine is a test of evidence, never an economic contender. Precommitted predictions for all 32 pairs on program 8 follow.
+
+* A sham copy of 3 to 3 at the opening of the fourth job must reproduce the original trace exactly.
+* Copy 2 to 3 after rejecting the first contender. The last world loses its unique solution, since the physical function of any proposal now has a representation without parent 3. The skip world retains its original verified answer and trace.
+* Copy 2 to 3 before either contender. In the skip world candidate 44 now computes the actual function of candidate 40. It should pass all guest output and service checks under the wrong identity. The independent sequence checker must reject the attribution. In the last world no correct table remains.
+* A scratch program using ordinary memory (10) should be unaffected by the same early or late write. No assertions about how many proposals get tested before a failure.
+
+The two modifications replace information, unlike switching to a software implementation of the same function. Neither modification measures a speedup or an economically useful improvement.
