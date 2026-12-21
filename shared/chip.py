@@ -5,7 +5,8 @@ import sys
 from pathlib import Path
 from bootstrap.experiment import source_hashes,fit,LIMITS
 from bootstrap.isa import BASES,unit,read_guest,image,move,validate
-from frontier.study import stage, hw
+from .stage import stage
+from frontier.study import hw
 from tools.record import Run,require,sha
 from .solver import strict,value,coverage,greedy,parse,vocabulary
 

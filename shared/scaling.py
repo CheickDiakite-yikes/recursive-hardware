@@ -1,7 +1,7 @@
 from pathlib import Path
 import csv,json,math,sys,statistics
 from tools.record import Run,save,sha,require
-from frontier.study import stage
+from .stage import stage
 
 
 def interval(x,N):

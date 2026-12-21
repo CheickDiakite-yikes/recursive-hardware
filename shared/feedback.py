@@ -4,7 +4,8 @@ from pathlib import Path
 import json,sys,struct
 from bootstrap.isa import BASES,oracle,chain,unit,move,rd,target,validate,decode
 from bootstrap.units import evaluate
-from frontier.study import stage,hw
+from .stage import stage
+from frontier.study import hw
 from tools.record import Run,save,sha,require
 from .chip import WORDS,keys,execute
 from .solver import value,vocabulary

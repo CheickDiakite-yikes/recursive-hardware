@@ -2,7 +2,7 @@
 import sys
 from pathlib import Path
 from tools.record import Run,require,sha,save
-from frontier.study import stage
+from .stage import stage
 from .chip import execute
 from .loop import tasks,verify_choice,packed
 from .feedback import setup,pair

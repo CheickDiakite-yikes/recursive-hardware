@@ -5,7 +5,7 @@ from itertools import product
 from math import comb
 from statistics import median
 from bootstrap.isa import read_guest
-from frontier.study import stage
+from .stage import stage
 from tools.record import Run,save,sha,require
 from .chip import triple,execute
 from .loop import packed,tasks,verify_choice

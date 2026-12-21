@@ -5,7 +5,7 @@ from itertools import product,combinations
 from collections import defaultdict,Counter
 from pathlib import Path
 from tools.record import Run,save,sha,require
-from frontier.study import stage
+from .stage import stage
 from .scaling import interval
 
 

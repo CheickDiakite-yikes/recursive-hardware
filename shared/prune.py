@@ -3,7 +3,7 @@ import random,sys,json
 from pathlib import Path
 from itertools import product
 from bootstrap.isa import read_guest
-from frontier.study import stage
+from .stage import stage
 from tools.record import Run,save,require,sha
 from .chip import execute,triple
 from .loop import packed

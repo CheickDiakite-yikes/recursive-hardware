@@ -5,7 +5,8 @@ from pathlib import Path
 import sys
 from tools.record import Run,save,require,sha
 from bootstrap.isa import BASES,unit,move,validate,MASK
-from frontier.study import stage,hw
+from .stage import stage
+from frontier.study import hw
 from .chip import CFG,WORDS,keys,base,execute,fit,LIMITS
 from .solver import parse
 
