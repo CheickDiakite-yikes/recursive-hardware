@@ -7,20 +7,22 @@ from .units import Path,sys,require,sha,save,Run
 from .bank import create
 from .admit import qualify
 from . import quick
+from .selected import selected
 
 def load(p):return json.loads(Path(p).read_text())
 
 def inputs():
     names=['drift/'+name+'.py' for name in (
         'admit','bank','build','challenge','chisel','compact','data','execute','layout','metrics',
-        'quick','remap','streams','study','sweep','units','freeze','frontier')]
-    names+=['drift/guest.c','drift/proof.v','src/link.ld','src/start.S','tools/flat.py','tools/hardware.py','tools/record.py','ring/design/sim.cpp','vendor/picorv32.v','rtl/system.v']
+        'count','selected','quick','remap','streams','study','sweep','units','freeze','frontier')]
+    names+=['tools/check_pilot.py','drift/guest.c','drift/proof.v','src/link.ld','src/start.S','tools/flat.py','tools/hardware.py','tools/record.py','ring/design/sim.cpp','vendor/picorv32.v','rtl/system.v']
     return {n:sha(n) for n in sorted(names)}
 
 def designs(cfg,base):
     cores={}
     for k in cfg['cores']:
-        doc=qualify(base,k)
+        tag=cfg.get('hardware',{}).get(k,{}).get('mapping','')
+        doc=selected(base,tag) if k=='u' and tag.startswith('rewrite/') else qualify(base,k)
         require(doc['proof']=='PASS' and doc['fits'] and len(doc['routes'])==3,'unqualified '+k)
         cores[k]=doc
     if cfg.get('early'):cores['early']=quick.simulator(base)

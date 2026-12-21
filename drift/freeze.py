@@ -5,6 +5,8 @@ from .sweep import Path,select,ALL,D,sha,save,require,fits
 from .frontier import training_costs,policy
 from .chisel import realize
 from .units import Run,tree
+from .count import audit
+from .compact import compressor
 
 def qualify_extra(base,hw):
     folder=base/'rewrite'
@@ -21,11 +23,16 @@ def qualify_extra(base,hw):
             r=Run(p/('proof%d'%len(list(p.glob('proof*')))))
             design=Path('drift/proof.v').read_text().replace('@MASK@','255').replace('@DELAY@','0')
             # Sequential harness is also used for purely combinational candidates.
+            # Cut the independent arithmetic proof at the 32 mismatch bits.
+            cert=audit(realize(tag)) if tag[-1]=='1' else None
+            if cert:
+                logic=compressor().replace('v[','different[')
+                design=design.replace('wire [5:0] expected=@SUM@;',logic+'\nwire [5:0] expected=cost;')
             (r.d/'contract.v').write_text(design.replace('@SUM@',tree(list(range(32))).replace('v[','different[')))
             spec=r.d/'job.sby'
             spec.write_text(f"""[options]
 mode bmc
-depth 3
+depth 16
 [engines]
 smtbmc bitwuzla
 [script]
@@ -37,7 +44,7 @@ prep -top contract
 """)
             out=r.call('bmc','sby','-d',r.d/'check',spec,timeout=60)
             require('DONE (PASS, rc=0)' in out,'no proof')
-            save(stamp,dict(path=r.d.name,design=doc['source'],log=sha(r.d/'bmc.out')))
+            save(stamp,dict(bdd=cert,path=r.d.name,design=doc['source'],log=sha(r.d/'bmc.out')))
         proof=load(stamp)
         require(proof['design']==doc['source'] and proof['log']==sha(p/proof['path']/'bmc.out'),'variant receipt')
         cells=max(e['TRELLIS_COMB'] for e in rows)
@@ -70,7 +77,7 @@ def freeze(base,tag):
              hardware=hw,training=totals,capacity=2260)
     cfg.update(policy(hw,totals,cfg['capacity']))
     tasks=manifest(cfg,base/'optdigits.zip')
-    prev={h for pair in load(base/'dev01'/'run.json')['tasks'].values() for h in pair}
+    prev={h for folder in ('dev01','dry01') for pair in load(base/folder/'run.json')['tasks'].values() for h in pair}
     require(len(tasks)==420 and not prev.intersection(h for pair in tasks.values() for h in pair),'split overlap')
     save(cfgfile,cfg)
     docs=[str(cfgfile),'drift/protocol/confirmatory.md','drift/protocol/frontier.md']

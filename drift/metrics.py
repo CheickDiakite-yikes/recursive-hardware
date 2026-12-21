@@ -83,3 +83,32 @@ def extract(run):
         m='0' if k=='software' else '3' if k[0]!='d' else '1' if k=='d' else '2'
         costs[k]=res[m]['cycles']
     return dict(id=run['key'],choice=run['choice'],race=run['race'],cost=costs)
+
+def resident(rows,cfg):
+    keys=['d'+str(i) for i in range(8)]
+    require(all(cfg['hardware'][k]['cells']<=2120 for k in keys+['d']),'capacity')
+    fixed=min(keys,key=lambda k:(cfg['training'][k],k))
+    pairs=[]
+    for s in cfg['seeds']:
+        seq=[rows[f's{s}-{j:02}'] for j in range(12)]
+        used=path(seq,keys,'d')
+        static=cost(seq,[fixed]*len(seq))
+        current=cost(seq,used)
+        offline=min(cost(seq,[k]*len(seq)) for k in keys)
+        changes=sum(a!=b for a,b in zip(used,used[1:]))
+        expected=seq[0]['cost']['d']+sum(b['cost'][keys[a['choice']]] for a in seq
+                 for b in seq[1:] if a['id']!=b['id'])/(len(seq)-1)
+        pairs.append(dict(seed=s,static=static,adaptive=current,offline=offline,
+                          fraction=(static-current)/static,vs_offline=(offline-current)/offline,
+                          expected=expected,order_gain=(expected-current)/static,switches=changes,
+                          previous=','.join(used)))
+    stats={k:dict(mean=mean(xs:=[p[k] for p in pairs]),ci=interval(xs))
+           for k in ['fraction','vs_offline','order_gain']}
+    totals={k:sum(p[k] for p in pairs) for k in ['static','adaptive','offline','expected','switches']}
+    return pairs,dict(fixed=fixed,statistics=stats,totals=totals)
+
+def ideal_cost(r,keys):
+    sw=r['cost']['d']
+    value=sw-sum(sw-r['cost'][k] for k in keys)
+    require(len(keys)<8 or value==r['cost']['u'],'inconsistent all-resident bound')
+    return value
