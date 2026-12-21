@@ -1,0 +1,8 @@
+{
+ "seed": 674381, "pilot_seed": 74139, "trials":4000,
+ "alphabets":[8,64,216,512,1000],
+ "n":"q^(4/3)", "weight_denominator":1073741824,
+ "fractions_thousandths":[50,125,200,250,283,333,400,500,625,750,875],
+ "rounding":"nearest integer, half up", "limit_survivors":22,
+ "small":"every nonempty subset of binary triples with weights from 1 to 3"
+}
