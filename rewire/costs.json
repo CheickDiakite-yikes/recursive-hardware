@@ -1,0 +1,63 @@
+{
+  "calls": 1144,
+  "conditions": {
+    "bounds": "Summed guest overhead and hypothetical avoided third builds. No routed follow-up.",
+    "control": "cold reset per job",
+    "guest": "route-specific internal-clock estimates"
+  },
+  "first_only_lower_bound_s": 3.6289835560510975,
+  "first_route_min_s": 3.6313579160510976,
+  "fixed_max_s": 0.00316636,
+  "matched_route_us": [
+    36.89520912542707,
+    75.30830565609742,
+    117.70528169613317
+  ],
+  "mean_complete": {
+    "best_fixed": 78261.2,
+    "builds": 3.0,
+    "bytes": 496987.0,
+    "configuration_s": 0.0796987,
+    "extra_queries": 662933323.8,
+    "fast_transfer_s": 26.47260410507559,
+    "first_best": 86221.4,
+    "first_only": 88898.8,
+    "fixed": 78261.2,
+    "guest_saved": 8346.2,
+    "jobs": 4.0,
+    "no_static_setup_s": 26.517659095075587,
+    "once_s": 19.72971852227499,
+    "one_route_ideal_s": 11.887233410347166,
+    "one_route_s": 11.887567258347167,
+    "penalty_s": 26.517332935075586,
+    "setup_s": 26.43796808307559,
+    "shared_s": 11.003383359972561,
+    "static_s": 11.006513807972562,
+    "wired": 69915.0,
+    "wired_s": 37.52384674304815,
+    "with_validation_s": 26.519300817675585,
+    "zero_transfer_s": 26.43763423507559
+  },
+  "scenarios": {
+    "dual": {
+      "avoid_if_only_for_search_s": [
+        152.69425938960254,
+        168.55426564435024
+      ],
+      "checked_s": 0.08703536
+    },
+    "screen": {
+      "avoid_if_only_for_search_s": [
+        67.82634466649002,
+        74.87523633526676
+      ],
+      "checked_s": 0.076453
+    }
+  },
+  "setup_saved": 7764,
+  "third_build_s": [
+    8.487849708311252,
+    9.368961166908345
+  ],
+  "tries": 222
+}

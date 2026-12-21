@@ -281,3 +281,15 @@ rewire-native:
 .PHONY: rewire-unused
 rewire-unused:
 	. tools/env.sh && python3 -B -m rewire.unused runs/rewire-unused-$(TAG)
+
+.PHONY: rewire-probes rewire-probes-live rewire-all
+rewire-probes:
+	python3 -B -m rewire.repair
+	python3 -B -m rewire.probe_audit
+rewire-probes-live:
+	. tools/env.sh && python3 -B -m rewire.questions run runs/rewire-$(TAG)
+	python3 -B -m rewire.probe_audit --live runs/rewire-$(TAG)
+rewire-all: rewire-audit rewire-screens rewire-probes
+	python3 -B -m rewire.costs
+	python3 -B -m rewire.unused
+	python3 -B -m unittest discover -s tests -p test_rewire.py -v
