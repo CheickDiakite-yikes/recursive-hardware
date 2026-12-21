@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Six choices | A processor's third design</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;background:#f8f6ee;color:#152e32;font:17px/1.5 system-ui,sans-serif;max-width:1120px;padding:32px 5vw 60px}
+header,section,footer{border-top:1px solid #829c93;padding:22px 0 34px}header{border-top:4px solid;padding-bottom:15px}
+h1,h2,h3,p{margin:0 0 .65em}h1,h2,h3,.metric{font-family:Georgia,serif;font-weight:400;line-height:1.05;letter-spacing:-.035em}h1{font-size:clamp(43px,6vw,80px);margin:18px 0}h2{font-size:clamp(31px,3.5vw,48px);margin-top:12px}
+small,.label,dt{font:600 12px/1.5 system-ui;letter-spacing:.09em;text-transform:uppercase;color:#27625b}.label{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header p{max-width:780px;font:clamp(19px,2vw,25px)/1.38 Georgia}
+.columns{display:grid;grid-template-columns:1.12fr 1fr;gap:5%;align-items:start}
+button{font:600 16px/1.3 system-ui;cursor:pointer;border:1px solid #397269;border-radius:4px;padding:.7em 1em;background:transparent;color:#154b44;min-height:44px}
+button[aria-pressed=true]{color:white;background:#14564d}button:focus-visible{outline:3px solid #a5411f;outline-offset:2px}
+button:hover{box-shadow:inset 0 0 0 2px #86b8ac}
+.switch{display:flex;gap:6px;margin:8px 0 14px;flex-wrap:wrap}
+.switch button{flex:1 1 40px;min-width:39px;padding:.55em .3em}
+.flex{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 20px}.soft{color:#41595a;font-size:15px}.readout{background:#e0ebe5;padding:17px 18px;margin-top:18px;border-left:3px solid #176b59}
+.metric{font-size:36px;margin-bottom:7px}.readout p:last-child{margin:0}
+figure{margin:0;text-align:center}.grid{max-width:365px;margin:0 auto 13px;font:13px system-ui}
+canvas{display:block;max-width:100%;width:100%;height:auto;background:#e9ebe2}
+table{font-size:16px;border-collapse:collapse;width:100%;margin:0 0 16px}th,td{border-bottom:1px solid #b6c5bc;text-align:left;padding:8px 0}th:last-child,td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+code{overflow-wrap:anywhere;font-size:14px}details{margin-top:18px}summary{cursor:pointer;color:#185e52}a{color:#185e52}
+#trials{display:flex;gap:3px;align-items:end;margin:0 0 12px;height:74px}
+#trials i{flex:1;background:#af5c39;min-width:3px}#trials i:last-child{background:#176455}
+.warn{color:#903317}footer p{max-width:800px}figcaption{font-size:14px;color:#41595a}
+@media(max-width:740px){body{padding:18px 5.5vw} .columns{display:block}figure{margin-top:24px} .label{font-size:10px}p{font-size:16px}.metric{font-size:31px}section{padding:20px 0}.grid{max-width:300px}}
+</style>
+<header><div class="label"><span>Recursive hardware research</span><span>21 Dec 2026 &nbsp; / &nbsp; Offline replay</span></div>
+<h1>Six choices left</h1>
+<p>The processor had just designed its third circuit. For the next search, we asked for 24 different answers. Even if it tried all 2,432,990,670 legal switch settings, it could make only six.</p></header>
+<section class="columns"><div>
+<small>01 &nbsp; / &nbsp; The stalled search</small><h2>Which switches matter?</h2>
+<p>Each switch lets a signal pass through a point halfway along a path. Only five of the 32 points can still carry a signal from one place to another. Try changing them.</p>
+<div class="switch" id="switches" aria-label="Active relays"></div>
+<div class="flex"><button id="example">Show a hidden change</button><button id="empty">Close all five</button></div>
+<div class="readout" id="choice" aria-live="polite"></div>
+<p class="soft" style="margin-top:14px">Each legal setting opens 16 to 23 switches. The remaining 27 points can fill the unused places without changing where a signal goes.</p>
+</div><figure><div class="grid"><canvas width="640" height="640" id="board" aria-label="Grid of reachable destinations by starting point"></canvas></div>
+<figcaption id="legend">Row = starting point, column = destination.<br>Green squares show pairs connected in two steps.</figcaption>
+<div class="flex" style="justify-content:center"><button id="partial" aria-pressed="false">Show only the 12 examples</button></div><p class="soft" id="hint"></p></figure></section>
+<section><small>02 &nbsp; / &nbsp; History 2, third search</small><h2>One step before the dead end</h2>
+<div class="columns"><div><p>We saved the processor just before it began to guess. Three ways of doing the same work started from that file. All three rejected the same 21 guesses and accepted the next one.</p>
+<div id="trials" role="img" aria-label="21 guesses rejected, then one passed"></div>
+<p class="soft">Bar height shows how many examples each guess passed, with a small mark even for zero. Green passed all twelve.</p>
+<p id="cost"></p></div><div>
+<table><thead><tr><th>Path to the answer</th><th>Cycles</th></tr></thead><tbody id="times"></tbody></table>
+<p class="soft">The first three paths share the checkpoint. The fixed rival ran the same task on a separate processor. Times include writing out all 32 rows of the new graph.</p>
+<button id="mutate" aria-pressed="false">Flip one output bit</button><div class="readout" id="proof" aria-live="polite"></div>
+</div></div><details><summary>What was saved?</summary><p id="meta"></p></details></section>
+<section><small>03 &nbsp; / &nbsp; Separate test on the earlier machine</small>
+<h2>Could another answer do the job?</h2><div class="columns"><div><p>Program 96 calls the third invention. A second program, number 3, can produce the same answer without it. Change one bit in that alternative and see which measurements notice.</p>
+<button id="flip" aria-pressed="false">Change the alternative</button><p class="soft" id="bit"></p></div><div><table><tbody id="twins"></tbody></table>
+<p class="soft">Every version reads the alternative during setup. The values it reads change. The addresses, timing and winning output stay the same. Here two programs are allowed to agree.</p></div></div></section>
+<footer><div class="label">Evidence and limits</div><p>These are recorded simulations of a RISC-V processor. We produced new FPGA configuration files but used no physical board. The graphs and times come from the archived runs. The switches recalculate which of the six graphs is selected. No data leaves this page.</p>
+<a href="https://github.com/CheickDiakite-yikes/recursive-hardware/tree/main/rewire">Code, proof and data on GitHub</a></footer>
+<script>
+const data=__EVIDENCE__;
+const el=id=>document.getElementById(id),fmt=x=>Number(x).toLocaleString('en-US'),pressed=(b,v)=>b.setAttribute('aria-pressed',v);
+let mask=2,partial=false;
+for(const [i,r] of data.live.entries()){
+ const b=document.createElement('button');b.textContent=r;b.setAttribute('aria-label','Relay '+r);
+ b.onclick=()=>{mask^=1<<i;draw()};el('switches').appendChild(b)
+}
+function draw(){
+ const [g,v,mass]=data.classes[mask],rows=data.graphs[g];
+ [...el('switches').children].forEach((b,i)=>pressed(b,!!(mask>>i&1)));
+ const ctx=el('board').getContext('2d');let count=0;
+ for(let y=0;y<32;y++)for(let x=0;x<32;x++){
+  const visible=!partial||data.probes.includes(y),lit=rows[y]>>>x&1;
+  ctx.fillStyle=visible?(lit?'#136456':'#d3dfd8'):'#f8f6ee';ctx.fillRect(20*x,20*y,19,19);
+  if(visible&&lit)count++;
+ }
+ el('board').setAttribute('aria-label',count+' connected pairs visible. Graph '+(g+1));
+ el('choice').innerHTML='<div class="metric">Graph '+(g+1)+' of 6</div><p>The 12 examples see pattern <b>'+(v+1)+' of 4</b>.</p><p>'+fmt(mass)+' legal settings have these five switches. In all, <b>'+fmt(data.counts[g])+'</b> settings make this graph.</p>';
+ el('hint').textContent=count+' visible connections. '+(partial?'Hidden rows are blank.':'All 32 starting points are visible.');
+ pressed(el('partial'),partial);el('partial').textContent=partial?'Show every starting point':'Show only the 12 examples';
+}
+el('empty').onclick=()=>{mask=0;draw()};
+el('example').onclick=()=>{mask=mask===1?4:1;draw();el('hint').textContent='Press again. Graphs 2 and 4 both give pattern 2 on the twelve examples.'};
+el('partial').onclick=()=>{partial=!partial;draw()};draw();
+const f=data.fork,table=pairs=>pairs.map(([k,v])=>'<tr><td>'+k+'</td><td>'+v+'</td></tr>').join('');
+el('times').innerHTML=table([['New wiring',f.new],['Single steps',data.single],['Software',f.software],['Fixed rival',f.fixed]].map(([k,v])=>[k,fmt(v)]));
+el('trials').innerHTML=data.trial.map((x,i)=>'<i title="Guess '+(i+1)+' passed '+x+' examples" style="height:'+(5+5*x)+'px"></i>').join('');
+el('cost').textContent='The new wiring saved '+f.saving+' cycles over the fixed rival, one per two-step call. Building the next circuit cost '+data.build+' seconds. It never got a fourth search to run.';
+el('meta').innerHTML='Mask '+f.gate+' led to a '+fmt(data.area)+'-cell circuit. The formal check compares the extension with an independent equation on every operand pair.<br>Checkpoint SHA-256<br><code>'+data.checkpoint+'</code><br>Third bitstream, placement 7<br><code>'+data.bit+'</code>';
+let fault=false,changed=false;
+function showProof(){pressed(el('mutate'),fault);el('mutate').textContent=fault?'Restore the circuit':'Flip one output bit';el('proof').innerHTML=fault?'<b class="warn">Proof failed.</b> Start with no signal. The damaged single-step output lights point 0. The expected output is empty.':'<b>Proof passed.</b> With no signal in, the single-step output stays empty. The solver checked every input.'}
+el('mutate').onclick=()=>{fault=!fault;showProof()};showProof();
+function flip(){const w=data.example;pressed(el('flip'),changed);el('flip').textContent=changed?'Restore the alternative':'Change the alternative';
+el('twins').innerHTML=table([['Winner',96],['Cycles to answer',fmt(w.timing)],['Correct programs',w.choices[+changed].join(', ')],['Third invention required?',changed?'Yes':'No']]);
+el('bit').textContent='History '+w.index+' · byte '+w.offset+' · bit '+w.bit+' · '+(changed?'changed':'original')+'. Scalar program, all slots enabled.'}
+el('flip').onclick=()=>{changed=!changed;flip()};flip();
+</script></html>

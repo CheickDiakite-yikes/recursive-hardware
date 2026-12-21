@@ -293,3 +293,9 @@ rewire-all: rewire-audit rewire-screens rewire-probes
 	python3 -B -m rewire.costs
 	python3 -B -m rewire.unused
 	python3 -B -m unittest discover -s tests -p test_rewire.py -v
+
+.PHONY: rewire-demo rewire-paper
+rewire-demo:
+	python3 -B -m rewire.demo
+rewire-paper: rewire-all rewire-demo
+	$(REPORT_PY) -B -m rewire.paper
