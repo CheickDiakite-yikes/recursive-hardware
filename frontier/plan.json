@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "date_utc": "2026-12-21",
+  "pilot_max_n": 7,
+  "census_max_n": 10,
+  "first_failing_length_if_arbitrary_ties": 6,
+  "fixed_profile": true,
+  "max_actions": 3,
+  "width": 3,
+  "max_expanded_width": 7,
+  "clock_mhz": 25,
+  "placement_seeds": [7, 19, 41],
+  "limits": {"TRELLIS_COMB": 2400, "TRELLIS_FF": 650, "DP16KD": 16, "MULT18X18D": 0, "ALU54B": 0}
+}
