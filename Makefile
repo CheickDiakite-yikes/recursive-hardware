@@ -152,3 +152,9 @@ shared-live:
 	. tools/env.sh && python3 -B -m shared.live runs/shared-live-$$(date +%s)-$$$$
 shared-paper: shared-audit
 	$(REPORT_PY) -B -m shared.paper
+.PHONY: transfer-full transfer-audit
+transfer-full:
+	. tools/env.sh && python3 -B -m shared.transfer $(SHARED_RUN)/transfer
+	python3 -B -m shared.transfer_archive $(SHARED_RUN)/transfer
+transfer-audit:
+	python3 -B -m shared.transfer_archive
