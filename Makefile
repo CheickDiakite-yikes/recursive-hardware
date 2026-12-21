@@ -130,3 +130,25 @@ frontier-full:
 	. tools/env.sh && python3 -B -m frontier.study runs/frontier/$(TAG)/study
 	. tools/env.sh && python3 -B -m frontier.witness runs/frontier/$(TAG)/witness runs/frontier/$(TAG)/study
 	. tools/env.sh && python3 -B -m frontier.prove runs/frontier/$(TAG)/miter runs/frontier/$(TAG)/study runs/frontier/$(TAG)/witness
+
+# Shared templates. Install the same pinned toolchain used by frontier.
+SHARED_RUN = runs/shared-$(TAG)
+.PHONY: shared-full shared-audit shared-live shared-paper shared-compare shared-quick
+shared-quick:
+	python3 -B -m shared.check $(SHARED_RUN)/s1
+shared-full: shared-quick
+	. tools/env.sh && python3 -B -m shared.deploy $(SHARED_RUN)/h1
+	. tools/env.sh && python3 -B -m shared.controls $(SHARED_RUN)/closed
+	test -f $(SHARED_RUN)/xc/result.json || python3 -B -m shared.exchange $(SHARED_RUN)/xc
+	python3 -B -m shared.scaling $(SHARED_RUN)/scale
+	python3 -B -m shared.weighted $(SHARED_RUN)/wstudy
+	. tools/env.sh && python3 -B -m shared.engine $(SHARED_RUN)/engine $(SHARED_RUN)/closed
+	. tools/env.sh && python3 -B -m shared.prune $(SHARED_RUN)/prune $(SHARED_RUN)/closed $(SHARED_RUN)/engine
+shared-audit:
+	python3 -B -m shared.audit
+shared-compare:
+	python3 -B -m shared.compare $(SHARED_RUN)
+shared-live:
+	. tools/env.sh && python3 -B -m shared.live runs/shared-live-$$(date +%s)-$$$$
+shared-paper: shared-audit
+	$(REPORT_PY) -B -m shared.paper
