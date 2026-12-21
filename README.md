@@ -1,6 +1,21 @@
 # Can a processor help design its own successor?
 
-## New result · 96 paired processor lineages
+## A software shortcut removes the apparent benefit of switching hardware
+
+[Read the capacity report](output/pdf/drift.pdf) · [Download the interactive replay](https://raw.githubusercontent.com/CheickDiakite-yikes/recursive-hardware/main/output/drift.html) · [Methods and evidence](drift/README.md) · [Quick status](STATUS.md)
+
+A simulated processor learned which of eight binary filters to accelerate. Across 32 new streams the primary comparison tied. A fixed circuit that served all candidates with zero extra waits fit below the 2,260-cell budget. We then examined the prespecified 2,120-cell comparison, where none of the tested full circuits fit.
+
+| Guest search, 2,120 cells | Fixed | Update after each batch |
+|---|---:|---:|
+| Score eight filters and refine the best two | 5,849,952 cycles | 5,240,672 cycles |
+| Stop after the first screen | 1,733,935 cycles | 1,744,175 cycles |
+
+Before installation charges the full adaptive search saved an average 10.32% of fixed cycles per stream. Most of the savings came from recurring winners. The shorter fixed search removed that advantage and kept all 384 synthetic choices. It changed nine of 36 winners on the handwriting test. The [diagnostic](drift/protocol/diagnostic.md) and [results](drift/tables/risk.json) explain when optimizing this filter family hurts quality.
+
+Run `make drift-audit` to replay the archived evidence offline with Python 3.10+. Run `make drift-live` for two fresh hardware forks with the local tools installed. The guest selects the filter, the host supplies a prebuilt implementation, and hardware changes are costed separately. These experiments establish no compounding or physical-board gain.
+
+## Previous result · 96 paired processor lineages
 
 [Read the nine-page report](output/pdf/ring.pdf) · [Download the interactive replay](https://raw.githubusercontent.com/CheickDiakite-yikes/recursive-hardware/main/output/replay.html) · [Methods and evidence](ring/README.md) · [Status](STATUS.md)
 

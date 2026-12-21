@@ -1,0 +1,12 @@
+claim,evidence,command,comparator,uncertainty,scope,alternative
+"Zero primary difference across 32 streams",drift/tables/primary.csv,make drift-audit,development-selected fixed bank,deterministic assignment equality,2260 logic cells,both arms select identical zero-wait hardware
+"10.32% saving for the full one-slot design",drift/tables/resident.csv,make drift-audit,d7 chosen on six development streams,paired stream interval 9.25% to 11.38%,secondary at 2120 cells with no switch charge,planted temporal correlation
+"4.54% mean saving against the best fixed slot in hindsight",drift/tables/resident.csv,make drift-audit,per-stream fixed minimum,secondary conditional on family,three repeats per regime,opportunity disappears under early stopping
+"92.17% of marginal savings from repeated winners",drift/tables/transitions.csv,make drift-audit,Hamming arm for 352 transitions,exact trace decomposition,each inherited hit saves 40 cycles,mandatory screening ensures some hits for any installed radius
+"190.4 microseconds per change breaks even",drift/tables/results.json,make drift-audit,fixed radius 15,zero controller overhead assumed,25 MHz and 128 changes,actual switch times unknown
+"66.91% fewer cycles with short fixed search",drift/tables/early.csv,make drift-audit,full one-slot adaptive search,exploratory same inputs,384 synthetic jobs,search can change answers on harder data
+"Every digit batch got worse",drift/tables/trials.csv,make drift-audit,unfiltered input,36 batches sharing test writers,synthetic independent flips on binary images,wrong neighborhood geometry
+"Context risk identity",drift/tables/contexts.csv,python3 -B -m drift.independent,explicit noise-mask enumeration,conditional on iid flips,symmetric three-bit median,does not extend to dependent damage
+"10.22% expected error on 69 reserved images",drift/tables/diagnostic.csv,make drift-audit,10.93% with location and center only,no independent new writers,host evaluation under a known channel,location alone explains most improvement
+"Compiler mapping changes the boundary",drift/evidence/hardware.zip,make drift-audit,matched whole cores with alternative maps,three placement seeds per chosen implementation,ECP5 internal timing,no hardware lower bound
+"Replayed distinct successor and repeat",drift/evidence/trials.zip,make drift-live,restored d5 fallback,same toolchain,s52001-03 and s52001-01,guest selects one of eight filters
