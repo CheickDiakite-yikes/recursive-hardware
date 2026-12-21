@@ -1,0 +1,5 @@
+{
+ "purpose":"development", "seeds":[71,72,73,74,75,76], "digits":"development",
+ "cores":["d","d0","d1","d2","d3","d4","d5","d6","d7","s2","m3","m5","m11","m13"],
+ "banks":["s2","m3","m5","m11","m13"], "start":"s2"
+}

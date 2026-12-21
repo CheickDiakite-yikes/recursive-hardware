@@ -1,8 +1,15 @@
 """Paired execution and independent log checks for the binary denoising search."""
 import struct,hashlib
-from .build import build,config
+from .build import build,config as original_config
+from .bank import delays
 from .units import Run,sys,json,Path,require,sha,save
 from .data import pack,filt,oracle,SCREEN,COUNT,synthetic
+
+def config(k):
+    if k.startswith(('m','n','p','q')):
+        return (511 if k[0] in 'mn' else 255),delays(k)+[0]
+    mask,cycles=original_config(k)
+    return mask,[(j&cycles) if j<8 else 0 for j in range(9)]
 
 def firmware(root,w):
     require(w in (1,2,4,8),'unroll')
@@ -63,7 +70,7 @@ def check(text,raw,rows,gold,k,mode,mask):
                         (op>>7)&31 and pc<0x6800,'retirement')
                 want=filt(i,x)
                 require(u==(x if resident else want) and v==y and z==(want^y).bit_count(),'operand or loss')
-                waited+=inst&delay
+                waited+=delay[inst]
                 active+=int(resident)
                 pos+=1;last=done
         require(pos==e[4],'missing operation')
