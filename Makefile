@@ -174,3 +174,11 @@ shared-replay:
 	python3 -B -m shared.demo --write
 shared-native:
 	python3 -B -m shared.cost $(SHARED_RUN)/native
+
+.PHONY: turning-audit turning-full
+turning-audit:
+	python3 -B -m turning.audit
+	python3 -B -m turning.distance
+turning-full:
+	. tools/env.sh && python3 -B -m turning.study runs/turning-$(TAG)
+	python3 -B -m turning.audit --compare runs/turning-$(TAG)
