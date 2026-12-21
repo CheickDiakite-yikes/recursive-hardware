@@ -22,11 +22,11 @@ The start and first addition are safe. Once all incoming stamps are present so i
 
 ### Three changes
 
-Write z_j = b_j + c_1j. We want a pair whose z values sum to at least a_1. In fact the sum of all z values is B + a_1 - d_1 ≥ 2a_1, since B ≥ 3d_1 and a_1 ≤ 3d_1. The two largest suffice. Bring those two in first and remove word 1 on the second arrival. This is the only intermediate test.
+Write z_j = b_j + c_1j. We want a pair whose z values sum to at least a_1. Their total over all three columns is B + a_1 - d_1 ≥ a_1 + 2d_1 ≥ 5a_1/3, since B ≥ 3d_1 and a_1 ≤ 3d_1. The two largest take at least two thirds of that total, more than the required a_1. Bring those two in first and remove word 1 on the second arrival. This is the only intermediate test.
 
 ### Four changes
 
-Use the same z values. Every partition of the four columns into two pairs has a pair whose sum is at least a_1. This follows by the same inequality because B ≥ 4d_1. That pair can be the first two arrivals.
+Use the same z values. Every partition of the four columns into two pairs has a pair whose sum is at least a_1. Here B ≥ 4d_1, so the sum of the four z values is B + a_1 - d_1 ≥ a_1 + 3d_1 ≥ 2a_1. That pair can be the first two arrivals.
 
 Which column can come **last**? On the third arrival remove word 2. By (1) any column j with
 
@@ -61,3 +61,9 @@ An early attempt allowed five rows using the same two distinct columns. It produ
 ### Solver results
 
 Both encodings returned unsatisfiable in **every** legal class. The [digest and verdict ledger](solver.json) covers 173 classes at five (10,428 labeled patterns) and 665 at six (203,770 labeled patterns), for 1,676 solver calls. This is computer-assisted evidence for the extension through **six**, conditional on the reduction, enumeration, encoding and solver correctness. We have no proof of the first size at which a spare can fail. There is no inference from the test to arbitrary size. A timeout in an earlier unpartitioned five-column search motivated grouping by incidence. The two encodings use different solvers. Neither emits independently proof-checked certificates here.
+
+### Correction while drafting
+
+The first draft at d63f4d1 incorrectly gave a factor of two on the sum of z in the three-change case. That factor is only justified for four. With three, the bound 5/3 above suffices. For example, the three old words AABB, BBCC and CCAA of weight two plus the outside words AAXY, BBXY and CCXY of weight two have a tied destination AA, BB, CC. Then a_1 = 6, d_1 = 2 and B = 6. The sum of z is 10, less than 12. The construction and this example are checked in the test suite. The error affected the explanation. No computation relied on the factor of two.
+
+The standalone [inequality check](lemma.py) quantifies over a relaxation using only the two smallest removal costs and an unrestricted first credit row. Both Z3 and cvc5 find the incorrect three-column factor satisfiable as a counterexample query. Both refute violations of the two corrected bounds and of existence of a compatible schedule at three and four. See [verdicts](lemma.json). This check is independent of graph grouping at five and six.

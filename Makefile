@@ -335,3 +335,11 @@ bridge-readers:
 bridge-solvers:
 	. tools/env.sh && python3 -B -m bridge.stage_solver runs/bridge-solvers-$(TAG)
 	cmp bridge/solver.json runs/bridge-solvers-$(TAG)/solver.json
+
+.PHONY: bridge-lemma bridge-audit
+bridge-lemma:
+	mkdir -p runs/bridge-lemma-$(TAG)
+	. tools/env.sh && python3 -B -m bridge.lemma runs/bridge-lemma-$(TAG)/lemma.json
+	cmp bridge/lemma.json runs/bridge-lemma-$(TAG)/lemma.json
+bridge-audit:
+	python3 -B -m bridge.audit

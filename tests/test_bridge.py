@@ -121,3 +121,23 @@ class Bridge(unittest.TestCase):
         self.assertNotEqual(stable(network),stable(network+b".end\n"))
         with self.assertRaises(ValueError):
             stable(b"unverified line\n"+network)
+
+    def test_three_changes_needs_only_two_thirds_of_total(self):
+        from bridge.stage import plan
+        from bridge.codec import tokens
+        old=[b"AABB", b"BBCC", b"CCAA"]
+        external=[b"AAXY", b"BBXY", b"CCXY"]
+        target=[b"AA", b"BB", b"CC"]
+        start,goal=frozenset(old),frozenset(target)
+        data=(old+external)*2
+        price=cost_fn(data)
+        self.assertEqual(price(start),price(goal))
+        b=sum(2*(4-len(tokens(w,target))) for w in external)
+        a=6
+        d=2*(len(tokens(old[0],target))-1)
+        self.assertEqual((a,d,b,b+a-d),(6,2,6,10))
+        self.assertLess(b+a-d,2*a)
+        self.assertGreaterEqual(2*(b+a-d),3*a)
+        tour=plan(data,start,goal)
+        self.assertEqual(tour[-1],goal)
+        self.assertLessEqual(max(map(price,tour)),price(start))
