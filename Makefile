@@ -285,6 +285,7 @@ rewire-unused:
 .PHONY: rewire-probes rewire-probes-live rewire-all
 rewire-probes:
 	python3 -B -m rewire.repair
+	python3 -B -m rewire.retries
 	python3 -B -m rewire.probe_audit
 rewire-probes-live:
 	. tools/env.sh && python3 -B -m rewire.questions run runs/rewire-$(TAG)
@@ -292,6 +293,7 @@ rewire-probes-live:
 rewire-all: rewire-audit rewire-screens rewire-probes
 	python3 -B -m rewire.costs
 	python3 -B -m rewire.unused
+	python3 -B -m rewire.check_report
 	python3 -B -m unittest discover -s tests -p test_rewire.py -v
 
 .PHONY: rewire-demo rewire-paper
@@ -299,3 +301,4 @@ rewire-demo:
 	python3 -B -m rewire.demo
 rewire-paper: rewire-all rewire-demo
 	$(REPORT_PY) -B -m rewire.paper
+	python3 -B -m rewire.check_report --pdf

@@ -10,6 +10,8 @@ from rewire.dual_audit import cardinality
 from rewire.screen import check_host
 from rewire.unused import cases,matches
 from rewire.probe_audit import wilson
+from rewire.retries import tallies
+from itertools import combinations
 
 
 class TestRewrite(unittest.TestCase):
@@ -74,6 +76,17 @@ class TestRewrite(unittest.TestCase):
         self.assertEqual(a['jobs'][-1]['order'],b['jobs'][-1]['order'])
         self.assertEqual(a['jobs'][-1]['reference'],b['jobs'][-1]['reference'])
         self.assertEqual(a['jobs'][-1]['examples'],b['jobs'][-1]['examples'])
+
+    def test_subset_count_against_direct_enumeration(self):
+        # Some inputs repeat the same split. Include one constant input.
+        graphs=[sum(v<<(32*j) for j,v in enumerate((a,b,a,c,0,a+b+c)))
+                for a in range(2) for b in range(2) for c in range(3)]
+        for size in range(1,7):
+            for target in range(2,14):
+                def enough(indices):
+                    return len({tuple(g>>(32*j)&0xffffffff for j in indices) for g in graphs})>=target
+                exact=sum(enough(js) for js in combinations(range(6),size))
+                self.assertEqual(tallies(graphs,6,size,target),exact)
 
     def test_complete_success_is_uncertain(self):
         p,lo,hi=wilson(33,33)
