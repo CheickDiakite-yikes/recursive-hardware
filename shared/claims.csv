@@ -1,0 +1,24 @@
+page,claim,numbers,evidence,generator,comparator,uncertainty_and_scope,alternative
+1,Inherited operation reduces selection time,"1,408 | 6.10%",evidence.zip/closed/parent/try0/search,make shared-full,Disabled on same core,One deterministic fork,Selection algorithm does unnecessary work
+2,Small exact incidence tests,"21,108 | 101,836 | 177 | 65,535",evidence.zip/xc/enumerate.out and wstudy/census/try0/small.out,make shared-full,Unrestricted best score,Finite census,Outside disjoint supports the formula can fail
+3,Useful sharing around the predicted scale,73.64% | 72.4% | 71.75% | 53.2%,evidence.zip/scale/grid.json,make shared-full,Private triples and independent positions,2000 samples per cell with Wilson intervals,Finite alphabet effects
+4,Incidence and magnitude have different limits,0.2828 | 0.1974 | 48.675% | 48.658% | 0.1022,evidence.zip/wstudy/grid.json and WEIGHTED.md,make shared-full,Private optimum,Continuous model and integer experiment with 4000 draws per cell,Uniform weights and growing alphabets
+5,Greedy loses after sharing,"43.92% | 44.05% | 2,925",evidence.zip/s1,make shared-full,Exact plans and upper certificates,Constructive worst cases,Middle-pair obstruction already appears in BPE
+5,The barrier assumption matters,"2,379 | 1,971 | 838 | 834",evidence.zip/h1/exact,make shared-full,Unmodified and unrolled software,"Fixed word order, three starting values",XOR composition across boundaries
+6,Residual solver beats exhaustive lookup,66.51,evidence.zip/engine/grid.json,make shared-full,Exhaustive lookup,80 new generator draws,Comparator is weak
+6,Support vs general,77/80 | 1.190x | 0.971x,evidence.zip/prune/grid.json,make shared-full,Support vs general,Paired descriptive ratios across 80 other draws,Compiler choices and mix of alphabets
+6,Weighted vs support,3/80 | 0.924x | 0.732x,evidence.zip/prune/grid.json,make shared-full,Weighted vs support,Paired descriptive ratios across 80 other draws,Compiler choices and mix of alphabets
+6,Price vs general,35/80 | 0.934x | 0.870x,evidence.zip/prune/grid.json,make shared-full,Price vs general,Paired descriptive ratios across 80 other draws,Compiler choices and mix of alphabets
+6,Residual vs general,16/80 | 0.820x | 0.203x,evidence.zip/prune/grid.json,make shared-full,Residual vs general,Paired descriptive ratios across 80 other draws,Compiler choices and mix of alphabets
+7,No qualifying successor,"2,179,761 | 2,166,373 | 2,179,692 | 2,166,304 | 0.614%",evidence.zip/closed/child,make shared-full,Parent program,One profile and its mirror,Same winner available in advance
+7,Aliasing restores useful operations,"112,305 | 111,345",transfer.zip and migration.zip,make transfer-full migration-full,Literal spelling,Eight tasks on the support-filter implementation,Same code family
+8,Direct selection is cheaper than renewed exhaustive search,"10,389 | 9,701 | 787",migration.zip/migrate/inherited/try0/select,make migration-full,Enabled and disabled exhaustive guest,Six aggregated pairs,No overlapping intervals
+8,active,"273,032 | 2.92% | 2,172 | 77.02",migration.zip/routes/routes.json,make migration-full,Support-filter software,"20 tasks, initial three seeds",Number of opcodes does not price hardware
+8,four,"273,032 | 2.92% | 2,247 | 76.46",migration.zip/routes/routes.json,make migration-full,Support-filter software,"20 tasks, initial three seeds",Number of opcodes does not price hardware
+8,inherited,"278,836 | 0.85% | 2,079 | 79.03",migration.zip/routes/routes.json,make migration-full,Support-filter software,"20 tasks, initial three seeds",Number of opcodes does not price hardware
+8,replacement,"275,432 | 2.06% | 2,281 | 81.02",migration.zip/routes/routes.json,make migration-full,Support-filter software,"20 tasks, initial three seeds",Number of opcodes does not price hardware
+8,three,"276,628 | 1.64% | 2,202 | 77.57",migration.zip/routes/routes.json,make migration-full,Support-filter software,"20 tasks, initial three seeds",Number of opcodes does not price hardware
+8,two_fixed,"275,432 | 2.06% | 2,281 | 81.02",migration.zip/routes/routes.json,make migration-full,Support-filter software,"20 tasks, initial three seeds",Number of opcodes does not price hardware
+8,Per-layout projected ratio,1.050 | 1.066 | 0.975 | 1.044 | 1.042 | 1.030 | 1.038 | 1.123 | 0.997 | 1.033 | 1.045 | 1.179 | 1.043,migration.zip/routes/holdout,make migration-full,Four fixed shifts divided by replacement,12 placements,Estimated clocks only
+8,Cost of redesign,"5.372 | 39,457",native/cost.json,python3 -B -m shared.cost,Already deployed inherited pair,25 MHz serial model,Omitted switching costs
+9,Native warmed scan and deployment estimates,"8.07 | 7.22 | 16.57 | 31.48 | 87,129",native/trial.out and migration.zip,make shared-native,Logged guest against native kernel,"21 blocks, 500000 calls each",Different I/O and declining block times

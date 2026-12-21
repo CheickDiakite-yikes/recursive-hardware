@@ -150,7 +150,7 @@ shared-compare:
 	python3 -B -m shared.compare $(SHARED_RUN)
 shared-live:
 	. tools/env.sh && python3 -B -m shared.live runs/shared-live-$$(date +%s)-$$$$
-shared-paper: shared-audit
+shared-paper: shared-all
 	$(REPORT_PY) -B -m shared.paper
 .PHONY: transfer-full transfer-audit
 transfer-full:
@@ -166,3 +166,11 @@ migration-full:
 migration-audit:
 	python3 -B -m shared.migration_archive
 shared-all: shared-audit transfer-audit migration-audit
+	python3 -B -m shared.cost
+	python3 -B -m shared.demo
+	python3 -B -m shared.claims
+.PHONY: shared-replay shared-native
+shared-replay:
+	python3 -B -m shared.demo --write
+shared-native:
+	python3 -B -m shared.cost $(SHARED_RUN)/native

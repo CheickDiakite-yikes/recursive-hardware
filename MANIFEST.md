@@ -1,5 +1,7 @@
 # Reproduction manifest
 
+The [shared-definition reproduction ledger](shared/reproduction.md) maps commands and protocol commits to [main evidence](shared/evidence.zip), [transfer](shared/transfer.zip), [redesign and placement](shared/migration.zip), [native timing](shared/native/trial.out) and [claim ledger](shared/claims.csv). Verify with `make shared-all` and `python3 -B -m shared.claims --pdf`. Run `make shared-live` for the rebuilt causal fork and fault check.
+
 The [nested instruction study](frontier/reproduction.md) includes [proofs](frontier/README.md), [archive](frontier/evidence.zip), [digest](frontier/evidence.sha256), [claims](frontier/claims.csv) and [reconstructed tables](frontier/results.json). Run `make frontier-audit`, `make frontier-quick` or `make frontier-live`.
 
 The [self-mining experiment](bootstrap/README.md#record-and-artifacts) has its own [archive](bootstrap/evidence.zip), [digest](bootstrap/evidence.sha256), [tables](bootstrap/results.json) and [claim ledger](bootstrap/claims.csv). Run `make self-audit` or `make self-live GEN=1`.

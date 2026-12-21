@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One checkpoint, two searches</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#152c37;--faint:#5a686c;--base:#f7f6f0;--hair:#cdd5d1;--paper:#fffefa;--go:#006b57;--sw:#345896;--rust:#a8371a}
+body{margin:0;background:var(--base);color:var(--ink);font:16px/1.48 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1030px;padding:24px 30px 55px;margin:auto}
+nav,.row,.legend,.controls,.stats,.switch{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+nav{padding:0 0 14px;border-bottom:1px solid var(--ink)}
+.eyebrow,th,.mono{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.075em;text-transform:uppercase}
+a{color:var(--go);text-underline-offset:3px}
+h1,h2{font-family:Georgia,serif;font-weight:normal;line-height:1.08;letter-spacing:-.03em;margin:25px 0 10px}
+h1{font-size:clamp(33px,5.1vw,58px)}
+h2{font-size:clamp(27px,3.2vw,37px)}
+p{margin:8px 0 14px;max-width:78ch}
+.lead{font-size:18px;max-width:82ch}
+small,.muted,figcaption{font-size:14px;color:var(--faint)}
+figure{margin:23px 0 18px;padding:20px 24px;background:var(--paper);border:1px solid var(--hair)}
+.stats{align-items:flex-start;gap:12px}
+.stats>div{display:grid;min-width:0;flex:1}
+b{font-weight:650}
+.stats b{font-size:clamp(24px,3.5vw,38px);letter-spacing:-.04em;font-weight:570}
+.sw{color:var(--sw)}.go{color:var(--go)}.bad{color:var(--rust)}
+.stats span{font-size:14px}
+svg{width:100%;display:block;overflow:visible;margin:8px 0}
+.controls{gap:10px;flex-wrap:nowrap}
+input[type=range]{width:100%;min-width:50px;accent-color:var(--go);cursor:ew-resize;height:35px}
+button{font:inherit;color:var(--ink);padding:8px 13px;border:1px solid var(--hair);background:var(--paper);border-radius:4px;cursor:pointer;min-height:40px}
+button:hover,button:focus-visible{border-color:var(--go);background:#e6f5ef}
+button[aria-pressed=true],#play{background:var(--ink);color:white;border-color:var(--ink)}
+#play{min-width:82px}
+#cycle{min-width:68px;text-align:right;font-weight:650}
+.jumps,.switch{justify-content:flex-start;display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.jumps button,.switch button{font-size:13px;line-height:1.35}
+#status{border-left:3px solid var(--go);padding-left:13px;margin-top:16px;min-height:45px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:35px;margin-top:28px;border-top:1px solid var(--hair)}
+h3{font-size:17px;margin:17px 0 10px}
+code{font:14px/1.6 ui-monospace,monospace;overflow-wrap:anywhere}
+details{padding:12px 0;border-bottom:1px solid var(--hair)}
+summary{font-weight:550;cursor:pointer}
+.gate{display:grid;grid-template-columns:1fr auto;gap:16px;padding:14px 0 8px;align-items:center}
+.track{background:#dee2df;height:13px;position:relative}
+.track i{display:block;height:100%;width:51.18%;background:var(--rust)}
+.track:after{content:"";position:absolute;left:83.333%;top:-5px;width:2px;height:23px;background:var(--ink)}
+#fault{padding:13px 0}
+table{border-collapse:collapse;width:100%;margin:14px 0}
+th,td{text-align:right;padding:9px 6px;border-bottom:1px solid var(--hair)}
+td:first-child,th:first-child{text-align:left}
+td{font-size:15px}
+label{font-size:14px}
+#route{padding:12px 0}
+footer{border-top:1px solid var(--ink);margin-top:30px;padding-top:13px;font-size:13px;color:var(--faint)}
+@media(max-width:640px){
+main{padding:18px 15px 35px}figure{padding:14px 12px}.lead{font-size:16px}
+.split{grid-template-columns:1fr;gap:0;margin-top:15px}.stats{gap:8px}
+.stats span,.stats small{font-size:12px}.stats b{font-size:23px}
+.stats .eyebrow,th{font-size:10px;letter-spacing:.015em}
+.controls,.jumps{gap:6px}.jumps button{padding:5px 8px;font-size:12px}
+nav{gap:4px}td{font-size:13px}th,td{padding:8px 2px}#status{font-size:14px}
+}
+</style></head>
+<body><main>
+<nav><span class="eyebrow">Recursive hardware &nbsp;/&nbsp; Experiment replay</span><a href="https://github.com/CheickDiakite-yikes/recursive-hardware/tree/main/shared">Research files</a></nav>
+<h1>One checkpoint, two searches</h1>
+<p class="lead">A simulated processor used its first invention to search for the next. It saved <b>1,408 cycles</b>. Both runs chose the same successor. Move the cutoff to see why an earlier finish still failed the experiment.</p>
+<figure>
+<div class="stats">
+<div class="sw"><div class="eyebrow">Software</div><b id="sN"></b><span id="sInfo"></span></div>
+<div class="go"><div class="eyebrow">Enabled</div><b id="eN"></b><span id="eInfo"></span></div>
+<div><div class="eyebrow">Best score</div><b id="score"></b><span id="best"></span></div>
+</div>
+<svg id="plot" role="img" aria-label="Cumulative portfolios scored over simulated guest cycles. The green enabled path finishes before the blue software path."></svg>
+<div class="controls"><button id="play">Replay</button><input id="cut" aria-label="Illustrative guest cycle cutoff" type="range" min="0" max="23085" step="1" value="21677"><output id="cycle" for="cut"></output></div>
+<div class="jumps"><button data-t="0">Checkpoint</button><button data-t="20976">Last enabled score</button><button data-t="21677">Enabled finishes</button><button data-t="23085">Both finish</button></div>
+<div id="status" aria-live="polite"></div>
+<figcaption>The horizontal axis counts guest cycles. Each step is one recorded portfolio score. The cutoff is illustrative. The study measured full searches without a discovery deadline. Playback speed is arbitrary.</figcaption>
+</figure>
+<details><summary>Inspect the checkpoint and individual scores</summary>
+<p>All 56 combinations of three definitions from eight candidates were scored in the same order. Letters identify candidate types in guest enumeration order. The last column counts custom retirements in the enabled arm. Scores are predicted removed operations. The table includes the complete traces even when the slider is earlier.</p>
+<code id="hash"></code>
+<table><thead><tr><th>Plan</th><th>Score</th><th>SW cycle</th><th>Enabled</th><th>Uses</th></tr></thead><tbody id="scores"></tbody></table></details>
+<div class="split">
+<section><h2>The successor fell short</h2>
+<p>The first unit executed 172 times by the last score. The next unit computed <code>b + (a &lt;&lt; 3)</code>. It was already present in the original portfolio.</p>
+<div class="gate"><div class="track"><i id="gainbar"></i></div><b class="bad" id="gain"></b></div>
+<small>The black line marks the required 1% reduction.</small>
+<div class="switch" id="task"><button aria-pressed="true" data-task="strict">Original task</button><button aria-pressed="false" data-task="mirror">Mirror</button></div>
+<p id="test"></p></section>
+<section><h2>A one-bit failure</h2>
+<p>A solver found inputs that expose an incorrect result. This replays the recorded logic test with the original unit or a deliberately flipped low bit.</p>
+<code>a = 0x00000000 &nbsp; b = 0x20000000</code>
+<div class="switch" id="faultControls"><button aria-pressed="true" data-f="0">Original unit</button><button aria-pressed="false" data-f="1">Flip low bit</button></div>
+<div id="fault"></div>
+<small>The all-operand proof covers the unit interface. Whole-program behavior was checked in simulation.</small></section>
+</div>
+<section>
+<h2>Which design wins depends on the clock</h2>
+<p>After the search algorithm changed, we tested replacement hardware on 20 fresh tasks. Compare a common 25 MHz clock with the estimated frequency of each placed design.</p>
+<div id="clock" class="switch"><button data-clock="fixed" aria-pressed="true">Common clock</button><button data-clock="route" aria-pressed="false">Placement estimates</button></div>
+<div id="route" hidden><label for="seed">Placement seed <b id="seedNumber"></b> of 101 to 112</label><input type="range" min="101" max="112" id="seed" value="103"></div>
+<table><thead><tr><th>Shift set</th><th>Cycles</th><th>Logic</th><th>MHz</th><th>Est. ms</th></tr></thead><tbody id="designs"></tbody></table>
+<p id="ranking"></p>
+<small>Each estimate divides guest cycles by the indicated frequency. These are ECP5 placement reports. No board timing was measured. The fixed pair and active-only triple are retrospective controls.</small></section>
+<footer>Logged on an M4 Pro. Offline replay of the saved experiment. To rebuild the simulated fork and rerun the fault witness, run <code>make shared-live</code> in the repository. <a href="../output/pdf/shared.pdf">Read the working paper</a>.</footer>
+</main>
+<script>
+const data=/*LOG*/;
+const el=id=>document.getElementById(id), fmt=x=>x.toLocaleString('en-US'), logs=data.logs, total=logs[0].at(-1)[2];
+const trials=logs.map(r=>r.slice(1,57)), cut=el('cut');
+el('hash').textContent=data.checkpoint;
+el('scores').innerHTML=data.plans.map((p,i)=>'<tr><td>'+p.join(' ')+'</td><td>'+fmt(trials[0][i][1])+'</td><td>'+fmt(trials[0][i][2])+'</td><td>'+fmt(trials[1][i][2])+'</td><td>'+trials[1][i][4]+'</td></tr>').join('');
+function render(){
+ const t=+cut.value,W=Math.max(260,el('plot').clientWidth),H=W<500?190:220,L=27,R=W-19,B=H-24,X=s=>L+(R-L)*s/total,Y=n=>B-(B-12)*n/56;
+ const nums=trials.map(r=>r.filter(x=>x[2]<=t).length),ended=logs.map(r=>r.at(-1)[2]<=t);
+ let svg='', stroke=(x,y,u,v,col='#d9dfdd')=>'<line x1="'+x+'" x2="'+u+'" y1="'+y+'" y2="'+v+'" stroke="'+col+'"/>',lab=(x,y,txt,anchor)=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" font-size="11" fill="#586766">'+txt+'</text>';
+ for(let n of [0,14,28,42,56])svg+=stroke(L,Y(n),R,Y(n))+lab(L-7,Y(n)+4,n,'end');
+ for(let v of (W<500?[0,8000,16000,total]:[0,5000,10000,15000,20000,total]))svg+=lab(X(v),B+16,fmt(v),v===total?'end':v===0?'start':'middle');
+ for(let i=0;i<2;i++){
+  let path='M'+L+' '+B;
+  trials[i].forEach((v,j)=>path+=' H'+X(v[2])+' V'+Y(j+1));
+  path+=' H'+X(logs[i].at(-1)[2]);
+  const col=i?'#006b57':'#345896';
+  svg+='<path d="'+path+'" stroke="'+col+'" fill="none" stroke-width="2"/>';
+  svg+='<circle cx="'+X(logs[i].at(-1)[2])+'" cy="'+Y(56)+'" r="3.5" fill="'+col+'"/>';
+  el(i?'eN':'sN').textContent=nums[i]+' / 56';
+  el(i?'eInfo':'sInfo').textContent=ended[i]?'Done in '+fmt(logs[i].at(-1)[2]):(nums[i]===56?'Emitting plan':'Scoring plans');
+ }
+ svg+='<rect x="'+X(t)+'" y="3" height="'+(B-2)+'" width="'+Math.max(0,W-X(t))+'" fill="#fffefa" opacity=".73"/>'+stroke(X(t),2,X(t),B,'#152c37');
+ el('plot').setAttribute('viewBox','0 0 '+W+' '+H);el('plot').innerHTML=svg;
+ const best=trials[1].slice(0,nums[1]).reduce((j,v,k)=>j<0||v[1]>trials[1][j][1]?k:j,-1);
+ el('score').textContent=best<0?'—':fmt(trials[1][best][1]);
+ el('best').textContent=best<0?'No scores yet':'Plan '+data.plans[best].join(' ');
+ el('cycle').textContent=fmt(t);
+ el('status').textContent=ended[0]?'Both searches finished. All 56 scores and the selected portfolio match. Neither arm produced a qualifying successor.':ended[1]?'Only the enabled search has finished at this cutoff. The selected successor still misses the 1% deployment requirement.':t===0?'Both runs begin with the same state, task and physically present hardware.':('At cycle '+fmt(t)+', the enabled search has scored '+(nums[1]-nums[0])+' more portfolios. Neither search has finished.');
+}
+let frame=0;
+function stop(){cancelAnimationFrame(frame);frame=0;el('play').textContent='Replay'}
+el('play').onclick=()=>{
+ if(frame){stop();return}
+ const start=performance.now(),begin=+cut.value===21677||+cut.value===total?0:+cut.value;
+ el('play').textContent='Pause';
+ function tick(now){cut.value=Math.min(total,begin+Math.floor((now-start)*2.8));render();if(+cut.value>=total)stop();else frame=requestAnimationFrame(tick)}
+ frame=requestAnimationFrame(tick)
+};
+cut.oninput=()=>{stop();render()};document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{stop();cut.value=b.dataset.t;render()});
+function toggle(group,key,fn){
+ const btns=el(group).querySelectorAll('button');
+ btns.forEach(b=>b.onclick=()=>{btns.forEach(t=>t.setAttribute('aria-pressed',String(t===b)));fn(b.dataset[key])});fn(btns[0].dataset[key]);
+}
+toggle('task','task',which=>{
+ const [,a,b]=data.loop.tests[which],delta=(1-b/a)*100;
+ el('gain').textContent=delta.toFixed(3)+'%';el('gainbar').style.width=delta/1.2*100+'%';
+ el('test').textContent=fmt(a)+' cycles fell to '+fmt(b)+'. The change did not qualify.';
+});
+toggle('faultControls','f',v=>{el('fault').innerHTML='<code>Result 0x2000000'+v+'</code><br><b class="'+(+v?'bad':'go')+'">'+(+v?'Mismatch caught':'Matches the specification')+'</b>'});
+function rank(bySeed){
+ const j=+el('seed').value-101;el('seedNumber').textContent=101+j;el('route').hidden=!bySeed;
+ const list=[['replacement','Learned 2, 4'],['two_fixed','Fixed 2, 4'],['active','Fixed 2, 3, 4'],['four','Fixed 1 to 4']].map(([key,name])=>{const v=data.designs[key],mhz=bySeed?v.fresh[j]:25;return {name,cycles:v.cycles,logic:v.logic,mhz,time:v.cycles/(1000*mhz)}});
+ const min=Math.min(...list.map(r=>r.time));
+ el('designs').innerHTML=list.map(r=>'<tr class="'+(r.time===min?'go':'')+'"><td>'+r.name+'</td><td>'+fmt(r.cycles)+'</td><td>'+fmt(r.logic)+'</td><td>'+r.mhz.toFixed(2)+'</td><td>'+r.time.toFixed(3)+'</td></tr>').join('');
+ el('ranking').textContent='Fastest here — '+list.filter(r=>r.time===min).map(r=>r.name).join(' and ')+'. The learned pair ties its fixed counterpart at every seed.';
+}
+toggle('clock','clock',v=>rank(v==='route'));el('seed').oninput=()=>rank(true);
+window.addEventListener('resize',render);render();
+</script></body></html>

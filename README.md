@@ -1,5 +1,17 @@
 # Can a processor help design its own successor?
 
+## When does a shared instruction pay?
+
+[Working paper](output/pdf/shared.pdf) · [Interactive replay](shared/replay.html) · [Mathematical argument](shared/WEIGHTED.md) · [Evidence](shared/README.md) · [Reproduction](shared/reproduction.md) · [Internal review](shared/reviewer.md)
+
+A simulated processor used its first invention while selecting the next one. It finished **1,408 cycles earlier**. All 56 portfolio scores matched the disabled arm. The successor was already in the original plan, and its deployment gain of 0.614% missed the 1% qualification threshold.
+
+The software control suggests a more useful result. When independent blocks have exactly three operations and each definition costs one slot, **a pair needs a third distinct use** to beat private triples under equal weights. With unequal frequencies there is an exact local test for whether any budget benefits from sharing. A simple consequence sped up exact branch and bound in 77 of 80 fresh guest tasks, with a median ratio of 1.19. The full weighted filter usually cost more than it saved.
+
+The follow-up gives reuse a stronger compiler and redesign a fixed hardware challenger. Register aliasing recovered five apparent zero-use cases. A two-shift fixed implementation tied the learned replacement. The common 25 MHz cycle ranking and estimated per-layout time ranking can differ. Nothing here demonstrates compounding or a physical chip speedup.
+
+Run `make shared-all` to verify the evidence offline. Open `shared/replay.html` locally or run `make shared-live` with the [hardware tools](#commands-and-dependencies). The paper, protocol, code and trial-level evidence are public. The work is exploratory and has not undergone independent review.
+
 ## A fourth instruction used the first. Software could plan both in advance.
 
 [Five-page working paper](output/pdf/frontier.pdf) · [Full proof](frontier/LEMMA.md) · [Sharp bound](frontier/TIES.md) · [Evidence and replay](frontier/README.md) · [Skeptical review](frontier/reviewer.md) · [Current status](STATUS.md)
