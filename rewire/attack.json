@@ -1,0 +1,507 @@
+{
+  "latest_deltas": {
+    "0/0": [
+      0
+    ],
+    "0/1": [
+      216,
+      217
+    ],
+    "6/0": [
+      0
+    ],
+    "6/1": [
+      15,
+      24,
+      33
+    ]
+  },
+  "latest_true_pred": {
+    "0/0/0": 187,
+    "0/1/1": 197,
+    "6/0/0": 187,
+    "6/1/1": 197
+  },
+  "twins": [
+    {
+      "case": 0,
+      "first_earlier": [
+        [
+          216,
+          0
+        ],
+        [
+          24,
+          0
+        ]
+      ],
+      "matched": 70,
+      "mismatches": {}
+    },
+    {
+      "case": 1,
+      "first_earlier": [
+        [
+          216,
+          0
+        ],
+        [
+          24,
+          0
+        ]
+      ],
+      "matched": 70,
+      "mismatches": {}
+    },
+    {
+      "case": 2,
+      "first_earlier": [
+        [
+          216,
+          0
+        ],
+        [
+          24,
+          0
+        ]
+      ],
+      "matched": 70,
+      "mismatches": {}
+    },
+    {
+      "case": 3,
+      "first_earlier": [
+        [
+          216,
+          0
+        ],
+        [
+          24,
+          0
+        ]
+      ],
+      "matched": 70,
+      "mismatches": {}
+    },
+    {
+      "case": 4,
+      "first_earlier": [
+        [
+          216,
+          0
+        ],
+        [
+          24,
+          0
+        ]
+      ],
+      "matched": 70,
+      "mismatches": {}
+    },
+    {
+      "case": 5,
+      "first_earlier": [
+        [
+          216,
+          0
+        ],
+        [
+          24,
+          0
+        ]
+      ],
+      "matched": 70,
+      "mismatches": {}
+    },
+    {
+      "case": 6,
+      "first_earlier": [
+        [
+          216,
+          0
+        ],
+        [
+          24,
+          0
+        ]
+      ],
+      "matched": 70,
+      "mismatches": {}
+    },
+    {
+      "case": 7,
+      "first_earlier": [
+        [
+          216,
+          0
+        ],
+        [
+          24,
+          0
+        ]
+      ],
+      "matched": 70,
+      "mismatches": {}
+    },
+    {
+      "case": 8,
+      "first_earlier": [
+        [
+          216,
+          0
+        ],
+        [
+          24,
+          0
+        ]
+      ],
+      "matched": 70,
+      "mismatches": {}
+    },
+    {
+      "case": 9,
+      "first_earlier": [
+        [
+          216,
+          0
+        ],
+        [
+          24,
+          0
+        ]
+      ],
+      "matched": 70,
+      "mismatches": {}
+    },
+    {
+      "case": 10,
+      "first_earlier": [
+        [
+          216,
+          0
+        ],
+        [
+          24,
+          0
+        ]
+      ],
+      "matched": 70,
+      "mismatches": {}
+    },
+    {
+      "case": 11,
+      "first_earlier": [
+        [
+          216,
+          0
+        ],
+        [
+          24,
+          0
+        ]
+      ],
+      "matched": 70,
+      "mismatches": {}
+    },
+    {
+      "case": 12,
+      "first_earlier": [
+        [
+          216,
+          0
+        ],
+        [
+          24,
+          0
+        ]
+      ],
+      "matched": 70,
+      "mismatches": {}
+    },
+    {
+      "case": 13,
+      "first_earlier": [
+        [
+          216,
+          0
+        ],
+        [
+          24,
+          0
+        ]
+      ],
+      "matched": 70,
+      "mismatches": {}
+    },
+    {
+      "case": 14,
+      "first_earlier": [
+        [
+          216,
+          0
+        ],
+        [
+          24,
+          0
+        ]
+      ],
+      "matched": 70,
+      "mismatches": {}
+    },
+    {
+      "case": 15,
+      "first_earlier": [
+        [
+          216,
+          0
+        ],
+        [
+          24,
+          0
+        ]
+      ],
+      "matched": 70,
+      "mismatches": {}
+    },
+    {
+      "case": 16,
+      "first_earlier": [
+        [
+          216,
+          0
+        ],
+        [
+          24,
+          0
+        ]
+      ],
+      "matched": 70,
+      "mismatches": {}
+    },
+    {
+      "case": 17,
+      "first_earlier": [
+        [
+          216,
+          0
+        ],
+        [
+          24,
+          0
+        ]
+      ],
+      "matched": 70,
+      "mismatches": {}
+    },
+    {
+      "case": 18,
+      "first_earlier": [
+        [
+          216,
+          0
+        ],
+        [
+          24,
+          0
+        ]
+      ],
+      "matched": 70,
+      "mismatches": {}
+    },
+    {
+      "case": 19,
+      "first_earlier": [
+        [
+          216,
+          0
+        ],
+        [
+          24,
+          0
+        ]
+      ],
+      "matched": 70,
+      "mismatches": {}
+    },
+    {
+      "case": 20,
+      "first_earlier": [
+        [
+          216,
+          0
+        ],
+        [
+          24,
+          0
+        ]
+      ],
+      "matched": 70,
+      "mismatches": {}
+    },
+    {
+      "case": 21,
+      "first_earlier": [
+        [
+          216,
+          0
+        ],
+        [
+          24,
+          0
+        ]
+      ],
+      "matched": 70,
+      "mismatches": {}
+    },
+    {
+      "case": 22,
+      "first_earlier": [
+        [
+          216,
+          0
+        ],
+        [
+          24,
+          0
+        ]
+      ],
+      "matched": 70,
+      "mismatches": {}
+    },
+    {
+      "case": 23,
+      "first_earlier": [
+        [
+          216,
+          0
+        ],
+        [
+          24,
+          0
+        ]
+      ],
+      "matched": 70,
+      "mismatches": {}
+    },
+    {
+      "case": 24,
+      "first_earlier": [
+        [
+          216,
+          0
+        ],
+        [
+          24,
+          0
+        ]
+      ],
+      "matched": 70,
+      "mismatches": {}
+    },
+    {
+      "case": 25,
+      "first_earlier": [
+        [
+          216,
+          0
+        ],
+        [
+          24,
+          0
+        ]
+      ],
+      "matched": 70,
+      "mismatches": {}
+    },
+    {
+      "case": 26,
+      "first_earlier": [
+        [
+          216,
+          0
+        ],
+        [
+          24,
+          0
+        ]
+      ],
+      "matched": 70,
+      "mismatches": {}
+    },
+    {
+      "case": 27,
+      "first_earlier": [
+        [
+          216,
+          0
+        ],
+        [
+          24,
+          0
+        ]
+      ],
+      "matched": 70,
+      "mismatches": {}
+    },
+    {
+      "case": 28,
+      "first_earlier": [
+        [
+          216,
+          0
+        ],
+        [
+          24,
+          0
+        ]
+      ],
+      "matched": 70,
+      "mismatches": {}
+    },
+    {
+      "case": 29,
+      "first_earlier": [
+        [
+          216,
+          0
+        ],
+        [
+          24,
+          0
+        ]
+      ],
+      "matched": 70,
+      "mismatches": {}
+    },
+    {
+      "case": 30,
+      "first_earlier": [
+        [
+          216,
+          0
+        ],
+        [
+          24,
+          0
+        ]
+      ],
+      "matched": 70,
+      "mismatches": {}
+    },
+    {
+      "case": 31,
+      "first_earlier": [
+        [
+          216,
+          0
+        ],
+        [
+          24,
+          0
+        ]
+      ],
+      "matched": 70,
+      "mismatches": {}
+    }
+  ]
+}
