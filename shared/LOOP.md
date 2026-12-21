@@ -1,0 +1,19 @@
+# A selector as its own input
+
+21 December 2026 UTC. Extension after seeing the strict pilot, before compiling a self-selection guest. Development experiment, one lineage. A gate must fail on an unexpected compiler layout. No claim of a new independent sample.
+
+## New questions
+
+1. Does a reusable definition chosen by a program from its own dynamic profile reduce the work that same guest executes to design another useful definition?
+2. Does a fixed plan of the same depth already include the second definition? What did the second invocation buy?
+3. Will the effect survive changing how software scores a dictionary? Can a cheap upper certificate skip an otherwise exact search without sacrificing the answer?
+
+## Intervention
+
+Extend the exhaustive selector to admit two-operation words in addition to triples. Its profiling task is the strict case. As before it sees integer symbols, weights and no winning dictionary. For self-selection the host extracts exhaustive original legal sites on the actual binary and dynamic counts. It may only encode them as independent words when every eligible window and its register function is represented with the correct execution count. Reject inconsistent aliases, hidden overlap, excess input or missing sites. Document any restricted feature space before measuring it. The host exposes candidate structure. The guest does the search.
+
+Have the guest select an optimal portfolio of three reusable types over its own profile. Install the first type by highest singleton saving within that portfolio, breaking ties by emission order. Save the best two types from the same portfolio as the fixed comparator. Execute and profile the updated selector, excluding already installed opcodes from the new search. Repeat on this updated profile with the same selection and installation rule. Trace the producer of every operation. If there are fewer than three remaining types, record failure rather than pad. Use the same cap as config.json, three routes per design. Verify the full live software and hardware executions output the same dictionary and gains on the same inputs. Contrast both via shared state. Check the installed first definition actually retires before the first proposal in the second selection. Verify all-operand operation equivalence and the low-bit fault. After installing the successor, require at least 1% fewer fixed-work cycles than the parent on the strict selector and its reversed-word mirror. Include failure, overlaps and count the setup cost. Check a staged path with the first installation disabled during second selection. All reported cycles are guest simulation. No blinding, randomized order, population inference or postulated compounding.
+
+## Software controls
+
+For length at most three give the total mass W of the first coupon. Let P_i and T_j be sums of the i largest pair singleton values and j largest triple masses. Any plan with j triples and k-j pairs obeys both bounds P_(k-j)+2 T_j and W+T_j. Maximize their minimum over feasible j. A plan attaining that upper bound is certified optimal. Test orientations and a fallback to exhaustive scoring. The certificate can use a looser bound replacing P_i and T_j with i or j times the maximum. Include the work of finding the certificate. Separately score unions by table lookup. Compare to the hardware-accelerated exhaustive program on identical tasks. A mirrored strict task reverses each word, no other changes. Additional tasks use seeds 2301 through 2312, each drawing 15 distinct triples without replacement from the lexicographic product of alphabet 1..5 and weights uniform 1..12 from Python Random. Check all plans by independent unions. Record selection costs and whether the certificate path succeeded. These synthetic controls test a mechanism. They are neither fresh parent lineages nor a distributional estimate.
