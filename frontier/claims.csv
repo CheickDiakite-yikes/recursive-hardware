@@ -1,0 +1,8 @@
+statement,evidence,command,comparator,uncertainty,scope,alternative
+Earliest maximizing choice is optimal,LEMMA.md and exhaust/tables,make frontier-full TAG=fresh,all legal contractions and interval DP,proof draft and finite checks,per-site fixed profile,two-source restricted chains
+Any greedy tie order retains at least three quarters,TIES.md and stress/cut.out,make frontier-quick,maximum removal score,no external proof review,pairs and triples,other grammars can behave differently
+Tight witness saves 771 versus 1028,witness01/center and witness01/first,make frontier-audit,one six-word loop,constructed example,257 iterations,loop overhead affects time
+Fourth discovery uses first,hw02/g3/try0/search and hw02/g4/try0/extension.v,make frontier-live,disabled original at identical input,one compiler output,guest on simulated PicoRV32,anticipated in host forecast
+Four-step total 216227 versus 116843,hw02/results.json and hw02/base/try0/scheduled4,make frontier-audit,static guest DP,post hoc horizon,profile plus selectors only,pass count and trace serialization
+Same fixed cycles for two final implementations,hw02/flat/try0/fixed and hw02/g4/try0/fixed,make frontier-audit,same target and weights,one input,common frequency,different maximum timing estimates
+All-operand checks and injected error,proof01 and frontier/direct.v,make frontier-live,handwritten specification,limited to listed data paths,combinational,shared assumptions in code mapping

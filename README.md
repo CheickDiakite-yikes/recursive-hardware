@@ -1,8 +1,18 @@
 # Can a processor help design its own successor?
 
+## A fourth instruction used the first. Software could plan both in advance.
+
+[Five-page working paper](output/pdf/frontier.pdf) · [Full proof](frontier/LEMMA.md) · [Sharp bound](frontier/TIES.md) · [Evidence and replay](frontier/README.md) · [Skeptical review](frontier/reviewer.md) · [Current status](STATUS.md)
+
+A simulated processor used three instructions it had selected while searching for a fourth. The fourth incorporated the first. Turning on the intermediate hardware saved 3,772 guest cycles during staged discovery. On the original processor, a dynamic program reached the same final set of rewrites in **116,843 cycles**, compared with **216,227** for the accelerated stages. Both final implementations took 42,962 cycles on the fixed task. The fourth step was an exploratory follow-up to a three-step comparison.
+
+Why was joint planning possible? For a restricted class of two-input register chains, we give an argument that a greedy rule with earliest-address tie-breaking maximizes removed instructions at every rewrite budget. An arbitrary greedy tie choice retains at least three quarters of that score. A six-word example attains the bound on the simulated processor. This claim assumes fixed execution counts and a charge per site. Sharing a circuit across many sites for one charge changes the problem. The proof has not had independent review.
+
+Run `make frontier-audit` offline with Python 3.10+, `make frontier-quick` to independently check the bound through length ten with C++17, or `make frontier-live` with the hardware tools to replay the nested discovery and a deliberate error.
+
 ## Three hardware upgrades led to a design software could choose in one pass
 
-[Read the three-page note](output/pdf/self.pdf) · [Methods and evidence](bootstrap/README.md) · [Skeptical review](bootstrap/reviewer.md) · [Latest status](STATUS.md)
+[Read the three-page note](output/pdf/self.pdf) · [Methods and evidence](bootstrap/README.md) · [Skeptical review](bootstrap/reviewer.md) · [Reproduction](bootstrap/README.md#reproduce)
 
 A simulated RISC-V processor found instruction pairs in its own selector. We turned them into circuits and measured how they changed the next search. All three helped locally. The final search took **41,027 cycles versus 42,287** from the same saved machine state. An unmodified processor also recovered every decision by projecting instruction counts onto the rewritten binary.
 

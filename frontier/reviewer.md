@@ -1,0 +1,21 @@
+# Skeptical review
+
+**Recommendation.** Retain the mathematical result as a working claim and the hardware result as a counterexample to a strong interpretation of feedback. Reject a general claim of recursive advantage. Neither novelty nor the universal proof has been independently reviewed.
+
+## The strongest challenge to the argument
+
+A legal interval can contain an illegal suffix. For instance, the head reads A and B, then the next two operations read D with A and D with B. The full interval has inputs A and B. The final two words alone would need D, A and B. A proof that cuts arbitrary suffixes is invalid. The exchange in [the argument](LEMMA.md) uses a suffix only from a block that starts strictly after the original head. Such a block has D plus at most one distinct extra label. The executable tests include this adverse case. A second challenge is whether maximum triple capacity and maximum total saving can conflict. The exchange preserves both quantities simultaneously, while the C++ construction checks each independently against its own maximum. Finite testing can still miss a proof defect at larger sizes.
+
+There are two possible misreadings of [the tie result](TIES.md). The fraction bounds removed instructions, so a computation dominated by unalterable work can show a much smaller timing effect. Also, the worst tie order can vary with the input. The observed number of budgets with possible losses has no probabilistic interpretation. The C++ checker shares the input model with the Python checker, though their state representations and transition algorithms differ. A formalization in a proof assistant or a separate derivation remains worthwhile.
+
+## The strongest challenge to the systems comparison
+
+The favorable example was produced by mechanically grouping operations after examining one selector. It is an engineered stress case. The fourth move was proposed after a host forecast. It is genuine functional composition, yet the static planner could see the same original four-word interval. There is no evidence that the activated hardware supplied information essential to the choice. Once the fourth was installed, the first opcode became dead on the tested program. Calling that four active improvements would double-count a replaced operation.
+
+The static and staged algorithms differ in compiler output, number of passes and serialization. The inactive staged comparison controls for these differences within a generation. Static planning answers the separate engineering question of how cheaply the same final cover can be obtained. The result does not prove a lower bound on every staged algorithm. Neither guest total prices host transformation, implementation or data transfer. Placement repetitions are not independent lineages. The experiment has no held-out workload population, common discovery deadline or measured board.
+
+Three qualification details matter. First, the direct RTL comparison covers the surviving operations with the actual register maps and the synthetic six-word update. It does not cover an arbitrary binary rewriter, an unbounded PCPI implementation or the entire core. Second, all reported designs fit the selected cap, but the proof never optimizes area. Third, fixed-work equality is at a common 25 MHz. At the slowest reported placement for each design, the staged and compact clocks differ. Critical-path estimates are not physical frequencies.
+
+## How to break the result constructively
+
+Charge once per reusable expression and permit nonoverlapping occurrences at many locations. The disjoint partition still describes the final image, but the cost of one interval now depends on choices elsewhere. A concrete test is two copies of the same three-word sequence in independent blocks. One shared definition can remove four original words per equally weighted visit, exceeding the single-site bound of two for one action. This shows exactly which assumption fails. It is not yet an advantage for staging. Both the adaptive and static selectors must receive sharing, depth, installation costs and identical validation. Measure first on genuinely different search programs and compare to an exact shared-template solver on small instances. See the [prior-art objection](../research/prior_art.md#when-can-overlapping-fusions-be-planned-exactly).
