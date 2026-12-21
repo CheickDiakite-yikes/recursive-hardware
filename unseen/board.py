@@ -17,14 +17,17 @@ def build(r):
     for name,source in [('proof',v),('fault',v.replace('slots[b[3:0]]<=','slots[b[3:0]^1]<=',1))]:
         broken=name=='fault'
         dut=r.d/(name+'.v')
-        dut.write_text(source)
+        # Observe the selected physical row. Prove the RAM and datapath claims separately.
+        observed=source.replace('output [31:0] z);','output [31:0] z, output [23:0] seen);').replace(
+            'endmodule','assign seen=stored; endmodule')
+        dut.write_text(observed)
         flag='-falsify' if broken else '-verify'
         result=r.call(name,'yosys','-p',f'read_verilog {dut} unseen/contract.v; prep -top contract -flatten; memory_map; opt; sat -seq 3 {flag} -prove bad 0 -show-inputs -dump_json {r.d}/witness.json')
         require(('FAIL!' if broken else 'SUCCESS!') in result and (r.d/'witness.json').exists()==broken,'proof')
     class Routed:
         d=r.d
         def call(self,label,*args,**kwargs):
-            args=[s.replace('rtl/system.v',str(r.d/'system.v')) if isinstance(s,str) else s for s in args]
+            args=[s.replace('rtl/system.v',str(r.d/'system.v')).replace('synth_ecp5 -top','synth_ecp5 -nowidelut -top') if isinstance(s,str) else s for s in args]
             return r.call(label,*args,**kwargs)
     rows=route(Routed(),[7,19,41])
     return dict(routes=rows,fit=fit(rows))

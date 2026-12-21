@@ -2,8 +2,9 @@
 module contract(input clk,resetn,valid,input [31:0] op,a,b,output bad);
 wire done,wr,hold;
 wire [31:0] z;
-extension dut(clk,resetn,valid,op,a,b,done,wr,hold,z);
-wire legal=resetn && valid && (op & 32'hf800707f)==43;
+wire [23:0] seen;
+extension dut(clk,resetn,valid,op,a,b,done,wr,hold,z,seen);
+wire legal=resetn && valid && (op & 32'h0000707f)==43 && op[31:25]<=5;
 wire [6:0] k=op[31:25];
 function [2:0] step;
  input [2:0] x;
@@ -26,10 +27,10 @@ end
 wire [23:0] out;
 genvar n;
 generate for(n=0;n<8;n=n+1)begin: ref_lane
- assign out[n*3+:3]=step(a[n*3+:3],b[23:0]);
+ assign out[n*3+:3]=step(k==5?seen[n*3+:3]:a[n*3+:3],k==4?seen:(k==5?a[23:0]:b[23:0]));
 end endgenerate
-wire [31:0] value=!legal||k==3 ? 0 : k==0 ? out :
-              k==1 ? step(a[2:0],b[23:0]) : step(a[2:0],shadow);
-wire check=!legal || k!=2 || (have && spot==b[3:0]);
-assign bad=(legal!=done)||(legal!=wr)||hold||(check && z!=value);
+wire [31:0] value=!legal||k==3 ? 0 : (k==0||k==4||k==5) ? out :
+              k==1 ? step(a[2:0],b[23:0]) : step(a[2:0],seen);
+wire stale=have && spot==b[3:0] && seen!=shadow;
+assign bad=(legal!=done)||(legal!=wr)||hold||(z!=value)||stale;
 endmodule
