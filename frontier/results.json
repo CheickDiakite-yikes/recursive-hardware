@@ -1,0 +1,433 @@
+{
+  "census": {
+    "by_length": [
+      {
+        "losses": 0,
+        "n": 1,
+        "positive_budgets": 0,
+        "sensitive": 0,
+        "states": 5,
+        "triple_transitions": 0
+      },
+      {
+        "losses": 0,
+        "n": 2,
+        "positive_budgets": 14,
+        "sensitive": 0,
+        "states": 14,
+        "triple_transitions": 0
+      },
+      {
+        "losses": 0,
+        "n": 3,
+        "positive_budgets": 94,
+        "sensitive": 0,
+        "states": 47,
+        "triple_transitions": 31
+      },
+      {
+        "losses": 0,
+        "n": 4,
+        "positive_budgets": 543,
+        "sensitive": 0,
+        "states": 181,
+        "triple_transitions": 174
+      },
+      {
+        "losses": 0,
+        "n": 5,
+        "positive_budgets": 3112,
+        "sensitive": 0,
+        "states": 778,
+        "triple_transitions": 1420
+      },
+      {
+        "losses": 50,
+        "n": 6,
+        "positive_budgets": 18345,
+        "sensitive": 50,
+        "states": 3669,
+        "triple_transitions": 8524
+      },
+      {
+        "losses": 256,
+        "n": 7,
+        "positive_budgets": 112566,
+        "sensitive": 256,
+        "states": 18761,
+        "triple_transitions": 56547
+      },
+      {
+        "losses": 2400,
+        "n": 8,
+        "positive_budgets": 721756,
+        "sensitive": 2140,
+        "states": 103108,
+        "triple_transitions": 357700
+      },
+      {
+        "losses": 16328,
+        "n": 9,
+        "positive_budgets": 4839112,
+        "sensitive": 13168,
+        "states": 604889,
+        "triple_transitions": 2370514
+      },
+      {
+        "losses": 124582,
+        "n": 10,
+        "positive_budgets": 33902793,
+        "sensitive": 91916,
+        "states": 3766977,
+        "triple_transitions": 15953948
+      },
+      {
+        "losses": 916580,
+        "n": 11,
+        "positive_budgets": 247879800,
+        "sensitive": 618352,
+        "states": 24787980,
+        "triple_transitions": 111433354
+      },
+      {
+        "losses": 7000052,
+        "n": 12,
+        "positive_budgets": 1888502869,
+        "sensitive": 4369124,
+        "states": 171682079,
+        "triple_transitions": 803120422
+      }
+    ],
+    "dual": {
+      "losses": 143616,
+      "positive_budgets": 39598335,
+      "sensitive": 107530,
+      "states": 4498429,
+      "triple_transitions": 18748858
+    },
+    "stress": {
+      "losses": 7916632,
+      "positive_budgets": 2136382669,
+      "sensitive": 4987476,
+      "states": 196470059,
+      "triple_transitions": 914553776
+    }
+  },
+  "center": {
+    "base": 9015,
+    "cycles": 5931,
+    "saved": 771,
+    "spans": [
+      [
+        0,
+        4
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        5,
+        6
+      ]
+    ],
+    "value": 3
+  },
+  "cores": 8,
+  "first": {
+    "base": 9015,
+    "cycles": 4903,
+    "saved": 1028,
+    "spans": [
+      [
+        0,
+        3
+      ],
+      [
+        3,
+        6
+      ]
+    ],
+    "value": 3
+  },
+  "forks": 21,
+  "hardware": {
+    "costs": [
+      {
+        "cover": [
+          22786,
+          25346,
+          25859
+        ],
+        "inactive": 177160,
+        "k": 3,
+        "score": 436,
+        "staged": 175052,
+        "static": 110416
+      },
+      {
+        "cover": [
+          22786,
+          25346,
+          25860
+        ],
+        "inactive": 219999,
+        "k": 4,
+        "score": 545,
+        "staged": 216227,
+        "static": 116843
+      }
+    ],
+    "flat_cells": 2309,
+    "original_dp": 106196,
+    "profile": 45142,
+    "rows": [
+      {
+        "cells": 1956,
+        "choices": 25,
+        "disabled": 44948,
+        "emission": 25859,
+        "enabled": 44948,
+        "fixed": 45142,
+        "g": 0,
+        "hits": [],
+        "min_mhz": 78.22889709472656,
+        "previous": 44948,
+        "retired_saved": 0
+      },
+      {
+        "cells": 2062,
+        "choices": 21,
+        "disabled": 43762,
+        "emission": 22786,
+        "enabled": 42914,
+        "fixed": 44270,
+        "g": 1,
+        "hits": [
+          106
+        ],
+        "min_mhz": 82.96001434326172,
+        "previous": 43762,
+        "retired_saved": 218
+      },
+      {
+        "cells": 2096,
+        "choices": 20,
+        "disabled": 43308,
+        "emission": 25090,
+        "enabled": 42048,
+        "fixed": 43834,
+        "g": 2,
+        "hits": [
+          105,
+          105
+        ],
+        "min_mhz": 79.9552230834961,
+        "previous": 42468,
+        "retired_saved": 327
+      },
+      {
+        "cells": 2267,
+        "choices": 19,
+        "disabled": 42839,
+        "emission": 25346,
+        "enabled": 41175,
+        "fixed": 43398,
+        "g": 3,
+        "hits": [
+          104,
+          104,
+          104
+        ],
+        "min_mhz": 74.27764892578125,
+        "previous": 41591,
+        "retired_saved": 436
+      },
+      {
+        "cells": 2322,
+        "choices": 18,
+        "disabled": 42365,
+        "emission": 25602,
+        "enabled": 40305,
+        "fixed": 42962,
+        "g": 4,
+        "hits": [
+          0,
+          103,
+          103,
+          103
+        ],
+        "min_mhz": 75.44322967529297,
+        "previous": 40717,
+        "retired_saved": 545
+      }
+    ],
+    "swaps": [
+      128,
+      127,
+      100,
+      101,
+      99,
+      100,
+      56,
+      57,
+      55,
+      56,
+      33,
+      34
+    ]
+  },
+  "ledger": {
+    "exhaust": {
+      "census": {
+        "n": 1,
+        "peak": 318865408,
+        "seconds": 119.49855750007555
+      }
+    },
+    "hw02": {
+      "arm0": {
+        "n": 19,
+        "peak": 2260992,
+        "seconds": 0.2072130449814722
+      },
+      "arm1": {
+        "n": 19,
+        "peak": 2244608,
+        "seconds": 0.22997949994169176
+      },
+      "boot": {
+        "n": 19,
+        "peak": 2048000,
+        "seconds": 1.3471193329896778
+      },
+      "build": {
+        "n": 6,
+        "peak": 239239168,
+        "seconds": 21.593830043100752
+      },
+      "compile": {
+        "n": 4,
+        "peak": 32243712,
+        "seconds": 0.36663516610860825
+      },
+      "extract": {
+        "n": 4,
+        "peak": 16334848,
+        "seconds": 0.09477270802017301
+      },
+      "fault": {
+        "n": 5,
+        "peak": 25264128,
+        "seconds": 0.17771262500900775
+      },
+      "proof": {
+        "n": 6,
+        "peak": 25034752,
+        "seconds": 0.2054842490470037
+      },
+      "routing": {
+        "n": 18,
+        "peak": 248102912,
+        "seconds": 51.72514096053783
+      },
+      "synth": {
+        "n": 6,
+        "peak": 159449088,
+        "seconds": 10.330217125010677
+      }
+    },
+    "proof01": {
+      "compile": {
+        "n": 1,
+        "peak": 6242304,
+        "seconds": 0.08954537496902049
+      },
+      "correct": {
+        "n": 1,
+        "peak": 26492928,
+        "seconds": 0.04367012495640665
+      },
+      "mutant": {
+        "n": 1,
+        "peak": 27803648,
+        "seconds": 0.04611666698474437
+      },
+      "simulate": {
+        "n": 1,
+        "peak": 6094848,
+        "seconds": 0.03419220901560038
+      }
+    },
+    "stress": {
+      "build": {
+        "n": 1,
+        "peak": 71991296,
+        "seconds": 0.297981166979298
+      },
+      "cut": {
+        "n": 1,
+        "peak": 1392640,
+        "seconds": 28.52667379193008
+      }
+    },
+    "witness01": {
+      "arm0": {
+        "n": 6,
+        "peak": 2228224,
+        "seconds": 0.03852737508714199
+      },
+      "arm1": {
+        "n": 2,
+        "peak": 2244608,
+        "seconds": 0.01467062602750957
+      },
+      "boot": {
+        "n": 6,
+        "peak": 2031616,
+        "seconds": 0.5620414989534765
+      },
+      "build": {
+        "n": 2,
+        "peak": 239288320,
+        "seconds": 7.435316415969282
+      },
+      "compile": {
+        "n": 2,
+        "peak": 53411840,
+        "seconds": 0.4184486680896953
+      },
+      "extract": {
+        "n": 2,
+        "peak": 16367616,
+        "seconds": 0.050498206983320415
+      },
+      "fault": {
+        "n": 2,
+        "peak": 23707648,
+        "seconds": 0.07099325000308454
+      },
+      "proof": {
+        "n": 2,
+        "peak": 23576576,
+        "seconds": 0.11570462491363287
+      },
+      "routing": {
+        "n": 6,
+        "peak": 244449280,
+        "seconds": 16.716744584031403
+      },
+      "synth": {
+        "n": 2,
+        "peak": 142540800,
+        "seconds": 3.2845427501015365
+      }
+    }
+  },
+  "proof": {
+    "correct": 0,
+    "mutant": 1610612736,
+    "x": 16777219,
+    "y": 1610612736
+  }
+}

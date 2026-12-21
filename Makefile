@@ -111,3 +111,22 @@ self-study:
 	. tools/env.sh && python3 -B -m analysis.self_static runs/lineage-$(TAG) runs/single-$(TAG)
 self-paper: self-audit
 	$(REPORT_PY) -B -m analysis.self_paper
+
+.PHONY: frontier-audit frontier-live frontier-paper frontier-quick frontier-full
+frontier-audit:
+	python3 -B -m frontier.audit
+frontier-live:
+	. tools/env.sh && python3 -B -m frontier.live runs/frontier/live-$$(date +%s)-$$$$
+frontier-paper: frontier-audit
+	$(REPORT_PY) -B -m frontier.paper
+frontier-quick:
+	mkdir -p tmp
+	c++ -O3 -Wall -Wextra -std=c++17 frontier/check.cpp -o tmp/chain-check
+	tmp/chain-check
+frontier-full:
+	python3 -B -m frontier.census runs/frontier/$(TAG)/tables 10
+	c++ -O3 -std=c++17 -DLIMIT=12 frontier/check.cpp -o runs/frontier/$(TAG)/cuts
+	runs/frontier/$(TAG)/cuts
+	. tools/env.sh && python3 -B -m frontier.study runs/frontier/$(TAG)/study
+	. tools/env.sh && python3 -B -m frontier.witness runs/frontier/$(TAG)/witness runs/frontier/$(TAG)/study
+	. tools/env.sh && python3 -B -m frontier.prove runs/frontier/$(TAG)/miter runs/frontier/$(TAG)/study runs/frontier/$(TAG)/witness
