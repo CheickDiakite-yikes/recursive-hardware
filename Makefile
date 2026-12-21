@@ -241,3 +241,12 @@ unseen-fault:
 unseen-fault-live:
 	. tools/env.sh && python3 -B -m unseen.fault run runs/unseen-fault-$(TAG)
 	python3 -B -m unseen.fault live runs/unseen-fault-$(TAG)
+.PHONY: unseen-native unseen-demo unseen-all unseen-paper
+unseen-native:
+	python3 -B -m unseen.native
+unseen-demo:
+	python3 -B -m unseen.demo
+unseen-all: unseen-audit unseen-twins unseen-fault unseen-demo
+	python3 -B -m unittest discover -s tests -p test_unseen.py -v
+unseen-paper: unseen-all
+	$(REPORT_PY) -B -m unseen.paper
