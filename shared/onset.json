@@ -1,0 +1,7 @@
+{
+ "version":1, "seed": 901207, "pilot_seed":704, "trials": 2000,
+ "alphabets":[8,27,64,125,216,343,512],
+ "scales":[0.5,0.75,1.0,1.25,1.5],
+ "rounding":"nearest integer, half up", "generator":"std::mt19937_64 with rejection reduction",
+ "weighted_seed":44931, "weighted_corpora":400, "weighted_words":6, "weighted_budgets":[1,2,3,4,5,6]
+}
