@@ -1,5 +1,7 @@
 # Reproduction manifest
 
+[What the clocks missed](unseen/README.md) connects [the freeze](unseen/freeze.json), [draw](unseen/draw.json), [observations](unseen/lineages.csv), [analysis](unseen/results.json), [costs](unseen/costs.json), [matched witnesses](unseen/twins.json), [faults](unseen/fault.json), [claims](unseen/claims.csv) and [clean export](unseen/reproduction.log). Run `make unseen-all` to check the three raw archives and first pilot. Use `make unseen-paper` with ReportLab for [the illustrated note](output/pdf/clocks.pdf). Run `make unseen-full unseen-twins-live unseen-fault-live TAG=fresh` for fresh simulation.
+
 [One stamp comes home](crossing/README.md) links the [learning protocol](crossing/PROTOCOL.md), [conditional experiment](crossing/ODDS.md), [all-path proof](crossing/REVERSAL.md), [two solvers](crossing/all_paths.json), [timing archive](crossing/evidence.zip), [six paired forks](crossing/forks.zip), [claims](crossing/claims.csv) and [clean reproduction](crossing/reproduction.log). Run `make crossing-audit` or `make crossing-full TAG=fresh`.
 
 [The fourth plan](turning/README.md) maps its [protocol](turning/PROTOCOL.md) to [paired hardware traces](turning/evidence.zip), [audited measurements](turning/results.json), [swap census](turning/distance.json), [all-box count](turning/boxes.json), [proof](turning/PROOF.md) and [paper ledger](shared/claims.csv). Run `make turning-audit`.

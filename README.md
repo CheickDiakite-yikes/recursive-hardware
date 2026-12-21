@@ -1,5 +1,15 @@
 # Can a processor help design its own successor?
 
+## What the clocks missed
+
+[Five-page illustrated paper](output/pdf/clocks.pdf) · [Try the experiment offline](unseen/clocks.html) · [Counterexample](unseen/IDENTIFICATION.md) · [Evidence and costs](unseen/README.md) · [Internal review](unseen/review.md)
+
+Two simulated machines found different fourth rules. Only one needed its third invention in the answer. We switched their older rules in and out of fast memory in every combination. **The clocks agreed every time.** In one machine the third rule helped make the right answer. In the other it helped reject the wrong one.
+
+Both sides faced functions that could never occur in development. Keeping the earlier rules cost 77 extra cycles on the first job and saved 433 over four jobs against reloading. A fixed processor could choose the same policy and tie. In the primary sample, 83% of the extra savings from using two rules together came from rejected guesses. The experiment found no unexplained compounding.
+
+Run `make unseen-all` to check the logs. Open the downloaded HTML to try all 32 pairs. A deliberate fault can produce a correct table with a false history. Pair 29 also shows a guess that passed twelve examples while failing 28 of 32 possible inputs. These are simulated results, pending independent review.
+
 ## One stamp comes home
 
 [Five-page illustrated note](output/pdf/sixteen.pdf) · [Try the decision offline](crossing/sixteen.html) · [Exact result](crossing/REVERSAL.md) · [Proof attack](crossing/BOUNDARY.md) · [Experiments and replays](crossing/README.md)

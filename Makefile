@@ -247,6 +247,7 @@ unseen-native:
 unseen-demo:
 	python3 -B -m unseen.demo
 unseen-all: unseen-audit unseen-twins unseen-fault unseen-demo
+	python3 -B -m unseen.costs
 	python3 -B -m unittest discover -s tests -p test_unseen.py -v
 unseen-paper: unseen-all
 	$(REPORT_PY) -B -m unseen.paper

@@ -1,0 +1,76 @@
+{
+  "cumulative": [
+    -77,
+    -34,
+    109,
+    433
+  ],
+  "per_stage": [
+    -77,
+    43,
+    143,
+    324
+  ],
+  "primary_totals": {
+    "10": {
+      "boot": 4672,
+      "exit": 30720,
+      "install_check": 263424,
+      "load": 524352,
+      "search": 1836624,
+      "serve": 1851904,
+      "setup": 50944,
+      "slot_writes": 12704,
+      "verify": 38400
+    },
+    "11": {
+      "boot": 4672,
+      "exit": 30720,
+      "install_check": 258816,
+      "load": 524352,
+      "search": 1899188,
+      "serve": 1851904,
+      "setup": 50944,
+      "slot_writes": 12704,
+      "verify": 38400
+    },
+    "8": {
+      "boot": 4672,
+      "exit": 30720,
+      "install_check": 278976,
+      "load": 524352,
+      "search": 1749968,
+      "serve": 1851904,
+      "setup": 50944,
+      "slot_writes": 13472,
+      "verify": 38400
+    },
+    "9": {
+      "boot": 4672,
+      "exit": 30720,
+      "install_check": 263424,
+      "load": 524352,
+      "search": 1793232,
+      "serve": 1851904,
+      "setup": 50944,
+      "slot_writes": 14240,
+      "verify": 38400
+    }
+  },
+  "programmable_saving": 0,
+  "projected_per_history_s": 1.732e-05,
+  "uses_to_recover": [
+    {
+      "extra_s": 0.001,
+      "n": 58
+    },
+    {
+      "extra_s": 1,
+      "n": 57737
+    },
+    {
+      "extra_s": 186.92388562043197,
+      "n": 10792373
+    }
+  ]
+}

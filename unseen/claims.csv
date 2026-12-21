@@ -1,0 +1,12 @@
+statement,evidence,regenerate,comparator,uncertainty,scope,alternative
+"Same four winners for all twelve programs",unseen/evidence.zip,make unseen-audit,per-lineage reference,128 generated lineages,fixed order 400000 cycles,all answers fit the budget
+"433 cycles saved in each primary history",unseen/costs.json,make unseen-all,8 versus 9,"paired 95% interval 0.599% to 0.630%",64 main histories,avoided copies
+"63 of 64 wins and a 79-cycle loss",unseen/lineages.csv,make unseen-audit,best of nine by history,"paired 95% interval 0.527% to 0.590%",64 main histories,hindsight selection
+"Best unrestricted fixed choice ties",unseen/freeze.json,make unseen-audit,entire frozen menu,identity,programmable static processor,identical policy included
+"Extra scalar savings split into 77727 on rejected guesses out of 93660",unseen/results.json,make unseen-audit,sum of isolated savings,exact logged decomposition,main panel,ordinary instructions
+"Zero residual on 2816 nonempty mask observations",unseen/results.json,make unseen-audit,pre-draw formula,dependent observations,128 histories and two loops,compiled loop invariant
+"Equal aggregate counts in 832 matched comparisons with opposite descent",unseen/twins.json,make unseen-twins,engineered pairs,32 paired inputs,specified summary only,different orders and labels
+"32 correct functions with wrong identifiers under early fault",unseen/fault.json,make unseen-fault,sham and scratch,32 engineered skip worlds,diagnostic state fault,wrong stored contents
+"Wrong in 28 of 32 inputs after passing all examples",unseen/fault.zip,make unseen-all,full specification,one adversarial witness,pair 29 last,trajectory aliasing
+"Native median batch 1.22 microseconds per history",unseen/native.json,make unseen-native,guest outputs,warm 21 batches,one Mac trusted inputs,different clocks and platforms
+"Common device fits three routes",unseen/evidence.zip,make unseen-audit,2400 cells 650 FF 16 block RAM,three placement seeds,ECP5 resource estimates,unconstrained IO

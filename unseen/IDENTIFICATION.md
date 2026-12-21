@@ -1,0 +1,31 @@
+# What can a clock establish?
+
+The proposition below is a consequence of a constructed example. It has a deliberately narrow domain. [Protocol](TWINS.md) · [checked measurements](twins.json) · [counterexample checker](counterexample.py) · [faults](fault.json)
+
+## Define the question before choosing a statistic
+
+There are four accepted functions. At generation four let H be 1 if the winner **functionally needs** the third one. Within the fixed candidate grammar this means that replacing the third operand by identity changes the winning function and no proposal omitting that operand has the same full truth table. H refers to the original correct machine. It says nothing about minimality in other languages.
+
+Let T contain the deployment charge for each of twelve programs, phase times, retired counts, fetches, loads, stores, custom operation counts and counts of calls to each parent. Include all eight fourth-stage interventions of both instrumented programs and all corresponding earlier stages. Summaries are per stage and mask. Exclude the proposal order, input labels, outputs, identities, per-proposal samples and saved state contents. A mask changes where the machine gets a known mapping. Masking does not remove knowledge.
+
+**Proposition.** No decision rule based on T alone correctly identifies H on this set of legal inputs. Under a uniform hidden choice of one member of each constructed pair, accuracy based only on T is exactly one half, even for randomized binary classifiers. The pair index may be supplied to the classifier.
+
+**Proof.** Fix a pair. Both worlds have the same first three tasks. In the fourth, ID 44 applies parent 1, two fresh functions and parent 3. ID 40 applies parent 1, the same fresh functions and parent 2. The two outputs agree on eleven example trajectories and disagree on a twelfth. Label all twelve by one finalist. Place the other first in the proposed order. Each world evaluates both finalists on twelve examples. The first fails on the twelfth and the second passes. The full functions differ. Exhaustive evaluation of all 52 candidates finds exactly one representation per target. Substituting identity for parent 3 changes the first function and preserves the second. Thus the labels H differ.
+
+Equal numbers of examples alone would not prove equal running times. The [archived runs](twins.zip) supply this part of the witness. The checker replays the functional outputs and every custom transaction, then tests equality of each entry of T. It finds no mismatches in all 32 pairs. For a single example the eight scalar emission times in mask order 0 through 7 are 10056, 9622, 9840, 9067, 9840, 9067, 9624 and 8512 in each world. The production program takes 66273 cycles on both. The two saved RAM images have different labels and order. A classifier seeing the common T answers 1 with some probability p. It succeeds with probability (p + 1 − p)/2. Adaptive queries of entries already in T cannot help. This proves the claim for the observed finite set, conditional on the checked simulator traces. No distributional assumption about ordinary workloads follows.
+
+## How apparent compounding survives an empty lineage
+
+For a single search let C(S) count cycles to emission with earlier rules S available through their slots. Let D(S) be C(empty) − C(S). We compared D(S) with the sum of individual savings. For an enabled pair tested on n examples, the scalar implementation saved an additional 51 + 24n cycles. The formula was fixed from eight pilot lineages before the test draw. It is a prediction about this compiled program, not a theorem about all programs.
+
+A second, exploratory calculation subtracts consecutive observation markers to isolate the time and retired instructions of each proposal. For parents a and b, form interval(a) + interval(b) − interval(empty) − interval(a,b). Across both implementations the same 2,086 two-parent trials were tested. There were 1,703 with one example, 241 with two, 27 with three, four with four and 111 with twelve. In those groups the scalar instruction difference was 18, 24, 30, 36 and 84, while the custom instruction difference was always zero. That is 12 + 6n ordinary instructions on these observed counts. The vector loop gave zero throughout. Intermediate counts five to eleven did not occur. Calling this a universal timing law would exceed the data.
+
+A no-parent winner can make every inherited saving occur on a losing guess. This explains why the newest-parent contrast, interaction tests and actual descent should all be reported separately. Even positive excess over a multiplicative model is insufficient. Two independent positive additive reductions already save more than their product model predicts.
+
+## What extra evidence helps?
+
+A candidate number identifies the parent on the intact verified program. The number alone fails if a stored operation is corrupted. The late replacement test changes slot 3 after the first rejection. In one member of every pair the answer disappears. In the other the complete trace survives. Moving the replacement before the first trial allows the wrong candidate number to pass every output test in the latter world. Recomputing both the ordered trials and the full emitted function from the intended slot contents detects that error. This is why a benchmark should keep operands, slot writes, trial-level outcomes and independent specifications.
+
+## A second limit on the experiment
+
+Fix a programmable processor, a public input protocol and a budget used identically by two programs. If the static competitor may select the resident program itself before seeing the tasks and retain tables across tasks, then every behavior of that program is feasible for a static competitor at exactly the same cost. Running it again under a different name would add no independent evidence. The best allowed policy cannot cost more than that feasible choice. A strict win over the whole class is impossible under these assumptions. This containment argument stops applying when a design can change its actual circuits or resource allocation in a way the fixed machine cannot emulate inside the same envelope. Establishing that difference is an experimental requirement for a stronger claim.
