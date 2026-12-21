@@ -158,3 +158,11 @@ transfer-full:
 	python3 -B -m shared.transfer_archive $(SHARED_RUN)/transfer
 transfer-audit:
 	python3 -B -m shared.transfer_archive
+.PHONY: migration-full migration-audit shared-all
+migration-full:
+	. tools/env.sh && python3 -B -m shared.migration $(SHARED_RUN)/migrate
+	. tools/env.sh && python3 -B -m shared.routes $(SHARED_RUN)/routes
+	python3 -B -m shared.migration_archive $(SHARED_RUN)
+migration-audit:
+	python3 -B -m shared.migration_archive
+shared-all: shared-audit transfer-audit migration-audit
