@@ -277,3 +277,7 @@ rewire-screen-live:
 	python3 -B -m rewire.dual_audit --live runs/rewire-$(TAG)
 rewire-native:
 	python3 -B -m rewire.native
+
+.PHONY: rewire-unused
+rewire-unused:
+	. tools/env.sh && python3 -B -m rewire.unused runs/rewire-unused-$(TAG)

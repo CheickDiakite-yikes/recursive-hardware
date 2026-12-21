@@ -1,0 +1,41 @@
+start Mon Dec 21 21:37:50 2026 ['make', 'rewire-screen-live', 'TAG=checks']
+. tools/env.sh && python3 -B -m rewire.screen run runs/rewire-checks
+runs/rewire-checks/fixed/try0 [(2227, 483, 84.2, 172844), (2227, 483, 82.0, 172842), (2227, 483, 76.8, 172817)] True
+0 True
+16 True
+32 True
+48 True
+64 True
+80 None
+96 True
+112 True
+128 False
+144 False
+160 True
+176 True
+192 False
+208 True
+224 True
+240 True
+python3 -B -m rewire.screen_audit --live runs/rewire-checks
+{'started': 256, 'eligible': 251, 'ready': 219, 'declared': 8, 'false': 0, 'simple': 7, 'mean_overhead': 4077.4980079681277, 'max_overhead': 25078, 'all_extra': 1911325, 'non_ready': {'graph': 17, 'probes': 14, 'sample': 1}, 'early': {'graph': 0, 'probes': 5, 'sample': 0}, 'timed_simulator_s': 18.2343005661387}
+. tools/env.sh && python3 -B -m rewire.dual run runs/rewire-checks
+0 {'g': 3, 'live': 14, 'classes': 13, 'first': False, 'simple': False, 'upper': None, 'issued': 0, 'base': 19893, 'dual': 21739, 'delta': 1846, 'ready': True}
+16 {'g': 3, 'live': 11, 'classes': 10, 'first': False, 'simple': False, 'upper': None, 'issued': 0, 'base': 18741, 'dual': 20850, 'delta': 2109, 'ready': True}
+32 {'g': 3, 'live': 19, 'classes': 19, 'first': False, 'simple': False, 'upper': None, 'issued': 0, 'base': 20106, 'dual': 21902, 'delta': 1796, 'ready': True}
+48 {'g': 3, 'live': 21, 'classes': 21, 'first': False, 'simple': False, 'upper': None, 'issued': 0, 'base': 18410, 'dual': 20044, 'delta': 1634, 'ready': True}
+64 {'g': 3, 'live': 10, 'classes': 9, 'first': False, 'simple': False, 'upper': None, 'issued': 0, 'base': 18660, 'dual': 20869, 'delta': 2209, 'ready': True}
+80 {'g': 3, 'live': 6, 'classes': 3, 'first': True, 'simple': False, 'upper': 8, 'issued': 1, 'base': 19528, 'dual': 57937, 'delta': 38409, 'ready': False}
+96 {'g': 3, 'live': 16, 'classes': 16, 'first': False, 'simple': False, 'upper': None, 'issued': 0, 'base': 19360, 'dual': 21223, 'delta': 1863, 'ready': True}
+112 {'g': 3, 'live': 12, 'classes': 12, 'first': False, 'simple': False, 'upper': None, 'issued': 0, 'base': 19985, 'dual': 21926, 'delta': 1941, 'ready': True}
+128 {'g': 3, 'live': 21, 'classes': 21, 'first': False, 'simple': False, 'upper': None, 'issued': 0, 'base': 19010, 'dual': 20761, 'delta': 1751, 'ready': True}
+144 {'g': 3, 'live': 26, 'classes': 25, 'first': False, 'simple': False, 'upper': None, 'issued': 0, 'base': 18560, 'dual': 20177, 'delta': 1617, 'ready': True}
+160 {'g': 3, 'live': 26, 'classes': 26, 'first': False, 'simple': False, 'upper': None, 'issued': 0, 'base': 18410, 'dual': 19949, 'delta': 1539, 'ready': True}
+176 {'g': 3, 'live': 17, 'classes': 17, 'first': False, 'simple': False, 'upper': None, 'issued': 0, 'base': 22068, 'dual': 23825, 'delta': 1757, 'ready': True}
+192 {'g': 3, 'live': 9, 'classes': 8, 'first': False, 'simple': False, 'upper': 67, 'issued': 0, 'base': 19775, 'dual': 54870, 'delta': 35095, 'ready': True}
+208 {'g': 3, 'live': 16, 'classes': 16, 'first': False, 'simple': False, 'upper': None, 'issued': 0, 'base': 19010, 'dual': 20929, 'delta': 1919, 'ready': True}
+224 {'g': 3, 'live': 11, 'classes': 11, 'first': False, 'simple': False, 'upper': None, 'issued': 0, 'base': 18560, 'dual': 20731, 'delta': 2171, 'ready': True}
+240 {'g': 3, 'live': 24, 'classes': 24, 'first': False, 'simple': False, 'upper': None, 'issued': 0, 'base': 19635, 'dual': 21252, 'delta': 1617, 'ready': True}
+python3 -B -m rewire.dual_audit --live runs/rewire-checks
+{'started': 256, 'eligible': 252, 'ready': 221, 'declared': 18, 'false': 0, 'first': 13, 'simple': 11, 'counted': 61, 'mean_overhead': 8634.460317460318, 'median_overhead': 1941.0, 'max_overhead': 60200, 'sum_overhead': 2175884, 'non_ready': {'graph': 18, 'probes': 11, 'sample': 2}, 'early': {'graph': 0, 'probes': 4, 'sample': 0}, 'timed_simulator_s': 11.80993417405989}
+end ['make', 'rewire-screen-live', 'TAG=checks'] 0 151.25
