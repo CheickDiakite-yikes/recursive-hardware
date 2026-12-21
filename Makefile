@@ -234,3 +234,10 @@ unseen-twins-live:
 	. tools/env.sh && python3 -B -m unseen.board runs/unseen-board-$(TAG)
 	. tools/env.sh && python3 -B -m unseen.twins runs/unseen-twins-$(TAG) runs/unseen-board-$(TAG)
 	python3 -B -m unseen.counterexample --live runs/unseen-twins-$(TAG)
+
+.PHONY: unseen-fault unseen-fault-live
+unseen-fault:
+	python3 -B -m unseen.fault
+unseen-fault-live:
+	. tools/env.sh && python3 -B -m unseen.fault run runs/unseen-fault-$(TAG)
+	python3 -B -m unseen.fault live runs/unseen-fault-$(TAG)

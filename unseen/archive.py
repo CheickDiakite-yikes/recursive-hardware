@@ -27,7 +27,7 @@ def export(path=ARCHIVE,folders=EARLIER+('dev3','home','eval')):
                 for p in sorted(sub.rglob('*')):
                     if not p.is_file() or 'obj' in p.parts or p.name in ('net.json','guest.elf'):continue
                     checkpoint=p.name.startswith(('pre','next')) and not p.suffix
-                    if p.suffix not in ('.bin','.out','.err','.json','.jsonl','.v') and not checkpoint:continue
+                    if p.suffix not in ('.bin','.out','.err','.json','.jsonl','.v','.cpp') and not checkpoint:continue
                     if key in EARLIER and sub.name!='core' and p.name not in ('events.jsonl','complete.json','task.json') and not p.name.startswith('run'):continue
                     name=group+'/'+str(p.relative_to(sub))
                     data=p.read_bytes()
