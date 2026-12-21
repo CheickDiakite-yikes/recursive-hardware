@@ -95,20 +95,60 @@ static U flattened(volatile Job *job,Map *m,U cache){
     OBSERVE(BETWEEN);
 }
 
+// Production loops know whether a parent is a slot or a row of ordinary data.
+// The two loops differ only in the source of the map. Both keep a trial in
+// scratch and publish a software copy only when a candidate passes.
+__attribute__((noinline))
+static U score_scratch(volatile Job *job){
+    OBSERVE(x=use(x,s););
+}
+__attribute__((noinline))
+static U score_home(volatile Job *job,U home){
+    OBSERVE(x=use(x,s+home););
+}
+static inline __attribute__((always_inline))
+U fast(volatile Job *job,Map *result,U hot,U home){
+    U count=job->count;
+    for(U j=0;j<count;j++) {
+        U id=job->order[j],p=id>>5,q=(id>>2)&7;
+        Map trial;
+        #pragma clang loop unroll(full)
+        for(U s=0;s<4;s++){
+            U v=center[id&3].word[s];
+            if(p)v=hot?before(v,p*4+s):compose(past[p].word[s],v);
+            if(q)v=hot?after(v,q*4+s):compose(v,past[q].word[s]);
+            trial.word[s]=v;
+            U status=write_row(v,s+home);
+            if(status)io[7]=0xff;
+        }
+        U score=home?score_home(job,home):score_scratch(job);
+        io[4]=(id<<16)|score;
+        if(score==12){
+            *result=trial;
+            return id;
+        }
+    }
+    return 255;
+}
+
 __attribute__((noinline))
 static U solve(volatile Job *job,U g,U version,U mask){
     // Strategies: 0 inherited, 1 registers, 2 flattened, 3 temporary,
     // 4 cold cache, 5 flattened with cached service, 6 hot vector, 7 cold vector.
+    // 8 optimized persistent, 9 optimized reload, 10 optimized scratch.
+    // 11 permanent table file. Each generation writes directly to its own address.
     U enabled=version==0||version==6?mask:version==4||version==7?7:0;
     io[3]=0xa0+g;
-    if(version==4||version==7)for(U j=1;j<=g;j++)install(past+j,j*4);
+    if(version==4||version==7||version==9)for(U j=1;j<=g;j++)install(past+j,j*4);
     for(U i=0;i<4;i++)for(U s=0;s<4;s++)
         center[i].word[s]=compose(job->a[i>>1].word[s],job->b[i&1].word[s]);
     Map *result=&past[g+1];
     U flat=(version==2 || version==3 || version>=5);
-    U count=job->count;
     U win=255;
-    for(U j=0;j<count;j++){
+    if(version==11)win=fast(job,result,1,((g+1)&3)*4);
+    else if(version==10)win=fast(job,result,0,0);
+    else if(version>=8)win=fast(job,result,1,0);
+    else for(U j=0,count=job->count;j<count;j++){
         U id=job->order[j],score;
         if(flat){
             if(version>=6)make_hot(result,id>>5,id&3,(id>>2)&7,enabled);
@@ -130,8 +170,8 @@ static U solve(volatile Job *job,U g,U version,U mask){
     }
     io[3]=0xc0+g;
     U cached=version!=1 && version!=2;
-    U base=(version==3||version==5)?0:((g+1)&3)*4;
-    if(cached && version!=3 && !(version>=6&&base==0))install(result,base);
+    U base=(version==0||version==6||version==8||version==11)?((g+1)&3)*4:0;
+    if(cached && version!=11 && version!=3 && !(version>=6&&base==0))install(result,base);
     for(U s=0;s<4;s++)for(U x=0;x<8;x++){
         U y=cached?use(x,base+s):apply(x,result->word[s]);
         if(y!=((saved[s]>>(3*x))&7))return 3;

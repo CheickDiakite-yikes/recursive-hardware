@@ -4,7 +4,7 @@ from struct import iter_unpack,unpack_from
 from tools.record import require
 from .tasks import IDENTITY,reference,encode
 
-STRATEGIES=('inherit','operand','flatten','scratch','reload','service','vector','refresh')
+STRATEGIES=('inherit','operand','flatten','scratch','reload','service','vector','refresh','hot','cold','compile','home')
 
 
 def digest(data):return sha256(data).hexdigest()
@@ -66,7 +66,7 @@ def transactions(raw,fw,initial,mask,kind,begin,end,n):
             require(slots[slot] is not None,'uninitialized read')
             if begin<=i<end and slot>=4:
                 parent=slot//4-1
-                require((kind in [0,6] and mask>>parent&1) or kind in [4,7],'disabled call')
+                require((kind in [0,6] and mask>>parent&1) or kind in [4,7,8,9,11],'disabled call')
                 used[parent]+=1
             t=slots[slot]
             v=at(t,a) if k==2 else composed(a,t) if k==4 else composed(t,a)
@@ -84,6 +84,7 @@ def check(task,fw,version,out,read,limit,forks):
     rows=[]
     verdict=0
     for g,job in enumerate(task['jobs']):
+        if version not in [0,6,8,11]:slots=[None]*16  # cold arms must rewrite before using
         oracle=reference(job,past)
         full=(1<<g)-1
         masks=list(range(full+1)) if forks else [full]
@@ -107,14 +108,17 @@ def check(task,fw,version,out,read,limit,forks):
             require(verdict==(0 if oracle['correct'] else 2),'verification outcome')
             raw=read(f'g{g}m{m}.bin')
             assigned,used,writes,uses=transactions(raw,fw,slots,m,version,marks[0][4],marks[1][4],n)
-            if oracle['correct'] and version in [0,4,6,7]:
+            if oracle['correct'] and version in [0,6,8,11]:
                 loc=((g+1)%4)*4
                 require(tuple(assigned[loc:loc+4])==encode(job['reference']),'failed integration')
-            if version in [0,6]:
+            if version in [0,6,8,9,11]:
                 for j in range(g):
                     expected=sum((k>>5==j+1)+((k>>2)&7==j+1) for k in [v>>16 for v in oracle['trial']])
                     require((used[j]>0)==bool((m>>j&1) and expected),'missing exposure')
-                    if version==6:require(used[j]==4*expected*(m>>j&1),'composition call count')
+                    if version in [6,8,9,11]:require(used[j]==4*expected*(m>>j&1),'composition call count')
+            if version in (8,9,10,11) and oracle['correct']:
+                expected_writes=4*(len(oracle['trial'])+(version==8 and g<3)+g*(version==9))
+                require(writes==expected_writes,'write ledger')
             a,b=[i[2] for i in marks[:2]]
             x=dict(cycles=dt,search=b-a,emit=b+1,setup=a,read_calls=used,stores=stores,loads=reads,
                    fetch=fetch,retired=ret,ops=n,slot_writes=writes,slot_reads=uses,raw=digest(raw))

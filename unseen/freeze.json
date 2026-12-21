@@ -1,0 +1,112 @@
+{
+  "bootstrap": 824781,
+  "cycles": 400000,
+  "date": "2026-12-21",
+  "draws": 10000,
+  "entry_floor": 0.01,
+  "firmware": "ba5bd81a8d92258944ed39177531d645e79581ff48f31355c8954e48e97fded8",
+  "panels": {
+    "chain": 32,
+    "flat": 32,
+    "main": 64
+  },
+  "pilot_cycles": [
+    662867,
+    784160,
+    721240,
+    606060,
+    669331,
+    626200,
+    625788,
+    630052,
+    565572,
+    569036,
+    574124,
+    582127
+  ],
+  "programs": [
+    "inherit",
+    "operand",
+    "flatten",
+    "scratch",
+    "reload",
+    "service",
+    "vector",
+    "refresh",
+    "hot",
+    "cold",
+    "compile",
+    "home"
+  ],
+  "scalar_pair": [
+    51,
+    24
+  ],
+  "sets": {
+    "fixed": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      9,
+      10,
+      11
+    ],
+    "programmable": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "resident": [
+      0,
+      6,
+      8
+    ]
+  },
+  "sources": {
+    "bootstrap/experiment.py": "5d0350a36a349ef8ae16265fa30216990b570ba709980c0ba5f8b74f6b1a4cbc",
+    "rtl/system.v": "ef3a1c63c9a0741aa8fa6db2635465a9eb68a0ab4f34493962eba1b72907dc42",
+    "shared/config.json": "84ff833ea26eb2d751f2aaf14aa01edda4b4292eba1f10c162e94766cc24c8d9",
+    "shared/stage.py": "901e14a7123e2aea08f0fb23353ac2e94fcb4f443f262c2bcc9b6af4bf7f821c",
+    "src/link.ld": "be0bd26a77afc961bab0751d70949c9322b7b1baf9800a2ecfb1ee8631b2c0f5",
+    "src/start.S": "3aa53172926afc446b990615f34e77a90d7830186008874fbaaaa859462000a7",
+    "tools/flat.py": "35262dc87bdcc8739e0df42ef798289d5578c422f3e309ec6b6650874579f53a",
+    "tools/hardware.py": "a3ad4241a98043734969207706b27dcd7935550a21da93ebc1f08183fa1be848",
+    "tools/record.py": "d2ea9e7d190a9182846fb95c601ad50b2d06d27b4733cfbb8871b014e2178bf7",
+    "unseen/DECISIONS.md": "f632729386e706551c41065f0711d0a270665dd3c055bf5b1610ecc899ad02c1",
+    "unseen/PILOT.md": "e780a528484c6ea13f613f2c7e239b0490e5b6f926f0a94d558398773f78b43b",
+    "unseen/PROTOCOL.md": "aa3d901b32b453709192a780928ca06a1ad329b851c64b9368d2cacf65d6a483",
+    "unseen/board.py": "2710ff3b52d388503b93ca99cd3c84cea880e33e8b89a599b77a8c4bdc27e1e2",
+    "unseen/compile.py": "db65ce0a1d53ecb788cae72524fe0d2b99171a8697a3147a31d8336f5191519a",
+    "unseen/contract.v": "c24d23b1cbe1b63a6882945a7b31daa944d399b1e9e5e81ea0eb007fcfbaca85",
+    "unseen/experiment.py": "829f3d2d991a99613185be2c5748f17b4fc756a1c0c2c2fbf1573f8b4aadc844",
+    "unseen/extension.v": "6453f168d427684ea198631b093d7234a3bc2f47b435e93297f1ca53f45974cd",
+    "unseen/guest.c": "a07ff5a1e7fc14294d9190e01d1e2484051c957f60d8d0392021633927b66391",
+    "unseen/inspect.py": "bdf6f1b6362e9f0b6cfd106ac01abd8208d23eeb85b5afb77834357200970b33",
+    "unseen/sim.cpp": "5df1523855c4b928a3b7d356a05f2308076983d6f6a642b8ad5c63a0e7222728",
+    "unseen/study.py": "1e4e54f167100868da2f638dded95030880f8b9941d615f446763d113ecc1f34",
+    "unseen/tasks.py": "88815f1b31cd9399bd27964fe645b78603bfc8c82c932b48b315d5c4b58d1006",
+    "vendor/picorv32.v": "0836050971b3c6cdd28ac3b1e5719a67fb645161912bef1e472e63995ceb0622"
+  },
+  "tests": 32,
+  "vector_pair": [
+    0,
+    0
+  ],
+  "winners": {
+    "fixed": 9,
+    "programmable": 8,
+    "resident": 8
+  }
+}

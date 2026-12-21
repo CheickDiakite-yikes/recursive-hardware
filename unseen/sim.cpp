@@ -21,7 +21,7 @@ int main(int argc,char**argv){
     U variant=atoi(argv[3]),limit=atoi(argv[4]);
     std::mt19937 rng(strtoul(argv[5],nullptr,10));
     bool forks=atoi(argv[6]);
-    need(variant<8&&limit>0&&limit<200000000,"invalid params");
+    need(variant<12&&limit>0&&limit<200000000,"invalid params");
     FILE* in=fopen(argv[1],"rb");need(in,"missing image");
     s.clk=0;s.resetn=0;s.load=1;s.mode=0;
     for(U i=0;i<8192;i++){

@@ -16,7 +16,7 @@ def play(r,exe,fw,task,limit):
     image.write_bytes(ram(fw,task))
     save(r.d/'task.json',task)
     runs={}
-    order=list(range(8))
+    order=list(range(len(STRATEGIES)))
     seed=task['seed']
     random.Random(seed+333).shuffle(order)
     for v in order:
@@ -46,7 +46,7 @@ def run(root,hardware,master,panels,tests,limit):
                     known.add(item)
             name=f'{panel}-{i:02d}'
             res=stage(root,name,lambda r:play(r,exe,fw,task,limit),dict(sources,task=name))
-            print(name,*(res['strategies'][str(k)]['charged'] for k in range(8)),flush=True)
+            print(name,*(res['strategies'][str(k)]['charged'] for k in range(len(STRATEGIES))),flush=True)
 
 
 if __name__=='__main__':
