@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "date_utc": "2026-12-21",
+  "words": "unary immediate chains",
+  "arity": [2,3],
+  "primary": {"rows": 3, "shared_columns": [12,8,5], "private_per_row": [5,4], "budget":3},
+  "theory": {"small_exact_budgets":[1,2,3,4]},
+  "limits":{"TRELLIS_COMB":2400,"TRELLIS_FF":650,"DP16KD":16,"MULT18X18D":0,"ALU54B":0},
+  "freq_mhz": 25, "seeds": [7,19,41]
+}
