@@ -251,3 +251,17 @@ unseen-all: unseen-audit unseen-twins unseen-fault unseen-demo
 	python3 -B -m unittest discover -s tests -p test_unseen.py -v
 unseen-paper: unseen-all
 	$(REPORT_PY) -B -m unseen.paper
+
+.PHONY: rewire-audit rewire-live rewire-aliases rewire-bits
+rewire-audit:
+	python3 -B -m rewire.audit
+	python3 -B -m rewire.break_clock
+	python3 -B -m rewire.boundary
+rewire-live:
+	. tools/env.sh && python3 -B -m rewire.resume runs/rewire-$(TAG)
+	python3 -B -m rewire.audit --live runs/rewire-$(TAG)
+	python3 -B -m rewire.capacity runs/rewire-$(TAG)
+rewire-aliases:
+	. tools/env.sh && python3 -B -m rewire.aliases runs/rewire-aliases-$(TAG)
+rewire-bits:
+	. tools/env.sh && python3 -B -m rewire.archive roundtrip
