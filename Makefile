@@ -98,3 +98,16 @@ drift-paper: drift-audit
 	SOURCE_DATE_EPOCH=1797811200 tectonic --only-cached -o output/pdf drift/paper/drift.tex
 drift-resume:
 	. tools/env.sh && python3 -B -m drift.study runs/drift runs/drift/confirm01 drift/protocol/confirm.json drift/protocol/confirm-lock.json
+
+.PHONY: self-audit self-live self-study self-paper
+GEN ?= 1
+self-audit:
+	python3 -B -m analysis.self_audit
+self-live:
+	. tools/env.sh && python3 -B -m analysis.self_live runs/self-live-$$(date +%s)-$$$$ $(GEN)
+self-study:
+	. tools/env.sh && python3 -B -m bootstrap.experiment runs/lineage-$(TAG)
+	. tools/env.sh && python3 -B -m analysis.self_controls runs/lineage-$(TAG) runs/control-$(TAG)
+	. tools/env.sh && python3 -B -m analysis.self_static runs/lineage-$(TAG) runs/single-$(TAG)
+self-paper: self-audit
+	$(REPORT_PY) -B -m analysis.self_paper
