@@ -1,5 +1,23 @@
 # Reproduction manifest
 
+## One empty slot
+
+[Methods](bridge/README.md) · [Claim register](paper/claims.csv) · [Failures and review](bridge/REVIEW.md) · [Evidence directory](bridge/receipts) · [Paper](output/pdf/one-slot.pdf) · [Interactive replay](bridge/one-slot.html)
+
+| Command or derivation | Inputs and outputs |
+|---|---|
+| `make bridge-map TAG=final` | [Prospective test](bridge/PROTOCOL.md) and [pins](bridge/protocol.json), frozen e477b15. [Mapped table digests](bridge/sources.json), [tool events](bridge/map.jsonl), [actual records](bridge/cells.zlib). External [EPFL source](https://github.com/lsils/benchmarks/tree/82d8cc6910419298e713a46644ed59fd3df53038) under [MIT](bridge/EPFL-LICENSE). |
+| `make bridge TAG=quick1` | [Frozen outcomes](bridge/counts.json), [rows](bridge/blocks.zlib), [path checker](bridge/check.py), [full-fragment certificates](bridge/certificates.json), [proof examples](bridge/math.json), [graph](bridge/hardened.json), [packed states](bridge/packed.json) and [AIG/BLIF archive](bridge/networks.xz). |
+| `make bridge-full TAG=final` | Includes the above. [Follow-up](bridge/FOLLOWUP.md) at 6cd36b9, [paths](bridge/paths.zlib), [larger sets](bridge/extensions.json), [all orders](bridge/cover.json), [scan](bridge/scans.zlib), [verification](bridge/verification.json), [sizes](bridge/storage.json), [ledger](bridge/storage.zlib), [competitors](bridge/rivals.json), [greedy rows](bridge/greedy.zlib), [installations](bridge/install.zlib) and [counts](bridge/install.json). |
+| `make bridge-rtl TAG=final`, then `make bridge-cec TAG=final` after mapping | [Two complete-stream readers](bridge/live.json), [ABC results](bridge/cec.json), [local proofs](bridge/local.json), [detected error](bridge/receipts/counterexample.txt). [Comparison](bridge/compare.py) requires exact BLIF bytes outside the date in the first comment. |
+| `make bridge-readers TAG=final` | [Bit accounting](bridge/PACKED.md), draft d63f4d1 and extension 25c808c. [RTL](bridge/stager.v), [matched routes](bridge/receipts/readers), [every frame length](bridge/readers.json). |
+| `make bridge-lemma TAG=book` and `make bridge-solvers TAG=final` | [Hand proof and correction](bridge/STAGING.md), [bound challenges](bridge/lemma.json), [solver generator](bridge/stage_solver.py), [verdicts](bridge/solver.json) and [timings](bridge/receipts/solvers.json). |
+| `make bridge-audit`, `make bridge-demo`, `make bridge-paper` | [Claim checks](bridge/audit.py), [HTML generator](bridge/demo.py), [paper source](bridge/paper.py). ReportLab 4.4.10 for the PDF. The other commands use local tools and saved inputs. |
+
+The first export, 1e44634, has [initial logs](bridge/receipts/clean). The [complete rerun](bridge/receipts/replay/events.jsonl) used a fresh git archive of 9be2549 on the same Mac. The linked local dependencies were the compiler, pinned EPFL input and OSS CAD Suite 20261220. Stage stdout and stderr are beside the events. The [final publication check](bridge/receipts/book/events.jsonl) used a separate archive of 9ed7bdd after the proof correction. [Output hashes](bridge/receipts/book/outputs.json) include the compiled paper and the demonstration. A clean directory on the same machine does not constitute an independent replication.
+
+Mac host recorded as an Apple M4 Pro with 12 CPU cores, 24 GiB RAM, arm64 macOS 26.7.4 and about 19 GiB free during verification. Python 3.14.6, Apple Clang 21, Verilator 5.055, Yosys 0.72+34, nextpnr-ecp5 0.11.1, Z3 4.15.5 and cvc5 1.0.1-dev.2.77d0bec48. The unrelated i10 parser pilot used ABC input from 521895a99ddf76bd886c1dfb742a41fba0ec3b3b. Measured host times and peak RSS appear in the logs. At 9be2549 the full offline job took 83.4 s, remapping 9.5 s, full-stream simulation and routes 13.3 s, equivalence 34.6 s, spare-reader simulation and routes 10.4 s, and the two solver encodings 344.9 s. These are stage costs, separate from simulated tick counts. Hardware reporting covers standalone readers on ECP5-25k CABGA381 speed 6, 25 MHz, seeds 7, 19, 41. No board or cloud job was used.
+
 ## Six choices left
 
 [Methods and tools](rewire/README.md) · [Scope of each claim](rewire/claims.csv) · [Original protocol](rewire/PROTOCOL.md) · [Deviations](rewire/DEVIATIONS.md) · [Counterexample](rewire/ATTACK.md) · [Exact count](rewire/CONTRACTION.md)

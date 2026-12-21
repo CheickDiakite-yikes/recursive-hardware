@@ -1,0 +1,2 @@
+python3 -B -m bridge.audit
+Checked the principal tables, data digests, frame accounting and 12 route reports.

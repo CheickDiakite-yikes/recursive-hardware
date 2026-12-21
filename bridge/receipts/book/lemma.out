@@ -1,0 +1,4 @@
+mkdir -p runs/bridge-lemma-book
+. tools/env.sh && python3 -B -m bridge.lemma runs/bridge-lemma-book/lemma.json
+Both solvers detect the incorrect factor and validate the corrected inequalities.
+cmp bridge/lemma.json runs/bridge-lemma-book/lemma.json

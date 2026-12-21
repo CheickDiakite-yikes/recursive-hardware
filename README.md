@@ -1,5 +1,17 @@
 # Can a processor help design its own successor?
 
+## One empty slot
+
+[Read the nine-page paper](output/pdf/one-slot.pdf) · [Try the barrel shifter](bridge/one-slot.html) · [Inspect the proof](bridge/STAGING.md) · [Check the evidence](bridge/README.md) · [Read the skeptical review](bridge/REVIEW.md)
+
+A piece of EPFL’s barrel shifter takes 62 presses to print in our dictionary model. We can do it in 60. With four stamps, every one-at-a-time route to a cheaper printing passes through at least 65. **Borrow one slot and the same answer fits under the starting limit the whole way.** The four stored frames use 695, 623, 668 and 677 bits, including the borrowed stamp.
+
+That escape has a [general explanation](bridge/STAGING.md). For four-letter words, one spare suffices to install any chosen no-worse dictionary changing up to four entries from an all-whole start. A [different result](bridge/LENGTH.md) explains why allowing a letter pair to occur in three distinct words instead of two can make the required number of changes unbounded. For [large constructed examples](bridge/HARD.md), even starting over with greedy purchases cannot escape the need for extra room or a temporary loss.
+
+The original test on 8,425 blocks of 16 tables found **zero** forced losses. Larger blocks from the same 20 public circuits produced 39. Allowing raw storage removed two. In all 37 remaining cases the spare fit inside the original bit budget, but sending every update took 192,054 simulated ticks against 61,527 for sending the answers directly. Our host planned the updates. These data cannot establish recursive compounding or a faster processor.
+
+Run `make bridge-audit` for the archived checks or `make bridge-full TAG=first1` for the full offline analysis. Open the downloaded HTML file in a browser. [Commands, tools and original runs](MANIFEST.md).
+
 ## Six choices left
 
 [Read the illustrated report](output/pdf/six.pdf) · [Download the interactive example](rewire/six.html) · [Inspect the data](rewire/README.md) · [Read the skeptical review](rewire/review.md)

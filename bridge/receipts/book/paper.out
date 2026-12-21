@@ -1,0 +1,11 @@
+python3 -B -m bridge.paper
+1 text ends near 666
+2 text ends near 666
+3 text ends near 644
+4 text ends near 695
+5 text ends near 701
+6 text ends near 681
+7 text ends near 650
+8 text ends near 700
+9 text ends near 662
+output/pdf/one-slot.pdf
