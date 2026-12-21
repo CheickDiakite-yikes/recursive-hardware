@@ -1,0 +1,5 @@
+# Follow-up stress test
+
+The independently implemented boundary-mask checker (C++17) agreed with the recursive operand checker on every length through ten, including loss counts. After the tie argument and that agreement, before any longer calculation, choose lengths 11 and 12 for a second, separate falsification attempt with the faster C++ implementation. Retain lengths 1 through 10 as calibration. Widen counters to unsigned long long. Stop on any failed invariant, arithmetic mismatch, invalid exit or 240 s. Exact enumeration, one thread. Do not pool these with the earlier dual-method tests.
+
+At every representative check the streaming construction's T and R against separate interval optima, enumerate residual boundaries for every greedily permitted order and check terminal R, the absence of triples after switching to pairs, 2t >= T, and the three-quarter lower bound for every budget. Independently verify the representative count at each length by counting continuations. No statistical confidence level or claim of formal proof. A counterexample requires revising the claim.
