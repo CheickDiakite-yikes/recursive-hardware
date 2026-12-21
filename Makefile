@@ -76,3 +76,25 @@ ring-batch:
 	. tools/env.sh && python3 -B -m ring.packed.study runs/ring/study-$(TAG) ring/protocol/confirm.json
 ring-replicate:
 	. tools/env.sh && python3 -B -m ring.replicate $(STUDY) runs/ring/replica-$(TAG) 10012
+
+.PHONY: drift-test drift-audit drift-live drift-demo drift-paper drift-figures drift-resume
+REPORT_PY ?= python3
+drift-test: test
+drift-audit:
+	python3 -B -m drift.report
+	python3 -B -m drift.supplement
+	python3 -B -m drift.diagnostic
+	python3 -B -m drift.independent
+	python3 -B -m drift.claims
+drift-live:
+	. tools/env.sh && python3 -B -m drift.live
+	. tools/env.sh && python3 -B -m drift.live --repeat
+drift-demo:
+	python3 -B -m drift.demo
+drift-figures:
+	$(REPORT_PY) -B -m drift.figures
+drift-paper: drift-audit
+	mkdir -p output/pdf
+	SOURCE_DATE_EPOCH=1797811200 tectonic --only-cached -o output/pdf drift/paper/drift.tex
+drift-resume:
+	. tools/env.sh && python3 -B -m drift.study runs/drift runs/drift/confirm01 drift/protocol/confirm.json drift/protocol/confirm-lock.json

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The cost of changing a processor</title>
+<style>
+*{box-sizing:border-box}body{--ink:#162f36;--green:#00685e;--line:#c5cecc;--muted:#4f6469;--rust:#b14220;margin:0;color:var(--ink);background:#f6f6ef;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1040px;margin:0 auto;padding:24px 30px 46px}h1,h2,h3,p{margin:0}h1{font:clamp(35px,5vw,60px)/1.05 Georgia,serif;letter-spacing:-.045em;margin:27px 0 12px}
+h2{font:30px/1.15 Georgia,serif;margin-bottom:12px;letter-spacing:-.025em}h3{font-size:17px}
+header,.between{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}header,.mono,code,small,b.output{font:12px/1.5 ui-monospace,monospace;font-variant-numeric:tabular-nums}header{border-bottom:2px solid;padding-bottom:13px;color:var(--green);letter-spacing:.08em;font-weight:bold}
+.sub{max-width:780px;color:var(--muted);font-size:17px}section{margin-top:28px;padding-top:24px;border-top:1px solid var(--line)}
+select,button{background:white;color:var(--ink);font:inherit;font-weight:600;font-size:14px;border:1px solid #9baead;border-radius:5px;padding:8px 10px;cursor:pointer;max-width:100%}
+label{font-size:13px;font-weight:600;display:flex;gap:5px;flex-direction:column}input{accent-color:var(--green);cursor:pointer;margin:0;max-width:100%}
+.controls{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:20px;margin:23px 0}
+.panel{padding:23px;background:#fff;border:1px solid var(--line);border-radius:10px}.bars{margin:18px 0}.row{display:grid;grid-template-columns:132px 1fr 86px;gap:10px;align-items:center;font-size:14px;margin:10px 0}
+.track{background:#eef1ed;height:20px}.fill{background:var(--green);height:100%;transition:width .16s}.row:first-child .fill{background:var(--ink)}b.output{font-size:15px;text-align:right}.headline{font:26px/1.2 Georgia,serif;letter-spacing:-.02em}.mono,small{color:var(--muted)}
+#explain,#desc{font-size:15px;line-height:1.45;max-width:810px}#stream{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;margin:19px 0 12px}
+#stream button{padding:8px 0;background:#e1ebe6;border:1px solid transparent;color:var(--green);font-size:21px}#stream button[aria-pressed=true],button:hover{background:var(--green);color:white}
+#stream button small{display:block;color:inherit;font-size:11px}#stream button.changed{border-top:4px solid var(--rust);padding-top:5px}
+code{overflow-wrap:anywhere}#fork{padding:17px 0}#step{width:100%}
+.grids{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;margin-top:15px}.grids>div{width:29%;max-width:180px}
+canvas{width:100%;display:block;image-rendering:pixelated;margin:8px 0;background:#ebece6;border:1px solid var(--line)}#img{width:100%;margin:12px 0}
+.note{color:var(--muted);font-size:14px}a{color:var(--green)}footer{margin-top:28px;border-top:2px solid var(--green);padding-top:16px;font-size:13px;color:var(--muted)}.cols{display:grid;grid-template-columns:1.05fr 1fr;gap:26px;align-items:center}
+@media(max-width:690px){main{padding:17px 16px 40px}.controls{gap:12px;grid-template-columns:1fr 1fr}.controls label:first-child{grid-column:span 2}.panel{padding:15px}.row{grid-template-columns:87px 1fr 65px;gap:6px;font-size:12px}.track{height:14px}.cols{display:block}.grids{gap:8px}.grids>div{width:31%}#stream{grid-template-columns:repeat(6,1fr)}.headline{font-size:22px}.sub{font-size:15px}b.output{font-size:13px}h2{font-size:26px}}
+</style>
+<main><header><span>PROCESSOR SEARCH / 02</span><span>MEASURED RTL REPLAY</span></header>
+<h1>When does changing hardware pay?</h1>
+<p class="sub">A simulated processor learns which filter works best on a noisy signal. The next search can use that choice. Try changing the available logic or ending the search early.</p>
+<div class="controls">
+<label>Hardware budget and search<select id="cap"><option value="2120">2,120 cells · Full search</option><option value="short">2,120 cells · Screen only</option><option value="2245">2,245 cells · Shared circuits</option><option value="2260">2,260 cells · Primary test</option><option value="2400">2,400 cells · Original limit</option></select></label>
+<label>Stream<select id="seed"></select></label><label id="charge">Switch cost<input id="delay" type="range" min="0" max="500" value="0" step="1"><span id="us" class="mono"></span></label></div>
+<div class="panel"><div id="headline" class="headline" aria-live="polite"></div><div class="bars" id="summary"></div><p id="explain"></p><small id="details"></small></div>
+<section><div class="between"><h2>Where did the saving come from?</h2><button id="jump">Jump to a changed winner</button></div>
+<p class="note">Select a batch to replay the two paths from its checkpoint. Each number is a winning radius. Orange marks a change. This diagnostic always uses the full one-slot search.</p>
+<div id="stream"></div><div class="between"><h3 id="transition"></h3><span id="activity" class="mono"></span></div>
+<div id="fork"></div><input id="step" aria-label="Trace event" type="range" min="0" max="11" value="11"><div class="between"><button id="play">Replay events</button><span id="event" class="mono"></span></div><p id="desc"></p><code id="checkpoint"></code></section>
+<section><div class="cols"><div><h2>What happened on real handwriting?</h2>
+<p>The filter increased error in all 36 handwriting batches. Move through the test images to inspect individual cases. Orange pixels mark errors against the clean reference.</p>
+<p class="note" id="digittext" style="margin-top:10px"></p></div>
+<div class="panel"><div class="between"><h3 id="digitnum"></h3><button id="next">Next batch</button></div><div class="grids" id="grids"></div><input id="img" type="range" min="0" max="1727" value="0" aria-label="Digit example"></div></div></section>
+<footer>Logged guest cycles at a common 25 MHz. Added switch cost is a scenario. No physical board was measured. The short search at 2,120 cells is exploratory. The primary comparison used 2,260 cells.<br>Derived from <a href="https://doi.org/10.24432/C50P49">Alpaydin and Kaynak, UCI Optical Recognition of Handwritten Digits</a>, CC BY 4.0. Thresholded and corrupted with synthetic noise. <a href="https://github.com/CheickDiakite-yikes/recursive-hardware/tree/main/drift">Methods, results and source</a>.</footer>
+</main>
+<script>
+const data=/*PAYLOAD*/;
+const el=id=>document.getElementById(id), val=id=>el(id).value, fmt=x=>x.toLocaleString('en-US')
+let batch=3,timer=null
+for(const id of Object.keys(data.cases))el('seed').add(new Option(id,id))
+function bars(id,labels,x,y){
+ let max=Math.max(x,y,1)
+ el(id).innerHTML=[x,y].map((v,j)=>'<div class="row"><span>'+labels[j]+'</span><div class="track"><div class="fill" style="width:'+v*100/max+'%"></div></div><b class="output">'+fmt(v)+'</b></div>').join('')
+}
+function overview(){
+ const {rows,paths}=data.cases[val('seed')],mode=val('cap'),fee=+val('delay')
+ let fixed=0,online=0,n=0,txt=''
+ const sum=f=>rows.reduce((a,b)=>a+f(b),0)
+ if(mode==='2120'){
+  fixed=sum(x=>x.cost.d7);online=sum(x=>x.direct)
+  n=rows.slice(1).filter((x,j)=>!j||rows[j].choice!==rows[j-1].choice).length
+  txt='The fixed circuit specializes radius 15. The online policy starts with plain Hamming distance and then specializes the preceding winner.'
+ }else if(mode==='short'){
+  fixed=sum(x=>x.quick);online=rows[0].cold+sum(x=>x.quick)-rows[0].quick
+  n=rows.slice(1).filter((x,j)=>!j||rows[j].first!==rows[j-1].first).length
+  txt='The screen alone chose every final winner in this synthetic stream. Every radius gets eight evaluations, so moving the slot has no timing benefit.'
+ }else{
+  const p=paths[mode];fixed=p.static;online=p.adaptive;n=p.switches
+  txt=mode==='2245'?'Two shared layouts fit. The online policy favors the previous radius, while a fixed layout serves every batch.':'The 2,248-cell fixed circuit serves all eight filters without extra waits. Both policies choose the same circuit.'
+ }
+ online+=n*fee*25
+ let e=(fixed-online)/fixed
+ el('headline').textContent=e===0?'Both paths used the same number of cycles.':'Changing hardware '+(e>0?'saved ':'cost ')+Math.abs(e*100).toFixed(2)+'% of fixed cycles.'
+ bars('summary',['Fixed','Online'],fixed,online)
+ el('explain').textContent=txt
+ el('details').textContent='12 batches · '+n+' installations · '+fmt(n*fee*25)+' added cycles'
+ el('us').textContent=fee+' µs per installation'
+}
+function stop(){clearInterval(timer);timer=null;el('play').textContent='Replay events'}
+function trace(){
+ const a=data.cases[val('seed')].rows,x=a[batch],last=a[batch-1],j=+val('step')
+ el('stream').innerHTML=a.map((r,i)=>'<button aria-pressed="'+(batch===i)+'" class="'+(i&&r.choice!==a[i-1].choice?'changed':'')+'" '+(!i?'disabled':'')+'><small>'+String(i).padStart(2,'0')+'</small>'+(2*r.choice+1)+'</button>').join('')
+ Array.from(el('stream').children).forEach((b,i)=>b.onclick=()=>{stop();batch=i;el('step').value=11;trace()})
+ el('transition').textContent='Batch '+batch+' · Radius '+(last.choice*2+1)+' → '+(x.choice*2+1)
+ el('activity').textContent=x.uses+' inherited operations'
+ bars('fork',['Hamming','Enabled'],x.off[j],x.on[j])
+ el('event').textContent=j===0?'Start':j<9?'Screen radius '+(2*j-1):j<11?'Finalist radius '+(x.screen[j-9]*2+1):'Winner emitted'
+ el('desc').textContent=fmt(x.off[j]-x.on[j])+' guest cycles saved through this event. Both paths made the same decisions.'
+ el('checkpoint').textContent='SHA-256 '+x.checkpoint
+}
+el('cap').onchange=el('delay').oninput=overview
+el('seed').onchange=()=>{stop();overview();trace()}
+el('step').oninput=()=>{stop();trace()}
+el('jump').onclick=()=>{stop();const a=data.cases[val('seed')].rows;batch=a.findIndex((r,i)=>i&&r.choice!==a[i-1].choice);el('step').value='11';trace()}
+el('play').onclick=()=>{if(timer)return stop();el('step').value=0;trace();el('play').textContent='Pause';timer=setInterval(()=>{el('step').value=+val('step')+1;trace();if(+val('step')===11)stop()},300)}
+function digits(){
+ let i=+val('img'),q=data.examples[Math.floor(i/48)],im=q.images[i%48]
+ el('digitnum').textContent='Image '+(i+1)+' / 1,728'
+ el('digittext').textContent='Batch '+(Math.floor(i/48)+1)+' · Radius '+(2*q.choice+1)+' · '+q.raw+' noisy errors → '+q.after+' filtered errors out of 3,072 bits.'
+ el('grids').innerHTML=''
+ im.forEach((words,j)=>{
+ let c=document.createElement('canvas');c.width=c.height=96;let ctx=c.getContext('2d'),bad=0
+ for(let n=0;n<64;n++){
+ let b=words[n>>5]>>>(n&31)&1,wrong=b!==(im[0][n>>5]>>>(n&31)&1);bad+=wrong
+ ctx.fillStyle=wrong?(b?'#be4618':'#ffb98e'):b?'#16323a':'#f3f3ed';ctx.fillRect(n%8*12,Math.floor(n/8)*12,11,11)
+ }
+ let col=document.createElement('div');col.innerHTML='<small>'+['Clean','Noisy','Filtered'][j]+'</small>';col.append(c);if(j)col.insertAdjacentHTML('beforeend','<small>'+bad+' errors</small>');el('grids').append(col)
+ })
+}
+el('img').oninput=digits;el('next').onclick=()=>{el('img').value=((Math.floor(+val('img')/48)+1)%36)*48;digits()}
+overview();trace();digits()
+</script></html>

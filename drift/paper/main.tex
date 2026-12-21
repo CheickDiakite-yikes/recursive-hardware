@@ -1,0 +1,110 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=0.86in,top=0.78in,bottom=0.82in]{geometry}
+\usepackage{xcolor,booktabs,graphicx,hyperref}
+\definecolor{ivy}{HTML}{006E62}
+\definecolor{ink}{HTML}{152C39}
+\definecolor{pale}{HTML}{EAF4F0}
+\definecolor{rust}{HTML}{A33C1E}
+\hypersetup{colorlinks=true,urlcolor=ivy}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\linespread{1.06}
+\newcommand{\head}[2]{{\sffamily\small\bfseries\color{ivy}#1\hfill 21 DEC 2026\par}\vspace{1pt}{\color{ivy}\hrule}\vspace{10pt}{\sffamily\bfseries\fontsize{21}{24}\selectfont #2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\sffamily\large\bfseries\color{ink}#1\par}\nobreak}
+\newcommand{\panel}[1]{\par\smallskip\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\small\sffamily #1}}\par\smallskip}
+\newcommand{\plot}[1]{\par\includegraphics[width=\linewidth]{#1.pdf}\par}
+\newcommand{\repo}{\href{https://github.com/CheickDiakite-yikes/recursive-hardware/tree/main/drift}{open research artifact}}
+\input{values}
+\begin{document}\color{ink}
+\head{INTERIM REPORT  /  BOUNDED HARDWARE SEARCH}{A shorter search removes the advantage\\of changing hardware}
+{\sffamily\large A capacity study of binary filter selection on simulated RISC-V processors\par}
+\sub{Finding}
+A simulated processor used a filter learned in one batch to score candidate filters in the next. The primary comparison at 2,260 logic cells tied on all 32 streams. A programmable circuit that fit in 2,248 cells served every candidate with zero extra wait cycles. Both policies chose it.
+ 
+At 2,120 cells, a secondary experiment could afford one accelerated filter among eight. Updating that choice from the preceding winner saved a mean \textbf{\vlowgain} of the fixed implementation's cycles (paired 95\% interval \vlo--\vhi) before switching costs. Temporal persistence supplied the gain. The algorithm devoted most of its effort to two finalists, often including the previous winner.
+ 
+A subsequent software control challenged that allocation. On all 384 synthetic batches the first screening round already chose the final winner. Ending there on fixed hardware took \textbf{\vspeed{} fewer cycles} than the full adaptive search at the same capacity. Every candidate then received the same work. Moving the acceleration slot no longer helped.
+\plot{comparison}
+\sub{Where this result fails}
+The short search changed nine of 36 winners on a handwriting test. More fundamentally, every batch of handwritten digits suffered more errors after the full denoising procedure than before it. We derive a finite noise calculation that explains this reversal. A separate 69-image check tests whether modeling pixel location can recover useful behavior.
+\panel{\textbf{Scope.} These are repeated, reset-batch guest searches composed from measured RTL traces. Simulation settings and hardware mappings are fixed before evaluation. The processor selects from a human-specified family. No physical reconfiguration, general recursive improvement or deployment advantage is established.}
+\vfill
+{\small\sffamily Code, proofs and per-stream records in the \repo. Technical report under development.}
+\newpage
+\head{01  /  DESIGN AND MEASUREMENT}{How the previous winner enters a new search}
+\sub{Data and objective}
+Each example contains a clean 32-bit cyclic word and a noisy observation. We choose 2, 4 or 6 uniformly placed transition sites with equal probability and a random initial value. An odd multiplier permutes the sensor positions. Each bit flips independently with probability 0.18. Four different wiring regimes last three batches each within a stream. Calibration and evaluation each use 96 separate examples per batch.
+ 
+For odd radius $s$ from 1 to 15, predict each bit by the majority of its observed value and its two neighbors at $\pm s$, wrapping indices modulo 32. Score by total Hamming error. The instruction takes the observed and clean words and returns the loss. It accelerates fitting, which requires a reference. It does not output a denoised image.
+\panel{\textbf{Simulated PicoRV32}\quad Score eight radii on eight examples, retain the best two, score them on the remaining 88, and emit the winner. Lower radius breaks ties.\\[3pt]
+\textbf{Host}\quad Build and check the finite circuit family ahead of time. Map the preceding guest output to the next circuit. Use fresh input pairs and the same guest executable.}
+\sub{A causal fork from one machine state}
+A dedicated design accelerates one radius in hardware. For any other radius the guest computes the median in RV32I and uses a common Hamming instruction. For a control, restore the same checkpoint and use this fallback for every radius. Check the eight scores and both finalist totals in order, the winner, the cycle counter against clock edges, and all retired operands and results.
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Stream 52001 & Previous radius & New radius & Fallback & Enabled & Saved\\\midrule
+Batch 1 &11&11&16,421&12,581&3,840\\
+Batch 3 &11&5&16,425&16,105&320\\\bottomrule
+\end{tabular}
+\end{center}
+{\small Both examples use zero-based indices. Values are guest cycles. Replaying either case builds the selected unit, reruns its bounded check and compares the restored traces byte for byte.}
+\sub{Implementation checks}
+The main campaign recorded \vnjobs{} simulation arms and \vnops{} custom retirements. Independent indexed votes check the loss. Stable symbolic requests exercise the decoder, operands, output, wait period and completion in a 16-edge harness. A decision diagram separately verifies the compressed counter for every 32-bit mismatch word. The simulation checks writeback and progress on the actual program. Unknown or absent evidence fails the audit.
+ 
+The Mac runs Yosys, nextpnr, Verilator, independent checks and orchestration. The guest performs the search. Neither the training distribution nor the hardware family is learned by an unconstrained agent. All hardware figures are simulations or route estimates.
+\newpage
+\head{02  /  CAPACITY}{An implementation choice moves the boundary}
+\sub{Common budget}
+Every implementation uses PicoRV32, 32 KiB of memory and the same ECP5-25K target, CABGA381 package and speed grade 6. Limits are 650 flip-flops, 16 block memories, zero DSP blocks and a common 25 MHz. We use maximum logic area and minimum reported internal frequency over placement seeds 7, 19 and 41. Debug retirement signals are removed for routing. Pins are unconstrained. Logic-cell counts are tool-specific.
+\plot{cost}
+\sub{The strongest fixed implementation}
+A direct construction using eight separate median computations took 3,256 cells in screening. Distances $s$ and $16-s$ use exchanged neighbors offset by half a word. Factoring that symmetry and disabling wide LUTs reduced a fixed zero-wait implementation from 2,543 to 2,272 cells. A different input orientation and a compressed population counter brought it to 2,248. The change came from engineering before the test data were opened.
+ 
+Rotating registers can instead move the neighbors by two steps per cycle. Odd changes of coordinates permute which radii complete early. For each reset job, bank time is the zero-wait time plus $8D +88(d_f+d_g)$ where $D$ is the sum of per-radius delays $d_i$ and finalists $f,g$. We checked this identity against the guest traces. A feasible all-zero delay vector weakly dominates any schedule in this fixed instruction family at a common clock, even with foreknowledge of the future.
+\sub{Capacity sensitivity}
+The primary assignment and fixed baseline thus coincide at 2,260 and 2,400 cells. The registered bank policy switched only at 2,244--2,247 cells in the 401-budget sweep. The mean saving there was 0.155\%, and the best fixed choice with hindsight per stream was faster in aggregate. No optimality claim follows outside the measured design family. A later area-only screen reached 2,165 cells with a slower one-start circuit. The separate 2,120-cell trial below restricts specialization to one resident operation.
+\newpage
+\head{03  /  ATTRIBUTION}{What produced the one-slot saving?}
+\sub{Predefined secondary comparison}
+At 2,120 cells the development winner was radius 15. The online policy started with the Hamming fallback and installed the preceding winner before the next job. The savings fraction is computed within each independent 12-batch stream and then averaged. Paired intervals resample 32 whole streams 20,000 times. They describe this generator under the selected budgets. The secondary results carry no separate confirmatory error allocation.
+\plot{pairs}
+The online policy won all 32 comparisons. It saved \voffgain{} on average against the best single fixed radius for each entire stream chosen in hindsight. In the least favorable stream, 52014, it took 165,460 cycles versus 172,180. The zero-cost primary effect at 2,260 was \vprimary{} by construction, including a zero-width empirical interval.
+\sub{An exact decomposition}
+A direct hit saves 40 cycles for each scored word in this build. A resident radius gets eight evaluations in every screen and 88 more if it reaches the final. This accounts for every measured difference. Of 352 transitions, the same radius won again 256 times. Those repeats supplied \vrep{} of savings against Hamming on the transitions. In 96 changes of winner, the old radius reached the final only 15 times. The savings on changed winners were 83,520 cycles out of 1,576,782.
+ 
+Holding the first task fixed, each possible directed adjacency into the tail occurs with probability $1/11$. Summing its cost times this probability gives the exact expected cost under all $11!$ permutations. The original order saved \vordergain{} of static cycles relative to that expectation. With screening alone, each filter gets eight evaluations. Every single-resident choice then takes the same time for each batch.
+\sub{The price of switching}
+The full online search saved 609,280 cycles over 128 changes including initial installations. A uniform charge of 4,760 cycles (\vthreshold{} microseconds at 25 MHz) erases the aggregate saving. Synthesizing and routing the eight selected dedicated designs took \vsetuptime{} host seconds. We assume cached hardware images, omit switch cost in the headline and measure no board latency. There is no economic case here for rebuilding between batches.
+\newpage
+\head{04  /  TRANSFER}{The search optimized the wrong family for digits}
+\sub{A held-out failure}
+We thresholded the 8 by 8 UCI handwritten digit features at 8, discarded class labels and used two row-major 32-bit words per image. We injected the same independent noise. The guest fit each batch on 48 training images and evaluated on 48 different test images. The 36 test batches contain 1,728 images, with writers disjoint from training. This construction deliberately retains row-boundary artifacts.
+ 
+The synthetic bit error fell from \vcleanrate{} to \vsrate{}. On digits it rose from \vrawrate{} to \vurate{}. All 36 batches got worse. The short search reached \vshortuc{}. Returning the observation whenever the fitted filter failed to beat it on calibration avoided the entire measured regression. Searching every radius still missed the unfiltered baseline.
+\plot{riskplot}
+\sub{An exact test before optimizing the kernel}
+Let $a$ be the fraction of clean triplets whose three bits agree, and $c$ the fraction with an isolated center. With independent symmetric noise $p$ the conditional expected error of a three-bit median, minus that of copying the observation, is
+\[
+ (1-2p)\,[c-p(1-p)\{2(a+c)-1\}].
+\]
+Conditioning on zero, one and two disagreeing neighbors gives errors $3p^2-2p^3$, $2p-3p^2+2p^3$ and $1-2p+3p^2-2p^3$. Weight by $a,1-a-c,c$ and subtract $p$. Overlap of neighboring predictions causes no difficulty for this mean. At $p=0.18$ every handwriting batch lacks a beneficial fixed radius. The selected radii predict \vpredicted{} mean error. This calculation uses clean evaluation data to diagnose a mechanism, never to select the guest output.
+\sub{A separate forward check}
+On the final 69 images, the best allowed median has expected error above 20\%. A shared three-bit lookup learned from 943 unused training examples reaches \vsharedrate{}. A position-dependent rule using only the noisy center reaches \vposrate{}. Adding its valid horizontal and vertical neighbors reaches \vcrossrate{}. Position accounts for most of the improvement. These are exact conditional expectations over noise with the same writers as the previous test split, evaluated on the host.
+\newpage
+\head{05  /  REPRODUCIBILITY}{What can be audited}
+\sub{Evidence and execution}
+The \href{https://github.com/CheickDiakite-yikes/recursive-hardware/commit/323db10}{local protocol lock} precedes evaluation. It binds the source, placement choices, split and 420 batch hashes. The generator uses seeds 52001--52032. The 384 synthetic jobs and 36 digit jobs took \vhostsec{} seconds summed over batch attempts and wrote \vhostbytes{} bytes locally on an Apple M4 Pro with 24 GiB RAM. These figures omit earlier build and qualification costs. No paid compute was used.
+\begin{center}
+\begin{tabular}{@{}ll@{}}\toprule
+Command from the repository root & Evidence\\\midrule
+\textsf{make drift-audit} & Full public archive, counters, scores and tables\\
+\textsf{make drift-live} & Two actual checkpoint forks with proof checks\\
+\textsf{make drift-paper} & Rebuild this PDF from saved results\\
+\textsf{make drift-test} & Unit checks and deliberate faults\\\bottomrule
+\end{tabular}
+\end{center}
+The repository includes scripts to reconstruct the figures and all per-stream tables, a source manifest, hardware reports and the original event logs. Per-stream comparisons reset the guest for each batch. Only the preceding decision controls the next assignment. Boot, mapping selection and the controller are outside guest timing.
+\sub{Controls introduced after measurement}
+The short search at 2,120 cells is exploratory. At fixed placement it needed 1,733,935 cycles in the synthetic tests. Starting cold and moving the slot took 1,744,175. Both reproduce the full search winners here. A fixed pair and two other multi-resident circuits matched predicted timing on 216 development replays, but all exceeded 2,120 cells. The position-sensitive diagnostic used a \href{https://github.com/CheickDiakite-yikes/recursive-hardware/commit/fe1be79}{separate recorded prediction}. It estimates empirical training frequencies for each clean context, integrates known bit flips and chooses the more probable center for each corrupted pattern. Ties copy the center. It does not establish generalization to natural damage.
+\sub{Precedents and limits}
+\href{https://heirman.net/papers/todaes2011.pdf}{Bruneel, Heirman and Stroobandt (2011), Table X} motivate explicit specialization costs. \href{https://arxiv.org/pdf/1612.07119}{Umuroglu et al., FINN, \S4.4.1} motivate time sharing. \href{https://web.stanford.edu/~tsachy/pdf_files/Universal\%20Discrete\%20Denoising\%20Known\%20Channel.pdf}{Weissman et al., Universal Discrete Denoising} treat noisy context statistics. This diagnostic instead uses labeled clean data. The \href{https://doi.org/10.24432/C50P49}{UCI optical digits} are by Alpaydin and Kaynak (1998), CC BY 4.0. Transformations are described above. PicoRV32 retains its ISC notice in the repository.
+\panel{Codex developed the code, ran the experiments, drafted the analysis and performed the internal review under the project owner's direction. There is no external peer review or independent laboratory replication. A more stringent study would compare adaptive software stopping at equal held-out error across unseen regime durations, architectures and measured switching costs.}
+\end{document}
