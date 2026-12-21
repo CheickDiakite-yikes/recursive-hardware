@@ -150,8 +150,9 @@ shared-compare:
 	python3 -B -m shared.compare $(SHARED_RUN)
 shared-live:
 	. tools/env.sh && python3 -B -m shared.live runs/shared-live-$$(date +%s)-$$$$
-shared-paper: shared-all
+shared-paper: shared-all turning-audit
 	$(REPORT_PY) -B -m shared.paper
+	python3 -B -m shared.claims --pdf
 .PHONY: transfer-full transfer-audit
 transfer-full:
 	. tools/env.sh && python3 -B -m shared.transfer $(SHARED_RUN)/transfer
@@ -177,6 +178,8 @@ shared-native:
 
 .PHONY: turning-audit turning-full
 turning-audit:
+	python3 -B -m turning.boxes
+	python3 -B -m turning.demo
 	python3 -B -m turning.audit
 	python3 -B -m turning.distance
 turning-full:

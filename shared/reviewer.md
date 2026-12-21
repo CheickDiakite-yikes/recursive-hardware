@@ -27,3 +27,15 @@ Synthetic independent uniform labels and weights are extreme assumptions. The nu
 ## Engineering limits
 
 Unconstrained pins, estimated clocks, a combinational equivalence miter and checked simulation traces do not establish bitstream operation, unbounded protocol correctness or power. Placement seeds are sensitivity samples on one model. Porting to a board, formalizing the proofs and rerunning from another machine remain open. A fresh checkout on the same laptop tests reproducibility only. The two additional control designs were chosen after the usage profile was visible. Their purpose is falsification of an incremental design claim.
+
+## Follow-up review of The fourth plan
+
+**What would make the hardware case persuasive?** The second shortcut ran forty times before the third choice was reported. Both marginal forks saved time, but the deployment threshold failed twice and one pass produced identical code. It would take unrelated starting programs, matched software opportunity, designs unavailable to a competent fixed planner, actual circuit costs and a prospective evaluation to support compounding. A deadline chosen after reading these times would add no evidence. Neither the fourth plan nor the 835-cycle scan achieves this.
+
+**Can an apparently large search gain be a logging artifact?** The early-exit benefit persists without intermediate stores. The negative control loses 607 cycles. Distinct compiler outputs still confound any claim that the cost per avoided proposal is constant. The stopped designer’s detailed intermediate order is reconstructed in the unlogged runs. Only the final decision and its gains are observed there.
+
+**Does one more letter explain everything?** The proof needs full words available for a single slot, independent blocks and free changes to the printing. In the four-letter upper bound on the safe side, count disjoint uses of a repeated pair, not just different words. The large lower bound uses fresh symbols as it grows. Four letters per word does not mean an alphabet of size four. Testing alphabets fixed independently of the number of distinct words would change the question.
+
+**Could a path use temporary stamps?** The lower bound depends only on the number of row and column pairs in the box. It permits detours and any intermediate legal stamps. Counting just the number of original stamps removed gives a weaker bound of 244. The path in the demonstration is a witness for 245. The histogram and the path are computed separately. The peak proof and random graph corollary came after the planned census. Cut barriers and coverage swaps have substantial prior work. The claims still need a mathematical referee.
+
+**Does the puzzle show that gradual processor improvement is impossible?** No. It describes a restriction on the quality of each intermediate dictionary. A processor could evaluate a larger change off the critical path or install multiple definitions together. The measured hardware had separable candidates. This leaves a gap between the mathematical example and actual compiler behavior.

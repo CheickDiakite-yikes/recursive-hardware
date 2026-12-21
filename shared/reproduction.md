@@ -2,6 +2,8 @@
 
 21 December 2026 UTC. Development research. No submission, paid infrastructure, independent replication team or physical board. The owner authorized frequent public GitHub commits. The protocols were recorded in Git before their corresponding measurements. There was no prospective registration at an external registry.
 
+The current edition of the paper adds [the fourth plan](../turning/README.md). Its additional archive, mathematical checks and interactive example have [separate commands](../turning/README.md#rebuild-from-the-repository-root). The PDF target runs both audits and uses pdftotext to check the generated claims. The shared archive and its original outcome are unchanged.
+
 ## Start from the repository root
 
 Apple M4 Pro, 24 GiB, macOS 26.7.4. Python 3.14.6 and Apple Clang 21.0.0. Zig 0.14.1 targets RV32I with no floating point. OSS CAD Suite 20261220 includes Yosys f91aacab1, Verilator 82c52b78e, nextpnr 0989c9d4 and Icarus. See [installation, digest and pins](../README.md#commands-and-dependencies), [environment records](../evidence/start/versions.txt), [PicoRV32 revision](../vendor/pico.revision) and [source notice](../vendor/picorv32.v). Existing upstream terms apply. No external benchmark data, GPU or network needed after installing dependencies. Use one process at a time. The full new study used about 206 MiB in runs/ with dependencies already available. Stages reserve 2 GiB free. Use a new tag for changed inputs. Subprocess timeouts, event logs, per-stage digests and atomic stamps let completed stages resume. Short enumeration jobs are restarted in a fresh directory after interruption.

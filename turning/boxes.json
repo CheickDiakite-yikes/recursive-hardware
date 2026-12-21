@@ -1,0 +1,247 @@
+{
+  "cat": {
+    "boxes": 7,
+    "by_shared": [
+      19,
+      18
+    ],
+    "by_swaps": [
+      {
+        "boxes": 1,
+        "presses": 19,
+        "winners": 1
+      },
+      {
+        "boxes": 6,
+        "presses": 18,
+        "winners": 1
+      }
+    ],
+    "choices": 7,
+    "original": 19
+  },
+  "nine": {
+    "boxes": 1330,
+    "by_shared": [
+      117,
+      120,
+      119,
+      114
+    ],
+    "by_swaps": [
+      {
+        "boxes": 1,
+        "presses": 117,
+        "winners": 1
+      },
+      {
+        "boxes": 54,
+        "presses": 120,
+        "winners": 6
+      },
+      {
+        "boxes": 459,
+        "presses": 120,
+        "winners": 6
+      },
+      {
+        "boxes": 816,
+        "presses": 114,
+        "winners": 1
+      }
+    ],
+    "choices": 21,
+    "original": 117
+  },
+  "path": [
+    {
+      "give": "ABIJ",
+      "presses": 226,
+      "take": "."
+    },
+    {
+      "give": "ABKL",
+      "presses": 232,
+      "take": "."
+    },
+    {
+      "give": "ABMN",
+      "presses": 233,
+      "take": "AB"
+    },
+    {
+      "give": "ABOP",
+      "presses": 233,
+      "take": "."
+    },
+    {
+      "give": "CDIJ",
+      "presses": 239,
+      "take": "."
+    },
+    {
+      "give": "CDKL",
+      "presses": 245,
+      "take": "."
+    },
+    {
+      "give": "CDMN",
+      "presses": 245,
+      "take": "CD"
+    },
+    {
+      "give": "CDOP",
+      "presses": 245,
+      "take": "."
+    },
+    {
+      "give": "EFKL",
+      "presses": 245,
+      "take": "KL"
+    },
+    {
+      "give": "EFMN",
+      "presses": 245,
+      "take": "MN"
+    },
+    {
+      "give": "EFIJ",
+      "presses": 245,
+      "take": "EF"
+    },
+    {
+      "give": "EFOP",
+      "presses": 239,
+      "take": "OP"
+    },
+    {
+      "give": "GHIJ",
+      "presses": 234,
+      "take": "IJ"
+    },
+    {
+      "give": "GHKL",
+      "presses": 234,
+      "take": "."
+    },
+    {
+      "give": "GHMN",
+      "presses": 228,
+      "take": "GH"
+    },
+    {
+      "give": "GHOP",
+      "presses": 222,
+      "take": "."
+    }
+  ],
+  "prefix_scores": [
+    54,
+    51,
+    52,
+    57
+  ],
+  "square": {
+    "boxes": 31044058215401404845,
+    "by_shared": [
+      223,
+      233,
+      239,
+      245,
+      245,
+      245,
+      239,
+      233,
+      222
+    ],
+    "by_swaps": [
+      {
+        "boxes": 1,
+        "presses": 223,
+        "winners": 1
+      },
+      {
+        "boxes": 1664,
+        "presses": 226,
+        "winners": 8
+      },
+      {
+        "boxes": 642720,
+        "presses": 232,
+        "winners": 660
+      },
+      {
+        "boxes": 101978240,
+        "presses": 233,
+        "winners": 168
+      },
+      {
+        "boxes": 8368589320,
+        "presses": 233,
+        "winners": 112
+      },
+      {
+        "boxes": 401692287360,
+        "presses": 238,
+        "winners": 420
+      },
+      {
+        "boxes": 12151191692640,
+        "presses": 239,
+        "winners": 2100
+      },
+      {
+        "boxes": 243023833852800,
+        "presses": 239,
+        "winners": 336
+      },
+      {
+        "boxes": 3314996983648350,
+        "presses": 244,
+        "winners": 252
+      },
+      {
+        "boxes": 31431082511628800,
+        "presses": 240,
+        "winners": 504
+      },
+      {
+        "boxes": 209016698702331520,
+        "presses": 239,
+        "winners": 420
+      },
+      {
+        "boxes": 974259653455495680,
+        "presses": 239,
+        "winners": 1680
+      },
+      {
+        "boxes": 3146046797616704800,
+        "presses": 234,
+        "winners": 336
+      },
+      {
+        "boxes": 6850563440964185600,
+        "presses": 233,
+        "winners": 56
+      },
+      {
+        "boxes": 9541856221342972800,
+        "presses": 233,
+        "winners": 48
+      },
+      {
+        "boxes": 7633484977074378240,
+        "presses": 228,
+        "winners": 120
+      },
+      {
+        "boxes": 2653828761561014310,
+        "presses": 222,
+        "winners": 1
+      }
+    ],
+    "choices": 120,
+    "original": 223
+  }
+}

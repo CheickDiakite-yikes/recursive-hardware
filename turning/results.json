@@ -267,6 +267,7 @@
   "steps": [
     {
       "before": [],
+      "deploy_hits": [],
       "direct": 835,
       "expr": [
         "and",
@@ -300,6 +301,9 @@
     {
       "before": [
         32
+      ],
+      "deploy_hits": [
+        37103
       ],
       "direct": 755,
       "expr": [
@@ -337,6 +341,10 @@
       "before": [
         65,
         40
+      ],
+      "deploy_hits": [
+        37103,
+        3320
       ],
       "direct": 679,
       "expr": [
@@ -376,6 +384,11 @@
       ]
     },
     {
+      "deploy_hits": [
+        37103,
+        3320,
+        15
+      ],
       "logic": 2115,
       "mhz": 79.06388854980469,
       "mirror": [

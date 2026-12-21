@@ -1,5 +1,7 @@
 # Reproduction manifest
 
+[The fourth plan](turning/README.md) maps its [protocol](turning/PROTOCOL.md) to [paired hardware traces](turning/evidence.zip), [audited measurements](turning/results.json), [swap census](turning/distance.json), [all-box count](turning/boxes.json), [proof](turning/PROOF.md) and [paper ledger](shared/claims.csv). Run `make turning-audit`.
+
 The [shared-definition reproduction ledger](shared/reproduction.md) maps commands and protocol commits to [main evidence](shared/evidence.zip), [transfer](shared/transfer.zip), [redesign and placement](shared/migration.zip), [native timing](shared/native/trial.out) and [claim ledger](shared/claims.csv). Verify with `make shared-all` and `python3 -B -m shared.claims --pdf`. Run `make shared-live` for the rebuilt causal fork and fault check.
 
 The [nested instruction study](frontier/reproduction.md) includes [proofs](frontier/README.md), [archive](frontier/evidence.zip), [digest](frontier/evidence.sha256), [claims](frontier/claims.csv) and [reconstructed tables](frontier/results.json). Run `make frontier-audit`, `make frontier-quick` or `make frontier-live`.

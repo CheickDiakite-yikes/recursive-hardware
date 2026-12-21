@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The price of one press · The fourth plan</title>
+<style>
+*{box-sizing:border-box}
+:root{--dark:#192d33;--green:#006257;--red:#983519;--line:#cdcfc4;--light:#e4f1e9;--paper:#faf8f1}
+body{margin:0;background:var(--paper);color:var(--dark);font:1rem/1.5 system-ui,sans-serif}
+main{width:min(66rem,92%);margin:auto;padding:1.8rem 0 4rem}
+header,.key,.control,.foot,.numbers,.labels{display:flex;justify-content:space-between;align-items:center;gap:.75rem}
+header{border-bottom:1px solid var(--line);padding-bottom:.7rem;color:var(--green);font-size:.88rem}
+header em{font:italic 1.25rem Georgia,serif}
+h1,h2,p{margin:0}
+h1{font:normal clamp(2.2rem,5vw,3.9rem)/1.15 Georgia,serif;letter-spacing:-.04em;margin:1.6rem 0 .7rem}
+h2{font:normal 1.5rem/1.2 Georgia,serif}
+.intro{font:1.17rem/1.45 Georgia,serif;max-width:48rem}
+.study{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(2rem,5vw,5rem);margin-top:2rem}
+section{min-width:0}button,input{cursor:pointer;accent-color:var(--green)}
+button{border:1px solid var(--green);background:transparent;color:var(--green);font:600 1rem system-ui;padding:.6rem 1rem;min-height:46px;border-radius:4px}
+button:disabled{opacity:.48;cursor:default}
+#next{background:var(--green);color:white}
+:focus-visible{outline:3px solid #ad491b;outline-offset:3px}
+.day{font-size:.92rem;font-weight:600}
+.numbers{align-items:baseline;flex-wrap:wrap;gap:0;margin:.7rem 0 .2rem}
+#big{font:3.8rem/1.2 Georgia,serif;letter-spacing:-.04em}
+#big small{font:1.22rem Georgia,serif;letter-spacing:0}
+#difference{font-weight:600}
+#move{min-height:3.25em;font:1.17rem/1.4 Georgia,serif;margin:.35rem 0}
+#plot{width:100%;display:block;margin:.55rem 0 0}
+input{width:100%;height:38px;margin:0;display:block}
+.labels{font-size:.82rem;color:#4b605c;line-height:1}
+#tally{border-top:1px solid var(--line);margin-top:1.3rem;padding-top:1rem}
+#limits{font-size:.94rem;margin-top:.7rem}
+.key{font-size:.87rem;flex-wrap:wrap;gap:.36rem}
+table{width:100%;border-spacing:5px;table-layout:fixed;margin:0 0 .8rem}
+td{background:white;border:1px solid var(--line);height:3.65rem;text-align:center;border-radius:4px}
+td small{display:block;font: .8rem system-ui;color:#41534b}
+td.full{border:1px solid var(--green);background:var(--light)}
+th{color:#63716a;font:600 1rem ui-monospace,monospace;padding:.24rem}
+th:first-child{width:11%}
+th.in{background:var(--green);color:white;border-radius:4px}
+code{font:600 1rem ui-monospace,monospace}
+code b+b{margin-left:2px}code b{background:var(--green);color:white;border-radius:3px;padding:0 1px}
+#extras{display:grid;grid-template-columns:repeat(8,1fr);gap:.32rem;margin:.7rem 0}
+#extras span{text-align:center;padding:.35rem 0;border:1px solid var(--line);background:white;border-radius:3px}
+#extras .owned{background:var(--light);border-color:var(--green);font-weight:600}
+.hint{font-size:.9rem;color:#425954;margin:.4rem 0}
+details{border-block:1px solid var(--line);margin:1.7rem 0 1rem;padding:1rem 0}
+details p{font:1.1rem/1.5 Georgia,serif;max-width:46rem;margin:.5rem 0}
+summary{cursor:pointer;color:var(--green);font-weight:600}
+.foot{font-size:.85rem;flex-wrap:wrap}
+a{color:var(--green)}
+@media(max-width:780px){main{padding:1rem 0 2rem}.study{display:flex;flex-direction:column-reverse;gap:1.6rem;margin-top:1.5rem}
+section[aria-label="Replay the trades"]{display:flex;flex-direction:column}.control{order:1;margin-top:1rem}h1{margin-top:1rem}.intro{font-size:1.08rem}#plot{max-height:136px}#big{font-size:3.1rem}.numbers{flex-wrap:wrap}
+#big small{font-size:1rem}table{border-spacing:3px}code,th{font-size:.9rem}td{height:3rem}}
+@media(max-width:405px){button{padding:.45rem .65rem}.control{gap:.3rem}.day{font-size:.81rem}.numbers{gap:.5rem}#difference{font-size:.84rem}code{font-size:.78rem}header{font-size:.76rem}header em{font-size:1rem}}
+</style>
+<main>
+<header><em>The fourth plan</em><span>The experiment on pages 5–6</span></header>
+<h1>The price of one press</h1>
+<p class="intro">You print the same 127 cards every evening. You own the alphabet and have space for sixteen extra stamps. Trade one stamp a day. How hard must the hardest evening be before you can save a single press?</p>
+<div class="study">
+<section aria-labelledby="labels">
+<h2 id="labels">The square</h2>
+<p class="hint">Print each word six times, except ABIJ, which needs five copies.</p>
+<table aria-label="Each card and its number of presses per copy" id="square"></table>
+<p class="key"><span>Green outline · whole stamp</span><span>Dark green · pair stamp</span></p>
+<h2 style="margin-top:1.35rem">Eight other words</h2>
+<p class="hint">Four copies each. They share no letter pairs with any other word.</p>
+<div id="extras"></div>
+<p class="hint">Each box shows presses per copy. A whole stamp prints all four letters at once. Letters on their own take a press each.</p>
+</section>
+<section aria-label="Replay the trades">
+<div class="control"><button id="back">Back</button><span class="day" id="day"></span><button id="next">Next trade</button></div>
+<div aria-live="polite" aria-atomic="true">
+<div class="numbers"><span id="big"></span><span id="difference"></span></div>
+<p id="move"></p>
+</div>
+<svg id="plot" viewBox="0 0 384 130" role="img" aria-label="The path starts at 223 presses, reaches 245 on day six and ends at 222 on day sixteen"></svg>
+<input id="range" type="range" min="0" max="16" value="0" aria-label="Trade number">
+<div class="labels"><span>Start</span><span>8 trades</span><span>16 trades</span></div>
+<p id="tally"></p><p id="limits"></p>
+</section>
+</div>
+<details>
+<summary>Could another order be easier?</summary>
+<p>Every trade can change the number of row and column stamps by at most one. Start with none and finish with eight. Sooner or later, you will have four.</p>
+<p>Suppose two are rows and two are columns. Only four words sit at their intersections. Choose one row and three columns instead and you get only three. Four intersections are the most you can have.</p>
+<p>Each of the four pair stamps takes a place worth twelve presses. Each intersection pays back six. Even the special word ABIJ can add at most two more. That leaves at least 48 − 24 − 2 = 22 extra presses. Our route never costs more, so 245 is the least possible peak.</p>
+<p>The calculation counts all possible boxes by grouping words that share stamps. It allows every two-, three- and four-letter stamp that appears in a word. Only one box beats the starting score.</p>
+</details>
+<div class="foot"><a href="https://github.com/CheickDiakite-yikes/recursive-hardware/blob/main/output/pdf/shared.pdf">Read the working paper</a><a href="https://github.com/CheickDiakite-yikes/recursive-hardware/tree/main/turning">Proof, data and code</a></div>
+</main>
+<script>
+const {trades,limits}={"trades":[{"give":"ABIJ","presses":226,"take":"."},{"give":"ABKL","presses":232,"take":"."},{"give":"ABMN","presses":233,"take":"AB"},{"give":"ABOP","presses":233,"take":"."},{"give":"CDIJ","presses":239,"take":"."},{"give":"CDKL","presses":245,"take":"."},{"give":"CDMN","presses":245,"take":"CD"},{"give":"CDOP","presses":245,"take":"."},{"give":"EFKL","presses":245,"take":"KL"},{"give":"EFMN","presses":245,"take":"MN"},{"give":"EFIJ","presses":245,"take":"EF"},{"give":"EFOP","presses":239,"take":"OP"},{"give":"GHIJ","presses":234,"take":"IJ"},{"give":"GHKL","presses":234,"take":"."},{"give":"GHMN","presses":228,"take":"GH"},{"give":"GHOP","presses":222,"take":"."}],"limits":[223,233,239,245,245,245,239,233,222]};
+const rows=['AB','CD','EF','GH'],cols=['IJ','KL','MN','OP'];
+const by=id=>document.getElementById(id),range=by('range');
+const values=[223,...trades.map(x=>x.presses)];
+const point=(v,i)=>[9+i*22.875,114-4*(v-222)];
+function display(index){
+ const removed=new Set(),pairs=new Set();
+ let spares=0,total=0;
+ for(const {give,take} of trades.slice(0,index)){
+   removed.add(give);
+   if(take==='.')spares++;else pairs.add(take);
+ }
+ const side=t=>'<th class="'+(pairs.has(t)?'in':'')+'">'+t+'</th>';
+ const segment=t=>pairs.has(t)?'<b>'+t+'</b>':t;
+ let html='<tr><th></th>'+cols.map(side).join('')+'</tr>';
+ for(const r of rows){
+   html+='<tr>'+side(r);
+   for(const c of cols){
+     const w=r+c,full=!removed.has(w),n=full?1:4-Number(pairs.has(r))-Number(pairs.has(c));
+     total+=n*(w==='ABIJ'?5:6);
+     html+='<td class="'+(full?'full':'')+'"><code>'+(full?w:segment(r)+segment(c))+'</code><small>'+n+(n===1?' press':' presses')+'</small></td>';
+   }
+   html+='</tr>';
+ }
+ by('square').innerHTML=html;
+ by('extras').innerHTML=Array.from({length:8},(_,i)=>'<span aria-label="Word '+(i+1)+' takes '+(i<spares?1:4)+' presses" class="'+(i<spares?'owned':'')+'">'+(i<spares?1:4)+'</span>').join('');
+ const other=128-12*spares,v=total+other,diff=v-223;
+ if(v!==values[index]||spares+pairs.size!==index)throw Error('Trade mismatch');
+ by('day').textContent='Trade '+index+' of 16';
+ by('big').innerHTML=v+' <small>presses</small>';
+ by('difference').textContent=diff===0?'Starting box':diff>0?diff+' extra':'One press saved';
+ by('difference').style.color=diff>0?'var(--red)':'var(--green)';
+ const last=trades[index-1];
+ by('move').textContent=index?'Give back '+last.give+'. Take '+(last.take==='.'?'a stamp for another word.':'the pair '+last.take+'.'):'Your box holds all sixteen words in the square. The other eight words still need four presses each.';
+ by('tally').textContent=total+' in the square + '+other+' on the other cards = '+v+' presses.';
+ by('limits').textContent='You own '+pairs.size+' of the 8 pair stamps. The best possible box with that many pairs takes '+limits[pairs.size]+' presses.';
+ by('back').disabled=index===0;
+ by('next').textContent=index===16?'Restart':'Next trade';
+ range.value=index;range.setAttribute('aria-valuetext',index+' trades, '+v+' presses');
+ const pts=values.map(point);
+ by('plot').innerHTML='<path d="M9 110 H375" stroke="#96a59c" stroke-dasharray="4 4"/><polyline points="'+pts.join(' ')+'" fill="none" stroke="#96a59c" stroke-width="2"/><polyline points="'+pts.slice(0,index+1).join(' ')+'" fill="none" stroke="#006257" stroke-width="3"/><text x="189" y="12" font-size="13" text-anchor="middle" fill="#983519">245 presses</text>'+pts.map(([x,y],i)=>'<circle cx="'+x+'" cy="'+y+'" r="'+(i===index?6.5:3)+'" fill="'+(i===index?'#983519':i<index?'#006257':'#96a59c')+'"/>').join('');
+}
+by('back').onclick=()=>display(Math.max(0,+range.value-1));
+by('next').onclick=()=>display((+range.value+1)%17);
+range.oninput=()=>display(+range.value);
+display(0);
+</script>
+</html>

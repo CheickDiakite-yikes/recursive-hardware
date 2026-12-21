@@ -1,12 +1,12 @@
 """Vector working paper. Run make shared-paper after installing ReportLab."""
-import json,math,statistics
+import json,math
 from pathlib import Path
 from reportlab.lib.colors import HexColor as color
 from reportlab.lib.utils import simpleSplit
 from reportlab.pdfgen import canvas
 from .weighted import theory
 
-INK='#132D40'
+INK='#1A2B35'
 GREEN='#006B60'
 RUST='#A73D1F'
 BLUE='#275E96'
@@ -18,8 +18,14 @@ P='Times-Roman'
 H='Helvetica'
 B='Helvetica-Bold'
 T='Times-Bold'
-M='Courier'
+M='Courier-Bold'
+I='Times-Italic'
+R=json.loads(Path('turning/results.json').read_text())
+STEPS=R['steps']
+BOX=json.loads(Path('turning/boxes.json').read_text())
+TOTAL=16
 URL='https://github.com/CheickDiakite-yikes/recursive-hardware'
+NEW=URL+'/tree/main/turning'
 ROOT=URL+'/tree/main/shared'
 WIDTH=510
 load=lambda f:json.loads(Path('shared',f).read_text())
@@ -52,7 +58,7 @@ def dot(x,y,r,col):
     c.setFillColor(color(col));c.circle(x,y,r,fill=1,stroke=0)
 
 
-def para(y,s,x=51,w=WIDTH,pt=11.7,lead=14.8,font=P,ink=INK):
+def para(y,s,x=51,w=WIDTH,pt=12.3,lead=15.6,font=P,ink=INK):
     for row in simpleSplit(s,font,pt,w):
         text(x,y,row,pt,font,ink)
         y-=lead
@@ -60,21 +66,30 @@ def para(y,s,x=51,w=WIDTH,pt=11.7,lead=14.8,font=P,ink=INK):
 
 
 def section(y,title):
-    text(51,y,title,13,B,GREEN)
-    return y-19
+    text(51,y,title,15,T,GREEN)
+    return y-21
 
 
 def page(n,topic,title):
     if n>1:c.showPage()
     c.bookmarkPage(str(n));c.addOutlineEntry(title,str(n))
-    text(51,751,'RECURSIVE HARDWARE     /     RESEARCH REPORT',8.6,B,GREEN)
-    text(561,751,topic.upper(),8.6,B,GREY,'right')
-    line(51,741,561,741,INK,1)
-    text(51,700,title,26,T)
+    if n>1:text(51,748,'The fourth plan',12,I,INK)
+    else:text(51,748,'Recursive hardware research',10,B,GREEN,link=URL)
+    text(561,748,topic,9.4,H,GREY,'right')
+    line(51,736,561,736)
+    text(51,693 if n>1 else 681,title,29 if n>1 else 45,T)
     line(51,47,561,47)
-    text(51,30,'21 DEC 2026    /    WORKING PAPER    /    NOT PEER REVIEWED',8,B,GREY)
-    text(510,30,'Code and evidence',8,B,GREEN,'right',ROOT)
-    text(561,30,f'{n:02d} / 09',8,B,INK,'right')
+    text(51,29,'Working paper   /   21 December 2026   /   Not independently reviewed',8.5,H,GREY)
+    text(561,29,f'{n}   /   {TOTAL}',9,B,INK,'right')
+
+
+def story(y,s):
+    return para(y,s,pt=14.1,lead=18.7)
+
+
+def jump(x,y,label,n):
+    text(x,y,label,10,B,GREEN)
+    c.linkAbsolute(label,str(n),(x,y-4,x+c.stringWidth(label,B,10),y+12),thickness=0)
 
 
 def table(y,head,rows,widths,h=21,pt=9.4):
@@ -93,12 +108,12 @@ def table(y,head,rows,widths,h=21,pt=9.4):
 
 
 def note(y,s):
-    return para(y,s,pt=9.2,lead=12.2,font=H,ink=GREY)
+    return para(y,s,pt=10,lead=13.4,font=H,ink=GREY)
 
 
 def end(y,name,ref):
-    if y<61:raise ValueError(('overflow',name,y))
-    text(51,58,name,8.6,B,GREEN,link=ROOT+'/'+ref)
+    if y<68:raise ValueError(('overflow',name,y))
+    text(51,59,name,9.2,B,GREEN,link=ref if ref.startswith('https:') else ROOT+'/'+ref)
     print(name,'bottom',round(y,1))
 
 
@@ -125,198 +140,348 @@ def plot(x,y,w,h,xmax,ymax,xt,yt,curve,series,fmt):
 
 
 def first():
-    page(1,'Abstract','When does a shared instruction pay?')
-    y=para(671,"A simulated processor used an instruction its own search program had selected. The next search finished 1,408 cycles earlier. Every candidate score was unchanged, the same successor was already in the initial plan, and its deployment gain fell below the precommitted 1% threshold.",pt=14,lead=17.7)
-    y=section(y-11,'A stronger result came from the software control')
-    y=para(y,"For independent three-operation blocks we characterize exactly when reuse can beat private fusion at any budget. With equal weights a pair needs a third distinct use. Unequal weights give a local test, a certificate for skipping search, and a prediction for how the entire benefit curve changes with the available slots.")
-    y=para(y-6,"Removing pairs with fewer than three uses accelerated exact branch and bound in 77 of 80 fresh simulated workloads. A more elaborate filter usually lost. Allowing the compiler to bind two inputs to the same register recovered hardware use that a literal matcher missed.")
-    text(51,455,'FIGURE 1     A shared checkpoint, two executions',9,B,GREEN)
-    y0=375
-    rect(51,y0,116,55,PALE)
-    text(60,y0+34,'One checkpoint',10.5,B)
-    text(60,y0+15,'8 types, 3 slots',9,H,GREY)
-    for i,(v,name,col) in enumerate(zip(loop['cycles'],['Software','Enabled'],[GREY,GREEN])):
-        yy=y0+42-29*i
-        line(167,y0+27,189,yy,GREY)
-        text(197,yy-3,name,9.4,B,col)
-        rect(254,yy-6,190*v/max(loop['cycles']),12,col)
-        text(454,yy-3,f'{v:,} cycles',9.4,B,col)
-    y=note(354,"Same simulated PicoRV32 core with the extension physically present. Both arms scored 56 portfolios. The activation saved 6.10% of the software search time. The next operation saved 0.614% on deployment.")
-    y=section(y-14,'Two endpoints give different hardware rankings')
-    y=para(y,"On 20 new problems after a change of search algorithm, the two-operation replacement saved 2.06% of cycles versus software. A larger fixed set saved 2.92%. Under estimated per-design clocks the replacement beat the larger set on ten of twelve additional placements. A fixed implementation of the same two operations tied it throughout.")
-    y=section(y-11,'What is established')
-    y=para(y,"This is a one-lineage intervention and a separate theoretical study of a restricted compiler model. We have no demonstration of compounding, an autonomous change of algorithm, or a measured silicon speedup. The mathematical arguments are drafts. Reproduction used a fresh checkout on the same machine.")
-    end(y,'Study map, protocol commitments and machine-readable claims','README.md')
+    page(1,'An experiment in processor design','The fourth plan')
+    text(52,648,'Can a processor help design its own successor?',20,I,GREEN)
+    y=story(601,"On the fourth try the machine found a plan it could never beat.")
+    y=story(y-5,"It went on looking.")
+    y=story(y-12,"We know this because we kept the list. There were fifty-six plans in all. The fourth earned 3,392 points. The thirty-first earned just as many. At the end of the list, the machine reported the fourth plan.")
+    y=story(y-11,"We had been watching the clock. It took us a little longer to see what was sitting there in the fourth line.")
+    base=y-113
+    for i,v in enumerate(R['old']['ordered']):
+        x=53+i*9.1
+        best=v==R['old']['best']
+        rect(x,base,5.5,84*v/3392,GREEN if best else '#B3C6C9')
+        if best:
+            text(x+2.75,base+93,f'Plan {i+1}',10,B,GREEN,'center')
+    line(51,base,561,base,GREY)
+    y=note(base-17,'The score of each plan, in the order the machine tried them. The two dark bars mark the highest score. A point is one instruction the plan could save in the work we recorded.')
+    y=story(y-14,"A processor is the part of a computer that carries out instructions. We built a working model of one inside a laptop. We gave it a program that looks for short runs of instructions it can turn into a single new one.")
+    y=story(y-10,"We ran the same search twice. When the program could use its first shortcut to choose a second, it finished 1,408 clock ticks earlier, a saving of 6.10%. Both runs chose the same plan.")
+    y=story(y-10,"Then we asked how many of those ticks either search needed to spend.")
+    jump(51,90,'The experiment   2',2)
+    jump(226,90,'The stamp puzzle   3',3)
+    jump(413,90,'Methods and proofs   9',9)
+    if y<101:raise ValueError(('first',y))
+    end(y,'Read the original log and replay the two searches','README.md')
 
 
-def criterion():
-    page(2,'Model and deterministic results','The third occurrence')
-    y=para(673,"A block is a word of three sequential primitive register operations. The dictionary can buy a pair or a whole word at a price of one slot. The same definition can be used at every matching location, and the compiler may reparse freely. We maximize removed instructions. Repeated executions are represented by one positive weight. Equal syntax is the identity rule.")
-    y=section(y-9,'The coupon representation')
-    y=para(y,"Give word i two coupons of weight w(i). Either pair earns the first. Its full triple earns both. Overlapping pairs cannot be used together, even if the two pairs spell the same thing. The private baseline B(k) buys the k heaviest triples. The gain is OPT(k) minus B(k). This is exact coverage for blocks of length three [1, 2].")
-    rect(51,453,510,68,PALE)
-    for i,(t,v) in enumerate([('A B C',4),('A B D',3),('A B E',2)]):
-        x=66+i*89
-        text(x,494,t,15,M)
-        line(x,489,x+28,489,GREEN,2)
-        text(x,469,f'weight {v}',9,H,GREY)
-    text(338,495,'Shared AB earns 9',11,B,GREEN)
-    text(338,474,'Best private triple earns 8',10,H)
-    y=section(429,'Proposition 1. An exact test for any improvement')
-    y=para(y,"For each pair, sort its incident weights from lightest to heaviest. Sharing helps for at least one budget if and only if some weight is strictly smaller than the sum of its predecessors. The test includes equal weights and overlapping supports. With unit weights it reduces to three distinct words.")
-    y=para(y-4,"Proof. If the test never fails for a pair, drop it and inspect the first coupons actually lost. The heaviest lost word has weight at least that of all the others combined. Its private triple restores at least the loss for one slot. If nothing was lost the slot can be left free. Repeat. Conversely, at a failing weight x buy every triple heavier than x. One more slot earns at most 2x privately. The offending pair earns more than 2x on the remaining words. This constructs a witness budget.")
-    y=section(y-9,'Proposition 2. Simultaneous unit-weight curve')
-    y=para(y,"For n words suppose at most three contain each pair, and the X supports of size three are disjoint. Then the exact surplus at every k from zero through n is")
-    text(306,y-6,'min( k, X, floor((n - k) / 2) ).',14,T,GREEN,'center')
-    y=para(y-27,"After elimination, t pairs gain at most t over the private rate. Only k - t words can earn second coupons, so gain is also at most n - k - t. Choose t equal to the displayed minimum. There are enough untouched words for k - t triples. This attains both constraints.")
-    y=note(y-8,"Small exhaustive check. Across 21,108 distinct binary and ternary corpora, the incidence criterion passed 101,836 budget checks. Using the curve beyond its assumptions gave 177 errors. The general weighted test passed all 65,535 nonempty binary corpora with weights 1 through 3 on present words.")
-    end(y,'Full argument, support counterexamples and finite probability bounds','ONSET.md')
+def stop():
+    page(2,'The experiment','How soon could it have known?')
+    y=story(657,"Each plan had room for three shortcuts. The program had eight to choose from. To make a plan, it picked three and counted how much work they would save together.")
+    y=story(y-10,"Here is what each shortcut could save on its own. The letters follow the order in which the program met them.")
+    for i,v in enumerate(R['old']['single']):
+        x=51+64*i
+        on=i in (0,1,5)
+        rect(x,y-66,61,55,PALE if on else '#F4F5F5')
+        text(x+30.5,y-30,'ABCDEFGH'[i],10,B,GREEN if on else GREY,'center')
+        text(x+30.5,y-54,f'{v:,}',17,T,GREEN if on else INK,'center')
+    y=story(y-95,"Take the three biggest numbers. There are several ways to pick the last one. Plan four chose A, B and F.")
+    text(306,y-20,'3,347  +  30  +  15  =  3,392',23,T,GREEN,'center')
+    y=story(y-53,"Two shortcuts sometimes save the very same step. You can cross it off only once. That makes the sum a ceiling. A plan can fall short of it, but no plan can go higher.")
+    y=story(y-10,"Plan four reached the ceiling. That was enough to settle the question, even with fifty-two plans still on the list.")
+    y=section(y-16,'What it cost to find out')
+    y=story(y,"We built two versions of a new program. One checked every plan. The other paid for adding up those three numbers and stopped if it reached their sum. Both ran in software with the score log off.")
+    rows=[]
+    for name,k in [('The original list','old0'),('A list with overlapping shortcuts','overlap0')]:
+        a,b=R['pilot'][k]
+        rows.append([name,f'{a:,}',f'{b:,}',f'{abs(a-b):,} '+('fewer' if a>b else 'more')])
+    y=table(y-1,['Clock ticks','Try every plan','Check the sum','Difference'],rows,[196,104,112,98],24,10.3)
+    y=story(y-24,"On the second list no plan could reach the ceiling. The program checked them all and paid for the extra arithmetic besides.")
+    end(y,'Inspect both versions, including the runs with the score log on',NEW+'/README.md')
 
 
-def onset():
-    page(3,'Sparse limit','Predicting the first useful reuse')
-    y=para(674,"Draw n distinct words uniformly from q cubed possibilities. All weights are one. When n divided by q to the power 4/3 approaches c, the number of three-word pair collisions approaches a Poisson variable of mean 4c cubed / 3. The probability of a strict gain at some budget therefore approaches the green curve below.")
-    text(51,593,'FIGURE 2     Frequency of strict gain at any budget',9,B,GREEN)
-    series=[]
-    for q,col in [(8,RUST),(512,BLUE)]:
-        series.append(([(v['c'],v['observed']['frequency'],*v['observed']['wilson95']) for v in A['scale'] if v['q']==q],col))
-    plot(87,398,303,164,1.5,1,[0,.5,.75,1,1.25,1.5],[0,.25,.5,.75,1],lambda x:1-math.exp(-4*x**3/3),series,lambda x:f'{100*x:.0f}%')
-    text(244,367,'Workload scale c',9,H,GREY,'center')
-    for j,(s,col) in enumerate([('Limit',GREEN),('512 symbols',BLUE),('8 symbols',RUST)]):
-        dot(422,548-j*20,3,col);text(433,545-j*20,s,9.5,B,col)
-    para(472,"2,000 trials per cell. Whiskers are pointwise 95% Wilson intervals. Five scales and seven alphabets give 70,000 sampled corpora.",416,145,9.3,12,H,GREY)
-    y=section(337,'Why a birthday calculation needs a dependence check')
-    y=para(y,"Any three distinct rows have eight choices of left or right pair. In independent rows a specified coincidence has probability q to the power -4. Two positions inside a word share one letter. Treating all 2n positions as independent draws would give the right leading mean without a proof of the law.")
-    y=para(y-4,"Use a neighborhood of indicators sharing a row [3]. For two distinct events sharing one, two or three rows, the joint probabilities are bounded by q to powers -8, -6 and -5, respectively. At the stated scale their sums vanish. Repeated rows have probability at most n(n-1)/(2q cubed), which also vanishes. Conditioning on no repeats gives the specified sampling rule. With high probability the collision supports are disjoint, so a single draw governs the whole curve on page 2.")
-    y=section(y-8,'Finite alphabets matter')
-    y=para(y,"At c = 1 the limit is 73.64%. The 512-symbol estimate was 72.4% (1,448 of 2,000), versus 71.75% for independent pair positions. With eight symbols the observed frequency was 53.2%. The limiting law is a poor numerical substitute for this small case. No trials with irregular supports were excluded.")
-    end(y,'Proof with explicit error terms and the full sampling grid','ONSET.md')
+def cat():
+    page(3,'A pencil experiment','One more cat')
+    y=story(655,"Suppose you have a box of rubber stamps, one for each letter of the alphabet. Your job is to print nine little cards.")
+    for i,(label,n) in enumerate([('CAT',4),('CAR',3),('CAN',2)]):
+        for j in range(n):
+            x=52+j*103
+            b=y-47-41*i
+            rect(x,b,94,35,'#F1F5F3')
+            text(x+27,b+10,label[:2],20,M,GREEN)
+            text(x+51,b+10,label[2],20,M)
+        text(559,b+11,f'{n} copies',11,H,GREY,'right')
+    y=story(y-159,"That will take 27 presses. You can have one new stamp made. It can carry two letters or three. What would you put on it?")
+    y=story(y-10,"CAT is tempting. There are four cats, more than anything else. Each one would take a single press where it used to take three. That saves eight presses.")
+    y=story(y-10,"Now put a finger over the last letter of every card.")
+    y=story(y-10,"What’s left is CA, nine times. A stamp for CA saves just one press at a time. But it saves one on every card. The job takes 18 presses instead of 19.")
+    y=story(y-10,"Add one more cat. The whole word saves ten presses. The two letters save ten, too. One card has taken away the advantage of sharing.")
+    y=section(y-16,'Where the stamps meet the machine')
+    y=story(y,"In our simplest model a letter stands for an instruction. A card is a short job, and its number of copies tells us how often the job runs. A new stamp stands for one shortcut the processor can learn. Each costs one place in the box.")
+    y=story(y-9,"Counting presses lets us ask a precise question. Timing a processor takes a separate experiment. A single instruction can take several ticks.")
+    end(y,'See the exact rule for unequal numbers of copies', 'WEIGHTED.md')
 
 
-def unequal():
-    page(4,'Variable execution counts','Frequency of a win and size of a win')
-    y=para(675,"Give every word an independent uniform weight on (0,1). Let alpha be the fraction of slots per word. For interior fractions at c = 1, the model predicts that strict improvements are most frequent at alpha = 0.2828. The largest expected gain occurs earlier, at 0.1974. Neither number recommends an area budget.")
-    text(51,611,'FIGURE 3     Green curves show interior limits. Blue points are fresh simulations.',9,B,GREEN)
-    rows=A['weighted']['1000']['cells']
-    for j,maximum in [(3,.4),(4,.12)]:
-        x=84+254*(j-3)
-        text(x,584,'Probability of gain' if j==3 else 'Mean gain in weight units',10,B)
-        series=[(v['x'],v['observed'],*v['interval']) if j==3 else
-                (v['x'],v['mean'],v['mean']-1.96*v['se'],v['mean']+1.96*v['se']) for v in rows]
-        plot(x,443,207,126,1,maximum,[0,.25,.5,.75,1],[0,maximum/2,maximum],
-             lambda a:1-math.exp(-4*theory(a,3)/3) if j==3 else 4*theory(a,4)/3,
-             [(series,BLUE)],lambda t:f'{t:.0%}' if j==3 else f'{t:.2f}')
-        text(x+103,414,'Fraction of slots per word',8.8,H,GREY,'center')
-    y=note(395,"4,000 samples of 10,000 words each, 1,000 symbols. Each corpus supplies all eleven budgets. Intervals are pointwise Wilson or 1.96 standard errors. Integer weights were divided by 2 to the power 30. Values at 0 and 1 extend the interior curves. Actual endpoint surplus is zero. The grid cannot resolve the exact maximizers.")
-    y=section(y-12,'Why a price can certify the answer')
-    y=para(y,"At price p per definition, a private word of weight w contributes max(2w-p,0). If a pair already covers it, the value is w + max(w-p,0). The difference r is min(w, max(p-w,0)). At p equal to twice the k-th largest weight, sum the positive parts of (sum of r on each pair minus p). This upper-bounds the hard-budget surplus. Zero certifies optimality of the private plan. A positive bound can be loose.")
-    y=para(y-5,"In the sparse limit, disjoint triples of incident words make the priced gains additive. At an interior slot fraction the private cutoff approaches 2(1-alpha). A bounded number of slot changes can be absorbed by private words arbitrarily near that cutoff. Thus the hard-budget and priced surplus have the same limit.")
-    y=section(y-7,'A closed form with a small effect')
-    y=para(y,"For i = 1, 2, 3, 4 take max(0, 1 - i x alpha) to power j. Multiply these four terms by 8, -12, 6 and -1 respectively. Divide their sum by j factorial to obtain L(j). With mean collision count lambda, the probability is 1 - exp(-lambda L(3)) and the mean is lambda L(4). At alpha = 0.20 the observed mean was only 0.1022 normalized operations. The relative gain tends to zero.")
-    y=note(y-3,"At 1,000 symbols, 48.675% of corpora gained at some budget. The predicted limit is 48.658%. Individual budget gains and the event of a gain anywhere are different quantities. The any-budget event depends on the triangle inequality for three random weights.")
-    end(y,'Marked limit, price argument, simplex integral and exact derivative checks','WEIGHTED.md')
+def replacements():
+    page(4,'Three letters','What if the box is already full?')
+    y=story(655,"This time you have room for three new stamps. Start with the three whole words you print most often.")
+    for i,(words,n) in enumerate([('CAT    CAR    CAN',9),('DOG    DOT    DOE',5),('PEN    PET    PEA',5)]):
+        b=y-39-i*34
+        text(65,b,words,17,M)
+        text(292,b+1,f'{n} copies of each',12,H,GREY)
+        text(548,b+1,'shared pair   '+words[:2],11,B,GREEN,'right')
+    y=story(y-138,"CAT, CAR and CAN save two presses apiece on 27 cards. That’s 54 presses saved. Allow one shared pair and two whole words. The best you can do is 51. With two shared pairs and any whole word you can get to 52. Try CA, DO and PEN.")
+    y=story(y-10,"Now give up all three whole words.")
+    y=story(y-10,"CA saves 27 presses. DO saves 15. PE saves 15. Together they save 57. If you insist on making a gain at every step, you will put the old stamps back in the box and never see the better plan.")
+    y=section(y-17,'How far must we be willing to look?')
+    y=story(y,"In this example no pair of letters occurs in more than three different words. A hundred copies of CAT would still count as just one word for this purpose.")
+    y=story(y-10,"We found a general rule. Suppose your words are all three letters long. Count how many different words contain each pair of neighbors, in order. Write down the largest count.")
+    y=story(y-10,"If you started with the most useful whole words and a better plan exists, you never have to replace more stamps than that number to get a gain. You may have to replace exactly that many. The example above makes you do it.")
+    y=story(y-10,"The proof rests on a small fact you can see in CAT. You can use CA or AT. You can’t use both. Each would need the A.")
+    end(y,'Read the exchange proof and check the family of tight examples',NEW+'/PROOF.md')
 
 
-def greedy():
-    page(5,'Approximation guarantees','Where immediate gain breaks down')
-    y=para(674,"Charge one slot per distinct definition. Reparse optimally after each addition. Greedy buys the largest true marginal gain. The score here is the weighted number of removed instructions. A 43% guarantee on savings is not a guarantee on elapsed time.")
-    y=table(y-4,['Maximum block length','Guarantee on savings','Sharp limit'],
-        [['Two','Exact','100%'],['Three','1 - (1 - 1/k) to power k','63.21%'],
-         ['Four, k at least 2','[1 - (1 - 2/k) to power k] / 2','43.23%']],[178,230,102])
-    y=section(y-23,'A change at four')
-    y=para(y,"Coverage proves the three-operation bound [1]. For four operations let G be the current score and g the largest feasible gain. On any word worth at most two under the optimal plan, twice its current saving suffices unless that saving is zero. In that case the short optimal definitions pay the difference in their individual marginals. A repeated pair counts both disjoint uses.")
-    y=para(y-5,"An exact full word earns three, and is unique to that word. Allow it one extra g. A current saving of one leaves at most one unpaid unit, available from a triple. At zero, a direct definition can earn three. In a grammar requiring two or three children, a short optimal child contributes at least one, and a primitive triple supplies the other two. Summing gives OPT at most 2G + kg. Iterating yields the bound above.")
-    y=section(y-7,'Tightness and the price of a short horizon')
-    y=para(y,"Take weighted blocks A X Y B. Many profitable middle pairs XY each obstruct two outer pairs. Either outer pair alone adds nothing after the middle is installed. Both together add one. A cyclic construction approaches the stated limit even with free re-parsing. It is closely related to prior worst cases for pair compression [4, 5]. In the literal 90,000-block check at 600 slots the ratio was 43.92%, or 44.05% after perturbing away ties with outer pairs.")
-    y=para(y-4,"In a separate uniform construction, after all centers are bought the best additional value with b slots is the larger of br and floor(b squared / 4), where r counts choices at either outer position. At r = 4 the first strict advantage of planning the two sides together is at 17 additional slots. The original residual budget was only 15.")
-    y=section(y-7,'On a processor the abstraction can disappear')
-    y=para(y,"In the 15-word strict example, enumeration of all 2,925 plans gave a unique optimum of 102 removed instructions. Greedy saved 75 with three strict winners. The optimal loop fell from 2,379 to 1,971 cycles. But adjacent XORs combine if unrolling is allowed. Software then used 838 cycles versus 834 for the optimum and 838 for greedy. A larger program bought away nearly all the advantage.")
-    end(y,'Complete constructions, charge argument and finite tests','FOUR.md')
+def square():
+    page(5,'Four letters','A box of sixteen stamps')
+    y=story(655,"Add a fourth letter and there is room for two stamps side by side. That small change breaks the rule.")
+    top=y-5
+    for i,pair in enumerate(['AB','CD','EF','GH']):
+        yy=top-53-30*i
+        text(65,yy,pair,12,M,GREEN)
+        for j,last in enumerate(['IJ','KL','MN','OP']):
+            x=95+63*j
+            if not i:text(x+30,top-21,last,12,M,GREEN,'center')
+            rect(x,yy-8,60,28,'#F7E6D9' if not i+j else PALE)
+            text(x+30,yy+1,pair+last,13,M,INK,'center')
+    para(top-28,"Each row starts with the same two letters. Each column ends with the same two. Print six of every card except the shaded one. Print five of that one.",367,191,12.4,16,H,GREY)
+    y=story(top-182,"There are 95 cards here. Now add eight other four-letter words, four copies of each, using fresh letters. They share no pairs with one another or with the square.")
+    y=story(y-9,"Fill the box with the sixteen whole words in the square. Each takes one press. For the 32 other cards you still need four presses apiece.")
+    y=table(y-1,['In the box','Square','Other cards','Total presses'],
+            [['16 whole words','95','128','223'],['8 pairs and 8 other words','190','32','222']],[211,80,102,117],24,10.8)
+    y=story(y-25,"The second plan uses AB, CD, EF, GH and the four column stamps, leaving eight places for the other words. The reward for all that trouble is one press.")
+    y=story(y-10,"Here is the part that surprised us. Keep even one of the original sixteen stamps and you cannot save that press. Every original stamp has to go.")
+    y=story(y-10,"We can make examples like this as large as we please. Every pair still appears in at most four words. The proof on page 12 explains what holds them together.")
+    end(y,'Check the arithmetic for every subset of row and column stamps',NEW+'/distance.json')
+
+
+
+def peak():
+    page(6,'One change at a time','The price of one press')
+    y=story(655,"Suppose the stamp maker will trade with you. Bring back an old stamp and take home a new one. One trade a day. Every evening you have to print the cards for the next morning.")
+    y=story(y-10,"You start at 223 presses. You know how to finish at 222. How hard will the hardest evening be?")
+    b=y-163
+    counts=[223]+[r['presses'] for r in BOX['path']]
+    for v in [222,230,240,245]:
+        yy=b+5.1*(v-222)
+        line(91,yy,543,yy)
+        text(81,yy-3,v,10,H,GREY,'right')
+    previous=None
+    for j,v in enumerate(counts):
+        x=94+28*j
+        yy=b+5.1*(v-222)
+        if previous:line(*previous,x,yy,GREEN,1.9)
+        dot(x,yy,3.4,RUST if v==245 else GREEN)
+        if not j%2:text(x,b-17,j,10,H,GREY,'center')
+        previous=x,yy
+    text(316,b-36,'Stamps traded',10,H,GREY,'center')
+    text(318,b+131,'245 presses',11,B,RUST,'center')
+    y=story(b-68,"Here is one way through. On the first day, trade ABIJ for a stamp for one of the other words. You lose fifteen presses on the five copies of ABIJ and save twelve on the other cards. That evening takes 226 presses.")
+    y=story(y-9,"By the sixth evening you’re up to 245. Perhaps you could have chosen better. We tried to find a gentler way.")
+    y=story(y-9,"Count how many of the eight row and column stamps you own. You start with none and end with eight. Even if you trade back and forth, there must be an evening when you own exactly four.")
+    y=story(y-9,"With four of them, the very best box takes 245 presses. The line above never goes higher. So the answer is exact. To save one press a day in the end, you have to spend 22 extra on the hardest day.")
+    y=note(y-9,"We counted every possible choice of 16 stamps from 120 by grouping boxes with the same shared pairs. Only one box beats 223. You can follow these 16 trades in the interactive example linked below.")
+    end(y,'Download the stamp puzzle and step through all sixteen trades',URL+'/blob/main/turning/desk.html')
+
+
+def again():
+    page(7,'Back at the processor','The second shortcut gets a turn')
+    y=story(656,"The stamp puzzle tells us what can happen in a model. We wanted to see what happened in our program. We gave the version that knew when to stop a new list. This time the list came from the program itself. As it looked up numbers and added scores, it ran the same little stretches of code over and over. Our laptop counted them.")
+    y=story(y-10,"One particular pair of instructions ran 37,103 times on our test job. The program chose to make that pair a single instruction. We built it into the model.")
+    y=story(y-10,"Then we saved the machine at the instant before its next search. We let it run twice from that point. Once it had to do the old steps. Once it could use its new instruction. We counted the ticks until each run finished.")
+    y=section(y-15,'The time needed to choose the next instruction')
+    rows=[]
+    for i,name in [(1,'Use the first to choose the second'),(2,'Use the second to choose the third')]:
+        a,b=STEPS[i]['search']
+        rows.append([name,f'{a:,}',f'{b:,}',f'{a-b}'])
+    y=table(y,['What changed','Off','On','Ticks saved'],rows,[249,77,77,107],26,10.8)
+    y=story(y-26,"For the second comparison we left the first shortcut on in both runs. That way the second had to earn its own keep.")
+    y=story(y-10,"It did. The machine used the second instruction forty times before it announced its choice of a third. It saved 160 more ticks on that search.")
+    y=section(y-15,'What the new instructions did on the job')
+    y=story(y,"Before we ran the test we asked each addition to cut at least 1% from the time for a whole job and for the same job with its short sequences reversed. The first saved about 8.38%. The second saved 0.82%. The third saved less than one hundredth of one percent.")
+    y=story(y-9,"We were getting a quicker answer to a question we had been asking over and over. We still had to find out whether it paid to ask it again.")
+    end(y,'Read the rule we recorded before these runs',NEW+'/PROTOCOL.md')
+
+
+def once():
+    page(8,'The comparison that decided it','What the first plan held')
+    y=story(655,"We went back to the first search of the new program. It had been asked to choose three instructions. Our rules allowed it to install just one. The two we left out were still there in the record.")
+    y=story(y-9,"They were the very two the machine would choose in the next two searches, in the same order.")
+    y=story(y-9,"We put all three in at once. We compared the finished programs down to the last bit. They were identical.")
+    y=section(y-16,'How much work went into choosing them?')
+    for i,(label,n) in enumerate([('Three searches, with upgrades',R['staged']),
+                                  ('One search, before any upgrade',STEPS[0]['software']),
+                                  ('One pass through six counts',STEPS[0]['direct'])]):
+        b=y-18-i*32
+        text(52,b,label,11,H)
+        rect(230,b-2,235*n/R['staged'],12,[GREY,GREEN,RUST][i])
+        text(559,b,f'{n:,} ticks',11,B,INK,'right')
+    y=story(y-117,"Why is the last bar so short? On this list no pair of instructions belonged to two different groups. The laptop checked that fact and supplied the counts. A smaller program could read them once and take the three biggest savings for whole groups. It needed 835 ticks.")
+    y=story(y-10,"These counts leave out the laptop’s work. Charging for the extra builds would make the longer route more expensive still.")
+    y=story(y-10,"One program on one simulated processor gives us little ground for saying what other machines will do. But we know what happened to this one. Each of its first two inventions helped it look for the next. The first search alone had already supplied every instruction we built.")
+    y=story(y-10,"We began by wondering how fast a machine could learn to do its own work. The fourth line of an old list taught us to ask which work it could leave undone.")
+    end(y,'Check the two finished programs and every recorded search',NEW+'/results.json')
+
+
+def methods():
+    page(9,'How to check the experiments','One checkpoint, two futures')
+    y=para(660,"Our laptop runs a model of a small RISC-V processor called PicoRV32. The laptop identifies legal instruction sequences, counts their uses, builds the circuits and checks the answers. The program inside the model ranks plans. It receives no winning plan. All cycle counts below come from simulation.")
+    y=section(y-9,'The original fork on page 1')
+    y=para(y,"The first custom operation doubled a number, cleared its two low bits and added a second number. It replaced code at two places. We saved the processor state and kept that circuit present in both runs. One path did the arithmetic in software. The other used the circuit 172 times by the last score and 176 times in all. The software path used it zero times. All 56 ordered scores agreed.")
+    y=table(y-4,['Recorded event','Software','With circuit','Ticks saved'],
+            [['First item reported','22,485','21,109','1,376'],['Successor reported','22,852','21,452','1,400'],
+             ['Selection finished','23,085','21,677','1,408']],[215,95,105,95],21,10.1)
+    y=para(y-20,"The chosen successor computes eight times one input plus the other, familiar address arithmetic [6]. Installed at five places, it cut the full job from 2,179,692 to 2,166,304 cycles. The reversed version fell from 2,179,761 to 2,166,373. Both saved 0.614%. Both runs missed the 1% requirement. There was no common discovery deadline. The stopping experiment on page 2 came after we had read these logs.")
+    y=section(y-10,'A separate program on pages 7 and 8')
+    rows=[]
+    for i,s in enumerate(STEPS):
+        rows.append([['Original','First','Second','Third'][i],f"{s['strict'][1]:,}",f"{s['mirror'][1]:,}",f"{s['logic']:,}",f"{s['mhz']:.2f}"])
+    y=table(y,['Last addition','Job cycles','Reversed','Logic cells','Min MHz'],rows,[115,105,104,99,87],20,10.2)
+    y=para(y-19,"The new program checked the ceiling without recording intermediate scores. Its first shortcut shifts right by one bit and masks the result. The next multiplies by 16 and adds. The last inverts the high bit, isolates it and adds two. Each row includes all preceding additions. The whole model met 25 MHz in all three layouts. Page 16 gives the hardware limits.")
+    y=para(y-6,"Three searches without these circuits took 21,251 cycles in total. Using them took 20,655. For the final search alone, keeping only the first took 7,380, using both took 7,220 and disabling both took 7,664. Comparing the last two counts alone would credit the second circuit for work the first did.")
+    end(y,'Inspect the new logs, proofs and checkpoints',NEW+'/README.md')
 
 
 def solver():
-    page(6,'Controlled algorithm comparison','What survived stronger software?')
-    y=para(673,"For each surviving subset of pairs, the best completion chooses the largest residual private gains. A covered word contributes one more coupon, an uncovered one contributes two. That exact solver beat exhaustive lookup on all 80 workloads in the first fresh panel, by 66.51 times at the median. Exhaustive lookup was a weak opponent.")
-    y=section(y-10,'A second panel gave both sides early exits')
-    y=para(y,"The comparison below uses 80 new 15-word tasks, three slots, four equally represented alphabet sizes, half unit weights and half integer weights. All procedures were checked against unrestricted enumeration. General branch and bound orders singleton values and stops when no remaining combination can improve the incumbent. The support test drops pairs touching fewer than three words.")
-    labels=[('01','Support filter','Branch and bound'),('12','Weighted filter','Support filter'),
-            ('03','Price test','Branch and bound'),('04','Residual solver','Branch and bound')]
+    page(10,'Checking the software','The cost of crossing things off')
+    y=para(658,"Choose three stamps for fifteen distinct three-letter words. We asked several programs to find the best score. Each answer had to match a separate check of all plans.")
+    y=section(y-10,'A rule cheap enough to use')
+    y=para(y,"Cross off any pair that appears in only one or two different words. Even if both need it, a stamp for the more frequent word saves at least as much. In the first 80 problems we also used the frequency rule on page 13. We tried surviving pairs in groups and filled the remaining places with whole words. This beat a program that looked up the scores of every plan by a factor of 66.51 at the median.")
+    y=para(y-6,"That opponent had to finish the list. We gave the next one a way out. It kept the best score so far and skipped whole groups of plans whenever even their most generous possible score could only tie it. This is called branch and bound.")
+    labels=[('01','Simple count','Branch and bound'),('12','Sort by frequency','Simple count'),
+            ('03','Check a price','Branch and bound'),('04','Fill remaining slots','Branch and bound')]
     rows=[]
     for code,cand,reference in labels:
         d=A['prune']['0'][code]
         rows.append([cand,reference,str(d['wins'])+'/80',f"{d['median']:.3f}x",f"{d['min']:.3f}x"])
-    y=table(y-6,['Method','Reference','Wins','Median','Worst'],rows,[130,151,66,82,81])
-    y=note(y-15,"Ratio is reference cycles divided by method cycles on the same problem. Above one favors the method. The weighted filter and price test include their own overhead. Lower work counts can lose on branches or bookkeeping.")
-    y=section(y-10,'The cheap filter transferred best across the panel')
-    y=para(y,"Median ratios versus branch and bound were 1.027, 1.309, 1.181 and 1.213 at 3, 5, 8 and 16 symbols. The three losses occurred at three symbols. On the worst case, n3i2, the simpler reference spent 18,887 cycles and the support rule 19,451. Both earned eleven. The portfolio objective admits ties. In the first panel seven of 80 outputs differed while achieving the same value.")
-    y=section(y-6,'Why the distinction matters for hardware')
-    y=para(y,"The literal address calculation accelerated in the next experiment largely disappears from these faster implementations. On the original strict task the exhaustive guest spent 2,326,932 cycles, lookup 486,385 and an orientation certificate 38,639. Adding the support test to branch and bound reduced the cost to 23,026. These are distinct exact programs with different control flow. Only the paired fork on page 7 isolates hardware activation.")
-    y=note(y-5,"All programs use a fixed RV32I target and a zero-extension core for these controls. Simulated guest time excludes host aggregation and independent verification. Absolute numbers depend on this compiler and memory model.")
-    y=note(y-3,"Adverse mechanism. On n8i13 both the generic and support-filter methods exited at the disjoint top-three test. The full filter including sorting took 13,603 cycles versus 9,951 for the support rule. The price certificate took 8,906.")
-    end(y,'Panel generator, solver controls and all per-task outcomes','PRUNING.md')
+    y=table(y-5,['Method','Compared with','Faster','Median','Worst'],rows,[132,143,70,82,83],23,10.1)
+    y=note(y-16,"A second set of 80 problems. Divide the other program’s cycles by the method’s cycles. A ratio above one favors the method. Each row includes the cost of its own checks.")
+    y=para(y-10,"The simple count won 77 times. All three losses came from problems with just three letters to choose from. In the worst, n3i2, both programs scored eleven. Counting cost 19,451 cycles. The other program used 18,887.")
+    y=para(y-6,"Sorting by frequency lets us eliminate more pairs (page 13). It beat the simple count just three times. On n8i13 both methods could stop as soon as they saw the top three choices. Sorting still took time. The bill went from 9,951 cycles to 13,603. Checking a price instead took 8,906.")
+    y=section(y-9,'Why the first comparison was so large')
+    y=para(y,"On the original test problem, scoring everything cost 2,326,932 cycles. Table lookup cut that to 486,385. A check using left and right pairs needed 38,639. Adding the simple count to branch and bound brought the cost to 23,026. The programs do different work. These differences cannot be attributed to a new circuit.")
+    y=note(y-7,"At 3, 5, 8 and 16 letters (20 cases each, half with equal counts), median ratios were 1.027, 1.309, 1.181 and 1.213. Both sets used a simulated core with no custom operations.")
+    end(y,'Review the generator, all losses and the comparison rules','PRUNING.md')
 
 
-def fork():
-    page(7,'Intervention','A real fork and a failed gate')
-    y=para(673,"The Mac profiles and aggregates legal intervals, emits RTL and runs verification. The simulated guest constructs a dictionary, enumerates portfolios and emits scores. It does not receive the winner. The same compiled selector profiled its own address arithmetic. One definition replaced two static sites. We installed the highest standalone scorer within its best three-type portfolio.")
-    rect(51,543,510,56,PALE)
-    text(63,578,'FIRST     ((a << 1) & 0xfffffffc) + b',11,M,GREEN)
-    text(63,557,'NEXT      b + (a << 3)',11,M,GREEN)
-    text(550,578,'2 static sites',9.5,B,INK,'right')
-    text(550,557,'5 static sites',9.5,B,INK,'right')
-    y=para(522,"Forking from one saved state kept the first unit physically present. Only the chosen instruction path changed. The disabled path retired zero custom instructions. The enabled path retired 172 by the final candidate score and 176 overall. All ordered portfolio scores and proposals matched. The second operation implements familiar shift-add arithmetic [6].")
-    y=table(y-5,['Stage','Software','Enabled','Saved cycles'],
-      [['First portfolio item emitted','22,485','21,109','1,376'],['Selected successor emitted','22,852','21,452','1,400'],
-       ['Selection complete','23,085','21,677','1,408']],[227,93,90,100])
-    y=section(y-22,'No qualifying successor in this fork')
-    y=para(y,"The child reduced strict-task cycles from 2,179,692 to 2,166,304. The mirror fell from 2,179,761 to 2,166,373. Both reductions are 0.614%, below the 1% gate. Both runs therefore failed to produce a qualifying design. The original portfolio already contained both operations. The recorded times above measure fixed work, without a common discovery deadline.")
-    y=section(y-8,'A missed compiler mapping')
-    y=para(y,"On eight other problems the literal matcher found no sites in five faster programs. But b + (a << 3) computes nine times a when both inputs read the same register. Matching addition in either order and allowing repeated operands recovered 960 cycles across eight tasks in each of the five. The support-filter program fell from 112,305 to 111,345 cycles. A claim that the old hardware was completely dead would have been false.")
-    y=note(y-4,"The all-operand SAT contract covers the unit and combinational interface. The live simulator checks accepted operations, operands, retirement and counters. These checks do not prove unbounded core correctness. The low-bit mutation produced a counterexample replayed in Icarus.")
-    end(y,'Fork protocol, causal boundary and the exact frozen gate','LOOP.md')
-
-
-def timing():
-    page(8,'Redesign versus fixed sets','The clock changes the ranking')
-    y=para(674,"For the support-filter solver, all six eligible template types were independent pairs. The guest chose shifts 2 and 4 followed by addition. Its inherited acceleration shortened planning from 10,389 to 9,701 cycles. A direct guest scan of the aggregated counts chose the same functions in 787 cycles. The old operations were replaced, keeping the same hardware cap.")
-    labels=[('inherited','Inherited pair'),('replacement','Selected shifts 2, 4'),('two_fixed','Fixed shifts 2, 4'),('three','Fixed shifts 1, 2, 3'),('four','Fixed shifts 1 to 4'),('active','Fixed shifts 2 to 4')]
+def clocks():
+    page(11,'Changing the program','How long is a tick?')
+    y=para(658,"Five faster programs seemed to have no use for the old shortcut. We had missed a trick. Give it seven at both inputs. Out comes 56 + 7, or nine times seven. Letting the inputs share a register and accepting either order of addition saved 960 cycles per program over eight jobs. The simple count went from 112,305 to 111,345.")
+    y=para(y-6,"For that program we asked the original designer to pick replacements. Planning fell from 10,389 cycles to 9,701 with the old hardware on. A direct scan of the six independent counts took 787. The chosen circuits multiply by four or sixteen before adding. We call these shifts of two or four bits.")
+    labels=[('inherited','Old hardware'),('replacement','Chosen shifts 2, 4'),('two_fixed','Fixed shifts 2, 4'),('three','Fixed shifts 1, 2, 3'),('four','Fixed shifts 1 to 4'),('active','Fixed shifts 2 to 4')]
     rows=[]
     for k,label in labels:
         v=design[k]
         rows.append([label,f"{v['cycles']:,}",f"{(1-v['cycles']/v['base']):.2%}",f"{v['logic']:,}",f"{min(v['original']):.2f}"])
-    y=table(y-3,['Design','Cycles','Saving','Logic','Min MHz'],rows,[173,92,75,76,94],19)
-    y=note(y-14,"20 new tasks. Unmodified support-filter software used 281,236 cycles. Logic counts TRELLIS_COMB on the whole ECP5 25K. Each design used 509 flip-flops, 16 RAMs and zero multipliers. Minimum frequency uses the three initial routes. All fit at 25 MHz. Fixed 2, 4 and 2 to 4 were post hoc controls.")
-    text(51,370,'FIGURE 4     Estimated time of four shifts divided by time of two selected shifts',9,B,GREEN)
+    y=table(y-1,['Design','Cycles','Saved','Logic cells','Min MHz'],rows,[165,92,75,90,88],20,10.1)
+    y=note(y-16,"The same 20 new tasks took 281,236 cycles in software. Each design used 509 flip-flops, 16 memory blocks and no multipliers. Clock estimates are minima over three initial layouts. We added the fixed 2, 4 and 2 to 4 controls after seeing which operations ran.")
+    y=section(y-10,'Twelve more ways to lay out the circuits')
+    y=para(y,"At 25 million ticks per second the four-shift design wins. But a signal may take longer to travel across one layout than another. We divided each cycle count by that layout’s estimated clock rate, then divided the time for four shifts by the time for the chosen two. Above one, the chosen two finish sooner.")
     ratios=design['four']['ratio']
-    base=309
-    line(71,base,548,base,GREY)
+    base=y-61
+    line(69,base,550,base,GREY)
     for i,v in enumerate(ratios):
-        x=86+i*40
-        yy=base+235*(v-1)
+        x=87+i*40
+        yy=base+240*(v-1)
         col=RUST if v<1 else GREEN
         line(x,base,x,yy,col,1.6)
         dot(x,yy,3.4,col)
-        text(x,yy+(7 if v>1 else -13),f'{v:.3f}',7.7,B,col,'center')
-        text(x,274,str(101+i),8,H,GREY,'center')
-    text(64,306,'1',8,H,GREY,'right')
-    y=note(252,"New placement seeds 101 to 112. Ratios over one favor the selected pair. Every ratio uses the same 20 tasks and each configuration's reported achievable clock. The common 25 MHz result still favors the larger fixed set.")
-    y=para(y-7,"The median projected time ratio was 1.043. The two-shift solution lost on seeds 103 and 109. Its fixed two-shift counterpart tied it in all twelve placements. All three shifts actually used fit in 2,172 logic cells, fewer than the selected pair's 2,281. Definition count is an unreliable proxy for synthesized area.")
-    y=para(y-4,"Replacing inherited hardware saves 3,404 cycles per panel at 25 MHz. Charging one selection and 5.372 seconds of observed implementation work gives 39,457 panels to break even under optimistic assumptions. Against the faster three active shifts at the common clock, extra setup has no finite payback.")
-    y=note(y-3,"Adverse placement. At seed 103 the selected pair reached an estimated 78.90 MHz versus 80.23 for the larger set. At 109 the selected pair clocked slightly higher, but the extra cycles outweighed the difference.")
-    end(y,'Placement commitment, every seed and schedule assumptions','ROUTES.md')
+        text(x,yy+(8 if v>1 else -14),f'{v:.3f}',8.8,B,col,'center')
+        text(x,base-37,str(101+i),9,H,GREY,'center')
+    text(64,base-3,'1',9,H,GREY,'right')
+    y=para(base-57,"The chosen two won ten of twelve estimates, losing on layouts 103 and 109. The median ratio was 1.043. A fixed copy tied them every time. Three active shifts took less space than two.")
+    end(y,'Check all placement seeds, timing estimates and adverse layouts','ROUTES.md')
 
 
-def references():
-    page(9,'Reproducibility','What the measurements leave open')
-    y=section(670,'Models and ledgers')
-    y=para(y,"This is a single laptop study on an Apple M4 Pro with 24 GiB, macOS 26.7.4. Python, Zig, Verilator, Icarus, Yosys and nextpnr are pinned or versioned in the repository. The 32 KiB PicoRV32 system uses PCPI. ECP5 CABGA381 speed 6, 2,400 logic cells, 650 flip-flops, 16 memory blocks and zero DSPs were the common limits. Pins were unconstrained. Placement repetitions are not independent lineages.")
-    y=para(y-6,"The illustrative schedule charges proof, deliberate-fault checking, synthesis, one route and the enabled guest plan. It assumes no reconfiguration delay. Pricing all three initial routes instead requires 87,129 panels. Cost excludes guest simulation on the host, extraction, transport and board setup. No board, energy measurement, or measured bitstream speed is available.")
-    native=load('native/cost.json')
-    y=para(y-6,f"The native six-item scan took a median {native['kernel']['median']:.2f} ns per repeated hot query on the host. The logged guest scan projects to {native['scan_us']:.2f} microseconds at 25 MHz. Memory and output handling differ. The native median spans 21 blocks of 500,000 calls. Times ranged from 7.22 to 16.57 ns and declined markedly over the run. This is not a stationary per-request latency.")
-    y=section(y-8,'Reproduction and limitations')
-    y=para(y,"Run make shared-all to audit the archives and make shared-live to build the parent and replay both arms with the fault control. Separate full targets rebuild each study. Scripts, integer seeds, deviations, source licenses, tool hashes, evidence files and an adversarial review are linked below. All work is exploratory. There was no blind confirmation or independent research team.")
-    y=para(y-6,"The assistant developed the hypotheses, code, derivations, analysis and writing under the project owner's direction. The owner supplied the scientific objective. Direct proof review and independent execution remain needed. No priority or peer-review claim is made.")
-    y=section(y-8,'Sources and closest objections')
+def proof():
+    page(12,'Mathematical notes','Why the box must be emptied')
+    y=para(656,"On page 5 a spare whole word is worth twelve presses saved. Think of twelve as the price of a place in the box. Circle the row and column stamps you want. Every circle costs twelve. How much can the square repay?")
+    y=para(y-6,"An ordinary word such as CDKL has six copies. Its whole stamp saves eighteen. Give that stamp up, use one circled pair six times and spend the freed place on a spare. You have eighteen again. With both pairs you gain six. The five-copy word can add at most two more to the calculation.")
+    y=para(y-6,"Share the cost of a circle equally among its four squares. That’s three per square. A square with both ends circled earns six and owes six. A square with just one end circled earns nothing extra and owes three. If we circle some labels but leave others out, at least one square has just one end circled. Even the five-copy word can’t make up the difference.")
+    y=para(y-6,"With every label circled we get the one-press gain. Leave out a spare and we lose twelve. Restoring a stamp from the square earns at most six more. The only way to win is to replace all sixteen.")
+    y=section(y-9,'From this square to arbitrarily large boxes')
+    y=para(y,"Draw a dot for each row or column and connect the two labels of each word. The argument needs a connected graph with four edges per dot. We can make one of any even size from eight up. With N dots, put half on each side and join each left dot to the corresponding right dot and its next three neighbors, wrapping around. Add N spares and allow 2N slots. Each pair occurs in at most four words. All 2N slots must change.")
+    y=section(y-9,'Why the argument for three letters is different')
+    y=para(y,"Start from the best whole words. In a better plan assign each printed word to its one purchased stamp, if any. Group each new stamp with the old stamps it displaces on its assigned words. Count a dropped stamp assigned nowhere as a loss of its own. Groups concern separate words, so their gains add.")
+    y=para(y-6,"A group dropping r old stamps to buy one frees r - 1 places when r is at least one. Fill those with groups that buy one and drop none. Pair lone losses the same way. Each balanced exchange changes at most d places, where d is the largest number of words containing a given pair. Since the total gain is positive, at least one exchange improves the plan.")
+    y=note(y-6,"The binary census checked 393,216 weighted word lists and budgets. Exactly 265 needed three swaps to improve. The linked proof gives tight examples at every d from three up and a four-letter family with a gain of 1/24 of the private score at large distance.")
+    y=para(y-6,"AB and IJ can both claim ABIJ. Our grouping would charge the same old stamp twice. For the peak on page 6, four labels give at most four intersections. They can repay at most 24 of the 48 presses owed. Allow two more for ABIJ and the shortfall is still 22.")
+    end(y,'See all proofs, the corrected count of spare words and the limits of the result',NEW+'/PROOF.md')
+
+
+def onset():
+    page(13,'Mathematical notes','When does a shared pair help?')
+    y=para(657,"Return to three letters. For each pair, sort the copy counts of the different words that contain it, smallest first. If a count falls below the sum of those before it, some box size rewards sharing. If no pair passes that test, whole words alone can match the best score at every size. On page 3, four is less than two plus three. Five is not.")
+    y=para(y-6,"To prove the first part, call the count x. Buy every whole word heavier than x. The next whole word saves at most 2x. The pair saves more than 2x among the remaining words. Conversely, if the test fails everywhere, remove a pair and look only at words that lose a saving. Buying the heaviest of these words covers the entire loss, since its count is at least the sum of all the rest. Repeat.")
+    y=para(y-6,"With equal counts a pair needs a third distinct word. If each pair occurs in at most three words and the X groups of three have no words in common, the exact gain at k slots among n words of unit weight is")
+    text(306,y-5,'min( k, X, floor((n - k) / 2) ).',15,T,GREEN,'center')
+    y=note(y-26,"Across 21,108 small collections we checked 101,836 budgets. Dropping the conditions led to 177 formula errors. The weighted test also passed all 65,535 nonempty binary collections with counts from one to three.")
+    y=section(y-10,'How often do three words meet?')
+    y=para(y,"Draw n distinct words uniformly from an alphabet of q letters. The horizontal scale c is n divided by q to the power 4/3. The green line predicts the chance that some box size rewards sharing as q grows.")
+    series=[]
+    for q,col in [(8,RUST),(512,BLUE)]:
+        series.append(([(v['c'],v['observed']['frequency'],*v['observed']['wilson95']) for v in A['scale'] if v['q']==q],col))
+    base=y-144
+    plot(88,base,260,127,1.5,1,[0,.5,.75,1,1.25,1.5],[0,.25,.5,.75,1],lambda x:1-math.exp(-4*x**3/3),series,lambda x:f'{100*x:.0f}%')
+    text(220,base-30,'Scale c',9,H,GREY,'center')
+    for j,(s,col) in enumerate([('Large alphabet limit',GREEN),('512 letters',BLUE),('8 letters',RUST)]):
+        dot(382,base+120-j*17,3,col);text(393,base+117-j*17,s,10,B,col)
+    para(base+58,"At c = 1 the limit is 73.64%. We saw 72.4% for 512 letters and 53.2% for eight. Sampling independent pair positions instead gave 71.75% for 512 letters.",377,184,10.5,13,H,GREY)
+    y=note(base-51,"Each point uses 2,000 draws. Bars show pointwise 95% Wilson intervals. We used 70,000 draws across seven alphabets and five scales. The limit is 1 - exp(-4c³/3). The two pairs in a word share a letter. The proof accounts for the resulting dependence.")
+    y=note(y-5,"For any three rows there are eight ways to select a left or right pair. With independent rows, each match across all three has probability 1/q^4. The expected count tends to 4c³/3. Events that share rows require the separate bounds in the proof [3].")
+    end(y,'Check the disjoint-group formula, the Poisson approximation and its error bounds','ONSET.md')
+
+
+def unequal():
+    page(14,'Mathematical notes','How often? How much?')
+    y=para(656,"Would you choose a box size that helped as often as possible, or one that saved the most work on average? The answers can differ. In a random model with unequal weights, sharing wins most often near 28 places per hundred words. The largest average saving comes earlier, near 20.")
+    y=para(y-6,"We drew 4,000 lists of 10,000 words from 1,000 letters. Each list faced eleven box sizes. Blue dots are observations. Green curves are predictions for the limit as the alphabet grows at scale c = 1.")
+    rows=A['weighted']['1000']['cells']
+    base=y-167
+    for j,maximum in [(3,.4),(4,.12)]:
+        x=85+253*(j-3)
+        text(x,base+148,'Chance of any gain at this size' if j==3 else 'Mean gain in weight units',10,B)
+        series=[(v['x'],v['observed'],*v['interval']) if j==3 else
+                (v['x'],v['mean'],v['mean']-1.96*v['se'],v['mean']+1.96*v['se']) for v in rows]
+        plot(x,base,207,128,1,maximum,[0,.25,.5,.75,1],[0,maximum/2,maximum],
+             lambda a:1-math.exp(-4*theory(a,3)/3) if j==3 else 4*theory(a,4)/3,
+             [(series,BLUE)],lambda t:f'{t:.0%}' if j==3 else f'{t:.2f}')
+        text(x+103,base-30,'Slots divided by words',9,H,GREY,'center')
+    y=note(base-51,"The formulas use independent uniform weights between zero and one. Tests used a uniform grid of 2^30 positive values up to one. Bars are pointwise Wilson intervals or 1.96 standard errors. Curves extend the interior limits to the edges. Actual gain is zero at both endpoints.")
+    y=section(y-10,'How the calculation works')
+    y=para(y,"Charge a price p for each stamp. On a word of weight w a whole stamp offers net value max(2w - p, 0). If a pair already covers it, the value becomes w + max(w - p, 0). The difference is the most that this word can contribute to paying for the pair.")
+    y=para(y-5,"Set p to twice the k-th largest weight. For each pair add up those differences and subtract p. The sum of the positive remainders bounds the gain at k slots. A zero tells us that whole words alone are enough. For 100, 101 and 110, one copy each, two slots give a positive bound and no gain.")
+    y=para(y-5,"In the growing alphabet limit the groups of three rarely overlap. Small changes in the number of places can be absorbed by words near the cutoff price. The resulting curves peak at 0.2828 and 0.1974. The eleven measured sizes are too far apart to locate either peak that precisely.")
+    y=para(y-5,"Across all possible sizes, 48.675% of the lists benefited somewhere. The limiting prediction is 48.658%. Yet at a fraction of 0.20 the average saving was only 0.1022 weight units over the entire list. As a share of total work the gain tends to zero.")
+    end(y,'Read the derivation of the two curves and the exact peak calculations','WEIGHTED.md')
+
+
+def greedy():
+    page(15,'Mathematical notes','The most tempting stamp')
+    y=para(656,"Look at the four letters in a word such as SAND. If you own AN, the job takes three presses. Adding SA alone or ND alone still leaves three presses. Add both and you can print the word in two. You can put AN aside every time you print. You cannot get back the place it occupies in the box.")
+    y=para(y-6,"A greedy planner buys whichever stamp saves the most additional presses today. It can always change how it uses its stamps. In a test with fifteen three-letter words, we scored all 2,925 plans. Just one saved 102 presses. The greedy choices saved 75. Each choice won its round outright.")
+    y=section(y-10,'How far can that rule fall behind?')
+    y=para(y,"Let k be the number of places. The table gives lower bounds on the fraction of the best possible saving that greedy earns. The last column gives the limiting worst cases across budgets. The proof allows ties to go against the planner.")
+    y=table(y-3,['Longest word','Lower bound at k slots','Limit'],
+        [['Two','Exact','100%'],['Three','1 - (1 - 1/k) to power k','63.21%'],
+         ['Four, k at least 2','[1 - (1 - 2/k) to power k] / 2','43.23%']],[150,260,100],23,10.5)
+    y=para(y-22,"A three-letter word has two possible savings. Either pair earns the first. The whole word earns both. If G is the current score and g the best next gain, the best k stamps together cover the gap to the optimum. So the gap is at most k times g. Applying that inequality at each step gives the three-letter bound [1, 2].")
+    y=para(y-6,"For four letters the proof instead bounds the optimum by 2G + kg. A stamp in the middle can interfere with two others. A family built around this obstruction approaches the limit. With 90,000 words and 600 places we measured 43.92%, or 44.05% after removing ties with the outer pairs. Related compression work already has this limiting constant [4, 5].")
+    y=para(y-6,"A separate construction lets each end take four possible letters. After buying all the middle pairs, we needed 17 more places before buying both ends together beat buying triples. Only 15 were left.")
+    y=section(y-10,'What a compiler can do to the puzzle')
+    y=para(y,"On the fifteen-word job the best stamps cut running time from 2,379 to 1,971 ticks. Then we let software join neighboring bit operations across the edges of the words. The longer program took 838 ticks on its own, 838 with the greedy choices and 834 with the best ones. Of the 408 ticks we had saved, four remained.")
+    end(y,'Read the charging proof, matching examples and lookahead calculation','FOUR.md')
+
+
+def sources():
+    page(16,'Costs, limits and references','What it takes to repeat the work')
+    y=section(657,'A bill for the change on page 11')
+    y=para(y,"At 25 MHz the chosen pair saves 3,404 cycles per batch of twenty jobs over the old hardware. Each batch saves 136.16 millionths of a second. We measured 5.372 seconds to check the logic, test a deliberate fault, build the circuit description and lay it out once. Add one guest search and the saving pays that bill after 39,457 batches. Charge all three layouts and it takes 87,129. The faster fixed set of three active shifts leaves no saving to repay the cost.")
+    y=para(y-6,"This estimate assumes no delay for switching hardware. It omits extraction, transport, board setup and the laptop’s simulation time. A native scan on the laptop took a median 8.07 nanoseconds per call across 21 blocks of 500,000 repetitions. Block averages fell from 16.57 toward 7.22. The guest scan projects to 31.48 microseconds at 25 MHz. Input and output handling differed. No board or energy measurements were made.")
+    y=section(y-9,'What we checked')
+    y=para(y,"An Apple M4 Pro laptop with 24 GiB and macOS 26.7.4 ran the study. Our 32 KiB PicoRV32 model uses PCPI for new instructions. Each full ECP5 25K design had limits of 2,400 logic cells, 650 flip-flops, 16 memory blocks and no DSPs. We used CABGA381, speed grade 6 and unconstrained pins.")
+    y=para(y-6,"A logic solver checked each new unit against the original instructions for all inputs. We also flipped a bit and required a failure. The running model checked operands, results and counters. These tests leave overall processor correctness open. More layouts of a design give no new family of processors.")
+    y=para(y-6,"The project owner set the question. An AI assistant wrote the programs, arguments, analysis and prose. A fresh checkout reproduced the work on the same laptop. Independent review and tests on unrelated programs remain open. Earlier work already studies reuse [7] and swaps in coverage problems [8]. We make no claim of priority.")
+    y=section(y-8,'Selected sources')
     refs=[
         ('[1] Nemhauser, Wolsey and Fisher (1978). Maximizing submodular set functions.','https://doi.org/10.1007/BF01588971'),
         ('[2] Lim et al. (NeurIPS 2025). A Partition Cover Approach to Tokenization.','https://arxiv.org/abs/2501.06246'),
@@ -324,17 +489,18 @@ def references():
         ('[4] Ion et al. Preprint v1, section 5.3. Exchange bounds for direct tokenisation.','https://arxiv.org/pdf/2611.12348'),
         ('[5] Baliga, Xie and Byju. Preprint v3, Appendix A. Tight greedy BPE bound.','https://arxiv.org/pdf/2611.08671v3'),
         ('[6] RISC-V unprivileged ISA. Zba address generation operations.','https://docs.riscv.org/reference/isa/unpriv/b-st-ext.html'),
-        ('[7] Bonzini and Pozzi. Recurrence-aware instruction set selection, section IV.','https://www.inf.usi.ch/faculty/pozzi/papers/tvlsi08.pdf')]
+        ('[7] Bonzini and Pozzi. Recurrence-aware instruction set selection, section IV.','https://www.inf.usi.ch/faculty/pozzi/papers/tvlsi08.pdf'),
+        ('[8] Kerkkamp and Aardal (2016). Swap local search for maximum coverage.', 'https://doi.org/10.1016/j.orl.2016.03.001')]
     for label,url in refs:
-        text(51,y,label,9.3,H,BLUE,link=url);y-=15
-    y=note(y-3,"Prior work already treats reuse [7] and the same extremal constant in a different algorithm [5]. The more specific research questions here concern the exact weighted test, the full budget curve and its connection to an executed design program.")
-    end(y,'Detailed source and reproducibility ledger','reproduction.md')
+        text(51,y,label,9.6,H,BLUE,link=url);y-=15.7
+
+    end(y,'Rebuild with make shared-paper. Find the tools, commands, sources and data here.','reproduction.md')
 
 
 if __name__=='__main__':
     OUT.parent.mkdir(exist_ok=True,parents=True)
     c=canvas.Canvas(str(OUT),pagesize=(612,792),invariant=True,pageCompression=1)
-    c.setTitle('When does a shared instruction pay?')
+    c.setTitle('The fourth plan | Can a processor help design its own successor?')
     c.setAuthor('Recursive hardware research project')
-    for fn in [first,criterion,onset,unequal,greedy,solver,fork,timing,references]:fn()
+    for fn in [first,stop,cat,replacements,square,peak,again,once,methods,solver,clocks,proof,onset,unequal,greedy,sources]:fn()
     c.save()

@@ -104,7 +104,12 @@ def check(root=None):
             rec=g[label]
             pair=verify(path+label+'/',rec,ws,units,[prev,cur])
             row[label]=[a['cycles'] for a in pair]
-            if i:require(row[label][0]==result['steps'][-1][label][1],'chain')
+            if i:
+                require(row[label][0]==result['steps'][-1][label][1],'chain')
+                a,b=rec['arms']
+                require(a['hits']==b['hits'][:-1]+[0] and a['retired']-b['retired']==
+                        b['hits'][-1]*(len(units[-1]['words'])-1),'attribution')
+            if label=='strict':row['deploy_hits']=pair[1]['hits']
         row['passes']=i>0 and all(row[k][1]*100<=row[k][0]*99 for k in ['strict','mirror'])
         if i==3:
             verify(path+'total/',g['total'],WORDS,units,[sw,cur])
@@ -136,6 +141,7 @@ def check(root=None):
             fixed['identical'] and fixed['code']==paths[-1],'fixed')
     result['staged']=sum(s.get('search',[0,0])[1] for s in result['steps'])
     result['all_software']=sum(s.get('software',0) for s in result['steps'])
+    if root is None:z.close()
     return json.loads(json.dumps(result))
 
 

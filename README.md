@@ -1,5 +1,17 @@
 # Can a processor help design its own successor?
 
+## The fourth plan
+
+[Read the illustrated paper](output/pdf/shared.pdf) · [Try the sixteen trades](turning/desk.html) · [Check the proof](turning/PROOF.md) · [Replay the hardware experiments](turning/README.md)
+
+The machine found a plan on the fourth try that no other plan could beat. It checked another 52. Could it have known sooner?
+
+We built a program that could stop when the arithmetic ruled out a better answer. Then we asked it to choose instructions for its own use. Twice in succession a new instruction helped it choose the next one. **One search had already found all three.** Installing them together gave the identical finished program for 7,957 cycles of planning, against 20,655 for three searches. A direct scan with a host check took 835 cycles. Only one installation passed the agreed test for usefulness. All runs were simulated.
+
+The paper also follows a printer who has room for sixteen stamps. A new arrangement saves one press a day. To get there one trade at a time takes at least 22 extra presses on the hardest day. A [proof draft](turning/PROOF.md) explains why the number of changes needed can grow without bound when three-letter words become four-letter words. The result is specific to the stated model and awaits independent review.
+
+Run `make turning-audit` for the checks, or `make turning-full TAG=fresh` to rerun the hardware. Download the HTML illustration and open it locally. The first eight pages of the paper can be read without a background in computing.
+
 ## When does a shared instruction pay?
 
 [Working paper](output/pdf/shared.pdf) · [Interactive replay](shared/replay.html) · [Mathematical argument](shared/WEIGHTED.md) · [Evidence](shared/README.md) · [Reproduction](shared/reproduction.md) · [Internal review](shared/reviewer.md)
