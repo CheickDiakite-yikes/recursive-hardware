@@ -1,0 +1,14 @@
+test_challenge (test_bridge.Bridge.test_challenge) ... ok
+test_encoding (test_bridge.Bridge.test_encoding) ... ok
+test_four_letter_trap (test_bridge.Bridge.test_four_letter_trap) ... ok
+test_multiline_and_off_cubes (test_bridge.Bridge.test_multiline_and_off_cubes) ... ok
+test_pressure (test_bridge.Bridge.test_pressure) ... ok
+test_reversal (test_bridge.Bridge.test_reversal) ... ok
+test_signed_cone_and_fault (test_bridge.Bridge.test_signed_cone_and_fault) ... ok
+test_six (test_bridge.Bridge.test_six) ... ok
+test_tie (test_bridge.Bridge.test_tie) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.089s
+
+OK

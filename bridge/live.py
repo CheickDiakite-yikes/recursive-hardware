@@ -106,16 +106,16 @@ def route(r,select):
 
 def main(root,oracle):
     root.mkdir(exist_ok=True,parents=True)
+    require(not any(root.glob("*.json")),"existing evidence, use a fresh TAG")
     info = inputs(root,oracle)
     info.update(rtl=sha(HERE/"decoder.v"),harness=sha(HERE/"readback.cpp"))
     dump(root/"frames.json",info)
     for key,select in [("fixed",0),("select",1)]:
         receipt=root/(key+".json")
-        if not receipt.exists():
-            r=Run(root/(key+"-rtl"))
-            simulate(r,root,select)
-            routes=route(r,select)
-            dump(receipt,routes)
+        r=Run(root/(key+"-rtl"))
+        simulate(r,root,select)
+        routes=route(r,select)
+        dump(receipt,routes)
         info[key]=json.loads(receipt.read_bytes())
         print(key,[(v["TRELLIS_COMB"],v["TRELLIS_FF"],round(v["mhz"],2)) for v in info[key]],flush=True)
     dump(root/"live.json",info)

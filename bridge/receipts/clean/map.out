@@ -1,0 +1,23 @@
+. tools/env.sh && python3 -B -m bridge.maps clean
+adder 192
+bar 1540
+div 25073
+hyp 55579
+log2 9219
+max 860
+multiplier 7065
+sin 1702
+sqrt 5948
+square 5572
+arbiter 3239
+cavlc 193
+ctrl 33
+dec 287
+i2c 428
+int2float 66
+mem_ctrl 13934
+priority 275
+router 87
+voter 3635
+cmp bridge/sources.json runs/bridge-clean/sources.json
+python3 -B -c "from bridge.maps import designs; from pathlib import Path; assert list(designs()) == list(designs(Path('runs/bridge-clean')))"

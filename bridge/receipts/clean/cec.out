@@ -1,0 +1,21 @@
+. tools/env.sh && python3 -B -m bridge.cec runs/bridge-clean runs/bridge-rtl-clean runs/bridge-cec-clean
+adder pass
+bar pass
+bar-fault different
+div pass
+log2 pass
+max pass
+multiplier pass
+sin pass
+sqrt pass
+square pass
+arbiter pass
+cavlc pass
+ctrl pass
+dec pass
+i2c pass
+int2float pass
+mem_ctrl pass
+priority pass
+router pass
+voter pass

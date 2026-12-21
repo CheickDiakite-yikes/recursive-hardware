@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One empty slot · The barrel shifter experiment</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf7ee;color:#192f39;font:17px/1.5 -apple-system,system-ui,sans-serif}
+main{max-width:955px;margin:auto;padding:40px 30px 64px}header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px solid #a0b3af;padding-bottom:15px}
+small,header,h2,.k{font:700 12px/1.5 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.11em;color:#266458}
+a{color:#21695f}h1{font:normal clamp(39px,6vw,65px)/1.04 Georgia,serif;letter-spacing:-.035em;margin:36px 0 16px}p{margin:10px 0 20px}
+.lead{font:22px/1.4 Georgia,serif;max-width:760px}.panel{margin:26px 0 24px;background:#fffdf7;border:1px solid #ccd6ce;border-radius:14px;padding:24px}
+nav{display:flex;gap:8px;flex-wrap:wrap}button{color:#203743;border:1px solid #9bafa9;background:transparent;border-radius:6px;font:600 15px system-ui;cursor:pointer;padding:10px 16px;min-height:44px}
+button[aria-pressed=true],button[aria-current=step]{background:#20493f;color:white;border-color:#20493f}
+button:focus-visible,input:focus-visible{outline:3px solid #c45229;outline-offset:4px}
+label{font-weight:600}input{width:100%;accent-color:#25675a;margin:14px 0 0}output{float:right;font-variant-numeric:tabular-nums}#control{margin:22px 0 0}#explain{min-height:56px}
+#steps{display:flex;align-items:stretch;gap:12px;margin:14px 0 22px}#steps button{flex:1;font-weight:500;padding:12px 3px;line-height:1.2}
+#steps b{display:block;font:42px/1.1 Georgia,serif}#steps .red{border-color:#ac3515;color:#a6381e}#steps .red[aria-current=step]{color:white;background:#a6381e}
+#details{display:grid;grid-template-columns:1fr 1.25fr;gap:26px}#details section{border-top:1px solid #bccfc8}#details h2{margin:16px 0}
+code{font:600 16px/1.6 ui-monospace,monospace;letter-spacing:.035em}#stamps div{padding:5px 10px;background:#e8f0e7;margin-bottom:6px;border-left:3px solid #277567}
+#stamps .fresh{background:#f9e7ca;border-color:#b75920}#stamps small{float:right;padding-top:4px}table{border-collapse:collapse;width:100%;text-align:left}th,td{font-size:14px;border-bottom:1px solid #dde5dd;padding:3px}th{font-weight:500}td:nth-child(n+2),th:nth-child(n+2){text-align:right}
+#desc{font:18px/1.4 Georgia,serif}summary{cursor:pointer;font-weight:600}footer{border-top:1px solid #a0b3af;padding-top:16px;margin-top:30px;font-size:14px}#total{font-weight:700}
+@media(max-width:630px){main{padding:25px 13px}#details{grid-template-columns:1fr;gap:12px}.panel{padding:16px}#steps{gap:6px}#steps button{font-size:12px}#steps b{font-size:34px}nav button{font-size:14px;padding:9px}.lead{font-size:20px}header{font-size:10px}}
+</style>
+<main><header><span>From the EPFL barrel shifter</span><span>Block 13 / 48 · zero-based</span></header>
+<h1>What does one empty slot buy?</h1>
+<p class="lead">You have four stamps. Each holds a short string of bytes. You can print a stamp or a single byte in one press. Your job is to print 32 little tables with as few presses as possible. You may change one stamp at a time.</p>
+<div class="panel">
+<nav aria-label="Storage"><button id="four" aria-pressed="true">Four slots</button><button id="five" aria-pressed="false">Borrow a fifth</button></nav>
+<div id="control"><label for="limit">Maximum allowed cost</label><output id="number"></output>
+<input id="limit" type="range" min="62" max="65" step="1" value="64"></div>
+<p id="explain" aria-live="polite"></p>
+<small id="caption">Select a step to inspect the dictionary</small>
+<div id="steps"></div>
+<div id="details">
+<section><h2>Resident stamps</h2><div id="stamps"></div><p id="desc"></p></section>
+<section><h2>Counting the presses</h2>
+<table><thead><tr><th>Four bytes</th><th>Copies</th><th>Each</th><th>Cost</th></tr></thead><tbody id="table"></tbody></table>
+<p id="total" aria-live="polite"></p></section></div>
+</div>
+<details open><summary>Why 65 is unavoidable with four slots</summary>
+<p>There are 31 legal stamps and 31,465 ways to keep four. We priced every set and joined two sets whenever a single replacement turns one into the other. With the limit at 64, you can visit only seven sets from the start. None beats 62. Allow 65 and a route to 60 opens.</p>
+<p>Each pair of hex digits represents one byte. Cost counts presses, with fresh parsing after every move. The fifth slot demonstration allows the score to rise again while keeping it below the original 62. It also spends extra storage. A designer building a new dictionary off to the side could skip the intermediate states entirely.</p></details>
+<footer>Data from 32 lookup tables emitted by Berkeley ABC. The dictionary and the update rules are experimental. These counts describe the model. They do not measure time on a chip. <a href="https://github.com/CheickDiakite-yikes/recursive-hardware/tree/main/bridge">Inspect the proof and data</a>.</footer>
+</main>
+<script>
+const data={"tours": [[[62, ["0000feff", "00070007", "3ff53ff5", "f53ff53f"]], [65, ["0000feff", "00070007", "00700070", "f53ff53f"]], [60, ["0000feff", "00070007", "00700070", "3ff53f"]]], [[62, ["0000feff", "00070007", "3ff53ff5", "f53ff53f"]], [50, ["0000feff", "00070007", "00700070", "3ff53ff5", "f53ff53f"]], [55, ["0000feff", "00070007", "00700070", "3ff53f", "f53ff53f"]], [60, ["0000feff", "00070007", "00700070", "3ff53f"]]]], "reachable": [[7, 62], [7, 62], [7, 62], [91, 60]], "words": [["00070007", 8], ["3ff53ff5", 5], ["f53ff53f", 5], ["0000feff", 4], ["07000700", 4], ["00700070", 4], ["53535353", 1], ["01000100", 1]]};
+const el=id=>document.getElementById(id);
+let mode=0, step=0;
+function price(w,dict){
+ let dp=[0];
+ for(let j=2;j<=w.length;j+=2){
+  let cost=dp[j/2-1]+1;
+  for(const t of dict)if(t.length<=j&&w.slice(j-t.length,j)===t)cost=Math.min(cost,1+dp[(j-t.length)/2]);
+  dp.push(cost);
+ }
+ return dp[4];
+}
+function render(){
+ const tour=data.tours[mode],limit=+el("limit").value,[count,low]=data.reachable[limit-62];
+ el("four").setAttribute("aria-pressed",String(!mode));el("five").setAttribute("aria-pressed",String(!!mode));
+ el("control").hidden=!!mode;
+ el("number").textContent=limit+" presses";
+ el("explain").textContent=mode?"A fifth slot lets us add a stamp before we give one up. This route stays at or below 62 and returns the borrowed slot at the end.":count+" dictionaries reachable. Best cost is "+low+". "+(low===62?"The route below is blocked at 65. Raise the limit to open it.":"The two-step route is now open.");
+ el("caption").textContent=(!mode&&low===62?"Blocked route":"Open route")+" · inspect each step";
+ const labels=mode?["Start","Add","Replace","Return"]:["Start","Replace","Replace"];
+ el("steps").innerHTML=tour.map(([score],i)=>'<button class="'+(score>limit&&!mode?'red':'')+'" aria-current="'+(i===step?'step':'false')+'"><b>'+score+'</b>'+labels[i]+'</button>').join("");
+ Array.from(el("steps").children).forEach((b,i)=>b.onclick=()=>{step=i;render();el("steps").children[i].focus()});
+ const [cost,ds]=tour[step],prev=tour[Math.max(0,step-1)][1];
+ el("stamps").innerHTML=ds.map(s=>'<div class="'+(prev.includes(s)?'':'fresh')+'"><code>'+s+'</code>'+(prev.includes(s)?'':'<small>new</small>')+'</div>').join("");
+ el("desc").textContent=(mode?["Four whole words in the box.","An extra slot covers another four copies in one press each.","The new three-byte stamp helps both alternating words.","We give the empty slot back. Both alternating words now take two presses."]:["The four most frequent whole words fill the box.","A word printed five times has lost its stamp. The replacement helps only four copies.","One shorter stamp can serve both alternating words. We have saved two presses."])[step];
+ let total=0;
+ el("table").innerHTML=data.words.map(([w,n])=>{let k=price(w,ds);total+=k*n;return '<tr><td><code>'+w+'</code></td><td>'+n+'</td><td>'+k+'</td><td>'+n*k+'</td></tr>'}).join("");
+ if(total!==cost)throw Error("Trace does not match shortest printing");
+ el("total").textContent=total+" presses for 32 tables";
+}
+el("four").onclick=()=>{mode=0;step=0;render()};el("five").onclick=()=>{mode=1;step=1;render()};
+el("limit").oninput=render;render();
+</script></html>

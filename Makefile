@@ -321,6 +321,7 @@ bridge-rtl:
 	. tools/env.sh && python3 -B -m bridge.live runs/bridge-rtl-$(TAG) runs/bridge-rtl-$(TAG)/best
 bridge-cec:
 	. tools/env.sh && python3 -B -m bridge.cec runs/bridge-$(TAG) runs/bridge-rtl-$(TAG) runs/bridge-cec-$(TAG)
+	python3 -B -m bridge.compare runs/bridge-rtl-$(TAG) runs/bridge-cec-$(TAG)
 BRIDGE_PYTHON ?= python3
 bridge-paper:
 	$(BRIDGE_PYTHON) -B -m bridge.paper
