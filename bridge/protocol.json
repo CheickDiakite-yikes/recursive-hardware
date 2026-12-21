@@ -1,0 +1,22 @@
+{
+  "version": "1.0",
+  "date_utc": "2026-12-21",
+  "source": "https://github.com/lsils/benchmarks.git",
+  "commit": "82d8cc6910419298e713a46644ed59fd3df53038",
+  "circuits": {
+    "arithmetic": ["adder", "bar", "div", "hyp", "log2", "max", "multiplier", "sin", "sqrt", "square"],
+    "random_control": ["arbiter", "cavlc", "ctrl", "dec", "i2c", "int2float", "mem_ctrl", "priority", "router", "voter"]
+  },
+  "flow": "yosys-abc read_aiger; if -K 5; write_blif",
+  "suite": "OSS CAD Suite 20261220",
+  "widths": [2, 3, 4, 5],
+  "timeout_seconds_per_tool": 240,
+  "block": 16,
+  "slots": 4,
+  "word_bytes": 4,
+  "controls": ["reverse", "five_only", "shuffled"],
+  "shuffle_seed": 20261221,
+  "table_bits": 136,
+  "token_bits": 9,
+  "literal_word_bits": 32
+}
