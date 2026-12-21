@@ -1,0 +1,5 @@
+# Additional diagnostic decided after host inspection
+
+The original three-rewrite comparison remains primary. Before any new RTL run, we ran the independent host oracle on the rescheduled binary with **old** weights. It predicts a triple, two independent pairs, then a fourth choice consuming the first custom operation. The first three did not nest in that forecast. Test a fourth step separately and give the original software algorithm the corresponding maximum span of nine. The actual profile may differ. Keep the three-installation measurements even if the hypothesis fails.
+
+If the fourth is nested, measure both retaining all decoders and removing unused ones. Compact by expanding each final span directly on the original code, check the flattened unit against the original instruction words, and compare outputs, register use and cost. An over-budget physical configuration is ineligible, even if functionally correct. No budget increase. Keep this distinct from the proof of optimality for the **score**.
