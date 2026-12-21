@@ -1,0 +1,718 @@
+{
+  "cases": [
+    [
+      "bar",
+      "primary",
+      32,
+      13,
+      [
+        695,
+        623,
+        668,
+        677
+      ]
+    ],
+    [
+      "div",
+      "reverse",
+      32,
+      744,
+      [
+        911,
+        893,
+        902,
+        902
+      ]
+    ],
+    [
+      "div",
+      "reverse",
+      64,
+      133,
+      [
+        1496,
+        1478,
+        1406,
+        1487
+      ]
+    ],
+    [
+      "div",
+      "reverse",
+      64,
+      188,
+      [
+        1631,
+        1631,
+        1550,
+        1604
+      ]
+    ],
+    [
+      "div",
+      "reverse",
+      64,
+      216,
+      [
+        1685,
+        1613,
+        1658,
+        1676
+      ]
+    ],
+    [
+      "div",
+      "reverse",
+      64,
+      235,
+      [
+        1658,
+        1613,
+        1649,
+        1649
+      ]
+    ],
+    [
+      "div",
+      "reverse",
+      64,
+      323,
+      [
+        1550,
+        1532,
+        1460,
+        1532
+      ]
+    ],
+    [
+      "hyp",
+      "primary",
+      32,
+      1430,
+      [
+        722,
+        677,
+        713,
+        713
+      ]
+    ],
+    [
+      "log2",
+      "primary",
+      32,
+      122,
+      [
+        938,
+        911,
+        929,
+        920
+      ]
+    ],
+    [
+      "log2",
+      "primary",
+      32,
+      125,
+      [
+        884,
+        866,
+        884,
+        875
+      ]
+    ],
+    [
+      "log2",
+      "primary",
+      64,
+      132,
+      [
+        1874,
+        1811,
+        1838,
+        1847
+      ]
+    ],
+    [
+      "multiplier",
+      "primary",
+      32,
+      14,
+      [
+        965,
+        956,
+        965,
+        956
+      ]
+    ],
+    [
+      "multiplier",
+      "primary",
+      32,
+      21,
+      [
+        911,
+        911,
+        893,
+        902,
+        902
+      ]
+    ],
+    [
+      "multiplier",
+      "primary",
+      32,
+      53,
+      [
+        965,
+        956,
+        965,
+        965,
+        956
+      ]
+    ],
+    [
+      "multiplier",
+      "primary",
+      32,
+      61,
+      [
+        803,
+        803,
+        767,
+        776,
+        785
+      ]
+    ],
+    [
+      "multiplier",
+      "primary",
+      32,
+      69,
+      [
+        884,
+        884,
+        857,
+        866,
+        866
+      ]
+    ],
+    [
+      "multiplier",
+      "primary",
+      32,
+      70,
+      [
+        911,
+        893,
+        902,
+        902
+      ]
+    ],
+    [
+      "multiplier",
+      "primary",
+      32,
+      73,
+      [
+        911,
+        911,
+        902,
+        902,
+        902
+      ]
+    ],
+    [
+      "multiplier",
+      "primary",
+      64,
+      18,
+      [
+        1766,
+        1703,
+        1730,
+        1748
+      ]
+    ],
+    [
+      "multiplier",
+      "primary",
+      64,
+      23,
+      [
+        1793,
+        1721,
+        1748,
+        1775
+      ]
+    ],
+    [
+      "multiplier",
+      "primary",
+      64,
+      52,
+      [
+        1631,
+        1631,
+        1586,
+        1586,
+        1622
+      ]
+    ],
+    [
+      "multiplier",
+      "primary",
+      64,
+      77,
+      [
+        1766,
+        1667,
+        1739,
+        1757
+      ]
+    ],
+    [
+      "multiplier",
+      "primary",
+      64,
+      93,
+      [
+        1793,
+        1694,
+        1757,
+        1775
+      ]
+    ],
+    [
+      "multiplier",
+      "primary",
+      128,
+      25,
+      [
+        3611,
+        3611,
+        3503,
+        3503,
+        3566
+      ]
+    ],
+    [
+      "multiplier",
+      "primary",
+      128,
+      26,
+      [
+        3584,
+        3485,
+        3494,
+        3557
+      ]
+    ],
+    [
+      "multiplier",
+      "primary",
+      128,
+      28,
+      [
+        3233,
+        3098,
+        3107,
+        3197
+      ]
+    ],
+    [
+      "multiplier",
+      "primary",
+      128,
+      46,
+      [
+        3476,
+        3269,
+        3386,
+        3458
+      ]
+    ],
+    [
+      "multiplier",
+      "primary",
+      128,
+      53,
+      [
+        3557,
+        3512,
+        3485,
+        3539
+      ]
+    ],
+    [
+      "sqrt",
+      "reverse",
+      32,
+      44,
+      [
+        992,
+        974,
+        983,
+        974
+      ]
+    ],
+    [
+      "sqrt",
+      "reverse",
+      32,
+      67,
+      [
+        938,
+        920,
+        929,
+        929
+      ]
+    ],
+    [
+      "sqrt",
+      "reverse",
+      32,
+      86,
+      [
+        965,
+        947,
+        956,
+        956
+      ]
+    ],
+    [
+      "sqrt",
+      "reverse",
+      32,
+      162,
+      [
+        911,
+        893,
+        902,
+        902
+      ]
+    ],
+    [
+      "sqrt",
+      "reverse",
+      64,
+      23,
+      [
+        1820,
+        1820,
+        1775,
+        1793
+      ]
+    ],
+    [
+      "mem_ctrl",
+      "reverse",
+      32,
+      117,
+      [
+        1025
+      ]
+    ],
+    [
+      "mem_ctrl",
+      "reverse",
+      64,
+      166,
+      [
+        1928,
+        1892,
+        1919,
+        1919
+      ]
+    ],
+    [
+      "mem_ctrl",
+      "reverse",
+      128,
+      5,
+      [
+        4016,
+        3917,
+        3980,
+        3998
+      ]
+    ],
+    [
+      "mem_ctrl",
+      "reverse",
+      128,
+      88,
+      [
+        4097,
+        4097,
+        4097,
+        4079
+      ]
+    ],
+    [
+      "voter",
+      "reverse",
+      64,
+      55,
+      [
+        1361,
+        1262,
+        1334,
+        1352
+      ]
+    ],
+    [
+      "voter",
+      "reverse",
+      128,
+      27,
+      [
+        2558,
+        2297,
+        2450,
+        2522
+      ]
+    ]
+  ],
+  "five": [
+    {
+      "ALU54B": 0,
+      "CLKDIVF": 0,
+      "DCCA": 1,
+      "DCSC": 0,
+      "DDRDLL": 0,
+      "DLLDELD": 0,
+      "DP16KD": 0,
+      "DQSBUFM": 0,
+      "DTR": 0,
+      "ECLKBRIDGECS": 0,
+      "ECLKSYNCB": 0,
+      "EHXPLLL": 0,
+      "EXTREFB": 0,
+      "GND": 1,
+      "GSR": 0,
+      "IOLOGIC": 0,
+      "JTAGG": 0,
+      "MULT18X18D": 0,
+      "OSCG": 0,
+      "PCSCLKDIV": 0,
+      "SEDGA": 0,
+      "SIOLOGIC": 0,
+      "TRELLIS_COMB": 306,
+      "TRELLIS_ECLKBUF": 0,
+      "TRELLIS_FF": 116,
+      "TRELLIS_IO": 38,
+      "TRELLIS_RAMW": 9,
+      "USRMCLK": 0,
+      "VCC": 1,
+      "mhz": 138.1024627685547,
+      "seed": 7
+    },
+    {
+      "ALU54B": 0,
+      "CLKDIVF": 0,
+      "DCCA": 1,
+      "DCSC": 0,
+      "DDRDLL": 0,
+      "DLLDELD": 0,
+      "DP16KD": 0,
+      "DQSBUFM": 0,
+      "DTR": 0,
+      "ECLKBRIDGECS": 0,
+      "ECLKSYNCB": 0,
+      "EHXPLLL": 0,
+      "EXTREFB": 0,
+      "GND": 1,
+      "GSR": 0,
+      "IOLOGIC": 0,
+      "JTAGG": 0,
+      "MULT18X18D": 0,
+      "OSCG": 0,
+      "PCSCLKDIV": 0,
+      "SEDGA": 0,
+      "SIOLOGIC": 0,
+      "TRELLIS_COMB": 306,
+      "TRELLIS_ECLKBUF": 0,
+      "TRELLIS_FF": 116,
+      "TRELLIS_IO": 38,
+      "TRELLIS_RAMW": 9,
+      "USRMCLK": 0,
+      "VCC": 1,
+      "mhz": 144.75970458984375,
+      "seed": 19
+    },
+    {
+      "ALU54B": 0,
+      "CLKDIVF": 0,
+      "DCCA": 1,
+      "DCSC": 0,
+      "DDRDLL": 0,
+      "DLLDELD": 0,
+      "DP16KD": 0,
+      "DQSBUFM": 0,
+      "DTR": 0,
+      "ECLKBRIDGECS": 0,
+      "ECLKSYNCB": 0,
+      "EHXPLLL": 0,
+      "EXTREFB": 0,
+      "GND": 1,
+      "GSR": 0,
+      "IOLOGIC": 0,
+      "JTAGG": 0,
+      "MULT18X18D": 0,
+      "OSCG": 0,
+      "PCSCLKDIV": 0,
+      "SEDGA": 0,
+      "SIOLOGIC": 0,
+      "TRELLIS_COMB": 306,
+      "TRELLIS_ECLKBUF": 0,
+      "TRELLIS_FF": 116,
+      "TRELLIS_IO": 38,
+      "TRELLIS_RAMW": 9,
+      "USRMCLK": 0,
+      "VCC": 1,
+      "mhz": 128.10658264160156,
+      "seed": 41
+    }
+  ],
+  "four": [
+    {
+      "ALU54B": 0,
+      "CLKDIVF": 0,
+      "DCCA": 1,
+      "DCSC": 0,
+      "DDRDLL": 0,
+      "DLLDELD": 0,
+      "DP16KD": 0,
+      "DQSBUFM": 0,
+      "DTR": 0,
+      "ECLKBRIDGECS": 0,
+      "ECLKSYNCB": 0,
+      "EHXPLLL": 0,
+      "EXTREFB": 0,
+      "GND": 1,
+      "GSR": 0,
+      "IOLOGIC": 0,
+      "JTAGG": 0,
+      "MULT18X18D": 0,
+      "OSCG": 0,
+      "PCSCLKDIV": 0,
+      "SEDGA": 0,
+      "SIOLOGIC": 0,
+      "TRELLIS_COMB": 288,
+      "TRELLIS_ECLKBUF": 0,
+      "TRELLIS_FF": 115,
+      "TRELLIS_IO": 38,
+      "TRELLIS_RAMW": 9,
+      "USRMCLK": 0,
+      "VCC": 1,
+      "mhz": 140.80540466308594,
+      "seed": 7
+    },
+    {
+      "ALU54B": 0,
+      "CLKDIVF": 0,
+      "DCCA": 1,
+      "DCSC": 0,
+      "DDRDLL": 0,
+      "DLLDELD": 0,
+      "DP16KD": 0,
+      "DQSBUFM": 0,
+      "DTR": 0,
+      "ECLKBRIDGECS": 0,
+      "ECLKSYNCB": 0,
+      "EHXPLLL": 0,
+      "EXTREFB": 0,
+      "GND": 1,
+      "GSR": 0,
+      "IOLOGIC": 0,
+      "JTAGG": 0,
+      "MULT18X18D": 0,
+      "OSCG": 0,
+      "PCSCLKDIV": 0,
+      "SEDGA": 0,
+      "SIOLOGIC": 0,
+      "TRELLIS_COMB": 288,
+      "TRELLIS_ECLKBUF": 0,
+      "TRELLIS_FF": 115,
+      "TRELLIS_IO": 38,
+      "TRELLIS_RAMW": 9,
+      "USRMCLK": 0,
+      "VCC": 1,
+      "mhz": 135.28138732910156,
+      "seed": 19
+    },
+    {
+      "ALU54B": 0,
+      "CLKDIVF": 0,
+      "DCCA": 1,
+      "DCSC": 0,
+      "DDRDLL": 0,
+      "DLLDELD": 0,
+      "DP16KD": 0,
+      "DQSBUFM": 0,
+      "DTR": 0,
+      "ECLKBRIDGECS": 0,
+      "ECLKSYNCB": 0,
+      "EHXPLLL": 0,
+      "EXTREFB": 0,
+      "GND": 1,
+      "GSR": 0,
+      "IOLOGIC": 0,
+      "JTAGG": 0,
+      "MULT18X18D": 0,
+      "OSCG": 0,
+      "PCSCLKDIV": 0,
+      "SEDGA": 0,
+      "SIOLOGIC": 0,
+      "TRELLIS_COMB": 288,
+      "TRELLIS_ECLKBUF": 0,
+      "TRELLIS_FF": 115,
+      "TRELLIS_IO": 38,
+      "TRELLIS_RAMW": 9,
+      "USRMCLK": 0,
+      "VCC": 1,
+      "mhz": 146.5416259765625,
+      "seed": 41
+    }
+  ],
+  "harness": "d90be32eec36e33c836bce193748d04e3847442f1ff28148bf80bb6761226296",
+  "plans": {
+    "direct": {
+      "bits": 61490,
+      "frames": 37,
+      "sha256": "3527cc308d7d0687ff4ee2f73667c1537f99275936569886c905708d3c04c894",
+      "words": 2304
+    },
+    "five": {
+      "bits": 271424,
+      "frames": 160,
+      "sha256": "11d24ddceb8471daa5f5861590d0f72ddf11eb2b662f9a7ad0c8fbd8d5d3b7c0",
+      "words": 10112
+    },
+    "four": {
+      "bits": 149729,
+      "frames": 85,
+      "sha256": "ac86c3b64d4fa65177fa57dd3b97650dfd7f883ddf31ee152282ef51251ac938",
+      "words": 5472
+    },
+    "proof": {
+      "bits": 254029,
+      "frames": 155,
+      "sha256": "b4f907f594cdc0a6831cc3ab3672ad795c80544a891153f2ee02692a963829dd",
+      "words": 9568
+    },
+    "proof4": {
+      "bits": 132334,
+      "frames": 80,
+      "sha256": "90cdf7b664dbe182c96763195eed7b1658e1d95afeed05be5a7bcb7e0784cafc",
+      "words": 4928
+    },
+    "staged": {
+      "bits": 191936,
+      "frames": 118,
+      "sha256": "b794b81c36f6ae9d5245962365144a4ca7c60ba1d702719cbc91a5735f38842c",
+      "words": 7264
+    }
+  },
+  "rtl": "9b0f194cc8f5e2a39e7ad9d6f0b9e09c3c0a0c17f1647963c2d57eabc503675b"
+}

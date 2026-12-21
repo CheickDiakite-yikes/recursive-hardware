@@ -34,6 +34,8 @@ def replay(root,full=False):
     module("check",here/"certificates.json")
     module("verify",compiler,here/"verification.json")
     compare(here,"certificates.json verification.json")
+    module("packed",here/"packed.json")
+    compare(here,"packed.json")
     module("study",here)
     compare(here,"blocks.zlib counts.json witnesses.json")
     if full:
@@ -44,6 +46,8 @@ def replay(root,full=False):
         compare(here/"perm","cover.json scans.zlib")
         module("storage",compiler,here,limit=600)
         compare(here,"storage.json storage.zlib")
+        module("stage",compiler,here,limit=600)
+        compare(here,"install.json install.zlib")
         module("rivals",here,limit=600)
         compare(here,"rivals.json greedy.zlib")
     print("all selected outputs match",flush=True)

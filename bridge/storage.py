@@ -13,7 +13,7 @@ from .pins import order, permute
 from .study import variants
 
 
-def batch(binary, blocks):
+def solutions(binary, blocks):
     raw = "".join(b"".join(block).hex()+"\n" for block in blocks)
     p = subprocess.run([binary], input=raw, capture_output=True, timeout=60, check=True, text=True)
     for words,line in zip(blocks,p.stdout.splitlines(),strict=True):
@@ -21,7 +21,12 @@ def batch(binary, blocks):
         ds = [bytes.fromhex(s) for s in ds]
         if not 1<=len(ds)<=4 or len(set(ds))!=len(ds):
             raise ValueError("table")
-        bits = encode(words,ds,int(cost),len(words))
+        yield int(cost),ds
+
+
+def batch(binary, blocks):
+    for words,(cost,ds) in zip(blocks,solutions(binary,blocks),strict=True):
+        bits = encode(words,ds,cost,len(words))
         if decode(bits,len(words))!=words:
             raise ValueError("payload")
         yield int(cost),bits

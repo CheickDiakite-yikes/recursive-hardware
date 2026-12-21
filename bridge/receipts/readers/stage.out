@@ -1,0 +1,21 @@
+adder 120
+bar 1080
+div 16740
+hyp 51460
+log2 57220
+max 57740
+multiplier 62140
+sin 63200
+sqrt 66900
+square 70380
+arbiter 72400
+cavlc 72520
+ctrl 72540
+dec 72700
+i2c 72960
+int2float 73000
+mem_ctrl 81700
+priority 81860
+router 81900
+voter 84160
+{'cases': 84160, 'changes': Counter({0: 65927, 1: 10734, 2: 5617, 3: 1680, 4: 202}), 'saved': 18233, 'sha256': '96c2a14c5d1726d708681b4b567fa4cec2b99a783d0821a22337220c0e9944d8'}

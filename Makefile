@@ -327,3 +327,11 @@ bridge-paper:
 	$(BRIDGE_PYTHON) -B -m bridge.paper
 bridge-demo:
 	python3 -B -m bridge.demo
+
+.PHONY: bridge-readers bridge-solvers
+bridge-readers:
+	. tools/env.sh && python3 -B -m bridge.frames runs/bridge-readers-$(TAG)
+	cmp bridge/readers.json runs/bridge-readers-$(TAG)/readers.json
+bridge-solvers:
+	. tools/env.sh && python3 -B -m bridge.stage_solver runs/bridge-solvers-$(TAG)
+	cmp bridge/solver.json runs/bridge-solvers-$(TAG)/solver.json

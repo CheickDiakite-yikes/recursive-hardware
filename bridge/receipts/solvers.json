@@ -1,0 +1,32 @@
+{
+  "z3": [
+    {
+      "changes": 5,
+      "count": 173,
+      "seconds": 4.743815163848922,
+      "longest": 0.08737237495370209
+    },
+    {
+      "changes": 6,
+      "count": 665,
+      "seconds": 76.58596980920993,
+      "longest": 1.6756114580202848
+    }
+  ],
+  "cvc5": [
+    {
+      "changes": 5,
+      "count": 173,
+      "seconds": 12.572621921543032,
+      "longest": 0.16474137490149587
+    },
+    {
+      "changes": 6,
+      "count": 665,
+      "seconds": 267.296762748505,
+      "longest": 5.745864124968648
+    }
+  ],
+  "z3_version": "4.15.5",
+  "cvc5_version": "1.0.1-dev.2.77d0bec48 OSS CAD Suite 20261220"
+}

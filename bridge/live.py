@@ -85,11 +85,11 @@ def simulate(r,root,select):
         raise ValueError("negative missed")
 
 
-def route(r,select):
+def route(r,select,top="decoder",param="SELECT"):
     net=r.d/"net.json"
     atomic(r.d/"pins.lpf",ports().encode())
-    r.call("synth","yosys","-p",f"read_verilog bridge/decoder.v; chparam -set SELECT {select} decoder; "
-           f"synth_ecp5 -nowidelut -top decoder -json {net}")
+    r.call("synth","yosys","-p",f"read_verilog bridge/{top}.v; chparam -set {param} {select} {top}; "
+           f"synth_ecp5 -nowidelut -top {top} -json {net}")
     out=[]
     for seed in [7,19,41]:
         report=r.d/f"route{seed}.json"

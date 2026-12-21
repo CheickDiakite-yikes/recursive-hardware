@@ -87,3 +87,37 @@ class Bridge(unittest.TestCase):
             prove(aig,blif.replace("11 1","11 0"))
         with self.assertRaises(ValueError):
             prove(aig,blif.replace("11 1","10 1"))
+
+    def test_one_spare(self):
+        from bridge.stage import check, plan
+        data=[b"ABCD"]*7+[b"ABCE"]*7+[b"FGHI"]*5+[b"FGHJ"]*5
+        tour=check(data,48,[b"ABC",b"FGH"])
+        self.assertEqual([cost for cost,_ in tour],[54,54,41,48])
+        # Exercise every order of four tied slots, with a complete replacement.
+        data=[b"AABB",b"BBAA",b"AACC",b"CCAA",b"BBCC",b"DEFG",b"HIJK"]
+        start=frozenset(data[:4])
+        goal=frozenset([b"AA",b"BB",b"CC",b"DEFG"])
+        price=cost_fn(data)
+        for order in permutations(data[:4]):
+            path=plan(list(order)+data[4:],start,goal)
+            self.assertEqual((len(path),path[-1]),(6,goal))
+            self.assertLessEqual(max(map(price,path)),price(start))
+
+    def test_packed(self):
+        from bridge.frames import records
+        from bridge.packed import search
+        packets,rows=records()
+        self.assertEqual(rows[0][-1],[695,623,668,677])
+        self.assertEqual(len(packets["direct"]),37)
+        self.assertTrue(packets["five"][1][0].startswith("111"))
+        block=[w for width,w in dict(designs())["bar"][416:448]]
+        self.assertEqual(search(block)["status"],"open")
+
+    def test_header(self):
+        from bridge.compare import stable
+        head=b'# Benchmark "bar" written by ABC on Mon Dec 21 17:30:55 2026\n'
+        network=head+b".model bar\n"
+        self.assertEqual(stable(network),stable(network.replace(b"17:30",b"17:31")))
+        self.assertNotEqual(stable(network),stable(network+b".end\n"))
+        with self.assertRaises(ValueError):
+            stable(b"unverified line\n"+network)

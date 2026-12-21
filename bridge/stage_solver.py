@@ -76,6 +76,12 @@ def formula(edges, backward):
 
 def run(root):
     root.mkdir(exist_ok=True,parents=True)
+    # Five distinct old words cannot all concatenate the same two pairs.
+    # Deliberately lift this restriction. Both encodings must find an obstruction.
+    for back,cmd in enumerate((["z3","-in"],["cvc5","--lang=smt2"])):
+        case = "\n".join(formula(((0,1),)*5,back))+"\n"
+        verdict = subprocess.check_output(cmd,input=case,text=True,timeout=30)
+        require(verdict.strip()=="sat","missing relaxed obstruction")
     stages = []
     for n in (5,6):
         for i,(pattern,count) in enumerate(orbits(n)):
