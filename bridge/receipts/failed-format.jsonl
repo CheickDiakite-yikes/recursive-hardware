@@ -1,0 +1,1 @@
+{"command": ["yosys-abc", "-q", "&cec -T 60 .local/epfl/arithmetic/hyp.aig runs/bridge-cec2/hyp.blif"], "stage": "hyp", "timeout_s": 75, "utc": "2026-12-21T23:11:05Z", "exit": 0, "wall_s": 0.04600633296649903, "peak_rss_bytes": 23183360, "stdout_sha": "27c5d295a1befa3817ea9eb13537c9414e2f4483f05ca75daebe33016e3a92ef"}

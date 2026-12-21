@@ -1,0 +1,128 @@
+{
+  "adder": {
+    "decoded": 192,
+    "raw_tail": 0,
+    "sha": "7093fdfcd1c622940fd6b0ed3d5435774c5e32b8a07a8c1465522490e762a872",
+    "verdict": "pass"
+  },
+  "arbiter": {
+    "decoded": 3232,
+    "raw_tail": 7,
+    "sha": "052b43c74c00e3e27445e1fa209228afa53ecead533658ae028738720a3ce13c",
+    "verdict": "pass"
+  },
+  "bar": {
+    "decoded": 1536,
+    "raw_tail": 4,
+    "sha": "0e47a61b45bba9b9b171ca4afdf4c2951aa9a9a6eb9f25cd19fcd79abfef62a6",
+    "verdict": "pass"
+  },
+  "bar-fault": {
+    "decoded": 1536,
+    "raw_tail": 4,
+    "sha": "e6ba7cd1603a7ce6a34626c3599be60c7ce3bc98b8e938f0c46de79d78330641",
+    "verdict": "different"
+  },
+  "cavlc": {
+    "decoded": 192,
+    "raw_tail": 1,
+    "sha": "c38529c6e3ac887fab16af3eb79efe3e108d9392ee24c03375e6e4773f6ca768",
+    "verdict": "pass"
+  },
+  "ctrl": {
+    "decoded": 32,
+    "raw_tail": 1,
+    "sha": "09966d1a79e62e5ba9f29b367e20c17bc5d6fa3dd442b119d272d397bd178940",
+    "verdict": "pass"
+  },
+  "dec": {
+    "decoded": 256,
+    "raw_tail": 31,
+    "sha": "c17434912e6a9468afdcd592395823196089911a1c2a752c907df28906c4bcac",
+    "verdict": "pass"
+  },
+  "div": {
+    "decoded": 25056,
+    "raw_tail": 17,
+    "sha": "75cb2a778e745f10c6aa8fa6eea538c3ce2458d5ffe31d644200114f41deb83c",
+    "verdict": "pass"
+  },
+  "hyp": {
+    "decoded": 55552,
+    "raw_tail": 27,
+    "sha": "634efa764dccc3839d38c34bab37e468d75062bd7661040f615d04104e7445e6",
+    "verdict": "local"
+  },
+  "i2c": {
+    "decoded": 416,
+    "raw_tail": 12,
+    "sha": "7a6a4616f044e96edd55635dda9f22f8450fa5e89724d742b728ccd6aadcdd0b",
+    "verdict": "pass"
+  },
+  "int2float": {
+    "decoded": 64,
+    "raw_tail": 2,
+    "sha": "209cf28489b4ef8581af6d09a918b5a9f166f5fe0d5c632e5444dd2cd7867e7e",
+    "verdict": "pass"
+  },
+  "log2": {
+    "decoded": 9216,
+    "raw_tail": 3,
+    "sha": "6c8bf8b909ac0f79942081d631407aca614729b44ea407ce021a8873678851ce",
+    "verdict": "pass"
+  },
+  "max": {
+    "decoded": 832,
+    "raw_tail": 28,
+    "sha": "7188cd9e4cbdf899bd0f95cd583f85bae870d8dde28dfed714d0a671fa49fe5d",
+    "verdict": "pass"
+  },
+  "mem_ctrl": {
+    "decoded": 13920,
+    "raw_tail": 14,
+    "sha": "02c4ccfde6156dfdc13ed7b8b8d4984cd8a09fdfd1088a539f155385e8feb36d",
+    "verdict": "pass"
+  },
+  "multiplier": {
+    "decoded": 7040,
+    "raw_tail": 25,
+    "sha": "8c73f40e31db1a1936fcb09ccf5e2cc34b566528afd5e0e1005af546287a67e9",
+    "verdict": "pass"
+  },
+  "priority": {
+    "decoded": 256,
+    "raw_tail": 19,
+    "sha": "4a58adb93e7389bcf016145a7c3572341bd88d056172c3a75d8d54d49b22d220",
+    "verdict": "pass"
+  },
+  "router": {
+    "decoded": 64,
+    "raw_tail": 23,
+    "sha": "5e51cf3d071744adf5260cd0a4fd04b62e56b4fc6fc47e62bfa0046edc96920e",
+    "verdict": "pass"
+  },
+  "sin": {
+    "decoded": 1696,
+    "raw_tail": 6,
+    "sha": "4a31c9bcc76e88d9c3ed989713a03002a15176d2afa54e0137cb765f95986585",
+    "verdict": "pass"
+  },
+  "sqrt": {
+    "decoded": 5920,
+    "raw_tail": 28,
+    "sha": "9e2075569e419256197cc3f7b4a32236bcd461ef65c34bfc4a5307d2a037e8f3",
+    "verdict": "pass"
+  },
+  "square": {
+    "decoded": 5568,
+    "raw_tail": 4,
+    "sha": "0140ba5356b82548feea3880e740b7740cb2a127b9f87fefa15a8b3273ebf8b2",
+    "verdict": "pass"
+  },
+  "voter": {
+    "decoded": 3616,
+    "raw_tail": 19,
+    "sha": "417ed413c8269d16d9db82ec9788cc1328bedd32f27495eaffe71e6818ad4d77",
+    "verdict": "pass"
+  }
+}

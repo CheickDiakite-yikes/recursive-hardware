@@ -1,0 +1,150 @@
+{
+  "adder": {
+    "cells": 192,
+    "expanded": 2548,
+    "inputs": 256,
+    "outputs": 129,
+    "rebuilt": "7093fdfcd1c622940fd6b0ed3d5435774c5e32b8a07a8c1465522490e762a872",
+    "source": "60a28c90dc413ab479e07aba13185ae71ab7ffd3fd256c5e631212ee46170bcd"
+  },
+  "arbiter": {
+    "cells": 3239,
+    "expanded": 13823,
+    "inputs": 256,
+    "outputs": 129,
+    "rebuilt": "052b43c74c00e3e27445e1fa209228afa53ecead533658ae028738720a3ce13c",
+    "source": "0eacc0a97717bbc91f732ce6814bbfcdefa8a0b65b13ade6f002e35d0e585d82"
+  },
+  "bar": {
+    "cells": 1540,
+    "expanded": 11522,
+    "inputs": 135,
+    "outputs": 128,
+    "rebuilt": "0e47a61b45bba9b9b171ca4afdf4c2951aa9a9a6eb9f25cd19fcd79abfef62a6",
+    "source": "28a3d895fe2821d4dcd04230751a059cb31ff5e28285a61ff7778cf71fb61da3"
+  },
+  "bar-fault": {
+    "unresolved": "('unmatched', 'result[0]', ['new_n323', 'new_n266', 'shift[6]'], 82, 10, 1547)"
+  },
+  "cavlc": {
+    "cells": 193,
+    "expanded": 6433,
+    "inputs": 10,
+    "outputs": 11,
+    "rebuilt": "c38529c6e3ac887fab16af3eb79efe3e108d9392ee24c03375e6e4773f6ca768",
+    "source": "125e0fdeb41ccadac5e6ada71f3c416fd026cfcbc8e75ad1c6b57ddc2b100f31"
+  },
+  "ctrl": {
+    "cells": 34,
+    "expanded": 2482,
+    "inputs": 7,
+    "outputs": 26,
+    "rebuilt": "09966d1a79e62e5ba9f29b367e20c17bc5d6fa3dd442b119d272d397bd178940",
+    "source": "9da22b9ba9917569878d750926623d3920a4cd985a0980cc65763c5d3ac0e78b"
+  },
+  "dec": {
+    "cells": 287,
+    "expanded": 1624,
+    "inputs": 8,
+    "outputs": 256,
+    "rebuilt": "c17434912e6a9468afdcd592395823196089911a1c2a752c907df28906c4bcac",
+    "source": "38def606e795975e469273411ee9217bc43656c57e6f6eeda3ea640452fa3443"
+  },
+  "div": {
+    "unresolved": "('unmatched', 'new_n1325', ['new_n1326', 'new_n1398', 'b[3]'], 16, 5, 453)"
+  },
+  "hyp": {
+    "cells": 55579,
+    "expanded": 463431,
+    "inputs": 256,
+    "outputs": 128,
+    "rebuilt": "634efa764dccc3839d38c34bab37e468d75062bd7661040f615d04104e7445e6",
+    "source": "b0be478cd838b5fb7bb91ee695aae9e5e8a6ddb3035f965461bb709c21386549"
+  },
+  "i2c": {
+    "cells": 443,
+    "expanded": 2416,
+    "inputs": 147,
+    "outputs": 142,
+    "rebuilt": "7a6a4616f044e96edd55635dda9f22f8450fa5e89724d742b728ccd6aadcdd0b",
+    "source": "3f6ab413a3f745c87811fa6565d972146f1f4e6ede78fae71fcb16e469b9b213"
+  },
+  "int2float": {
+    "cells": 66,
+    "expanded": 932,
+    "inputs": 11,
+    "outputs": 7,
+    "rebuilt": "209cf28489b4ef8581af6d09a918b5a9f166f5fe0d5c632e5444dd2cd7867e7e",
+    "source": "ad280bdb8331591998b8184ff70ad00d31184649c245796965fc6777e3016bab"
+  },
+  "log2": {
+    "cells": 9219,
+    "expanded": 61867,
+    "inputs": 32,
+    "outputs": 32,
+    "rebuilt": "6c8bf8b909ac0f79942081d631407aca614729b44ea407ce021a8873678851ce",
+    "source": "146f031921372d0dc47c73ad2c82ce4e7413caff725204b7938a4cf61b1f15cb"
+  },
+  "max": {
+    "cells": 860,
+    "expanded": 4737,
+    "inputs": 512,
+    "outputs": 130,
+    "rebuilt": "7188cd9e4cbdf899bd0f95cd583f85bae870d8dde28dfed714d0a671fa49fe5d",
+    "source": "9a7c45c95cec2afbfd418468d8b5ff6a33161c591892e34ba34ff6ed3fbbb1a9"
+  },
+  "mem_ctrl": {
+    "unresolved": "('unmatched', 'new_n14127', ['new_n13553', 'new_n13673', 'new_n13452', 'pi0211', 'pi0214'], 1156579328, 20, 2602)"
+  },
+  "multiplier": {
+    "cells": 7065,
+    "expanded": 54765,
+    "inputs": 128,
+    "outputs": 128,
+    "rebuilt": "8c73f40e31db1a1936fcb09ccf5e2cc34b566528afd5e0e1005af546287a67e9",
+    "source": "543555652101e587c1d1b18a38eb18dfebcb5f85e63e35c781361aa26888946e"
+  },
+  "priority": {
+    "cells": 275,
+    "expanded": 1604,
+    "inputs": 128,
+    "outputs": 8,
+    "rebuilt": "4a58adb93e7389bcf016145a7c3572341bd88d056172c3a75d8d54d49b22d220",
+    "source": "9123187c4169189f53f17a84367c4bd5f749b13298f9619ef601c5de4ee90678"
+  },
+  "router": {
+    "cells": 114,
+    "expanded": 557,
+    "inputs": 60,
+    "outputs": 30,
+    "rebuilt": "5e51cf3d071744adf5260cd0a4fd04b62e56b4fc6fc47e62bfa0046edc96920e",
+    "source": "fe8d13d4efe05fc3400ab8c94c0d1ce07ee24dd2ec106f7ae3d24e962e80efbd"
+  },
+  "sin": {
+    "cells": 1702,
+    "expanded": 10765,
+    "inputs": 24,
+    "outputs": 25,
+    "rebuilt": "4a31c9bcc76e88d9c3ed989713a03002a15176d2afa54e0137cb765f95986585",
+    "source": "e1a649d2eca27337787cb4aed79abe120f49597975beaed8bffd6a329c2664b3"
+  },
+  "sqrt": {
+    "cells": 5948,
+    "expanded": 58915,
+    "inputs": 128,
+    "outputs": 64,
+    "rebuilt": "9e2075569e419256197cc3f7b4a32236bcd461ef65c34bfc4a5307d2a037e8f3",
+    "source": "2fdf59877a0f1ceba46a2a3aca5457e05c47ac24ceb69839a4c12d071cf62300"
+  },
+  "square": {
+    "cells": 5574,
+    "expanded": 37961,
+    "inputs": 64,
+    "outputs": 128,
+    "rebuilt": "0140ba5356b82548feea3880e740b7740cb2a127b9f87fefa15a8b3273ebf8b2",
+    "source": "c3fe8598cf501743043cf573b7226478a06be9dfb180d17bca77cdfbe667d784"
+  },
+  "voter": {
+    "unresolved": "('unmatched', 'new_n3476', ['new_n1035', 'new_n1034', 'new_n1033'], 14, 10, 2498)"
+  }
+}

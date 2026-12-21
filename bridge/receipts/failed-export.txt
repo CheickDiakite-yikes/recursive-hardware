@@ -1,0 +1,2 @@
+Line 55: Cube "10000" has size different from the fanin count (6).
+Reading network from file has failed.

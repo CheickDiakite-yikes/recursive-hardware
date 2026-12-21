@@ -302,3 +302,27 @@ rewire-demo:
 rewire-paper: rewire-all rewire-demo
 	$(REPORT_PY) -B -m rewire.paper
 	python3 -B -m rewire.check_report --pdf
+
+# Four-letter dictionaries on independent EPFL LUTs. Offline except acquisition.
+.PHONY: bridge bridge-full bridge-map bridge-rtl bridge-cec bridge-paper bridge-demo bridge-tests
+bridge-tests:
+	python3 -B -m unittest discover -s tests -p 'test_bridge.py' -v
+bridge: bridge-tests
+	python3 -B -m bridge.replay runs/bridge-check-$(TAG)
+bridge-full: bridge-tests
+	python3 -B -m bridge.replay runs/bridge-full-$(TAG) --full
+bridge-map:
+	. tools/env.sh && python3 -B -m bridge.maps $(TAG)
+	cmp bridge/sources.json runs/bridge-$(TAG)/sources.json
+	python3 -B -c "from bridge.maps import designs; from pathlib import Path; assert list(designs()) == list(designs(Path('runs/bridge-$(TAG)')))"
+bridge-rtl:
+	mkdir -p runs/bridge-rtl-$(TAG)
+	c++ -std=c++17 -O3 bridge/best.cpp -o runs/bridge-rtl-$(TAG)/best
+	. tools/env.sh && python3 -B -m bridge.live runs/bridge-rtl-$(TAG) runs/bridge-rtl-$(TAG)/best
+bridge-cec:
+	. tools/env.sh && python3 -B -m bridge.cec runs/bridge-$(TAG) runs/bridge-rtl-$(TAG) runs/bridge-cec-$(TAG)
+BRIDGE_PYTHON ?= python3
+bridge-paper:
+	$(BRIDGE_PYTHON) -B -m bridge.paper
+bridge-demo:
+	python3 -B -m bridge.demo

@@ -1,0 +1,304 @@
+{
+  "blocks": {
+    "adder": [
+      0,
+      192
+    ],
+    "arbiter": [
+      112608,
+      3232
+    ],
+    "bar": [
+      192,
+      1536
+    ],
+    "cavlc": [
+      115840,
+      192
+    ],
+    "ctrl": [
+      116032,
+      32
+    ],
+    "dec": [
+      116064,
+      256
+    ],
+    "div": [
+      1728,
+      25056
+    ],
+    "hyp": [
+      26784,
+      55552
+    ],
+    "i2c": [
+      116320,
+      416
+    ],
+    "int2float": [
+      116736,
+      64
+    ],
+    "log2": [
+      82336,
+      9216
+    ],
+    "max": [
+      91552,
+      832
+    ],
+    "mem_ctrl": [
+      116800,
+      13920
+    ],
+    "multiplier": [
+      92384,
+      7040
+    ],
+    "priority": [
+      130720,
+      256
+    ],
+    "router": [
+      130976,
+      64
+    ],
+    "sin": [
+      99424,
+      1696
+    ],
+    "sqrt": [
+      101120,
+      5920
+    ],
+    "square": [
+      107040,
+      5568
+    ],
+    "voter": [
+      131040,
+      3616
+    ]
+  },
+  "expected": "ab23971b68be4f8241887d550a24bd7f6228493534b1d92ed922fe9c13012471",
+  "fixed": [
+    {
+      "ALU54B": 0,
+      "CLKDIVF": 0,
+      "DCCA": 1,
+      "DCSC": 0,
+      "DDRDLL": 0,
+      "DLLDELD": 0,
+      "DP16KD": 0,
+      "DQSBUFM": 0,
+      "DTR": 0,
+      "ECLKBRIDGECS": 0,
+      "ECLKSYNCB": 0,
+      "EHXPLLL": 0,
+      "EXTREFB": 0,
+      "GND": 1,
+      "GSR": 0,
+      "IOLOGIC": 0,
+      "JTAGG": 0,
+      "MULT18X18D": 0,
+      "OSCG": 0,
+      "PCSCLKDIV": 0,
+      "SEDGA": 0,
+      "SIOLOGIC": 0,
+      "TRELLIS_COMB": 295,
+      "TRELLIS_ECLKBUF": 0,
+      "TRELLIS_FF": 118,
+      "TRELLIS_IO": 38,
+      "TRELLIS_RAMW": 9,
+      "USRMCLK": 0,
+      "VCC": 1,
+      "mhz": 121.28562927246094,
+      "seed": 7
+    },
+    {
+      "ALU54B": 0,
+      "CLKDIVF": 0,
+      "DCCA": 1,
+      "DCSC": 0,
+      "DDRDLL": 0,
+      "DLLDELD": 0,
+      "DP16KD": 0,
+      "DQSBUFM": 0,
+      "DTR": 0,
+      "ECLKBRIDGECS": 0,
+      "ECLKSYNCB": 0,
+      "EHXPLLL": 0,
+      "EXTREFB": 0,
+      "GND": 1,
+      "GSR": 0,
+      "IOLOGIC": 0,
+      "JTAGG": 0,
+      "MULT18X18D": 0,
+      "OSCG": 0,
+      "PCSCLKDIV": 0,
+      "SEDGA": 0,
+      "SIOLOGIC": 0,
+      "TRELLIS_COMB": 295,
+      "TRELLIS_ECLKBUF": 0,
+      "TRELLIS_FF": 118,
+      "TRELLIS_IO": 38,
+      "TRELLIS_RAMW": 9,
+      "USRMCLK": 0,
+      "VCC": 1,
+      "mhz": 135.0621337890625,
+      "seed": 19
+    },
+    {
+      "ALU54B": 0,
+      "CLKDIVF": 0,
+      "DCCA": 1,
+      "DCSC": 0,
+      "DDRDLL": 0,
+      "DLLDELD": 0,
+      "DP16KD": 0,
+      "DQSBUFM": 0,
+      "DTR": 0,
+      "ECLKBRIDGECS": 0,
+      "ECLKSYNCB": 0,
+      "EHXPLLL": 0,
+      "EXTREFB": 0,
+      "GND": 1,
+      "GSR": 0,
+      "IOLOGIC": 0,
+      "JTAGG": 0,
+      "MULT18X18D": 0,
+      "OSCG": 0,
+      "PCSCLKDIV": 0,
+      "SEDGA": 0,
+      "SIOLOGIC": 0,
+      "TRELLIS_COMB": 295,
+      "TRELLIS_ECLKBUF": 0,
+      "TRELLIS_FF": 118,
+      "TRELLIS_IO": 38,
+      "TRELLIS_RAMW": 9,
+      "USRMCLK": 0,
+      "VCC": 1,
+      "mhz": 132.4854278564453,
+      "seed": 41
+    }
+  ],
+  "harness": "cedd26a53da1250f6b915f2db83e656b1fe3e5619c930395730d57b5ba64810c",
+  "plans": {
+    "avoid": {
+      "bits": 3061695,
+      "sha": "a289d62d2128197b0810b88e480a3745a1463e2ae3c07505cebe9ed971e6b7c4"
+    },
+    "choose": {
+      "bits": 3061560,
+      "sha": "621f651dfb5364ab5147ead05bd5ef7c8d88a898addfb303674e445f2814886c"
+    },
+    "fixed": {
+      "bits": 3065323,
+      "sha": "9eab0f3fcb23e89f60c39e8436b20d8cd15ff67012a89c00f185e3d95c6800ba"
+    }
+  },
+  "rtl": "f45406d97fb84a0332263a96918ddad6c18b68177f2775c06e9346451da6d27f",
+  "select": [
+    {
+      "ALU54B": 0,
+      "CLKDIVF": 0,
+      "DCCA": 1,
+      "DCSC": 0,
+      "DDRDLL": 0,
+      "DLLDELD": 0,
+      "DP16KD": 0,
+      "DQSBUFM": 0,
+      "DTR": 0,
+      "ECLKBRIDGECS": 0,
+      "ECLKSYNCB": 0,
+      "EHXPLLL": 0,
+      "EXTREFB": 0,
+      "GND": 1,
+      "GSR": 0,
+      "IOLOGIC": 0,
+      "JTAGG": 0,
+      "MULT18X18D": 0,
+      "OSCG": 0,
+      "PCSCLKDIV": 0,
+      "SEDGA": 0,
+      "SIOLOGIC": 0,
+      "TRELLIS_COMB": 326,
+      "TRELLIS_ECLKBUF": 0,
+      "TRELLIS_FF": 120,
+      "TRELLIS_IO": 38,
+      "TRELLIS_RAMW": 9,
+      "USRMCLK": 0,
+      "VCC": 1,
+      "mhz": 134.58950805664062,
+      "seed": 7
+    },
+    {
+      "ALU54B": 0,
+      "CLKDIVF": 0,
+      "DCCA": 1,
+      "DCSC": 0,
+      "DDRDLL": 0,
+      "DLLDELD": 0,
+      "DP16KD": 0,
+      "DQSBUFM": 0,
+      "DTR": 0,
+      "ECLKBRIDGECS": 0,
+      "ECLKSYNCB": 0,
+      "EHXPLLL": 0,
+      "EXTREFB": 0,
+      "GND": 1,
+      "GSR": 0,
+      "IOLOGIC": 0,
+      "JTAGG": 0,
+      "MULT18X18D": 0,
+      "OSCG": 0,
+      "PCSCLKDIV": 0,
+      "SEDGA": 0,
+      "SIOLOGIC": 0,
+      "TRELLIS_COMB": 326,
+      "TRELLIS_ECLKBUF": 0,
+      "TRELLIS_FF": 120,
+      "TRELLIS_IO": 38,
+      "TRELLIS_RAMW": 9,
+      "USRMCLK": 0,
+      "VCC": 1,
+      "mhz": 126.85526275634766,
+      "seed": 19
+    },
+    {
+      "ALU54B": 0,
+      "CLKDIVF": 0,
+      "DCCA": 1,
+      "DCSC": 0,
+      "DDRDLL": 0,
+      "DLLDELD": 0,
+      "DP16KD": 0,
+      "DQSBUFM": 0,
+      "DTR": 0,
+      "ECLKBRIDGECS": 0,
+      "ECLKSYNCB": 0,
+      "EHXPLLL": 0,
+      "EXTREFB": 0,
+      "GND": 1,
+      "GSR": 0,
+      "IOLOGIC": 0,
+      "JTAGG": 0,
+      "MULT18X18D": 0,
+      "OSCG": 0,
+      "PCSCLKDIV": 0,
+      "SEDGA": 0,
+      "SIOLOGIC": 0,
+      "TRELLIS_COMB": 326,
+      "TRELLIS_ECLKBUF": 0,
+      "TRELLIS_FF": 120,
+      "TRELLIS_IO": 38,
+      "TRELLIS_RAMW": 9,
+      "USRMCLK": 0,
+      "VCC": 1,
+      "mhz": 123.76237487792969,
+      "seed": 41
+    }
+  ],
+  "words": 134656
+}
