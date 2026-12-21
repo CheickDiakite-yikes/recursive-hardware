@@ -1,0 +1,22 @@
+{
+  "all_extra": 1911325,
+  "declared": 8,
+  "early": {
+    "graph": 0,
+    "probes": 5,
+    "sample": 0
+  },
+  "eligible": 251,
+  "false": 0,
+  "max_overhead": 25078,
+  "mean_overhead": 4077.4980079681277,
+  "non_ready": {
+    "graph": 17,
+    "probes": 14,
+    "sample": 1
+  },
+  "ready": 219,
+  "simple": 7,
+  "started": 256,
+  "timed_simulator_s": 18.2343005661387
+}
