@@ -61,3 +61,29 @@ class SensorTests(unittest.TestCase):
         r=synthetic(33,1,1,'fit')
         with self.assertRaises(ValueError):check('M 0',b'',r,oracle(r),'s2',3,255)
         with self.assertRaises(ValueError):check('M 0',b'',r,oracle(r),'d3',2,1)
+
+class Falsifications(unittest.TestCase):
+    def test_broken_counter(self):
+        from drift.count import audit
+        from drift.chisel import realize
+        text=realize('101')
+        bad=text.replace("{1'b0,v[1]}","{1'b0,v[0]}")
+        self.assertNotEqual(bad,text)
+        with self.assertRaisesRegex(ValueError,'population count'):audit(bad)
+
+    def test_wrong_issued_operand(self):
+        from drift.audit import Bundle,ROOT,struct
+        arc=Bundle(ROOT/'trials.zip')
+        key='s52001-03/'
+        obs=list(struct.iter_unpack('<II',arc.raw(key+'pairs.bin')))
+        text=arc.raw(key+'d5/m2.out').decode()
+        ops=bytearray(arc.raw(key+'d5/m2.ops'))
+        ops[16]^=1
+        with self.assertRaisesRegex(ValueError,'operand'):
+            check(text,ops,obs,oracle(obs),'d5',2,32)
+        arc.close()
+
+    def test_isolated_center_term(self):
+        from drift.diagnostic import risk_formula
+        # Noisy isolated center. A high-quality neighbor pair can be jointly wrong.
+        self.assertEqual(risk_formula(0,1,1),90692)

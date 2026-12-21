@@ -1,0 +1,208 @@
+{
+  "better_than_prior": 43,
+  "better_than_raw": 69,
+  "denominator": 20000000000,
+  "expected": {
+    "cross": 0.10215354306086956,
+    "lookup": 0.17460208333333332,
+    "prior": 0.10928442028985508,
+    "raw": 0.18
+  },
+  "images": 69,
+  "learned_radius": 5,
+  "learned_rule": 42,
+  "main": {
+    "synthetic": {
+      "any_improves": 384,
+      "fixed": [
+        {
+          "expected": 0.29273227256944445,
+          "isolated": 239456,
+          "n": 1179648,
+          "radius": 1,
+          "unanimous": 457644
+        },
+        {
+          "expected": 0.2846918767361111,
+          "isolated": 226994,
+          "n": 1179648,
+          "radius": 3,
+          "unanimous": 478094
+        },
+        {
+          "expected": 0.2936149513888889,
+          "isolated": 244192,
+          "n": 1179648,
+          "radius": 5,
+          "unanimous": 463440
+        },
+        {
+          "expected": 0.29506236979166667,
+          "isolated": 242031,
+          "n": 1179648,
+          "radius": 7,
+          "unanimous": 449243
+        },
+        {
+          "expected": 0.28644691840277775,
+          "isolated": 226151,
+          "n": 1179648,
+          "radius": 9,
+          "unanimous": 465123
+        },
+        {
+          "expected": 0.2835086145833333,
+          "isolated": 225564,
+          "n": 1179648,
+          "radius": 11,
+          "unanimous": 482068
+        },
+        {
+          "expected": 0.2945095850694444,
+          "isolated": 245090,
+          "n": 1179648,
+          "radius": 13,
+          "unanimous": 459998
+        },
+        {
+          "expected": 0.28629021527777776,
+          "isolated": 227582,
+          "n": 1179648,
+          "radius": 15,
+          "unanimous": 469518
+        }
+      ],
+      "selected": 0.13656097916666668,
+      "selected_improves": 384
+    },
+    "uci": {
+      "any_improves": 0,
+      "fixed": [
+        {
+          "expected": 0.21336292592592593,
+          "isolated": 6793,
+          "n": 110592,
+          "radius": 1,
+          "unanimous": 51985
+        },
+        {
+          "expected": 0.3712696481481481,
+          "isolated": 34564,
+          "n": 110592,
+          "radius": 3,
+          "unanimous": 25856
+        },
+        {
+          "expected": 0.37576142592592593,
+          "isolated": 35548,
+          "n": 110592,
+          "radius": 5,
+          "unanimous": 25576
+        },
+        {
+          "expected": 0.2257498888888889,
+          "isolated": 9897,
+          "n": 110592,
+          "radius": 7,
+          "unanimous": 52145
+        },
+        {
+          "expected": 0.24406007407407404,
+          "isolated": 13061,
+          "n": 110592,
+          "radius": 9,
+          "unanimous": 48981
+        },
+        {
+          "expected": 0.37359707407407405,
+          "isolated": 35174,
+          "n": 110592,
+          "radius": 11,
+          "unanimous": 25950
+        },
+        {
+          "expected": 0.3760265925925926,
+          "isolated": 35386,
+          "n": 110592,
+          "radius": 13,
+          "unanimous": 25034
+        },
+        {
+          "expected": 0.23773792592592594,
+          "isolated": 11005,
+          "n": 110592,
+          "radius": 15,
+          "unanimous": 47773
+        }
+      ],
+      "selected": 0.21671294444444444,
+      "selected_improves": 0
+    }
+  },
+  "radii": [
+    {
+      "can_improve": false,
+      "expected": 0.2005375072463768,
+      "isolated": 173,
+      "n": 4416,
+      "radius": 1,
+      "unanimous": 2141
+    },
+    {
+      "can_improve": false,
+      "expected": 0.3865613913043478,
+      "isolated": 1479,
+      "n": 4416,
+      "radius": 3,
+      "unanimous": 911
+    },
+    {
+      "can_improve": false,
+      "expected": 0.39695072463768116,
+      "isolated": 1556,
+      "n": 4416,
+      "radius": 5,
+      "unanimous": 852
+    },
+    {
+      "can_improve": false,
+      "expected": 0.21680046376811593,
+      "isolated": 323,
+      "n": 4416,
+      "radius": 7,
+      "unanimous": 2119
+    },
+    {
+      "can_improve": false,
+      "expected": 0.23795988405797103,
+      "isolated": 469,
+      "n": 4416,
+      "radius": 9,
+      "unanimous": 1973
+    },
+    {
+      "can_improve": false,
+      "expected": 0.3885449275362319,
+      "isolated": 1498,
+      "n": 4416,
+      "radius": 11,
+      "unanimous": 910
+    },
+    {
+      "can_improve": false,
+      "expected": 0.3961266086956522,
+      "isolated": 1545,
+      "n": 4416,
+      "radius": 13,
+      "unanimous": 845
+    },
+    {
+      "can_improve": false,
+      "expected": 0.23387084057971014,
+      "isolated": 403,
+      "n": 4416,
+      "radius": 15,
+      "unanimous": 1911
+    }
+  ]
+}
