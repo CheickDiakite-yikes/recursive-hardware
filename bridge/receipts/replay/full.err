@@ -1,0 +1,17 @@
+test_challenge (test_bridge.Bridge.test_challenge) ... ok
+test_encoding (test_bridge.Bridge.test_encoding) ... ok
+test_four_letter_trap (test_bridge.Bridge.test_four_letter_trap) ... ok
+test_header (test_bridge.Bridge.test_header) ... ok
+test_multiline_and_off_cubes (test_bridge.Bridge.test_multiline_and_off_cubes) ... ok
+test_one_spare (test_bridge.Bridge.test_one_spare) ... ok
+test_packed (test_bridge.Bridge.test_packed) ... ok
+test_pressure (test_bridge.Bridge.test_pressure) ... ok
+test_reversal (test_bridge.Bridge.test_reversal) ... ok
+test_signed_cone_and_fault (test_bridge.Bridge.test_signed_cone_and_fault) ... ok
+test_six (test_bridge.Bridge.test_six) ... ok
+test_tie (test_bridge.Bridge.test_tie) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.228s
+
+OK

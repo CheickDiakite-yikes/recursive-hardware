@@ -1,0 +1,23 @@
+. tools/env.sh && python3 -B -m bridge.cec runs/bridge-final runs/bridge-rtl-final runs/bridge-cec-final
+adder pass
+bar pass
+bar-fault different
+div pass
+log2 pass
+max pass
+multiplier pass
+sin pass
+sqrt pass
+square pass
+arbiter pass
+cavlc pass
+ctrl pass
+dec pass
+i2c pass
+int2float pass
+mem_ctrl pass
+priority pass
+router pass
+voter pass
+python3 -B -m bridge.compare runs/bridge-rtl-final runs/bridge-cec-final
+Matched 20 networks and one fault except ABC times. All verdicts and live.json match.

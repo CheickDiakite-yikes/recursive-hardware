@@ -1,0 +1,34 @@
+python3 -B -m unittest discover -s tests -p 'test_bridge.py' -v
+python3 -B -m bridge.replay runs/bridge-full-final --full
+bundle
+math_check
+harden
+matched math.json
+matched hardened.json
+check
+verify
+matched certificates.json
+matched verification.json
+packed
+matched packed.json
+study
+matched blocks.zlib
+matched counts.json
+matched witnesses.json
+longer
+matched paths.zlib
+matched extensions.json
+pins
+cover
+matched cover.json
+matched scans.zlib
+storage
+matched storage.json
+matched storage.zlib
+stage
+matched install.json
+matched install.zlib
+rivals
+matched rivals.json
+matched greedy.zlib
+all selected outputs match

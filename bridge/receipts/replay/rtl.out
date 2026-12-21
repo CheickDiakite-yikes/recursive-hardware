@@ -1,0 +1,15 @@
+mkdir -p runs/bridge-rtl-final
+c++ -std=c++17 -O3 bridge/best.cpp -o runs/bridge-rtl-final/best
+. tools/env.sh && python3 -B -m bridge.live runs/bridge-rtl-final runs/bridge-rtl-final/best
+fixed 3065323 bits 0 bubbles 134656 words
+fixed 3065323 bits 133275 bubbles 134656 words
+wrong INIT byte 0 at serial bit 145
+
+fixed [(295, 118, 121.29), (295, 118, 135.06), (295, 118, 132.49)]
+choose 3061560 bits 0 bubbles 134656 words
+choose 3061560 bits 133112 bubbles 134656 words
+avoid 3061695 bits 0 bubbles 134656 words
+avoid 3061695 bits 133118 bubbles 134656 words
+wrong INIT byte 0 at serial bit 146
+
+select [(326, 120, 134.59), (326, 120, 126.86), (326, 120, 123.76)]

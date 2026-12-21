@@ -1,0 +1,20 @@
+. tools/env.sh && python3 -B -m bridge.stage_solver runs/bridge-solvers-final
+5 0
+5 50
+5 100
+5 150
+6 0
+6 50
+6 100
+6 150
+6 200
+6 250
+6 300
+6 350
+6 400
+6 450
+6 500
+6 550
+6 600
+6 650
+cmp bridge/solver.json runs/bridge-solvers-final/solver.json

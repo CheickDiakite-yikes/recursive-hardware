@@ -1,0 +1,8 @@
+. tools/env.sh && python3 -B -m bridge.frames runs/bridge-readers-final
+wrong byte 0 in frame 1
+
+four [(288, 115, 140.81), (288, 115, 135.28), (288, 115, 146.54)]
+wrong byte 0 in frame 1
+
+five [(306, 116, 138.1), (306, 116, 144.76), (306, 116, 128.11)]
+cmp bridge/readers.json runs/bridge-readers-final/readers.json
