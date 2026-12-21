@@ -1,0 +1,662 @@
+{
+  "barriers": [
+    [
+      "bar",
+      32,
+      13,
+      "primary",
+      62,
+      60,
+      60,
+      60,
+      60
+    ],
+    [
+      "div",
+      32,
+      744,
+      "reverse",
+      86,
+      85,
+      85,
+      85,
+      85
+    ],
+    [
+      "div",
+      64,
+      133,
+      "reverse",
+      151,
+      150,
+      150,
+      150,
+      150
+    ],
+    [
+      "div",
+      64,
+      188,
+      "reverse",
+      166,
+      163,
+      163,
+      163,
+      163
+    ],
+    [
+      "div",
+      64,
+      216,
+      "reverse",
+      172,
+      171,
+      171,
+      171,
+      171
+    ],
+    [
+      "div",
+      64,
+      235,
+      "reverse",
+      169,
+      167,
+      167,
+      167,
+      167
+    ],
+    [
+      "div",
+      64,
+      323,
+      "reverse",
+      157,
+      155,
+      155,
+      155,
+      155
+    ],
+    [
+      "hyp",
+      32,
+      1430,
+      "primary",
+      65,
+      64,
+      64,
+      64,
+      64
+    ],
+    [
+      "log2",
+      32,
+      122,
+      "primary",
+      89,
+      86,
+      86,
+      86,
+      86
+    ],
+    [
+      "log2",
+      32,
+      125,
+      "primary",
+      83,
+      87,
+      83,
+      87,
+      83
+    ],
+    [
+      "log2",
+      64,
+      132,
+      "primary",
+      193,
+      190,
+      190,
+      190,
+      190
+    ],
+    [
+      "multiplier",
+      32,
+      14,
+      "primary",
+      92,
+      91,
+      91,
+      91,
+      91
+    ],
+    [
+      "multiplier",
+      32,
+      21,
+      "primary",
+      86,
+      85,
+      85,
+      85,
+      85
+    ],
+    [
+      "multiplier",
+      32,
+      53,
+      "primary",
+      92,
+      90,
+      90,
+      90,
+      90
+    ],
+    [
+      "multiplier",
+      32,
+      61,
+      "primary",
+      74,
+      72,
+      72,
+      72,
+      72
+    ],
+    [
+      "multiplier",
+      32,
+      69,
+      "primary",
+      83,
+      81,
+      81,
+      81,
+      81
+    ],
+    [
+      "multiplier",
+      32,
+      70,
+      "primary",
+      86,
+      85,
+      85,
+      85,
+      85
+    ],
+    [
+      "multiplier",
+      32,
+      73,
+      "primary",
+      86,
+      85,
+      85,
+      85,
+      85
+    ],
+    [
+      "multiplier",
+      64,
+      18,
+      "primary",
+      181,
+      179,
+      179,
+      179,
+      179
+    ],
+    [
+      "multiplier",
+      64,
+      23,
+      "primary",
+      184,
+      182,
+      182,
+      182,
+      182
+    ],
+    [
+      "multiplier",
+      64,
+      52,
+      "primary",
+      166,
+      165,
+      165,
+      165,
+      165
+    ],
+    [
+      "multiplier",
+      64,
+      77,
+      "primary",
+      181,
+      180,
+      180,
+      180,
+      180
+    ],
+    [
+      "multiplier",
+      64,
+      93,
+      "primary",
+      184,
+      181,
+      181,
+      181,
+      181
+    ],
+    [
+      "multiplier",
+      128,
+      25,
+      "primary",
+      386,
+      381,
+      381,
+      381,
+      381
+    ],
+    [
+      "multiplier",
+      128,
+      26,
+      "primary",
+      383,
+      376,
+      376,
+      376,
+      376
+    ],
+    [
+      "multiplier",
+      128,
+      28,
+      "primary",
+      344,
+      340,
+      340,
+      340,
+      340
+    ],
+    [
+      "multiplier",
+      128,
+      46,
+      "primary",
+      371,
+      369,
+      369,
+      369,
+      369
+    ],
+    [
+      "multiplier",
+      128,
+      53,
+      "primary",
+      380,
+      378,
+      378,
+      378,
+      378
+    ],
+    [
+      "sqrt",
+      32,
+      44,
+      "reverse",
+      95,
+      93,
+      93,
+      93,
+      93
+    ],
+    [
+      "sqrt",
+      32,
+      67,
+      "reverse",
+      89,
+      88,
+      88,
+      88,
+      88
+    ],
+    [
+      "sqrt",
+      32,
+      86,
+      "reverse",
+      92,
+      91,
+      91,
+      91,
+      91
+    ],
+    [
+      "sqrt",
+      32,
+      162,
+      "reverse",
+      86,
+      85,
+      85,
+      85,
+      85
+    ],
+    [
+      "sqrt",
+      64,
+      23,
+      "reverse",
+      187,
+      182,
+      182,
+      182,
+      182
+    ],
+    [
+      "mem_ctrl",
+      32,
+      117,
+      "reverse",
+      101,
+      100,
+      100,
+      100,
+      100
+    ],
+    [
+      "mem_ctrl",
+      64,
+      166,
+      "reverse",
+      199,
+      202,
+      202,
+      202,
+      202
+    ],
+    [
+      "mem_ctrl",
+      128,
+      5,
+      "reverse",
+      431,
+      429,
+      429,
+      429,
+      429
+    ],
+    [
+      "mem_ctrl",
+      128,
+      88,
+      "reverse",
+      443,
+      438,
+      438,
+      438,
+      438
+    ],
+    [
+      "voter",
+      64,
+      55,
+      "reverse",
+      136,
+      135,
+      135,
+      135,
+      135
+    ],
+    [
+      "voter",
+      128,
+      27,
+      "reverse",
+      269,
+      265,
+      265,
+      265,
+      265
+    ]
+  ],
+  "greedy": {
+    "16": {
+      "blocks": 8425,
+      "improvable": 1347,
+      "long_cost": 255586,
+      "long_nonlocal_solved": 264,
+      "long_optimal": 8207,
+      "long_worse_start": 186,
+      "optimum": 255204,
+      "polish_long_cost": 255263,
+      "polish_long_nonlocal_solved": 265,
+      "polish_long_optimal": 8382,
+      "polish_long_worse_start": 34,
+      "polish_short_cost": 255386,
+      "polish_short_nonlocal_solved": 260,
+      "polish_short_optimal": 8311,
+      "polish_short_worse_start": 95,
+      "private": 258223,
+      "short_cost": 256179,
+      "short_nonlocal_solved": 252,
+      "short_optimal": 7942,
+      "short_worse_start": 415
+    },
+    "32": {
+      "blocks": 4208,
+      "improvable": 689,
+      "long_cost": 279363,
+      "long_optimal": 4097,
+      "long_worse_start": 95,
+      "optimum": 279038,
+      "polish_long_cost": 279102,
+      "polish_long_optimal": 4173,
+      "polish_long_worse_start": 23,
+      "polish_short_cost": 279199,
+      "polish_short_optimal": 4138,
+      "polish_short_worse_start": 57,
+      "private": 282334,
+      "short_cost": 279678,
+      "short_optimal": 4011,
+      "short_worse_start": 174
+    }
+  },
+  "portfolio": {
+    "adder": {
+      "bytes": 328,
+      "fixed_charged": 327,
+      "fixed_free": 326,
+      "pair": [
+        "01234",
+        "01243"
+      ]
+    },
+    "arbiter": {
+      "bytes": 5438,
+      "fixed_charged": 5425,
+      "fixed_free": 5424,
+      "pair": [
+        "01234",
+        "01423"
+      ]
+    },
+    "bar": {
+      "bytes": 3009,
+      "fixed_charged": 3002,
+      "fixed_free": 3002,
+      "pair": [
+        "01234",
+        "01432"
+      ]
+    },
+    "cavlc": {
+      "bytes": 773,
+      "fixed_charged": 772,
+      "fixed_free": 771,
+      "pair": [
+        "01234",
+        "01243"
+      ]
+    },
+    "ctrl": {
+      "bytes": 134,
+      "fixed_charged": 133,
+      "fixed_free": 133,
+      "pair": [
+        "01234",
+        "01243"
+      ]
+    },
+    "dec": {
+      "bytes": 558,
+      "fixed_charged": 557,
+      "fixed_free": 556,
+      "pair": [
+        "01234",
+        "01243"
+      ]
+    },
+    "div": {
+      "bytes": 64402,
+      "fixed_charged": 64455,
+      "fixed_free": 64455,
+      "pair": [
+        "01423",
+        "13420"
+      ]
+    },
+    "hyp": {
+      "bytes": 145275,
+      "fixed_charged": 145408,
+      "fixed_free": 145408,
+      "pair": [
+        "01423",
+        "01432"
+      ]
+    },
+    "i2c": {
+      "bytes": 1357,
+      "fixed_charged": 1355,
+      "fixed_free": 1354,
+      "pair": [
+        "01234",
+        "23410"
+      ]
+    },
+    "int2float": {
+      "bytes": 266,
+      "fixed_charged": 265,
+      "fixed_free": 265,
+      "pair": [
+        "01234",
+        "01243"
+      ]
+    },
+    "log2": {
+      "bytes": 29979,
+      "fixed_charged": 30011,
+      "fixed_free": 30011,
+      "pair": [
+        "12304",
+        "23410"
+      ]
+    },
+    "max": {
+      "bytes": 2100,
+      "fixed_charged": 2097,
+      "fixed_free": 2097,
+      "pair": [
+        "01234",
+        "01423"
+      ]
+    },
+    "mem_ctrl": {
+      "bytes": 52207,
+      "fixed_charged": 52412,
+      "fixed_free": 52411,
+      "pair": [
+        "12304",
+        "23410"
+      ]
+    },
+    "multiplier": {
+      "bytes": 23840,
+      "fixed_charged": 23900,
+      "fixed_free": 23899,
+      "pair": [
+        "01243",
+        "02314"
+      ]
+    },
+    "priority": {
+      "bytes": 581,
+      "fixed_charged": 581,
+      "fixed_free": 580,
+      "pair": [
+        "01423",
+        "23401"
+      ]
+    },
+    "router": {
+      "bytes": 313,
+      "fixed_charged": 312,
+      "fixed_free": 311,
+      "pair": [
+        "01234",
+        "01243"
+      ]
+    },
+    "sin": {
+      "bytes": 5787,
+      "fixed_charged": 5786,
+      "fixed_free": 5786,
+      "pair": [
+        "03412",
+        "23410"
+      ]
+    },
+    "sqrt": {
+      "bytes": 15339,
+      "fixed_charged": 15333,
+      "fixed_free": 15332,
+      "pair": [
+        "01342",
+        "23410"
+      ]
+    },
+    "square": {
+      "bytes": 18833,
+      "fixed_charged": 18873,
+      "fixed_free": 18873,
+      "pair": [
+        "02314",
+        "23401"
+      ]
+    },
+    "voter": {
+      "bytes": 11240,
+      "fixed_charged": 11229,
+      "fixed_free": 11229,
+      "pair": [
+        "01432",
+        "23410"
+      ]
+    }
+  },
+  "totals": {
+    "bytes": 381759,
+    "fixed_charged": 382233,
+    "fixed_free": 382223
+  }
+}

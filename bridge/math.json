@@ -1,0 +1,532 @@
+{
+  "disjoint": {
+    "boxes": 7140,
+    "by_shared": [
+      69,
+      76,
+      71,
+      66
+    ],
+    "by_swaps": [
+      {
+        "boxes": 1,
+        "presses": 69,
+        "winners": 1
+      },
+      {
+        "boxes": 99,
+        "presses": 76,
+        "winners": 6
+      },
+      {
+        "boxes": 1584,
+        "presses": 71,
+        "winners": 6
+      },
+      {
+        "boxes": 5456,
+        "presses": 66,
+        "winners": 1
+      }
+    ],
+    "choices": 36,
+    "greedy_long": [
+      66,
+      [
+        "ABC",
+        "GHI",
+        "MNO"
+      ]
+    ],
+    "greedy_short": [
+      66,
+      [
+        "ABC",
+        "GHI",
+        "MNO"
+      ]
+    ],
+    "k": 3,
+    "original": 69,
+    "private": [
+      "ABCD",
+      "ABCE",
+      "ABCF"
+    ],
+    "rows": {
+      "ABCD": 7,
+      "ABCE": 7,
+      "ABCF": 7,
+      "GHIJ": 2,
+      "GHIK": 2,
+      "GHIL": 2,
+      "MNOP": 2,
+      "MNOQ": 2,
+      "MNOR": 2
+    },
+    "support": 3
+  },
+  "equal": {
+    "boxes": 324632,
+    "by_shared": [
+      13,
+      13,
+      13,
+      12
+    ],
+    "by_swaps": [
+      {
+        "boxes": 1,
+        "presses": 13,
+        "winners": 1
+      },
+      {
+        "boxes": 150,
+        "presses": 13,
+        "winners": 10
+      },
+      {
+        "boxes": 4350,
+        "presses": 13,
+        "winners": 10
+      },
+      {
+        "boxes": 40600,
+        "presses": 13,
+        "winners": 6
+      },
+      {
+        "boxes": 137025,
+        "presses": 13,
+        "winners": 6
+      },
+      {
+        "boxes": 142506,
+        "presses": 12,
+        "winners": 1
+      }
+    ],
+    "choices": 35,
+    "greedy_long": [
+      13,
+      [
+        "AA",
+        "BBCC",
+        "DEFG",
+        "HIJK",
+        "AABB"
+      ]
+    ],
+    "greedy_short": [
+      12,
+      [
+        "AA",
+        "BB",
+        "CC",
+        "DEFG",
+        "HIJK"
+      ]
+    ],
+    "k": 5,
+    "original": 13,
+    "private": [
+      "AABB",
+      "BBAA",
+      "AACC",
+      "CCAA",
+      "BBCC"
+    ],
+    "rows": {
+      "AABB": 1,
+      "AACC": 1,
+      "BBAA": 1,
+      "BBCC": 1,
+      "CCAA": 1,
+      "DEFG": 1,
+      "HIJK": 1
+    },
+    "support": 4
+  },
+  "five": {
+    "boxes": 378,
+    "by_shared": [
+      54,
+      52,
+      44
+    ],
+    "by_swaps": [
+      {
+        "boxes": 1,
+        "presses": 54,
+        "winners": 1
+      },
+      {
+        "boxes": 52,
+        "presses": 58,
+        "winners": 2
+      },
+      {
+        "boxes": 325,
+        "presses": 44,
+        "winners": 1
+      }
+    ],
+    "choices": 28,
+    "greedy_long": [
+      44,
+      [
+        "ABCD",
+        "GHIJ"
+      ]
+    ],
+    "greedy_short": [
+      44,
+      [
+        "ABCD",
+        "GHIJ"
+      ]
+    ],
+    "k": 2,
+    "original": 54,
+    "private": [
+      "ABCDE",
+      "ABCDF"
+    ],
+    "rows": {
+      "ABCDE": 7,
+      "ABCDF": 7,
+      "GHIJK": 4,
+      "GHIJL": 4
+    },
+    "support": 2
+  },
+  "four": {
+    "boxes": 153,
+    "by_shared": [
+      54,
+      53,
+      48
+    ],
+    "by_swaps": [
+      {
+        "boxes": 1,
+        "presses": 54,
+        "winners": 1
+      },
+      {
+        "boxes": 32,
+        "presses": 55,
+        "winners": 2
+      },
+      {
+        "boxes": 120,
+        "presses": 48,
+        "winners": 1
+      }
+    ],
+    "choices": 18,
+    "greedy_long": [
+      48,
+      [
+        "ABC",
+        "FGH"
+      ]
+    ],
+    "greedy_short": [
+      48,
+      [
+        "ABC",
+        "FGH"
+      ]
+    ],
+    "k": 2,
+    "original": 54,
+    "private": [
+      "ABCD",
+      "ABCE"
+    ],
+    "rows": {
+      "ABCD": 7,
+      "ABCE": 7,
+      "FGHI": 5,
+      "FGHJ": 5
+    },
+    "support": 2
+  },
+  "graphs": [
+    {
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "k": 18,
+      "max_gain_by_x": [
+        0,
+        -7,
+        -10,
+        -10,
+        1
+      ],
+      "n": 4,
+      "selections": 1024
+    },
+    {
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "k": 18,
+      "max_gain_by_x": [
+        0,
+        -7,
+        -5,
+        -10,
+        1
+      ],
+      "n": 4,
+      "selections": 1024
+    },
+    {
+      "edges": [
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          5
+        ]
+      ],
+      "k": 27,
+      "max_gain_by_x": [
+        0,
+        -7,
+        -10,
+        -13,
+        -10,
+        -10,
+        1
+      ],
+      "n": 6,
+      "selections": 32768
+    }
+  ],
+  "seven": {
+    "boxes": 1431,
+    "by_shared": [
+      40,
+      40,
+      32
+    ],
+    "by_swaps": [
+      {
+        "boxes": 1,
+        "presses": 40,
+        "winners": 1
+      },
+      {
+        "boxes": 104,
+        "presses": 46,
+        "winners": 4
+      },
+      {
+        "boxes": 1326,
+        "presses": 32,
+        "winners": 1
+      }
+    ],
+    "choices": 54,
+    "greedy_long": [
+      32,
+      [
+        "ABCDEF",
+        "IJKLMN"
+      ]
+    ],
+    "greedy_short": [
+      32,
+      [
+        "ABCDEF",
+        "IJKLMN"
+      ]
+    ],
+    "k": 2,
+    "original": 40,
+    "private": [
+      "ABCDEFG",
+      "ABCDEFH"
+    ],
+    "rows": {
+      "ABCDEFG": 6,
+      "ABCDEFH": 6,
+      "IJKLMNO": 2,
+      "IJKLMNP": 2
+    },
+    "support": 2
+  },
+  "six": {
+    "boxes": 622614630,
+    "by_shared": [
+      158,
+      159,
+      160,
+      158,
+      158,
+      167,
+      156
+    ],
+    "by_swaps": [
+      {
+        "boxes": 1,
+        "presses": 158,
+        "winners": 1
+      },
+      {
+        "boxes": 504,
+        "presses": 159,
+        "winners": 2
+      },
+      {
+        "boxes": 52290,
+        "presses": 160,
+        "winners": 5
+      },
+      {
+        "boxes": 1905680,
+        "presses": 161,
+        "winners": 6
+      },
+      {
+        "boxes": 28942515,
+        "presses": 158,
+        "winners": 4
+      },
+      {
+        "boxes": 185232096,
+        "presses": 159,
+        "winners": 2
+      },
+      {
+        "boxes": 406481544,
+        "presses": 156,
+        "winners": 1
+      }
+    ],
+    "choices": 90,
+    "greedy_long": [
+      158,
+      [
+        "ABC",
+        "GHI",
+        "JKLMNO",
+        "MNOPQR",
+        "DEF",
+        "JKLJKL"
+      ]
+    ],
+    "greedy_short": [
+      158,
+      [
+        "ABC",
+        "GHI",
+        "JKLMNO",
+        "MNOPQR",
+        "DEF",
+        "JKLJKL"
+      ]
+    ],
+    "k": 6,
+    "original": 158,
+    "private": [
+      "ABCDEF",
+      "DEFGHI",
+      "JKLMNO",
+      "MNOPQR",
+      "ABCABC",
+      "GHIGHI"
+    ],
+    "rows": {
+      "ABCABC": 9,
+      "ABCDEF": 11,
+      "DEFGHI": 11,
+      "GHIGHI": 9,
+      "JKLJKL": 8,
+      "JKLMNO": 11,
+      "MNOPQR": 11,
+      "PQRPQR": 8
+    },
+    "support": 2
+  }
+}
