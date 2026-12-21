@@ -1,5 +1,17 @@
 # Can a processor help design its own successor?
 
+## Six choices left
+
+[Read the illustrated report](output/pdf/six.pdf) · [Download the interactive example](rewire/six.html) · [Inspect the data](rewire/README.md) · [Read the skeptical review](rewire/review.md)
+
+A simulated RISC-V processor designed the connections of its next circuit. We built 18 new FPGA designs and used 17 of them to search for the next answer. Against the strongest fixed machine we tested, every later search saved exactly one cycle per two-step call. **Rebuilding lost 26.52 seconds per complete history.** The savings did not compound. The configuration files are real. Execution was simulated.
+
+One history ended with 2,432,990,670 legal switch settings and only six possible maps. [Why can't two settings that agree everywhere ever separate again?](rewire/CONTRACTION.md) A follow-up distinguished an exhausted machine from a poor choice of questions. In a fresh sample, asking again recovered 33 tasks. [Random retries](rewire/RETRIES.md) would recover 32.98 in expectation at a similar number of comparisons.
+
+We also challenged the earlier clock result. [A single bit can change whether the answer needs the previous invention](rewire/ATTACK.md) while the winning program, final answer, timestamps and memory addresses stay the same. The new example allows alternative ways to express the answer. The values read during setup give it away.
+
+Run `make rewire-all` for the offline checks. Open the downloaded HTML to try the five switches and change the one-bit example. See the [reproduction manifest](MANIFEST.md).
+
 ## What the clocks missed
 
 [Five-page illustrated paper](output/pdf/clocks.pdf) · [Try the experiment offline](unseen/clocks.html) · [Counterexample](unseen/IDENTIFICATION.md) · [Evidence and costs](unseen/README.md) · [Internal review](unseen/review.md)

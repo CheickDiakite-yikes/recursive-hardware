@@ -1,0 +1,207 @@
+['make', 'minimal']
+python3 -B -m unittest discover -s tests -v
+python3 -B fixtures/qimeng-bit88/check.py
+Reference link https://raw.githubusercontent.com/QiMeng-IPRC/QiMeng-cpu-v1/7a90772dd18e1ddafa69423a6771ca4abb429d8f/code/result/CPU/cluster_1/rtl/module_output_bit_88.v
+Independent load cases 163,840 | differences 0 | faulty wire differences 1,760
+Exhaustive projected loads 20,480 | differences 0
+Published vs regenerated | 22 referenced inputs | 4,194,304 combinations | 0 differences
+python3 -B tools/check_pilot.py
+[
+  {
+    "variable_order": "ascending",
+    "referenced_input_bits": 22,
+    "covered_assignments": 4194304,
+    "same_root": true,
+    "nonterminal_nodes_per_reduced_graph": 121,
+    "load_mismatch_satisfiable": false,
+    "fault_witness": {
+      "one_indices_all_others_zero": [
+        1719,
+        1726,
+        1727,
+        1785
+      ],
+      "instruction": "0x00000103",
+      "expected": 0,
+      "regenerated": 0,
+      "miswired": 1
+    }
+  },
+  {
+    "variable_order": "descending",
+    "referenced_input_bits": 22,
+    "covered_assignments": 4194304,
+    "same_root": true,
+    "nonterminal_nodes_per_reduced_graph": 71,
+    "load_mismatch_satisfiable": false,
+    "fault_witness": {
+      "one_indices_all_others_zero": [
+        1719,
+        1726,
+        1727,
+        1784
+      ],
+      "instruction": "0x00000103",
+      "expected": 1,
+      "regenerated": 1,
+      "miswired": 0
+    }
+  }
+]
+python3 -B tools/smoke.py runs/smoke-$(date +%s)-$$
+{'table': '0x66c0', 'circuit': [3, 7, 17], 'rows': [{'row': 0, 'target': 0, 'found': 0, 'fault': 0}, {'row': 1, 'target': 0, 'found': 0, 'fault': 0}, {'row': 2, 'target': 0, 'found': 0, 'fault': 0}, {'row': 3, 'target': 0, 'found': 0, 'fault': 0}, {'row': 4, 'target': 0, 'found': 0, 'fault': 0}, {'row': 5, 'target': 0, 'found': 0, 'fault': 0}, {'row': 6, 'target': 1, 'found': 1, 'fault': 1}, {'row': 7, 'target': 1, 'found': 1, 'fault': 1}, {'row': 8, 'target': 0, 'found': 0, 'fault': 0}, {'row': 9, 'target': 1, 'found': 1, 'fault': 1}, {'row': 10, 'target': 1, 'found': 1, 'fault': 1}, {'row': 11, 'target': 0, 'found': 0, 'fault': 1}, {'row': 12, 'target': 0, 'found': 0, 'fault': 0}, {'row': 13, 'target': 1, 'found': 1, 'fault': 1}, {'row': 14, 'target': 1, 'found': 1, 'fault': 1}, {'row': 15, 'target': 0, 'found': 0, 'fault': 1}], 'trace_sha': '06aa8db9200ea66ca4a054a50bce75a3bc0938df85e3be53beae2186012fdc0d', 'source': 'c8c0d7c0db9b51e23614dd58b7fee7d6f46aab2c67cc21371bac03c4bb254764'}
+python3 -B analysis/demo.py
+Checked saved evidence • adaptive fork 693
+One checkpoint 77124e0c512fd2b6d5b2700f882173051587126286df2e777f3c3632792f7ca7
+Fixed-work decisions c515a3b3b2768cb3c85ee3d34495bcb3abbe065d9cae41de40d429e10e751370
+ on   117,664 cycles   1260 custom   proposal 4
+off   180,000 cycles      0 custom   deadline
+Uncensored fixed work 117664 vs 183297
+Child mask 5 SAT passed, all three routes fit. Validation gain 3.051%.
+Charged difference 34.63% of B.
+Fixed XOR + AND counts 112613 cycles. Prediction only 12866 cycles.
+Fault witness bf67ddff and bf5fefff • AND count 24, faulty OR count 30.
+
+test_forbid_interior_entry_and_nonlocal_address (test_bootstrap.SelfMining.test_forbid_interior_entry_and_nonlocal_address) ... ok
+test_hierarchy_and_third_input (test_bootstrap.SelfMining.test_hierarchy_and_third_input) ... ok
+test_reject_false_dependencies_and_overlaps (test_bootstrap.SelfMining.test_reject_false_dependencies_and_overlaps) ... ok
+test_relocations (test_bootstrap.SelfMining.test_relocations) ... ok
+test_shared_mapping (test_bootstrap.SelfMining.test_shared_mapping) ... ok
+test_trace_corruption (test_bootstrap.SelfMining.test_trace_corruption) ... ok
+test_incorrect_verifier_cannot_certify_tie (test_bundle.EvidenceFailures.test_incorrect_verifier_cannot_certify_tie) ... ok
+test_missing_claimed_file (test_bundle.EvidenceFailures.test_missing_claimed_file) ... ok
+test_reordered_decisions_and_time (test_bundle.EvidenceFailures.test_reordered_decisions_and_time) ... ok
+test_unresolved_proof (test_bundle.EvidenceFailures.test_unresolved_proof) ... ok
+test_broken_logs (test_crossing.Crossing.test_broken_logs) ... ok
+test_dispatch (test_crossing.Crossing.test_dispatch) ... ok
+test_exact_threshold_and_tie (test_crossing.Crossing.test_exact_threshold_and_tie) ... ok
+test_return_obligation (test_crossing.Crossing.test_return_obligation) ... ok
+test_swap (test_crossing.Crossing.test_swap) ... ok
+test_broken_counter (test_drift.Falsifications.test_broken_counter) ... ok
+test_isolated_center_term (test_drift.Falsifications.test_isolated_center_term) ... ok
+test_wrong_issued_operand (test_drift.Falsifications.test_wrong_issued_operand) ... ok
+test_capacity_and_static_tie (test_drift.SensorTests.test_capacity_and_static_tie) ... ok
+test_every_physical_slot (test_drift.SensorTests.test_every_physical_slot) ... ok
+test_exact_control (test_drift.SensorTests.test_exact_control) ... ok
+test_exact_permutation_expectation (test_drift.SensorTests.test_exact_permutation_expectation) ... ok
+test_fail_closed (test_drift.SensorTests.test_fail_closed) ... ok
+test_sensor_targets_are_separate (test_drift.SensorTests.test_sensor_targets_are_separate) ... ok
+test_archive (test_frontier.Boundary.test_archive) ... ok
+test_competing_frequencies (test_frontier.Boundary.test_competing_frequencies) ... ok
+test_nonhereditary (test_frontier.Boundary.test_nonhereditary) ... ok
+test_reject_invalid_schedule_and_profile (test_frontier.Boundary.test_reject_invalid_schedule_and_profile) ... ok
+test_small (test_frontier.Boundary.test_small) ... ok
+test_tight (test_frontier.Boundary.test_tight) ... ok
+test_duplicate_split (test_packed.Packed.test_duplicate_split) ... ok
+test_interleaved (test_packed.Packed.test_interleaved) ... ok
+test_native_exact (test_packed.Packed.test_native_exact) ... ok
+test_pair (test_packed.Packed.test_pair) ... ok
+test_damaged_circuit_fails_even_without_digest_check (test_pilot.PilotTests.test_damaged_circuit_fails_even_without_digest_check) ... ok
+test_gate_semantics (test_pilot.PilotTests.test_gate_semantics) ... ok
+test_missing_or_tampered_input_fails (test_pilot.PilotTests.test_missing_or_tampered_input_fails) ... ok
+test_original_replay (test_pilot.PilotTests.test_original_replay) ... ok
+test_symbolic_and_control (test_pilot.PilotTests.test_symbolic_and_control) ... ok
+test_unsupported_syntax_fails (test_pilot.PilotTests.test_unsupported_syntax_fails) ... ok
+test_faulty_transaction (test_portable.Portable.test_faulty_transaction) ... ok
+test_independent_scalar_reference (test_portable.Portable.test_independent_scalar_reference) ... ok
+test_complete_success_is_uncertain (test_rewire.TestRewrite.test_complete_success_is_uncertain) ... ok
+test_counts (test_rewire.TestRewrite.test_counts) ... ok
+test_credit_requires_evidence (test_rewire.TestRewrite.test_credit_requires_evidence) ... ok
+test_new_output_can_appear (test_rewire.TestRewrite.test_new_output_can_appear) ... ok
+test_observation_limit (test_rewire.TestRewrite.test_observation_limit) ... ok
+test_projection_can_split (test_rewire.TestRewrite.test_projection_can_split) ... ok
+test_subset_count_against_direct_enumeration (test_rewire.TestRewrite.test_subset_count_against_direct_enumeration) ... ok
+test_corrupt_timing_and_decision (test_ring.Rules.test_corrupt_timing_and_decision) ... ok
+test_duplicate_or_non_byte (test_ring.Rules.test_duplicate_or_non_byte) ... ok
+test_guest_without_instruction (test_ring.Rules.test_guest_without_instruction) ... ok
+test_orbit_coverage (test_ring.Rules.test_orbit_coverage) ... ok
+test_rule_compilation (test_ring.Rules.test_rule_compilation) ... ok
+test_complements (test_shared.SharedTests.test_complements) ... ok
+test_constrained_orientation (test_shared.SharedTests.test_constrained_orientation) ... ok
+test_earlier_guarantee_stops (test_shared.SharedTests.test_earlier_guarantee_stops) ... ok
+test_paid_prerequisite (test_shared.SharedTests.test_paid_prerequisite) ... ok
+test_peak (test_shared.SharedTests.test_peak) ... ok
+test_register_reuse_and_wrong_shift (test_shared.SharedTests.test_register_reuse_and_wrong_shift) ... ok
+test_reject_altered_proposal_or_score (test_shared.SharedTests.test_reject_altered_proposal_or_score) ... ok
+test_reject_changed_clock_and_dead_transaction (test_shared.SharedTests.test_reject_changed_clock_and_dead_transaction) ... ok
+test_ten_letter_exchange_failure (test_shared.SharedTests.test_ten_letter_exchange_failure) ... ok
+test_weighted_exchange (test_shared.SharedTests.test_weighted_exchange) ... ok
+test_bad_clock (test_study.Study.test_bad_clock) ... ok
+test_broken_verifier (test_study.Study.test_broken_verifier) ... ok
+test_dead_and_stalled (test_study.Study.test_dead_and_stalled) ... ok
+test_labels (test_study.Study.test_labels) ... ok
+test_missing_or_wrong (test_study.Study.test_missing_or_wrong) ... ok
+test_pruning_and_rank (test_study.Study.test_pruning_and_rank) ... ok
+test_smoke (test_study.Study.test_smoke) ... ok
+test_wrong_writeback (test_study.Study.test_wrong_writeback) ... ok
+test_faulty_clock_or_missing_operation (test_turning.TestTurning.test_faulty_clock_or_missing_operation) ... ok
+test_no_pruning_in_box_count (test_turning.TestTurning.test_no_pruning_in_box_count) ... ok
+test_one_missing_spare (test_turning.TestTurning.test_one_missing_spare) ... ok
+test_order_changes_the_decision_time (test_turning.TestTurning.test_order_changes_the_decision_time) ... ok
+test_reject_changed_score (test_turning.TestTurning.test_reject_changed_score) ... ok
+test_unreachable_bound (test_turning.TestTurning.test_unreachable_bound) ... ok
+test_wrong_trade (test_turning.TestTurning.test_wrong_trade) ... ok
+test_archived_tampering (test_unseen.Unseen.test_archived_tampering) ... ok
+test_delayed_failure (test_unseen.Unseen.test_delayed_failure) ... ok
+test_equal_difficulties_different_need (test_unseen.Unseen.test_equal_difficulties_different_need) ... ok
+test_forbidden_and_uninitialized_read (test_unseen.Unseen.test_forbidden_and_uninitialized_read) ... ok
+test_new_family (test_unseen.Unseen.test_new_family) ... ok
+
+----------------------------------------------------------------------
+Ran 84 tests in 6.081s
+
+OK
+
+end ['make', 'minimal'] 0 7.65
+['make', 'rewire-paper']
+python3 -B -m rewire.audit
+analysis.json 2181
+circuits.csv 7492
+histories.csv 2077
+transitions.csv 1539
+runs.csv 14758
+python3 -B -m rewire.break_clock
+twin cells 2240 first split Counter({'[[216, 0], [24, 0]]': 32})
+{'0/0/0': 187, '0/1/1': 197, '6/0/0': 187, '6/1/1': 197} {'0/0': [0], '0/1': [216, 217], '6/0': [0], '6/1': [15, 24, 33]}
+python3 -B -m rewire.boundary
+{'0/2': 32, '0/3': 32, '0/4': 32, '0/5': 32, '6/2': 32, '6/3': 32, '6/4': 32, '6/5': 32} 576
+python3 -B -m rewire.screen_audit
+{'started': 256, 'eligible': 251, 'ready': 219, 'declared': 8, 'false': 0, 'simple': 7, 'mean_overhead': 4077.4980079681277, 'max_overhead': 25078, 'all_extra': 1911325, 'non_ready': {'graph': 17, 'probes': 14, 'sample': 1}, 'early': {'graph': 0, 'probes': 5, 'sample': 0}, 'timed_simulator_s': 18.2343005661387}
+python3 -B -m rewire.dual_audit
+{'started': 256, 'eligible': 252, 'ready': 221, 'declared': 18, 'false': 0, 'first': 13, 'simple': 11, 'counted': 61, 'mean_overhead': 8634.460317460318, 'median_overhead': 1941.0, 'max_overhead': 60200, 'sum_overhead': 2175884, 'non_ready': {'graph': 18, 'probes': 11, 'sample': 2}, 'early': {'graph': 0, 'probes': 4, 'sample': 0}, 'timed_simulator_s': 11.80993417405989}
+python3 -B -m rewire.repair
+Counter({(4, 'graph', 0): 35, (4, 'probes', 1): 24, (3, 'probes', 1): 9, (4, 'sample', 1): 3, (4, 'probes', 0): 1})
+Counter({3: 15, 2: 13, 4: 5, 1: 3})
+python3 -B -m rewire.retries
+{'cases': 33, 'total': 225792840, 'hardest': 107, 'minimum': 0.046316924841372294, 'case107': [[7, 13], [4, 18], [1, 14, 23], [17, 24], [28]], 'all_equal': 0.9999320960105679, 'random_one': 19.444102673937756, 'random_four': 29.196769148853015, 'random_83': 32.9803453017866, 'random_equal': 32.99993209587987, 'budget': 2751, 'expected_work': 92.73249928713399}
+python3 -B -m rewire.probe_audit
+{'n': 512, 'eligible': 502, 'original': 432, 'after': 465, 'rescued': 33, 'possible': 33, 'gain': [0.06573705179282868, 0.04718821905602244, 0.0908816397956437], 'conditional': [1.0, 0.8957300024575479, 1.0], 'selected': Counter({2: 18, 3: 8, 4: 4, 7: 1, 5: 1, 1: 1}), 'max_cycles': 20431, 'impossible': 36, 'flags': 36, 'host_s': 14.269477413, 'extra_s': 0.645964875, 'sim_s': 0.37399428978096694}
+python3 -B -m rewire.costs
+{'mean_complete': {'jobs': 4.0, 'builds': 3.0, 'fixed': 78261.2, 'wired': 69915.0, 'first_only': 88898.8, 'first_best': 86221.4, 'best_fixed': 78261.2, 'guest_saved': 8346.2, 'setup_s': 26.43796808307559, 'one_route_s': 11.887567258347167, 'bytes': 496987.0, 'configuration_s': 0.0796987, 'shared_s': 11.003383359972561, 'static_s': 11.006513807972562, 'wired_s': 37.52384674304815, 'once_s': 19.72971852227499, 'penalty_s': 26.517332935075586, 'zero_transfer_s': 26.43763423507559, 'fast_transfer_s': 26.47260410507559, 'one_route_ideal_s': 11.887233410347166, 'with_validation_s': 26.519300817675585, 'no_static_setup_s': 26.517659095075587, 'extra_queries': 662933323.8}, 'matched_route_us': [36.89520912542707, 75.30830565609742, 117.70528169613317], 'first_only_lower_bound_s': 3.6289835560510975, 'first_route_min_s': 3.6313579160510976, 'fixed_max_s': 0.00316636, 'setup_saved': 7764, 'calls': 1144, 'tries': 222, 'third_build_s': [8.487849708311252, 9.368961166908345], 'scenarios': {'screen': {'checked_s': 0.076453, 'avoid_if_only_for_search_s': [67.82634466649002, 74.87523633526676]}, 'dual': {'checked_s': 0.08703536, 'avoid_if_only_for_search_s': [152.69425938960254, 168.55426564435024]}}, 'conditions': {'guest': 'route-specific internal-clock estimates', 'control': 'cold reset per job', 'bounds': 'Summed guest overhead and hypothetical avoided third builds. No routed follow-up.'}}
+python3 -B -m rewire.unused
+9 pairs, 630 stage comparisons
+python3 -B -m rewire.check_report
+Report evidence and scope verified
+python3 -B -m unittest discover -s tests -p test_rewire.py -v
+python3 -B -m rewire.demo
+REPORT_PY -B -m rewire.paper
+output/pdf/six.pdf
+python3 -B -m rewire.check_report --pdf
+Report evidence and scope verified
+
+test_complete_success_is_uncertain (test_rewire.TestRewrite.test_complete_success_is_uncertain) ... ok
+test_counts (test_rewire.TestRewrite.test_counts) ... ok
+test_credit_requires_evidence (test_rewire.TestRewrite.test_credit_requires_evidence) ... ok
+test_new_output_can_appear (test_rewire.TestRewrite.test_new_output_can_appear) ... ok
+test_observation_limit (test_rewire.TestRewrite.test_observation_limit) ... ok
+test_projection_can_split (test_rewire.TestRewrite.test_projection_can_split) ... ok
+test_subset_count_against_direct_enumeration (test_rewire.TestRewrite.test_subset_count_against_direct_enumeration) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.156s
+
+OK
+
+end ['make', 'rewire-paper'] 0 88.37
+identical rewire/six.html f3bab86fe8a08fd20482ceb2e972ee52d5d460d5a33b52fc52abbf4e51a4a9b7
+identical output/pdf/six.pdf 26ab83a9b8bf26aa3c7bda69b0a98eedd63cc39e027b4dbfd517dc473bdd247f

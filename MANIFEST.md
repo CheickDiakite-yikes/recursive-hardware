@@ -1,5 +1,29 @@
 # Reproduction manifest
 
+## Six choices left
+
+[Methods and tools](rewire/README.md) · [Scope of each claim](rewire/claims.csv) · [Original protocol](rewire/PROTOCOL.md) · [Deviations](rewire/DEVIATIONS.md) · [Counterexample](rewire/ATTACK.md) · [Exact count](rewire/CONTRACTION.md)
+
+The first run of `python3 -B -m rewire.study run runs/rewire-eval` hit the generator limit in [history 2](rewire/first-attempt.log). We continued with `python3 -B -m rewire.resume runs/rewire-eval`. The freeze / draw commits for study, screen, dual and questions are 98bce66 / c338291, 3ead341 / 5289e26, af9400e / 0622e37 and 72bd1c8 / eaa4982 respectively. Each pair used separate `freeze` and `draw` commands before the recorded run. Never redraw published inputs.
+
+| Stage | Evidence | Repeat from repository root |
+|---|---|---|
+| Circuit generation, proof, synthesis, routing, checkpoint and guest logs | [Raw archive](rewire/evidence.zip), [designs](rewire/circuits.csv), [trial costs](rewire/runs.csv), [forks](rewire/transitions.csv), [history costs](rewire/histories.csv) | `make rewire-live TAG=fresh` |
+| Integrity of all compressed configurations | [Bitstream digests](rewire/roundtrip.json) | `make rewire-bits` |
+| Mean effects, resource ledgers and route sensitivity | [Estimates](rewire/analysis.json), [costs](rewire/costs.json), [placement projections](rewire/frequencies.csv) | `make rewire-audit`, `python3 -B -m rewire.costs` |
+| Stalled graph | [Capacity counts](rewire/capacity.json) | `python3 -B -m unittest discover -s tests -p test_rewire.py -v` |
+| Earlier witnesses and adversarial alternatives | [Clock](rewire/attack.json), [boundary](rewire/boundary.json), [aliases](rewire/aliases.zlib), [one-bit logs](rewire/unused.xz) | `make rewire-audit rewire-aliases rewire-unused TAG=fresh` |
+| Native host | [Measured batches](rewire/native.json) | `make rewire-native` |
+| Guest stopping rules | [Simple](rewire/screen.zip), [compact](rewire/dual.xz), [first table](rewire/screen.csv), [second table](rewire/dual.csv) | `make rewire-screen-live TAG=fresh` |
+| Host probe choice and processor verification | [Exploration](rewire/repair.csv), [fresh evidence](rewire/probe.zip), [results](rewire/probe.csv), [exact retry comparison](rewire/retries.csv) | `make rewire-probes rewire-probes-live TAG=fresh` |
+| Report and standalone example | [PDF](output/pdf/six.pdf), [HTML](rewire/six.html), [report checks](rewire/check_report.py) | `make rewire-paper REPORT_PY=python3` |
+
+For a read-only check run `make rewire-all rewire-demo`. The archives preserve original machine times. To reproduce those records from the original run directories, archive the hardware-only tree before follow-ups using `python3 -B -m rewire.archive runs/rewire-eval`. Launch the subsequent modules `rewire.screen`, `rewire.dual`, and `rewire.questions` with `run runs/rewire-eval`. Their corresponding audit modules are `rewire.screen_audit`, `rewire.dual_audit` and `rewire.probe_audit`, each originally run with `--pack runs/rewire-eval --write`. Those authoring switches replace outputs. Use only in a disposable copy. The published replay targets compare against the archives without replacing them.
+
+Clean export logs cover [circuit builds](rewire/reproduction.log), [stopping rules](rewire/reproduction-screens.log), [additional hardware checks](rewire/reproduction-final.log), and the [byte-identical report and demo](rewire/reproduction-paper.log). The full protocol record is in [the study directory](rewire/).
+
+## Earlier studies
+
 [What the clocks missed](unseen/README.md) connects [the freeze](unseen/freeze.json), [draw](unseen/draw.json), [observations](unseen/lineages.csv), [analysis](unseen/results.json), [costs](unseen/costs.json), [matched witnesses](unseen/twins.json), [faults](unseen/fault.json), [claims](unseen/claims.csv) and [clean export](unseen/reproduction.log). Run `make unseen-all` to check the three raw archives and first pilot. Use `make unseen-paper` with ReportLab for [the illustrated note](output/pdf/clocks.pdf). Run `make unseen-full unseen-twins-live unseen-fault-live TAG=fresh` for fresh simulation.
 
 [One stamp comes home](crossing/README.md) links the [learning protocol](crossing/PROTOCOL.md), [conditional experiment](crossing/ODDS.md), [all-path proof](crossing/REVERSAL.md), [two solvers](crossing/all_paths.json), [timing archive](crossing/evidence.zip), [six paired forks](crossing/forks.zip), [claims](crossing/claims.csv) and [clean reproduction](crossing/reproduction.log). Run `make crossing-audit` or `make crossing-full TAG=fresh`.
