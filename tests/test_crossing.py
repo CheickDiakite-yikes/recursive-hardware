@@ -6,7 +6,7 @@ from crossing.archive import encode,decode
 from crossing.model import BOX,WORDS,COST,simulate,series,train,oracle,price,TEST
 from crossing.frontier import trace,literal
 from crossing.fork import ROWS
-from crossing.odds import decide,line
+from crossing.odds import decide,line,hull
 from crossing.dispatch import minimize,equal_ops
 
 
@@ -57,3 +57,15 @@ class Crossing(TestCase):
         for row in ROWS:
             s=literal(4,row['prefix'][-1])
             self.assertEqual(len(set(WORDS[:16])-s),row['distance'])
+
+    def test_return_obligation(self):
+        variants=json.loads(Path('crossing/terminal.json').read_text())
+        rows=variants['free']['rows']
+        self.assertEqual([(r['cost'],r['endings']) for r in rows],[(r['cost'],r['endings']) for r in ROWS])
+        stop=variants['stop']['active']
+        self.assertEqual([(r['after'],r['endings']) for r in stop],
+                         [('0',[[0,0,256,256]]),('19/403',[[15,16,241,232]])])
+        blocked=json.loads(Path('crossing/all_paths.json').read_text())['restricted']
+        points={F(p['after']) for p in hull(ROWS)+hull(blocked)}|{F(1)}
+        gap={q:min(line(t,q) for t in blocked)-min(line(t,q) for t in ROWS) for q in points}
+        self.assertEqual({q:g for q,g in gap.items() if g},{F(37,61):F(94,61),F(367,601):4,F(34,55):4})

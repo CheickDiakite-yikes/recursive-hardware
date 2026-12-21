@@ -1,5 +1,7 @@
 # Reproduction manifest
 
+[One stamp comes home](crossing/README.md) links the [learning protocol](crossing/PROTOCOL.md), [conditional experiment](crossing/ODDS.md), [all-path proof](crossing/REVERSAL.md), [two solvers](crossing/all_paths.json), [timing archive](crossing/evidence.zip), [six paired forks](crossing/forks.zip), [claims](crossing/claims.csv) and [clean reproduction](crossing/reproduction.log). Run `make crossing-audit` or `make crossing-full TAG=fresh`.
+
 [The fourth plan](turning/README.md) maps its [protocol](turning/PROTOCOL.md) to [paired hardware traces](turning/evidence.zip), [audited measurements](turning/results.json), [swap census](turning/distance.json), [all-box count](turning/boxes.json), [proof](turning/PROOF.md) and [paper ledger](shared/claims.csv). Run `make turning-audit`.
 
 The [shared-definition reproduction ledger](shared/reproduction.md) maps commands and protocol commits to [main evidence](shared/evidence.zip), [transfer](shared/transfer.zip), [redesign and placement](shared/migration.zip), [native timing](shared/native/trial.out) and [claim ledger](shared/claims.csv). Verify with `make shared-all` and `python3 -B -m shared.claims --pdf`. Run `make shared-live` for the rebuilt causal fork and fault check.

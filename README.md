@@ -1,5 +1,15 @@
 # Can a processor help design its own successor?
 
+## One stamp comes home
+
+[Five-page illustrated note](output/pdf/sixteen.pdf) · [Try the decision offline](crossing/sixteen.html) · [Exact result](crossing/REVERSAL.md) · [Proof attack](crossing/BOUNDARY.md) · [Experiments and replays](crossing/README.md)
+
+A machine can learn when to make its next job harder. In one small printing problem **every optimal plan must put back an old stamp before any new information arrives**. With a 60.5% chance of a long order that raises the next batch from 247 presses to 250, plus one for the trade. The need survives removing the instruction to restore the original box. It disappears when the old work never returns.
+
+That is a result about a decision. On a separate simulated processor test the tuned learner beat the faster of two fixed arrangements in 27 of 32 streams before training cost. **A permanent circuit for all 24 known jobs won every time.** Neither recursive compounding nor a one-shot hardware advantage has been established.
+
+Run `make crossing-audit` for the math and archived evidence or `make crossing-live TAG=fresh` to see both possible futures from each of six saved checkpoints. The work is exploratory and awaits independent review.
+
 ## The fourth plan
 
 [Read the illustrated paper](output/pdf/shared.pdf) · [Try the sixteen trades](turning/desk.html) · [Check the proof](turning/PROOF.md) · [Replay the hardware experiments](turning/README.md)

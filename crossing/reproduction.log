@@ -1,0 +1,180 @@
+start Mon Dec 21 18:57:23 2026 ('git', 'checkout-index', '--all', '--prefix', '<fresh-checkout>/')
+end ('git', 'checkout-index', '--all', '--prefix', '<fresh-checkout>/') 0 1.37
+start Mon Dec 21 18:57:24 2026 ('make', 'crossing-audit')
+python3 -B -m crossing.study check
+test {'moves': 1948, 'losses': 545, 'crossings': 94} 51007
+fixed 0.018894 0.014808 0.023089 30 0
+follow 6.2e-05 -0.000203 0.000353 14 0
+memoryless 6.2e-05 -0.000203 0.000353 14 0
+no_loss 0.02924 0.022499 0.036535 31 0
+path -0.00678 -0.007711 -0.005868 0 0
+jump -0.023283 -0.025982 -0.020576 0 0
+shuffle {'moves': 5107, 'losses': 2026, 'crossings': 10} 51025
+fixed -0.01593 -0.021192 -0.011348 0 1
+follow 0.016995 0.008015 0.025936 22 0
+memoryless 0.016995 0.008015 0.025936 22 0
+no_loss -0.005255 -0.012507 0.003512 6 1
+path -0.014974 -0.01993 -0.010641 0 1
+jump -0.059913 -0.069681 -0.05027 0 0
+short {'moves': 8143, 'losses': 2685, 'crossings': 0} 51018
+fixed -0.026448 -0.027581 -0.025271 0 0
+follow 0.054644 0.050827 0.05815 32 0
+memoryless 0.054644 0.050827 0.05815 32 0
+no_loss -0.026448 -0.027581 -0.025271 0 0
+path -0.026448 -0.027581 -0.025271 0 0
+jump -0.082695 -0.084706 -0.08053 0 0
+python3 -B -m crossing.audit
+live {'private': 145774638, 'shared': 147360964, 'learned': 147614659, 'rom': 126681673}
+endpoints 0 -0.016001 -2321544 None
+rom 0 -0.165233 -20932986 None
+private 1 -0.012708 -1840021 None
+fast {'private': 145550729, 'shared': 147063177, 'learned': 144483780, 'follow': 144485804, 'rom': 126623977}
+endpoints 27 0.003822 558021 1240
+rom 0 -0.141038 -17859803 None
+private 29 0.00724 1066949 649
+follow 14 1.5e-05 2024 341778
+python3 -B -m crossing.receipts
+8/9 16 9955 e7453a1630f938ca
+1/9 0 11600 e93049e23a5f779d
+1/9 0 9936 c6fe05958c298aa3
+8/9 16 11619 69238c37a22e92f7
+603/1000 4 9958 36cf1266f1ca6658
+121/200 13 9978 0691b111e94ef271
+python3 -B -m crossing.boundary
+cycle 3 3262623 [83, 86, 87, 87, 87, 87, 82]
+cycle 4 752538150 [111, 114, 115, 115, 115, 115, 115, 115, 110]
+cycle 5 179013799328 [139, 142, 143, 143, 143, 143, 143, 143, 143, 143, 138]
+cycle 6 43430966148115 [167, 170, 171, 171, 171, 171, 171, 171, 171, 171, 171, 171, 166]
+[{'vertices': 4, 'k': 18, 'subsets': 1024, 'surplus': [0, -34, -68, -68, -45, -79, -79, -56, -56, -56, 24]}, {'vertices': 6, 'k': 27, 'subsets': 32768, 'surplus': [0, -34, -68, -68, -45, -79, -79, -56, -90, -90, -67, -67, -44, -44, -44, 36]}]
+python3 -B -m crossing.odds
+{'active': [{'after': '0', 'position': 0}, {'after': '5/29', 'position': 1}, {'after': '5/11', 'position': 2}, {'after': '61/109', 'position': 4}, {'after': '37/61', 'position': 5}, {'after': '71/105', 'position': 14}, {'after': '43/60', 'position': 15}, {'after': '35/44', 'position': 16}], 'blind': '24483', 'informed': '121783/5', 'future': '48605/2', 'immediate': '24794', 'fixed': ['124728/5', '124792/5'], 'fixed_cells': [14912, 33312, 16576, 35008]}
+0 24483.0 24483.0 24483.0
+1 24456.26 24524.74 24490.5
+2 24386.135 24709.015 24522.375
+4 24389.9872 24698.5568 24498.0
+8 24362.2825 24768.2313 24506.6953
+16 24358.8125 24780.0158 24492.2778
+[0, 0, 0, 1, 1, 1, 1, 1, 2, 2, 5, 5, 15, 15, 16, 16, 16]
+32 24357.0717 24785.6264 24488.8124
+64 24356.6772 24788.7034 24485.2082
+python3 -B -m crossing.frontier runs/verify-$(date +%s)-$$
+2 1 32 1
+2 0 163 1
+3 1 612 1
+3 0 27703 1
+4 1 21149 20
+{'2-0': [163, 163, 1], '2-1': [163, 32, 1], '3-0': [27703, 27703, 1], '3-1': [27703, 612, 1], '4-1': [15704906, 21149, 20], '4-restricted': [15704906, 21149, 22]} [41630, 40591]
+thresholds [('0', 0), ('5/29', 1), ('5/11', 2), ('9/17', 3), ('29/53', 4), ('363/601', 13), ('37/61', 14), ('38/55', 15), ('35/44', 16)]
+blind, informed, future 48943/2 243379/10 24291
+0 24471.5 24471.5 24471.5
+1 24379.4 24638.6 24509.0
+2 24368.155 24644.955 24492.875
+4 24348.2832 24687.7264 24497.0
+8 24343.0281 24697.07772 24485.66406
+16 24338.75508 24707.28937 24490.04135
+32 24338.34439 24709.41032 24480.82478
+64 24337.97698 24712.40414 24476.47541
+mkdir -p tmp
+c++ -O3 -std=c++17 crossing/attack.cpp -o tmp/cross-attack
+tmp/cross-attack >tmp/cross-census.json
+cmp tmp/cross-census.json crossing/census.json
+python3 -B -m unittest discover -s tests -p test_crossing.py -v
+test_broken_logs (test_crossing.Crossing.test_broken_logs) ... ok
+test_dispatch (test_crossing.Crossing.test_dispatch) ... ok
+test_exact_threshold_and_tie (test_crossing.Crossing.test_exact_threshold_and_tie) ... ok
+test_swap (test_crossing.Crossing.test_swap) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.146s
+
+OK
+end ('make', 'crossing-audit') 0 14.55
+start Mon Dec 21 18:57:39 2026 ('make', 'crossing-full', 'TAG=recheck')
+. tools/env.sh && python3 -B -m crossing.core runs/cross-fit-recheck
+bank True 2264 80.21819305419922
+rom True 2126 77.609619140625
+. tools/env.sh && python3 -B -m crossing.counts runs/cross-odds-recheck runs/cross-fit-recheck
+{'cycles': 516588, 'retired': 105171, 'ops': 0, 'reads': 17031, 'stores': 5850, 'fetch': 114259, 'raw': 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', 'events': 'd2f06a0da0a792feda8f85b0ed76c8b97ffee37211f6e3bb1c14a841d06e3e64'}
+. tools/env.sh && python3 -B -m crossing.fork runs/cross-fork-recheck runs/cross-fit-recheck
+0 8/9 16 9955 [1197470, 2469924]
+1 1/9 0 11600 [1289462, 2614949]
+2 1/9 0 9936 [1158854, 2484341]
+3 8/9 16 11619 [1328078, 2600532]
+4 603/1000 4 9958 [1193391, 2509930]
+5 121/200 13 9978 [1219619, 2501874]
+python3 -B -m crossing.compare runs/cross-fork-recheck
+6 matching paired forks
+. tools/env.sh && python3 -B -m crossing.replay runs/cross-live-recheck runs/cross-fit-recheck 51000 32 4 384
+training 21617437
+51000 {'private': 4494834, 'shared': 4620897, 'learned': 4570231, 'rom': 3955584}
+51001 {'private': 4553964, 'shared': 4605421, 'learned': 4618000, 'rom': 3958723}
+51002 {'private': 4502124, 'shared': 4618989, 'learned': 4588261, 'rom': 3955971}
+51003 {'private': 4618764, 'shared': 4588461, 'learned': 4643963, 'rom': 3962163}
+51004 {'private': 4540194, 'shared': 4609025, 'learned': 4594290, 'rom': 3957992}
+51005 {'private': 4455144, 'shared': 4631285, 'learned': 4547098, 'rom': 3953477}
+51006 {'private': 4604184, 'shared': 4592277, 'learned': 4640080, 'rom': 3961389}
+51007 {'private': 4701384, 'shared': 4566837, 'learned': 4679537, 'rom': 3966549}
+51008 {'private': 4634154, 'shared': 4584433, 'learned': 4657028, 'rom': 3962980}
+51009 {'private': 4654404, 'shared': 4579133, 'learned': 4655986, 'rom': 3964055}
+51010 {'private': 4464054, 'shared': 4628953, 'learned': 4559480, 'rom': 3953950}
+51011 {'private': 4532094, 'shared': 4611145, 'learned': 4604852, 'rom': 3957562}
+51012 {'private': 4512654, 'shared': 4616233, 'learned': 4594407, 'rom': 3956530}
+51013 {'private': 4617954, 'shared': 4588673, 'learned': 4664941, 'rom': 3962120}
+51014 {'private': 4613904, 'shared': 4589733, 'learned': 4651013, 'rom': 3961905}
+51015 {'private': 4485114, 'shared': 4623441, 'learned': 4566155, 'rom': 3955068}
+51016 {'private': 4509414, 'shared': 4617081, 'learned': 4584373, 'rom': 3956358}
+51017 {'private': 4564494, 'shared': 4602665, 'learned': 4619017, 'rom': 3959282}
+51018 {'private': 4656834, 'shared': 4578497, 'learned': 4673212, 'rom': 3964184}
+51019 {'private': 4547484, 'shared': 4607117, 'learned': 4625435, 'rom': 3958379}
+51020 {'private': 4549104, 'shared': 4606693, 'learned': 4602657, 'rom': 3958465}
+51021 {'private': 4576644, 'shared': 4599485, 'learned': 4629986, 'rom': 3959927}
+51022 {'private': 4553154, 'shared': 4605633, 'learned': 4632974, 'rom': 3958680}
+51023 {'private': 4579074, 'shared': 4598849, 'learned': 4621373, 'rom': 3960056}
+51024 {'private': 4558014, 'shared': 4604361, 'learned': 4627580, 'rom': 3958938}
+51025 {'private': 4609854, 'shared': 4590793, 'learned': 4634864, 'rom': 3961690}
+51026 {'private': 4475394, 'shared': 4625985, 'learned': 4555270, 'rom': 3954552}
+51027 {'private': 4411404, 'shared': 4642733, 'learned': 4505496, 'rom': 3951155}
+51028 {'private': 4603374, 'shared': 4592489, 'learned': 4650791, 'rom': 3961346}
+51029 {'private': 4507794, 'shared': 4617505, 'learned': 4592822, 'rom': 3956272}
+51030 {'private': 4609044, 'shared': 4591005, 'learned': 4665252, 'rom': 3961647}
+51031 {'private': 4478634, 'shared': 4625137, 'learned': 4558235, 'rom': 3954724}
+. tools/env.sh && python3 -B -m crossing.dispatch runs/cross-fast-recheck runs/cross-fit-recheck runs/cross-live-recheck
+51000 {'private': 4487762, 'shared': 4611666, 'learned': 4475245, 'follow': 4475634, 'rom': 3953781}
+51001 {'private': 4546965, 'shared': 4596117, 'learned': 4519857, 'follow': 4519718, 'rom': 3956920}
+51002 {'private': 4495061, 'shared': 4609749, 'learned': 4492249, 'follow': 4491630, 'rom': 3954168}
+51003 {'private': 4611845, 'shared': 4579077, 'learned': 4543409, 'follow': 4542646, 'rom': 3960360}
+51004 {'private': 4533178, 'shared': 4599738, 'learned': 4497485, 'follow': 4497610, 'rom': 3956189}
+51005 {'private': 4448023, 'shared': 4622103, 'learned': 4453721, 'follow': 4454622, 'rom': 3951674}
+51006 {'private': 4597247, 'shared': 4582911, 'learned': 4540305, 'follow': 4539854, 'rom': 3959586}
+51007 {'private': 4694567, 'shared': 4557351, 'learned': 4576553, 'follow': 4576174, 'rom': 3964746}
+51008 {'private': 4627254, 'shared': 4575030, 'learned': 4556197, 'follow': 4556402, 'rom': 3961177}
+51009 {'private': 4647529, 'shared': 4569705, 'learned': 4554833, 'follow': 4554454, 'rom': 3962252}
+51010 {'private': 4456944, 'shared': 4619760, 'learned': 4465269, 'follow': 4466882, 'rom': 3952147}
+51011 {'private': 4525068, 'shared': 4601868, 'learned': 4507461, 'follow': 4507010, 'rom': 3955759}
+51012 {'private': 4505604, 'shared': 4606980, 'learned': 4498213, 'follow': 4498610, 'rom': 3954727}
+51013 {'private': 4611034, 'shared': 4579290, 'learned': 4564317, 'follow': 4563626, 'rom': 3960317}
+51014 {'private': 4606979, 'shared': 4580355, 'learned': 4550545, 'follow': 4549782, 'rom': 3960102}
+51015 {'private': 4478030, 'shared': 4614222, 'learned': 4471453, 'follow': 4472802, 'rom': 3953265}
+51016 {'private': 4502360, 'shared': 4607832, 'learned': 4488085, 'follow': 4488218, 'rom': 3954555}
+51017 {'private': 4557508, 'shared': 4593348, 'learned': 4520549, 'follow': 4522234, 'rom': 3957479}
+51018 {'private': 4649962, 'shared': 4569066, 'learned': 4571589, 'follow': 4571794, 'rom': 3962381}
+51019 {'private': 4540477, 'shared': 4597821, 'learned': 4527249, 'follow': 4525406, 'rom': 3956576}
+51020 {'private': 4542099, 'shared': 4597395, 'learned': 4504953, 'follow': 4504190, 'rom': 3956662}
+51021 {'private': 4569673, 'shared': 4590153, 'learned': 4530857, 'follow': 4530094, 'rom': 3958124}
+51022 {'private': 4546154, 'shared': 4596330, 'learned': 4534589, 'follow': 4537106, 'rom': 3956877}
+51023 {'private': 4572106, 'shared': 4589514, 'learned': 4522565, 'follow': 4521874, 'rom': 3958253}
+51024 {'private': 4551020, 'shared': 4595052, 'learned': 4529413, 'follow': 4528650, 'rom': 3957135}
+51025 {'private': 4602924, 'shared': 4581420, 'learned': 4535357, 'follow': 4534978, 'rom': 3959887}
+51026 {'private': 4468298, 'shared': 4616778, 'learned': 4461157, 'follow': 4461474, 'rom': 3952749}
+51027 {'private': 4404229, 'shared': 4633605, 'learned': 4414985, 'follow': 4418134, 'rom': 3949352}
+51028 {'private': 4596436, 'shared': 4583124, 'learned': 4550453, 'follow': 4548994, 'rom': 3959543}
+51029 {'private': 4500738, 'shared': 4608258, 'learned': 4496589, 'follow': 4496354, 'rom': 3954469}
+51030 {'private': 4602113, 'shared': 4581633, 'learned': 4564401, 'follow': 4564342, 'rom': 3959844}
+51031 {'private': 4471542, 'shared': 4615926, 'learned': 4463877, 'follow': 4464506, 'rom': 3952921}
+python3 -B -m crossing.compare runs/cross-fork-recheck runs/cross-live-recheck runs/cross-fast-recheck
+6 matching paired forks
+288 matching service traces
+end ('make', 'crossing-full', 'TAG=recheck') 0 235.2
+start Mon Dec 21 19:01:34 2026 ('git', '--version')
+git version 2.54.0 (Apple Git-157)
+end ('git', '--version') 0 0.02

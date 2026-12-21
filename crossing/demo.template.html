@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The sixteenth batch | A processor experiment</title>
+<style>
+*{box-sizing:border-box} :root{--paper:#fbf8ee;--ink:#163232;--blue:#006558;--rust:#a33818;--line:#bdc7b8}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:68rem;width:92%;margin:auto;padding:1.8rem 0 4rem}
+header,footer,.flex{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid;padding-bottom:12px}
+header span,small,h3{font:700 .75rem/1.5 system-ui,sans-serif;letter-spacing:.13em;text-transform:uppercase;color:var(--blue)}
+a{color:var(--blue);text-underline-offset:.17em}
+h1,h2,p,h3{margin:0} h1,h2,header em,.big{font:normal 2rem/1.04 Georgia,serif;letter-spacing:-.035em}
+h1{font-size:clamp(2.6rem,6.2vw,5.25rem);margin:1.4rem 0 .85rem}header em{font-size:1.3rem;font-style:italic}
+.lead{font:1.3rem/1.42 Georgia,serif;max-width:47rem}
+.grid{display:grid;grid-template-columns:1fr 2fr;gap:2rem;margin:2rem 0 1.5rem;border-block:1px solid var(--line);padding:1.5rem 0}
+.big{font-size:3.1rem;color:var(--blue);margin:.5rem 0;font-variant-numeric:lining-nums tabular-nums}
+input[type=range]{width:100%;accent-color:var(--blue);cursor:pointer;margin:.45rem 0 1rem}
+button{cursor:pointer;font:inherit;color:inherit;border:1px solid var(--line);background:transparent;border-radius:4px;padding:7px 12px}
+button:hover{border-color:var(--ink)}button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+button:focus-visible,input:focus-visible{outline:3px solid #d47722;outline-offset:3px}
+.pair{display:flex;gap:.5rem}.pair button{flex:1}
+#switch,.note,footer,details{font-size:.91rem}#switch{margin-top:1.2rem}
+.right{min-width:0}
+#bars{display:grid;grid-template-columns:repeat(16,1fr);gap:4px;margin:.55rem 0}
+#bars button{display:flex;flex-direction:column;height:186px;justify-content:end;align-items:center;min-width:0;border:0;border-radius:0;padding:0 2px 4px;background:transparent;font-size:.84rem}
+#bars b{font-weight:600}#bars span{width:100%;background:#287a6e;min-height:2px;margin:4px 0 6px}
+#bars button[aria-pressed=true]{color:var(--ink);background:#ebdfc5;box-shadow:inset 0 -3px var(--ink)}
+#bars button:hover{background:#e6e6d9}#bars .back span{background:var(--rust)}
+#readout{min-height:3.5rem;margin-top:1rem}
+#readout strong{color:var(--rust)}
+.numbers{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;padding:0 0 1.5rem}
+.numbers .big{font-size:2.25rem}.numbers p{font-size:.94rem}
+section{margin:1.2rem 0 1.8rem}section p{max-width:49rem;margin:.8rem 0}
+.guest{background:#163232;color:#faf6e9;padding:clamp(1rem,3vw,2rem)}
+.guest small{color:#adddc9}.guest button{color:#fff;border-color:#7b968d}.guest button[aria-pressed=true]{background:#f7f2e4;color:#163232}
+code{overflow-wrap:anywhere;color:#bce5ce;font-size:.88rem}
+summary{cursor:pointer;color:var(--blue);font-weight:600}footer{border-top:1px solid var(--line);padding-top:1rem}
+@media(max-width:750px){.grid{grid-template-columns:1fr;gap:1.3rem}.numbers{grid-template-columns:1fr}.numbers .big{margin:.1rem 0}.big{font-size:2.4rem}#bars{gap:2px}#bars button{padding:0 1px 4px;font-size:.72rem;height:165px}header span{font-size:.69rem}.lead{font-size:1.12rem}.grid{margin-top:1.2rem}h2{font-size:1.7rem}}
+</style>
+<main>
+<header><em>The sixteenth batch</em><span>Experiment  /  December 2026</span></header>
+<h1>One stamp comes home.</h1>
+<p class="lead">A printer has room for sixteen stamps. An order arrives. It will last sixteen batches or eighty-eight. The printer may trade one stamp before each batch. At what point should the printer start making room for the old stamps again?</p>
+<div class="grid">
+<div><h3><label for="chance">Chance of the long order</label></h3>
+<div class="big" id="value">60.5%</div><input id="chance" type="range" min="0" max="1000" step="1" value="605">
+<div class="pair"><button data-q="603">60.3%</button><button data-q="605">60.5%</button><button data-q="650">65%</button></div>
+<p id="switch">Try 60.3% and 60.5%. At batch 17 the printer finally learns whether the long order came through. Either way, 24 batches of the old work follow. All sixteen original stamps must be back by the end.</p>
+</div>
+<div class="right"><div class="flex"><h3>Original stamps missing</h3><span class="note">Select a batch below</span></div>
+<div id="bars"></div>
+<p id="readout" aria-live="polite"></p>
+</div></div>
+<div class="numbers">
+<div><h3>Break with the past</h3><div class="big" id="missing"></div><p>Original stamps absent at batch 16. One can leave and come back.</p></div>
+<div><h3>Best expected cost</h3><div class="big" id="cost"></div><p>Presses from the first new batch through the final return, with one extra press per trade.</p></div>
+<div><h3>Cost of refusing to turn back</h3><div class="big" id="penalty"></div><p>Extra expected presses if the number missing can never fall during the first sixteen batches.</p></div>
+</div>
+<section><h2>Why give up a better box?</h2>
+<p>At 60.5%, the printer can serve batch 15 in 247 presses. For batch 16 the best plan brings back an old stamp, even though the order is still the same. Printing now takes 250 presses, plus one for the trade. If the order ends, the printer is one step closer to home.</p>
+<p>There is a boundary at exactly 363 out of 601. On its two sides, the best plans leave four or thirteen originals out. Right at the boundary they tie. The big change in the plan costs less than one expected press to ignore at 60.5%.</p><p>What if the printer can finish with any box? The answer stays the same. Take away the 24 batches of returning work too, and the need to turn back disappears.</p></section>
+<section class="guest"><small>Measured in a simulated processor</small><h2>Two futures from one checkpoint</h2>
+<p>Pick a recorded training history. Each contains 998 earlier orders. Adding one example of each outcome gives the two forecasts. Both runs started with the same saved machine. It could read the answer only after batch 16.</p>
+<div class="pair"><button data-run="4">602 long orders</button><button data-run="5">604 long orders</button></div>
+<p id="receipt" aria-live="polite"></p><code id="hash"></code>
+<p class="note">The digest covers every custom instruction through batch 16, including timing. The clock counts include 28 earlier batches, training, printing and the return. These two of the six recorded pairs test behavior. The main speed comparison used 32 separate job streams.</p></section>
+<section><h2>Did the machine win?</h2>
+<p>With a reliable clue in the earlier work, learning saved about 133 presses per cycle of orders. When the clue reversed, the learner spent about 236 more than a rule that never saw it. Both comparisons average over every possible training count in the sixteen-example study.</p>
+<p>On the separate processor test, one permanent circuit handled every job. It beat the learned program on all 32 streams. Timing a trade and designing a better processor remain two different problems.</p>
+<details><summary>How to read the count</summary><p>Every batch prints 136 four-letter cards. Letters are always available. A stamp prints a consecutive part of a card in one press. Each card gets its cheapest printing after each trade. The machine runs a small operation on an eight-state register for each press. The graph uses exact costs for the chosen forecast. Only the two recorded histories below the chart are processor replays at the displayed near-boundary probabilities.</p></details></section>
+<footer><span>Exploratory research · Two solvers · Independent review pending</span><a href="https://github.com/CheickDiakite-yikes/recursive-hardware/tree/main/crossing">Open code, proof and records</a></footer>
+</main>
+<script>
+const data=DATA_HERE;
+const by=id=>document.getElementById(id);
+const fmt=x=>x.toLocaleString('en-US',{maximumFractionDigits:3});
+let index=15;
+function render(){
+  const q=+by('chance').value;
+  by('value').textContent=(q/10).toFixed(1)+'%';
+  const price=p=>p[0]*(1000-q)+p[1]*q;
+  let row=data.rows.reduce((a,b)=>price(a.cost)<=price(b.cost)?a:b);
+  const best=price(row.cost);
+  by('missing').textContent=row.path[15][0]+' / 16';
+  by('cost').textContent=fmt(best/1000);
+  by('penalty').textContent='+'+fmt((Math.min(...data.blocked.map(price))-best)/1000);
+  document.querySelectorAll('[data-q]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.q===q));
+  row.path.forEach(([d,g,t,c],j)=>{
+    let el=by('bars').children[j];
+    if(!el){
+      el=document.createElement('button');
+      el.onclick=()=>{index=j;render()};
+      by('bars').append(el);
+    }
+    el.setAttribute('aria-pressed',j===index);
+    el.setAttribute('aria-label','Batch '+(j+1)+', '+d+' missing, '+c+' presses');
+    el.className=j&&d<row.path[j-1][0]?'back':'';
+    el.innerHTML='<b>'+d+'</b><span style="height:'+d*4.4+'%"></span>'+(j+1);
+  });
+  const [d,g,t,c]=row.path[index],old=index?row.path[index-1][3]:256;
+  const action=g?'Trade '+g+' for '+t+'.':'Keep the box.';
+  by('readout').innerHTML='<strong>Batch '+(index+1)+'</strong> &nbsp; '+action+' Printing takes '+c+' presses'+(old===c?'':', '+Math.abs(c-old)+(c>old?' more':' fewer')+' than before')+(g?', plus one for the trade.':'.');
+}
+function guest(i){
+  const r=data.pairs[i];
+  document.querySelectorAll('[data-run]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.run===i));
+  by('receipt').textContent=(i===4?'60.3%':'60.5%')+' forecast. Both futures made exactly the same first '+fmt(r.prefix_ops)+' custom operations. At batch 16, '+r.distance+' originals were missing. The short order took '+fmt(r.arms[0].cycles)+' guest cycles in total. The long one took '+fmt(r.arms[1].cycles)+'.';
+  by('hash').textContent='SHA-256  '+r.prefix_sha;
+}
+document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{by('chance').value=b.dataset.q;index=15;render();if(b.dataset.q!=='650')guest(b.dataset.q==='603'?4:5)});
+document.querySelectorAll('[data-run]').forEach(b=>b.onclick=()=>{guest(+b.dataset.run);by('chance').value=b.dataset.run==='4'?603:605;index=15;render()});
+by('chance').oninput=render;render();guest(5);
+</script>
+</html>

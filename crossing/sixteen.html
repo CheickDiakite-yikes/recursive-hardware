@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The sixteenth batch | A processor experiment</title>
+<style>
+*{box-sizing:border-box} :root{--paper:#fbf8ee;--ink:#163232;--blue:#006558;--rust:#a33818;--line:#bdc7b8}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:68rem;width:92%;margin:auto;padding:1.8rem 0 4rem}
+header,footer,.flex{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid;padding-bottom:12px}
+header span,small,h3{font:700 .75rem/1.5 system-ui,sans-serif;letter-spacing:.13em;text-transform:uppercase;color:var(--blue)}
+a{color:var(--blue);text-underline-offset:.17em}
+h1,h2,p,h3{margin:0} h1,h2,header em,.big{font:normal 2rem/1.04 Georgia,serif;letter-spacing:-.035em}
+h1{font-size:clamp(2.6rem,6.2vw,5.25rem);margin:1.4rem 0 .85rem}header em{font-size:1.3rem;font-style:italic}
+.lead{font:1.3rem/1.42 Georgia,serif;max-width:47rem}
+.grid{display:grid;grid-template-columns:1fr 2fr;gap:2rem;margin:2rem 0 1.5rem;border-block:1px solid var(--line);padding:1.5rem 0}
+.big{font-size:3.1rem;color:var(--blue);margin:.5rem 0;font-variant-numeric:lining-nums tabular-nums}
+input[type=range]{width:100%;accent-color:var(--blue);cursor:pointer;margin:.45rem 0 1rem}
+button{cursor:pointer;font:inherit;color:inherit;border:1px solid var(--line);background:transparent;border-radius:4px;padding:7px 12px}
+button:hover{border-color:var(--ink)}button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+button:focus-visible,input:focus-visible{outline:3px solid #d47722;outline-offset:3px}
+.pair{display:flex;gap:.5rem}.pair button{flex:1}
+#switch,.note,footer,details{font-size:.91rem}#switch{margin-top:1.2rem}
+.right{min-width:0}
+#bars{display:grid;grid-template-columns:repeat(16,1fr);gap:4px;margin:.55rem 0}
+#bars button{display:flex;flex-direction:column;height:186px;justify-content:end;align-items:center;min-width:0;border:0;border-radius:0;padding:0 2px 4px;background:transparent;font-size:.84rem}
+#bars b{font-weight:600}#bars span{width:100%;background:#287a6e;min-height:2px;margin:4px 0 6px}
+#bars button[aria-pressed=true]{color:var(--ink);background:#ebdfc5;box-shadow:inset 0 -3px var(--ink)}
+#bars button:hover{background:#e6e6d9}#bars .back span{background:var(--rust)}
+#readout{min-height:3.5rem;margin-top:1rem}
+#readout strong{color:var(--rust)}
+.numbers{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;padding:0 0 1.5rem}
+.numbers .big{font-size:2.25rem}.numbers p{font-size:.94rem}
+section{margin:1.2rem 0 1.8rem}section p{max-width:49rem;margin:.8rem 0}
+.guest{background:#163232;color:#faf6e9;padding:clamp(1rem,3vw,2rem)}
+.guest small{color:#adddc9}.guest button{color:#fff;border-color:#7b968d}.guest button[aria-pressed=true]{background:#f7f2e4;color:#163232}
+code{overflow-wrap:anywhere;color:#bce5ce;font-size:.88rem}
+summary{cursor:pointer;color:var(--blue);font-weight:600}footer{border-top:1px solid var(--line);padding-top:1rem}
+@media(max-width:750px){.grid{grid-template-columns:1fr;gap:1.3rem}.numbers{grid-template-columns:1fr}.numbers .big{margin:.1rem 0}.big{font-size:2.4rem}#bars{gap:2px}#bars button{padding:0 1px 4px;font-size:.72rem;height:165px}header span{font-size:.69rem}.lead{font-size:1.12rem}.grid{margin-top:1.2rem}h2{font-size:1.7rem}}
+</style>
+<main>
+<header><em>The sixteenth batch</em><span>Experiment  /  December 2026</span></header>
+<h1>One stamp comes home.</h1>
+<p class="lead">A printer has room for sixteen stamps. An order arrives. It will last sixteen batches or eighty-eight. The printer may trade one stamp before each batch. At what point should the printer start making room for the old stamps again?</p>
+<div class="grid">
+<div><h3><label for="chance">Chance of the long order</label></h3>
+<div class="big" id="value">60.5%</div><input id="chance" type="range" min="0" max="1000" step="1" value="605">
+<div class="pair"><button data-q="603">60.3%</button><button data-q="605">60.5%</button><button data-q="650">65%</button></div>
+<p id="switch">Try 60.3% and 60.5%. At batch 17 the printer finally learns whether the long order came through. Either way, 24 batches of the old work follow. All sixteen original stamps must be back by the end.</p>
+</div>
+<div class="right"><div class="flex"><h3>Original stamps missing</h3><span class="note">Select a batch below</span></div>
+<div id="bars"></div>
+<p id="readout" aria-live="polite"></p>
+</div></div>
+<div class="numbers">
+<div><h3>Break with the past</h3><div class="big" id="missing"></div><p>Original stamps absent at batch 16. One can leave and come back.</p></div>
+<div><h3>Best expected cost</h3><div class="big" id="cost"></div><p>Presses from the first new batch through the final return, with one extra press per trade.</p></div>
+<div><h3>Cost of refusing to turn back</h3><div class="big" id="penalty"></div><p>Extra expected presses if the number missing can never fall during the first sixteen batches.</p></div>
+</div>
+<section><h2>Why give up a better box?</h2>
+<p>At 60.5%, the printer can serve batch 15 in 247 presses. For batch 16 the best plan brings back an old stamp, even though the order is still the same. Printing now takes 250 presses, plus one for the trade. If the order ends, the printer is one step closer to home.</p>
+<p>There is a boundary at exactly 363 out of 601. On its two sides, the best plans leave four or thirteen originals out. Right at the boundary they tie. The big change in the plan costs less than one expected press to ignore at 60.5%.</p><p>What if the printer can finish with any box? The answer stays the same. Take away the 24 batches of returning work too, and the need to turn back disappears.</p></section>
+<section class="guest"><small>Measured in a simulated processor</small><h2>Two futures from one checkpoint</h2>
+<p>Pick a recorded training history. Each contains 998 earlier orders. Adding one example of each outcome gives the two forecasts. Both runs started with the same saved machine. It could read the answer only after batch 16.</p>
+<div class="pair"><button data-run="4">602 long orders</button><button data-run="5">604 long orders</button></div>
+<p id="receipt" aria-live="polite"></p><code id="hash"></code>
+<p class="note">The digest covers every custom instruction through batch 16, including timing. The clock counts include 28 earlier batches, training, printing and the return. These two of the six recorded pairs test behavior. The main speed comparison used 32 separate job streams.</p></section>
+<section><h2>Did the machine win?</h2>
+<p>With a reliable clue in the earlier work, learning saved about 133 presses per cycle of orders. When the clue reversed, the learner spent about 236 more than a rule that never saw it. Both comparisons average over every possible training count in the sixteen-example study.</p>
+<p>On the separate processor test, one permanent circuit handled every job. It beat the learned program on all 32 streams. Timing a trade and designing a better processor remain two different problems.</p>
+<details><summary>How to read the count</summary><p>Every batch prints 136 four-letter cards. Letters are always available. A stamp prints a consecutive part of a card in one press. Each card gets its cheapest printing after each trade. The machine runs a small operation on an eight-state register for each press. The graph uses exact costs for the chosen forecast. Only the two recorded histories below the chart are processor replays at the displayed near-boundary probabilities.</p></details></section>
+<footer><span>Exploratory research · Two solvers · Independent review pending</span><a href="https://github.com/CheickDiakite-yikes/recursive-hardware/tree/main/crossing">Open code, proof and records</a></footer>
+</main>
+<script>
+const data={"rows":[{"cost":[9088,26566],"path":[[0,"","",256],[0,"","",256],[0,"","",256],[0,"","",256],[0,"","",256],[0,"","",256],[0,"","",256],[0,"","",256],[0,"","",256],[0,"","",256],[0,"","",256],[0,"","",256],[0,"","",256],[0,"","",256],[0,"","",256],[0,"","",256]]},{"cost":[9093,26542],"path":[[0,"","",256],[0,"","",256],[0,"","",256],[0,"","",256],[0,"","",256],[0,"","",256],[0,"","",256],[0,"","",256],[0,"","",256],[0,"","",256],[0,"","",256],[0,"","",256],[0,"","",256],[0,"","",256],[0,"","",256],[1,"GHOP","Spare 1",259]]},{"cost":[9113,26518],"path":[[0,"","",256],[0,"","",256],[0,"","",256],[0,"","",256],[0,"","",256],[0,"","",256],[0,"","",256],[0,"","",256],[0,"","",256],[0,"","",256],[0,"","",256],[0,"","",256],[0,"","",256],[0,"","",256],[1,"GHOP","Spare 1",259],[2,"GHMN","Spare 2",262]]},{"cost":[9140,26494],"path":[[0,"","",256],[0,"","",256],[0,"","",256],[0,"","",256],[0,"","",256],[0,"","",256],[0,"","",256],[0,"","",256],[0,"","",256],[0,"","",256],[0,"","",256],[0,"","",256],[0,"","",256],[1,"ABOP","Spare 1",259],[2,"ABMN","Spare 2",262],[3,"ABKL","AB",262]]},{"cost":[9169,26470],"path":[[0,"","",256],[0,"","",256],[0,"","",256],[0,"","",256],[0,"","",256],[0,"","",256],[0,"","",256],[0,"","",256],[0,"","",256],[0,"","",256],[0,"","",256],[0,"","",256],[1,"ABOP","Spare 1",259],[2,"ABMN","Spare 2",262],[3,"ABKL","AB",262],[4,"ABIJ","Spare 3",259]]},{"cost":[9206,26446],"path":[[0,"","",256],[0,"","",256],[0,"","",256],[0,"","",256],[0,"","",256],[0,"","",256],[0,"","",256],[0,"","",256],[0,"","",256],[0,"","",256],[0,"","",256],[1,"ABOP","Spare 1",259],[2,"ABMN","Spare 2",262],[3,"ABKL","AB",262],[4,"ABIJ","Spare 3",259],[5,"GHOP","Spare 4",262]]},{"cost":[9250,26422],"path":[[0,"","",256],[0,"","",256],[0,"","",256],[0,"","",256],[0,"","",256],[0,"","",256],[0,"","",256],[0,"","",256],[0,"","",256],[0,"","",256],[1,"GHIJ","Spare 1",259],[2,"EFIJ","Spare 2",262],[3,"CDIJ","IJ",262],[4,"ABIJ","Spare 3",259],[5,"ABOP","Spare 4",262],[6,"ABMN","AB",262]]},{"cost":[9296,26398],"path":[[0,"","",256],[0,"","",256],[0,"","",256],[0,"","",256],[0,"","",256],[0,"","",256],[0,"","",256],[0,"","",256],[0,"","",256],[1,"GHIJ","Spare 1",259],[2,"EFIJ","Spare 2",262],[3,"CDIJ","IJ",262],[4,"ABIJ","Spare 3",259],[5,"ABOP","Spare 4",262],[6,"ABMN","AB",262],[7,"ABKL","Spare 5",259]]},{"cost":[9350,26374],"path":[[0,"","",256],[0,"","",256],[0,"","",256],[0,"","",256],[0,"","",256],[0,"","",256],[0,"","",256],[0,"","",256],[1,"GHIJ","Spare 1",259],[2,"EFIJ","Spare 2",262],[3,"CDIJ","IJ",262],[4,"ABIJ","Spare 3",259],[5,"ABOP","Spare 4",262],[6,"ABMN","AB",262],[7,"ABKL","Spare 5",259],[8,"GHOP","Spare 6",262]]},{"cost":[9407,26369],"path":[[0,"","",256],[0,"","",256],[0,"","",256],[0,"","",256],[0,"","",256],[0,"","",256],[1,"EFOP","Spare 1",259],[2,"EFMN","Spare 2",262],[3,"EFKL","EF",262],[4,"EFIJ","Spare 3",259],[5,"GHKL","Spare 4",262],[6,"CDKL","KL",262],[7,"ABKL","Spare 5",259],[8,"ABIJ","AB",265],[9,"CDIJ","IJ",265],[9,"Spare 5","CD",268]]},{"cost":[9409,26356],"path":[[0,"","",256],[0,"","",256],[0,"","",256],[0,"","",256],[0,"","",256],[0,"","",256],[0,"","",256],[1,"CDOP","Spare 1",259],[2,"CDMN","Spare 2",262],[3,"CDKL","CD",262],[4,"CDIJ","Spare 3",259],[5,"GHKL","Spare 4",262],[6,"EFKL","KL",262],[7,"ABKL","Spare 5",259],[8,"ABIJ","AB",265],[9,"GHIJ","IJ",265]]},{"cost":[9411,26350],"path":[[0,"","",256],[0,"","",256],[0,"","",256],[0,"","",256],[0,"","",256],[0,"","",256],[0,"","",256],[1,"CDOP","Spare 1",259],[2,"CDMN","Spare 2",262],[3,"CDKL","CD",262],[4,"CDIJ","Spare 3",259],[5,"GHIJ","Spare 4",262],[6,"EFIJ","IJ",262],[7,"ABIJ","Spare 5",259],[8,"ABOP","Spare 6",262],[9,"ABMN","AB",262]]},{"cost":[9439,26332],"path":[[1,"GHOP","Spare 1",259],[2,"GHMN","Spare 2",262],[3,"GHKL","GH",262],[4,"GHIJ","Spare 3",259],[5,"EFKL","Spare 4",262],[6,"CDKL","KL",262],[7,"ABKL","Spare 5",259],[8,"ABMN","Spare 6",262],[9,"ABIJ","AB",262],[10,"CDIJ","IJ",262],[11,"CDMN","CD",262],[12,"EFMN","MN",256],[13,"EFIJ","EF",250],[12,"Spare 6","GHOP",253],[11,"GH","GHIJ",259],[10,"Spare 5","GHKL",262]]},{"cost":[9464,26326],"path":[[0,"","",256],[0,"","",256],[0,"","",256],[0,"","",256],[0,"","",256],[0,"","",256],[1,"CDOP","Spare 1",259],[2,"CDMN","Spare 2",262],[3,"CDKL","CD",262],[4,"CDIJ","Spare 3",259],[5,"GHKL","Spare 4",262],[6,"EFKL","KL",262],[7,"ABKL","Spare 5",259],[8,"GHIJ","Spare 6",262],[9,"EFIJ","IJ",262],[10,"ABIJ","AB",262]]},{"cost":[9468,26291],"path":[[1,"GHOP","Spare 1",259],[2,"GHMN","Spare 2",262],[3,"GHKL","GH",262],[4,"GHIJ","Spare 3",259],[5,"EFKL","Spare 4",262],[6,"CDKL","KL",262],[7,"ABKL","Spare 5",259],[8,"ABMN","Spare 6",262],[9,"ABIJ","AB",262],[10,"CDIJ","IJ",262],[11,"CDMN","CD",262],[12,"EFMN","MN",256],[13,"EFIJ","EF",250],[13,"","",250],[12,"Spare 6","GHOP",253],[11,"GH","GHIJ",259]]},{"cost":[9499,26258],"path":[[1,"EFOP","Spare 1",259],[2,"EFMN","Spare 2",262],[3,"EFKL","EF",262],[4,"EFIJ","Spare 3",259],[5,"GHKL","Spare 4",262],[6,"CDKL","KL",262],[7,"ABKL","Spare 5",259],[8,"GHIJ","Spare 6",262],[9,"CDIJ","IJ",262],[10,"ABIJ","Spare 7",259],[11,"ABMN","AB",259],[12,"CDMN","CD",259],[13,"GHMN","MN",253],[14,"GHOP","GH",247],[13,"Spare 7","EFOP",250],[12,"Spare 6","GHOP",253]]},{"cost":[9532,26232],"path":[[1,"EFOP","Spare 1",259],[2,"EFMN","Spare 2",262],[3,"EFKL","EF",262],[4,"EFIJ","Spare 3",259],[5,"GHKL","Spare 4",262],[6,"CDKL","KL",262],[7,"ABKL","Spare 5",259],[8,"GHIJ","Spare 6",262],[9,"CDIJ","IJ",262],[10,"ABIJ","Spare 7",259],[11,"ABMN","AB",259],[12,"CDMN","CD",259],[13,"GHMN","MN",253],[14,"GHOP","GH",247],[14,"","",247],[13,"Spare 7","EFOP",250]]},{"cost":[9569,26208],"path":[[1,"EFOP","Spare 1",259],[2,"EFMN","Spare 2",262],[3,"EFKL","EF",262],[4,"EFIJ","Spare 3",259],[5,"GHKL","Spare 4",262],[6,"CDKL","KL",262],[7,"ABKL","Spare 5",259],[8,"GHIJ","Spare 6",262],[9,"CDIJ","IJ",262],[10,"ABIJ","Spare 7",259],[11,"ABMN","AB",259],[12,"CDMN","CD",259],[13,"GHMN","MN",253],[14,"GHOP","GH",247],[15,"CDOP","OP",241],[14,"OP","CDOP",247]]},{"cost":[9607,26191],"path":[[1,"EFOP","Spare 1",259],[2,"EFMN","Spare 2",262],[3,"EFKL","EF",262],[4,"EFIJ","Spare 3",259],[5,"GHMN","Spare 4",262],[6,"CDMN","MN",262],[7,"ABMN","Spare 5",259],[8,"GHKL","Spare 6",262],[9,"CDKL","KL",262],[10,"ABKL","Spare 7",259],[11,"ABOP","AB",259],[12,"CDOP","CD",259],[13,"GHOP","OP",253],[14,"GHIJ","GH",247],[15,"CDIJ","IJ",241],[15,"","",241]]},{"cost":[9642,26182],"path":[[1,"EFOP","Spare 1",259],[2,"EFMN","Spare 2",262],[3,"EFKL","EF",262],[4,"EFIJ","Spare 3",259],[5,"GHMN","Spare 4",262],[6,"CDMN","MN",262],[7,"ABMN","Spare 5",259],[8,"GHKL","Spare 6",262],[9,"CDKL","KL",262],[10,"ABKL","Spare 7",259],[11,"ABOP","AB",259],[12,"CDOP","CD",259],[13,"GHOP","OP",253],[14,"GHIJ","GH",247],[15,"CDIJ","IJ",241],[16,"ABIJ","Spare 8",232]]}],"blocked":[[9088,26566],[9093,26542],[9113,26518],[9140,26494],[9169,26470],[9206,26446],[9250,26422],[9296,26398],[9350,26374],[9407,26369],[9409,26356],[9411,26350],[9448,26341],[9453,26332],[9464,26326],[9480,26306],[9505,26302],[9512,26271],[9536,26236],[9573,26212],[9607,26191],[9642,26182]],"pairs":[{"case":[28,16,15,1],"probability":"8/9","choice":19,"distance":16,"cycles_to_16":772010,"prefix_ops":9955,"prefix_sha":"e7453a1630f938cae40ab58b146a010ec380d1eb403d6027200137c575e79edb","arms":[{"cycles":1197470,"operations":15482,"raw":"000ec90cc81f24ea3d249beec3ab8f0ad0098d2c908dd5157adedb0d94fe1fcb"},{"cycles":2469924,"operations":32022,"raw":"6c9425956226d5fe30abbee5ecf8e8bc4926adbbe5f2fdeb82a806fa2d8eb77f"}]},{"case":[36,16,15,1],"probability":"1/9","choice":0,"distance":0,"cycles_to_16":897028,"prefix_ops":11600,"prefix_sha":"e93049e23a5f779d90dfda53a999317d8aca8de73107d61ba8c2e27f864754f7","arms":[{"cycles":1289462,"operations":16592,"raw":"d1accae52744e50b3ae1565c068d0363b72309aa8d39c88e4226a5db1c4b4265"},{"cycles":2614949,"operations":34070,"raw":"949e535609c701d37dae8c78ab808c3b961939f5c6bbd1fdf3075badef462167"}]},{"case":[28,16,1,15],"probability":"1/9","choice":0,"distance":0,"cycles_to_16":766420,"prefix_ops":9936,"prefix_sha":"c6fe05958c298aa3ae2b8eb9e301078b9f951b409af71cf040fdc1f8cb557991","arms":[{"cycles":1158854,"operations":14928,"raw":"c3b3951d2cb940f86c634cc1d324b5bad5ebea49d8dcc27f457d74912bad6687"},{"cycles":2484341,"operations":32406,"raw":"d1f2c138a8be0fd951944ceb8aae7b9154e3bf6d9b0c3cb688c64ff0fc25cf88"}]},{"case":[36,16,1,15],"probability":"8/9","choice":19,"distance":16,"cycles_to_16":902618,"prefix_ops":11619,"prefix_sha":"69238c37a22e92f7533b4a34fb032561661e76d841d95ed02830b46fe3a7beab","arms":[{"cycles":1328078,"operations":17146,"raw":"02666ec401c047940926b1c38dff5b6b428c0125e9da9220e94d191a44fdd148"},{"cycles":2600532,"operations":33686,"raw":"c7439a2c554b0322b7196378c81d61e66b09b2415261a93f96064e6297d7647f"}]},{"case":[28,998,602,396],"probability":"603/1000","choice":4,"distance":4,"cycles_to_16":797271,"prefix_ops":9958,"prefix_sha":"36cf1266f1ca6658b2995337a816c624873f219dd8cda0325e67eb3e7dc517e3","arms":[{"cycles":1193391,"operations":15009,"raw":"16d292260d6c6ea4c639bcddf59c57977824c58026456db7a4e1e81af8b05574"},{"cycles":2509930,"operations":32310,"raw":"8ac87fe9bb5f989ea13d6e73a3a685d8d066a89274c59e567e886e0145d72dc0"}]},{"case":[28,998,604,394],"probability":"121/200","choice":16,"distance":13,"cycles_to_16":802249,"prefix_ops":9978,"prefix_sha":"0691b111e94ef271cea5fb065f4de4b26c39156ffb3e39a0aa305dfcea67c244","arms":[{"cycles":1219619,"operations":15372,"raw":"91535de57e8e2b008638e4e97625147fbf056b4acfb289e4bd638534b1a56f97"},{"cycles":2501874,"operations":32072,"raw":"18f7f6e673a00292113850f9690c5dca03bec01b578b8eb288a31772b08c145a"}]}]};
+const by=id=>document.getElementById(id);
+const fmt=x=>x.toLocaleString('en-US',{maximumFractionDigits:3});
+let index=15;
+function render(){
+  const q=+by('chance').value;
+  by('value').textContent=(q/10).toFixed(1)+'%';
+  const price=p=>p[0]*(1000-q)+p[1]*q;
+  let row=data.rows.reduce((a,b)=>price(a.cost)<=price(b.cost)?a:b);
+  const best=price(row.cost);
+  by('missing').textContent=row.path[15][0]+' / 16';
+  by('cost').textContent=fmt(best/1000);
+  by('penalty').textContent='+'+fmt((Math.min(...data.blocked.map(price))-best)/1000);
+  document.querySelectorAll('[data-q]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.q===q));
+  row.path.forEach(([d,g,t,c],j)=>{
+    let el=by('bars').children[j];
+    if(!el){
+      el=document.createElement('button');
+      el.onclick=()=>{index=j;render()};
+      by('bars').append(el);
+    }
+    el.setAttribute('aria-pressed',j===index);
+    el.setAttribute('aria-label','Batch '+(j+1)+', '+d+' missing, '+c+' presses');
+    el.className=j&&d<row.path[j-1][0]?'back':'';
+    el.innerHTML='<b>'+d+'</b><span style="height:'+d*4.4+'%"></span>'+(j+1);
+  });
+  const [d,g,t,c]=row.path[index],old=index?row.path[index-1][3]:256;
+  const action=g?'Trade '+g+' for '+t+'.':'Keep the box.';
+  by('readout').innerHTML='<strong>Batch '+(index+1)+'</strong> &nbsp; '+action+' Printing takes '+c+' presses'+(old===c?'':', '+Math.abs(c-old)+(c>old?' more':' fewer')+' than before')+(g?', plus one for the trade.':'.');
+}
+function guest(i){
+  const r=data.pairs[i];
+  document.querySelectorAll('[data-run]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.run===i));
+  by('receipt').textContent=(i===4?'60.3%':'60.5%')+' forecast. Both futures made exactly the same first '+fmt(r.prefix_ops)+' custom operations. At batch 16, '+r.distance+' originals were missing. The short order took '+fmt(r.arms[0].cycles)+' guest cycles in total. The long one took '+fmt(r.arms[1].cycles)+'.';
+  by('hash').textContent='SHA-256  '+r.prefix_sha;
+}
+document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{by('chance').value=b.dataset.q;index=15;render();if(b.dataset.q!=='650')guest(b.dataset.q==='603'?4:5)});
+document.querySelectorAll('[data-run]').forEach(b=>b.onclick=()=>{guest(+b.dataset.run);by('chance').value=b.dataset.run==='4'?603:605;index=15;render()});
+by('chance').oninput=render;render();guest(5);
+</script>
+</html>

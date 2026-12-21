@@ -2,6 +2,8 @@
 
 Draft mathematical note, 21 December 2026. This is a claim about an exact objective for short strings. No independent proof review. The [predictions](PROTOCOL.md) preceded the finite tests. The occurrence bound, the random graph argument and the corrected spare-word term below are subsequent deductions.
 
+The [follow-up](../crossing/BOUNDARY.md) treats the number of distinct words containing a pair separately from the number of disjoint uses. At length four the distinct-word threshold is two versus three.
+
 ## The question
 
 We have distinct words of a common length, each with a positive weight. A word of weight seven can be thought of as seven printed copies. Single letters are always free to keep. We can buy up to k distinct stamps, one slot each. Every consecutive substring of length at least two is available directly, including a whole word. Each copy is printed with as few presses as possible using the purchased stamps and the letters. Words are separate. A letter position belongs to just one press. Score is the number of presses saved relative to single letters, summed with weights.

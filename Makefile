@@ -194,6 +194,8 @@ crossing-audit:
 	python3 -B -m crossing.boundary
 	python3 -B -m crossing.odds
 	python3 -B -m crossing.frontier runs/verify-$$(date +%s)-$$$$
+	python3 -B -m crossing.terminal runs/terminal-$$(date +%s)-$$$$
+	python3 -B -m crossing.demo --check
 	mkdir -p tmp
 	c++ -O3 -std=c++17 crossing/attack.cpp -o tmp/cross-attack
 	tmp/cross-attack >tmp/cross-census.json
@@ -210,3 +212,9 @@ crossing-full: crossing-live
 	. tools/env.sh && python3 -B -m crossing.replay runs/cross-live-$(TAG) runs/cross-fit-$(TAG) 51000 32 4 384
 	. tools/env.sh && python3 -B -m crossing.dispatch runs/cross-fast-$(TAG) runs/cross-fit-$(TAG) runs/cross-live-$(TAG)
 	python3 -B -m crossing.compare runs/cross-fork-$(TAG) runs/cross-live-$(TAG) runs/cross-fast-$(TAG)
+.PHONY: crossing-paper
+crossing-paper:
+	python3 -B -m crossing.demo
+	$(MAKE) crossing-audit
+	$(REPORT_PY) -B -m crossing.paper
+	pdftotext -layout output/pdf/sixteen.pdf - | python3 -B -m crossing.check_paper
