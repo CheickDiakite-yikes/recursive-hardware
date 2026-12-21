@@ -1,0 +1,9 @@
+# Does a rank reversal persist?
+
+Development extension, 21 December 2026 UTC. The replacement loses to the fixed set of four shift-adds at the common 25 MHz, yet wins on the estimate cycles divided by achieved frequency in all three original layouts. Placement seeds measure sensitivity. They are not replications of design discovery.
+
+Keep the exact same twenty evaluation jobs. Hold synthesis, PCPI, memory, part, package and 25 MHz constraint fixed. Make two explicit post hoc controls. A hand implementation of shifts 2 and 4 matches the replacement functions with the standard emitter operand order. A fixed set of 2, 3 and 4 removes the unused shift by one from the wider set. Recompute the live programs and verify the behavior of both controls. Report areas and frequencies even for an over-cap result.
+
+Freeze twelve additional paired placements with seeds 101 to 112 inclusive on the replacement, the four shifts and both controls. The inherited and standard three-shift comparisons keep their original three routes. Compare the replacement to four shifts on each of the twelve previously unobserved placements. Use the median of the paired ratios of projected total time on the four-shift control to that on the replacement. Report every loss, timing failure and range. Also compare the reduced fixed sets. Do not pool the original seeds into the diagnostic. Treat the new estimate as useful for sensitivity only. Neither clock is physically measured. Preserve the common-clock endpoint even if the ordering flips.
+
+At common clock the private two-shift clone should exactly tie the learned replacement. The three active shifts should tie four. If this happens there is no incremental value of search over a fixed design given those same definitions. The active-only controls draw on realized usage and cannot be described as independent discoveries.
