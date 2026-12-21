@@ -1,0 +1,332 @@
+{
+  "cubic": [
+    {
+      "k": 18,
+      "subsets": 1024,
+      "surplus": [
+        0,
+        -34,
+        -68,
+        -68,
+        -45,
+        -79,
+        -79,
+        -56,
+        -56,
+        -56,
+        24
+      ],
+      "vertices": 4
+    },
+    {
+      "k": 27,
+      "subsets": 32768,
+      "surplus": [
+        0,
+        -34,
+        -68,
+        -68,
+        -45,
+        -79,
+        -79,
+        -56,
+        -90,
+        -90,
+        -67,
+        -67,
+        -44,
+        -44,
+        -44,
+        36
+      ],
+      "vertices": 6
+    }
+  ],
+  "cycles": {
+    "3": {
+      "boxes": 3262623,
+      "by_shared": [
+        83,
+        87,
+        87,
+        82
+      ],
+      "by_swaps": [
+        {
+          "boxes": 1,
+          "presses": 83,
+          "winners": 1
+        },
+        {
+          "boxes": 198,
+          "presses": 86,
+          "winners": 3
+        },
+        {
+          "boxes": 7920,
+          "presses": 87,
+          "winners": 6
+        },
+        {
+          "boxes": 109120,
+          "presses": 87,
+          "winners": 6
+        },
+        {
+          "boxes": 613800,
+          "presses": 87,
+          "winners": 6
+        },
+        {
+          "boxes": 1424016,
+          "presses": 87,
+          "winners": 2
+        },
+        {
+          "boxes": 1107568,
+          "presses": 82,
+          "winners": 1
+        }
+      ],
+      "choices": 39,
+      "original": 83
+    },
+    "4": {
+      "boxes": 752538150,
+      "by_shared": [
+        111,
+        115,
+        115,
+        115,
+        110
+      ],
+      "by_swaps": [
+        {
+          "boxes": 1,
+          "presses": 111,
+          "winners": 1
+        },
+        {
+          "boxes": 352,
+          "presses": 114,
+          "winners": 4
+        },
+        {
+          "boxes": 26488,
+          "presses": 115,
+          "winners": 8
+        },
+        {
+          "boxes": 741664,
+          "presses": 115,
+          "winners": 12
+        },
+        {
+          "boxes": 9502570,
+          "presses": 115,
+          "winners": 12
+        },
+        {
+          "boxes": 60816448,
+          "presses": 115,
+          "winners": 8
+        },
+        {
+          "boxes": 197653456,
+          "presses": 115,
+          "winners": 8
+        },
+        {
+          "boxes": 306564544,
+          "presses": 115,
+          "winners": 2
+        },
+        {
+          "boxes": 177232627,
+          "presses": 110,
+          "winners": 1
+        }
+      ],
+      "choices": 52,
+      "original": 111
+    },
+    "5": {
+      "boxes": 179013799328,
+      "by_shared": [
+        139,
+        143,
+        143,
+        143,
+        143,
+        138
+      ],
+      "by_swaps": [
+        {
+          "boxes": 1,
+          "presses": 139,
+          "winners": 1
+        },
+        {
+          "boxes": 550,
+          "presses": 142,
+          "winners": 5
+        },
+        {
+          "boxes": 66825,
+          "presses": 143,
+          "winners": 10
+        },
+        {
+          "boxes": 3148200,
+          "presses": 143,
+          "winners": 20
+        },
+        {
+          "boxes": 71621550,
+          "presses": 143,
+          "winners": 20
+        },
+        {
+          "boxes": 876647772,
+          "presses": 143,
+          "winners": 20
+        },
+        {
+          "boxes": 6087831750,
+          "presses": 143,
+          "winners": 20
+        },
+        {
+          "boxes": 24351327000,
+          "presses": 143,
+          "winners": 10
+        },
+        {
+          "boxes": 54790485750,
+          "presses": 143,
+          "winners": 10
+        },
+        {
+          "boxes": 63584020500,
+          "presses": 143,
+          "winners": 2
+        },
+        {
+          "boxes": 29248649430,
+          "presses": 138,
+          "winners": 1
+        }
+      ],
+      "choices": 65,
+      "original": 139
+    },
+    "6": {
+      "boxes": 43430966148115,
+      "by_shared": [
+        167,
+        171,
+        171,
+        171,
+        171,
+        171,
+        166
+      ],
+      "by_swaps": [
+        {
+          "boxes": 1,
+          "presses": 167,
+          "winners": 1
+        },
+        {
+          "boxes": 792,
+          "presses": 170,
+          "winners": 6
+        },
+        {
+          "boxes": 141570,
+          "presses": 171,
+          "winners": 12
+        },
+        {
+          "boxes": 10067200,
+          "presses": 171,
+          "winners": 30
+        },
+        {
+          "boxes": 356756400,
+          "presses": 171,
+          "winners": 30
+        },
+        {
+          "boxes": 7078046976,
+          "presses": 171,
+          "winners": 40
+        },
+        {
+          "boxes": 83953501632,
+          "presses": 171,
+          "winners": 40
+        },
+        {
+          "boxes": 616801236480,
+          "presses": 171,
+          "winners": 30
+        },
+        {
+          "boxes": 2843068199400,
+          "presses": 171,
+          "winners": 30
+        },
+        {
+          "boxes": 8143108916800,
+          "presses": 171,
+          "winners": 12
+        },
+        {
+          "boxes": 13924716247728,
+          "presses": 171,
+          "winners": 12
+        },
+        {
+          "boxes": 12888993551616,
+          "presses": 171,
+          "winners": 2
+        },
+        {
+          "boxes": 4922879481520,
+          "presses": 166,
+          "winners": 1
+        }
+      ],
+      "choices": 78,
+      "original": 167
+    }
+  },
+  "two": {
+    "boxes": 153,
+    "by_shared": [
+      54,
+      53,
+      48
+    ],
+    "by_swaps": [
+      {
+        "boxes": 1,
+        "presses": 54,
+        "winners": 1
+      },
+      {
+        "boxes": 32,
+        "presses": 55,
+        "winners": 2
+      },
+      {
+        "boxes": 120,
+        "presses": 48,
+        "winners": 1
+      }
+    ],
+    "choices": 18,
+    "original": 54
+  }
+}

@@ -1,0 +1,4769 @@
+{
+  "freeze": "98144f1c87402375dc72b362a655d98ad6cf0e2cd5da31f4204e49bac5c692b8",
+  "panels": {
+    "short": {
+      "report": {
+        "delay": {
+          "best": 0.07480843588785802,
+          "hi": 0.05815035914633284,
+          "lo": 0.05082709854253048,
+          "mean": 0.05464375031696678,
+          "ties": 0,
+          "wins": 32,
+          "worst": 0.026222110255539614
+        },
+        "fixed": {
+          "best": -0.015430829678362573,
+          "hi": -0.025271055680358836,
+          "lo": -0.027580749780941976,
+          "mean": -0.026447873633284002,
+          "ties": 0,
+          "wins": 0,
+          "worst": -0.03476666666666667
+        },
+        "follow": {
+          "best": 0.07480843588785802,
+          "hi": 0.05815035914633284,
+          "lo": 0.05082709854253048,
+          "mean": 0.05464375031696678,
+          "ties": 0,
+          "wins": 32,
+          "worst": 0.026222110255539614
+        },
+        "greedy": {
+          "best": -0.015430829678362573,
+          "hi": -0.025271055680358836,
+          "lo": -0.027580749780941976,
+          "mean": -0.026447873633284002,
+          "ties": 0,
+          "wins": 0,
+          "worst": -0.03476666666666667
+        },
+        "jump": {
+          "best": -0.0620102255351682,
+          "hi": -0.08052975163526624,
+          "lo": -0.08470630041348133,
+          "mean": -0.08269499811119466,
+          "ties": 0,
+          "wins": 0,
+          "worst": -0.09646086465103136
+        },
+        "memoryless": {
+          "best": 0.07480843588785802,
+          "hi": 0.05815035914633284,
+          "lo": 0.05082709854253048,
+          "mean": 0.05464375031696678,
+          "ties": 0,
+          "wins": 32,
+          "worst": 0.026222110255539614
+        },
+        "no_loss": {
+          "best": -0.015430829678362573,
+          "hi": -0.025271055680358836,
+          "lo": -0.027580749780941976,
+          "mean": -0.026447873633284002,
+          "ties": 0,
+          "wins": 0,
+          "worst": -0.03476666666666667
+        },
+        "path": {
+          "best": -0.015430829678362573,
+          "hi": -0.025271055680358836,
+          "lo": -0.027580749780941976,
+          "mean": -0.026447873633284002,
+          "ties": 0,
+          "wins": 0,
+          "worst": -0.03476666666666667
+        }
+      },
+      "rows": [
+        {
+          "b": 187,
+          "delay": {
+            "crossings": 3,
+            "losses": 93,
+            "moves": 351,
+            "total": 95289
+          },
+          "ends": [
+            88848,
+            92240
+          ],
+          "fixed": 88848,
+          "follow": {
+            "crossings": 3,
+            "losses": 93,
+            "moves": 351,
+            "total": 95289
+          },
+          "greedy": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 88848
+          },
+          "jump": 84360,
+          "learned": {
+            "crossings": 0,
+            "losses": 76,
+            "moves": 239,
+            "total": 90949
+          },
+          "memoryless": {
+            "crossings": 3,
+            "losses": 93,
+            "moves": 351,
+            "total": 95289
+          },
+          "no_loss": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 88848
+          },
+          "path": 88848,
+          "seed": 51000
+        },
+        {
+          "b": 198,
+          "delay": {
+            "crossings": 1,
+            "losses": 102,
+            "moves": 361,
+            "total": 96196
+          },
+          "ends": [
+            89376,
+            92064
+          ],
+          "fixed": 89376,
+          "follow": {
+            "crossings": 1,
+            "losses": 102,
+            "moves": 361,
+            "total": 96196
+          },
+          "greedy": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 89376
+          },
+          "jump": 84624,
+          "learned": {
+            "crossings": 0,
+            "losses": 90,
+            "moves": 269,
+            "total": 91809
+          },
+          "memoryless": {
+            "crossings": 1,
+            "losses": 102,
+            "moves": 361,
+            "total": 96196
+          },
+          "no_loss": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 89376
+          },
+          "path": 89376,
+          "seed": 51001
+        },
+        {
+          "b": 180,
+          "delay": {
+            "crossings": 0,
+            "losses": 91,
+            "moves": 358,
+            "total": 95172
+          },
+          "ends": [
+            88512,
+            92352
+          ],
+          "fixed": 88512,
+          "follow": {
+            "crossings": 0,
+            "losses": 91,
+            "moves": 358,
+            "total": 95172
+          },
+          "greedy": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 88512
+          },
+          "jump": 84192,
+          "learned": {
+            "crossings": 0,
+            "losses": 78,
+            "moves": 228,
+            "total": 90450
+          },
+          "memoryless": {
+            "crossings": 0,
+            "losses": 91,
+            "moves": 358,
+            "total": 95172
+          },
+          "no_loss": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 88512
+          },
+          "path": 88512,
+          "seed": 51002
+        },
+        {
+          "b": 198,
+          "delay": {
+            "crossings": 1,
+            "losses": 102,
+            "moves": 363,
+            "total": 95635
+          },
+          "ends": [
+            89376,
+            92064
+          ],
+          "fixed": 89376,
+          "follow": {
+            "crossings": 1,
+            "losses": 102,
+            "moves": 363,
+            "total": 95635
+          },
+          "greedy": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 89376
+          },
+          "jump": 84624,
+          "learned": {
+            "crossings": 0,
+            "losses": 86,
+            "moves": 273,
+            "total": 92136
+          },
+          "memoryless": {
+            "crossings": 1,
+            "losses": 102,
+            "moves": 363,
+            "total": 95635
+          },
+          "no_loss": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 89376
+          },
+          "path": 89376,
+          "seed": 51003
+        },
+        {
+          "b": 184,
+          "delay": {
+            "crossings": 0,
+            "losses": 99,
+            "moves": 361,
+            "total": 94459
+          },
+          "ends": [
+            88704,
+            92288
+          ],
+          "fixed": 88704,
+          "follow": {
+            "crossings": 0,
+            "losses": 99,
+            "moves": 361,
+            "total": 94459
+          },
+          "greedy": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 88704
+          },
+          "jump": 84288,
+          "learned": {
+            "crossings": 0,
+            "losses": 85,
+            "moves": 241,
+            "total": 90807
+          },
+          "memoryless": {
+            "crossings": 0,
+            "losses": 99,
+            "moves": 361,
+            "total": 94459
+          },
+          "no_loss": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 88704
+          },
+          "path": 88704,
+          "seed": 51004
+        },
+        {
+          "b": 186,
+          "delay": {
+            "crossings": 0,
+            "losses": 66,
+            "moves": 371,
+            "total": 97455
+          },
+          "ends": [
+            88800,
+            92256
+          ],
+          "fixed": 88800,
+          "follow": {
+            "crossings": 0,
+            "losses": 66,
+            "moves": 371,
+            "total": 97455
+          },
+          "greedy": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 88800
+          },
+          "jump": 84336,
+          "learned": {
+            "crossings": 0,
+            "losses": 78,
+            "moves": 248,
+            "total": 91127
+          },
+          "memoryless": {
+            "crossings": 0,
+            "losses": 66,
+            "moves": 371,
+            "total": 97455
+          },
+          "no_loss": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 88800
+          },
+          "path": 88800,
+          "seed": 51005
+        },
+        {
+          "b": 188,
+          "delay": {
+            "crossings": 2,
+            "losses": 83,
+            "moves": 369,
+            "total": 95980
+          },
+          "ends": [
+            88896,
+            92224
+          ],
+          "fixed": 88896,
+          "follow": {
+            "crossings": 2,
+            "losses": 83,
+            "moves": 369,
+            "total": 95980
+          },
+          "greedy": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 88896
+          },
+          "jump": 84384,
+          "learned": {
+            "crossings": 0,
+            "losses": 83,
+            "moves": 242,
+            "total": 91047
+          },
+          "memoryless": {
+            "crossings": 2,
+            "losses": 83,
+            "moves": 369,
+            "total": 95980
+          },
+          "no_loss": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 88896
+          },
+          "path": 88896,
+          "seed": 51006
+        },
+        {
+          "b": 206,
+          "delay": {
+            "crossings": 1,
+            "losses": 84,
+            "moves": 353,
+            "total": 97929
+          },
+          "ends": [
+            89760,
+            91936
+          ],
+          "fixed": 89760,
+          "follow": {
+            "crossings": 1,
+            "losses": 84,
+            "moves": 353,
+            "total": 97929
+          },
+          "greedy": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 89760
+          },
+          "jump": 84816,
+          "learned": {
+            "crossings": 0,
+            "losses": 84,
+            "moves": 276,
+            "total": 92556
+          },
+          "memoryless": {
+            "crossings": 1,
+            "losses": 84,
+            "moves": 353,
+            "total": 97929
+          },
+          "no_loss": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 89760
+          },
+          "path": 89760,
+          "seed": 51007
+        },
+        {
+          "b": 180,
+          "delay": {
+            "crossings": 2,
+            "losses": 89,
+            "moves": 360,
+            "total": 95278
+          },
+          "ends": [
+            88512,
+            92352
+          ],
+          "fixed": 88512,
+          "follow": {
+            "crossings": 2,
+            "losses": 89,
+            "moves": 360,
+            "total": 95278
+          },
+          "greedy": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 88512
+          },
+          "jump": 84192,
+          "learned": {
+            "crossings": 0,
+            "losses": 79,
+            "moves": 240,
+            "total": 90759
+          },
+          "memoryless": {
+            "crossings": 2,
+            "losses": 89,
+            "moves": 360,
+            "total": 95278
+          },
+          "no_loss": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 88512
+          },
+          "path": 88512,
+          "seed": 51008
+        },
+        {
+          "b": 199,
+          "delay": {
+            "crossings": 1,
+            "losses": 92,
+            "moves": 358,
+            "total": 97226
+          },
+          "ends": [
+            89424,
+            92048
+          ],
+          "fixed": 89424,
+          "follow": {
+            "crossings": 1,
+            "losses": 92,
+            "moves": 358,
+            "total": 97226
+          },
+          "greedy": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 89424
+          },
+          "jump": 84648,
+          "learned": {
+            "crossings": 0,
+            "losses": 86,
+            "moves": 265,
+            "total": 91889
+          },
+          "memoryless": {
+            "crossings": 1,
+            "losses": 92,
+            "moves": 358,
+            "total": 97226
+          },
+          "no_loss": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 89424
+          },
+          "path": 89424,
+          "seed": 51009
+        },
+        {
+          "b": 191,
+          "delay": {
+            "crossings": 0,
+            "losses": 78,
+            "moves": 374,
+            "total": 97345
+          },
+          "ends": [
+            89040,
+            92176
+          ],
+          "fixed": 89040,
+          "follow": {
+            "crossings": 0,
+            "losses": 78,
+            "moves": 374,
+            "total": 97345
+          },
+          "greedy": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 89040
+          },
+          "jump": 84456,
+          "learned": {
+            "crossings": 0,
+            "losses": 82,
+            "moves": 254,
+            "total": 91336
+          },
+          "memoryless": {
+            "crossings": 0,
+            "losses": 78,
+            "moves": 374,
+            "total": 97345
+          },
+          "no_loss": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 89040
+          },
+          "path": 89040,
+          "seed": 51010
+        },
+        {
+          "b": 186,
+          "delay": {
+            "crossings": 0,
+            "losses": 82,
+            "moves": 366,
+            "total": 95541
+          },
+          "ends": [
+            88800,
+            92256
+          ],
+          "fixed": 88800,
+          "follow": {
+            "crossings": 0,
+            "losses": 82,
+            "moves": 366,
+            "total": 95541
+          },
+          "greedy": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 88800
+          },
+          "jump": 84336,
+          "learned": {
+            "crossings": 0,
+            "losses": 84,
+            "moves": 238,
+            "total": 90797
+          },
+          "memoryless": {
+            "crossings": 0,
+            "losses": 82,
+            "moves": 366,
+            "total": 95541
+          },
+          "no_loss": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 88800
+          },
+          "path": 88800,
+          "seed": 51011
+        },
+        {
+          "b": 203,
+          "delay": {
+            "crossings": 1,
+            "losses": 73,
+            "moves": 370,
+            "total": 99091
+          },
+          "ends": [
+            89616,
+            91984
+          ],
+          "fixed": 89616,
+          "follow": {
+            "crossings": 1,
+            "losses": 73,
+            "moves": 370,
+            "total": 99091
+          },
+          "greedy": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 89616
+          },
+          "jump": 84744,
+          "learned": {
+            "crossings": 0,
+            "losses": 88,
+            "moves": 277,
+            "total": 92197
+          },
+          "memoryless": {
+            "crossings": 1,
+            "losses": 73,
+            "moves": 370,
+            "total": 99091
+          },
+          "no_loss": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 89616
+          },
+          "path": 89616,
+          "seed": 51012
+        },
+        {
+          "b": 160,
+          "delay": {
+            "crossings": 0,
+            "losses": 104,
+            "moves": 316,
+            "total": 91297
+          },
+          "ends": [
+            87552,
+            92672
+          ],
+          "fixed": 87552,
+          "follow": {
+            "crossings": 0,
+            "losses": 104,
+            "moves": 316,
+            "total": 91297
+          },
+          "greedy": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 87552
+          },
+          "jump": 83712,
+          "learned": {
+            "crossings": 0,
+            "losses": 72,
+            "moves": 184,
+            "total": 88903
+          },
+          "memoryless": {
+            "crossings": 0,
+            "losses": 104,
+            "moves": 316,
+            "total": 91297
+          },
+          "no_loss": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 87552
+          },
+          "path": 87552,
+          "seed": 51013
+        },
+        {
+          "b": 200,
+          "delay": {
+            "crossings": 1,
+            "losses": 79,
+            "moves": 370,
+            "total": 98251
+          },
+          "ends": [
+            89472,
+            92032
+          ],
+          "fixed": 89472,
+          "follow": {
+            "crossings": 1,
+            "losses": 79,
+            "moves": 370,
+            "total": 98251
+          },
+          "greedy": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 89472
+          },
+          "jump": 84672,
+          "learned": {
+            "crossings": 0,
+            "losses": 84,
+            "moves": 272,
+            "total": 92093
+          },
+          "memoryless": {
+            "crossings": 1,
+            "losses": 79,
+            "moves": 370,
+            "total": 98251
+          },
+          "no_loss": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 89472
+          },
+          "path": 89472,
+          "seed": 51014
+        },
+        {
+          "b": 195,
+          "delay": {
+            "crossings": 2,
+            "losses": 89,
+            "moves": 351,
+            "total": 95764
+          },
+          "ends": [
+            89232,
+            92112
+          ],
+          "fixed": 89232,
+          "follow": {
+            "crossings": 2,
+            "losses": 89,
+            "moves": 351,
+            "total": 95764
+          },
+          "greedy": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 89232
+          },
+          "jump": 84552,
+          "learned": {
+            "crossings": 0,
+            "losses": 86,
+            "moves": 258,
+            "total": 91784
+          },
+          "memoryless": {
+            "crossings": 2,
+            "losses": 89,
+            "moves": 351,
+            "total": 95764
+          },
+          "no_loss": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 89232
+          },
+          "path": 89232,
+          "seed": 51015
+        },
+        {
+          "b": 196,
+          "delay": {
+            "crossings": 2,
+            "losses": 71,
+            "moves": 360,
+            "total": 97524
+          },
+          "ends": [
+            89280,
+            92096
+          ],
+          "fixed": 89280,
+          "follow": {
+            "crossings": 2,
+            "losses": 71,
+            "moves": 360,
+            "total": 97524
+          },
+          "greedy": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 89280
+          },
+          "jump": 84576,
+          "learned": {
+            "crossings": 0,
+            "losses": 86,
+            "moves": 244,
+            "total": 91579
+          },
+          "memoryless": {
+            "crossings": 2,
+            "losses": 71,
+            "moves": 360,
+            "total": 97524
+          },
+          "no_loss": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 89280
+          },
+          "path": 89280,
+          "seed": 51016
+        },
+        {
+          "b": 187,
+          "delay": {
+            "crossings": 0,
+            "losses": 79,
+            "moves": 365,
+            "total": 96481
+          },
+          "ends": [
+            88848,
+            92240
+          ],
+          "fixed": 88848,
+          "follow": {
+            "crossings": 0,
+            "losses": 79,
+            "moves": 365,
+            "total": 96481
+          },
+          "greedy": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 88848
+          },
+          "jump": 84360,
+          "learned": {
+            "crossings": 0,
+            "losses": 86,
+            "moves": 246,
+            "total": 91098
+          },
+          "memoryless": {
+            "crossings": 0,
+            "losses": 79,
+            "moves": 365,
+            "total": 96481
+          },
+          "no_loss": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 88848
+          },
+          "path": 88848,
+          "seed": 51017
+        },
+        {
+          "b": 211,
+          "delay": {
+            "crossings": 1,
+            "losses": 114,
+            "moves": 358,
+            "total": 97070
+          },
+          "ends": [
+            90000,
+            91856
+          ],
+          "fixed": 90000,
+          "follow": {
+            "crossings": 1,
+            "losses": 114,
+            "moves": 358,
+            "total": 97070
+          },
+          "greedy": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 90000
+          },
+          "jump": 84936,
+          "learned": {
+            "crossings": 0,
+            "losses": 91,
+            "moves": 298,
+            "total": 93129
+          },
+          "memoryless": {
+            "crossings": 1,
+            "losses": 114,
+            "moves": 358,
+            "total": 97070
+          },
+          "no_loss": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 90000
+          },
+          "path": 90000,
+          "seed": 51018
+        },
+        {
+          "b": 196,
+          "delay": {
+            "crossings": 2,
+            "losses": 80,
+            "moves": 363,
+            "total": 97896
+          },
+          "ends": [
+            89280,
+            92096
+          ],
+          "fixed": 89280,
+          "follow": {
+            "crossings": 2,
+            "losses": 80,
+            "moves": 363,
+            "total": 97896
+          },
+          "greedy": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 89280
+          },
+          "jump": 84576,
+          "learned": {
+            "crossings": 0,
+            "losses": 85,
+            "moves": 258,
+            "total": 91610
+          },
+          "memoryless": {
+            "crossings": 2,
+            "losses": 80,
+            "moves": 363,
+            "total": 97896
+          },
+          "no_loss": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 89280
+          },
+          "path": 89280,
+          "seed": 51019
+        },
+        {
+          "b": 189,
+          "delay": {
+            "crossings": 0,
+            "losses": 84,
+            "moves": 376,
+            "total": 96412
+          },
+          "ends": [
+            88944,
+            92208
+          ],
+          "fixed": 88944,
+          "follow": {
+            "crossings": 0,
+            "losses": 84,
+            "moves": 376,
+            "total": 96412
+          },
+          "greedy": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 88944
+          },
+          "jump": 84408,
+          "learned": {
+            "crossings": 0,
+            "losses": 83,
+            "moves": 252,
+            "total": 91267
+          },
+          "memoryless": {
+            "crossings": 0,
+            "losses": 84,
+            "moves": 376,
+            "total": 96412
+          },
+          "no_loss": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 88944
+          },
+          "path": 88944,
+          "seed": 51020
+        },
+        {
+          "b": 196,
+          "delay": {
+            "crossings": 1,
+            "losses": 91,
+            "moves": 371,
+            "total": 97753
+          },
+          "ends": [
+            89280,
+            92096
+          ],
+          "fixed": 89280,
+          "follow": {
+            "crossings": 1,
+            "losses": 91,
+            "moves": 371,
+            "total": 97753
+          },
+          "greedy": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 89280
+          },
+          "jump": 84576,
+          "learned": {
+            "crossings": 0,
+            "losses": 85,
+            "moves": 256,
+            "total": 91587
+          },
+          "memoryless": {
+            "crossings": 1,
+            "losses": 91,
+            "moves": 371,
+            "total": 97753
+          },
+          "no_loss": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 89280
+          },
+          "path": 89280,
+          "seed": 51021
+        },
+        {
+          "b": 198,
+          "delay": {
+            "crossings": 1,
+            "losses": 78,
+            "moves": 373,
+            "total": 98212
+          },
+          "ends": [
+            89376,
+            92064
+          ],
+          "fixed": 89376,
+          "follow": {
+            "crossings": 1,
+            "losses": 78,
+            "moves": 373,
+            "total": 98212
+          },
+          "greedy": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 89376
+          },
+          "jump": 84624,
+          "learned": {
+            "crossings": 0,
+            "losses": 88,
+            "moves": 273,
+            "total": 92003
+          },
+          "memoryless": {
+            "crossings": 1,
+            "losses": 78,
+            "moves": 373,
+            "total": 98212
+          },
+          "no_loss": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 89376
+          },
+          "path": 89376,
+          "seed": 51022
+        },
+        {
+          "b": 204,
+          "delay": {
+            "crossings": 1,
+            "losses": 87,
+            "moves": 364,
+            "total": 98070
+          },
+          "ends": [
+            89664,
+            91968
+          ],
+          "fixed": 89664,
+          "follow": {
+            "crossings": 1,
+            "losses": 87,
+            "moves": 364,
+            "total": 98070
+          },
+          "greedy": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 89664
+          },
+          "jump": 84768,
+          "learned": {
+            "crossings": 0,
+            "losses": 83,
+            "moves": 270,
+            "total": 92298
+          },
+          "memoryless": {
+            "crossings": 1,
+            "losses": 87,
+            "moves": 364,
+            "total": 98070
+          },
+          "no_loss": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 89664
+          },
+          "path": 89664,
+          "seed": 51023
+        },
+        {
+          "b": 195,
+          "delay": {
+            "crossings": 1,
+            "losses": 87,
+            "moves": 360,
+            "total": 96764
+          },
+          "ends": [
+            89232,
+            92112
+          ],
+          "fixed": 89232,
+          "follow": {
+            "crossings": 1,
+            "losses": 87,
+            "moves": 360,
+            "total": 96764
+          },
+          "greedy": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 89232
+          },
+          "jump": 84552,
+          "learned": {
+            "crossings": 0,
+            "losses": 86,
+            "moves": 258,
+            "total": 91695
+          },
+          "memoryless": {
+            "crossings": 1,
+            "losses": 87,
+            "moves": 360,
+            "total": 96764
+          },
+          "no_loss": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 89232
+          },
+          "path": 89232,
+          "seed": 51024
+        },
+        {
+          "b": 192,
+          "delay": {
+            "crossings": 2,
+            "losses": 75,
+            "moves": 361,
+            "total": 97528
+          },
+          "ends": [
+            89088,
+            92160
+          ],
+          "fixed": 89088,
+          "follow": {
+            "crossings": 2,
+            "losses": 75,
+            "moves": 361,
+            "total": 97528
+          },
+          "greedy": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 89088
+          },
+          "jump": 84480,
+          "learned": {
+            "crossings": 0,
+            "losses": 80,
+            "moves": 255,
+            "total": 91513
+          },
+          "memoryless": {
+            "crossings": 2,
+            "losses": 75,
+            "moves": 361,
+            "total": 97528
+          },
+          "no_loss": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 89088
+          },
+          "path": 89088,
+          "seed": 51025
+        },
+        {
+          "b": 198,
+          "delay": {
+            "crossings": 1,
+            "losses": 82,
+            "moves": 374,
+            "total": 98690
+          },
+          "ends": [
+            89376,
+            92064
+          ],
+          "fixed": 89376,
+          "follow": {
+            "crossings": 1,
+            "losses": 82,
+            "moves": 374,
+            "total": 98690
+          },
+          "greedy": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 89376
+          },
+          "jump": 84624,
+          "learned": {
+            "crossings": 0,
+            "losses": 88,
+            "moves": 264,
+            "total": 91793
+          },
+          "memoryless": {
+            "crossings": 1,
+            "losses": 82,
+            "moves": 374,
+            "total": 98690
+          },
+          "no_loss": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 89376
+          },
+          "path": 89376,
+          "seed": 51026
+        },
+        {
+          "b": 195,
+          "delay": {
+            "crossings": 1,
+            "losses": 81,
+            "moves": 375,
+            "total": 99053
+          },
+          "ends": [
+            89232,
+            92112
+          ],
+          "fixed": 89232,
+          "follow": {
+            "crossings": 1,
+            "losses": 81,
+            "moves": 375,
+            "total": 99053
+          },
+          "greedy": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 89232
+          },
+          "jump": 84552,
+          "learned": {
+            "crossings": 0,
+            "losses": 83,
+            "moves": 262,
+            "total": 91643
+          },
+          "memoryless": {
+            "crossings": 1,
+            "losses": 81,
+            "moves": 375,
+            "total": 99053
+          },
+          "no_loss": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 89232
+          },
+          "path": 89232,
+          "seed": 51027
+        },
+        {
+          "b": 193,
+          "delay": {
+            "crossings": 1,
+            "losses": 73,
+            "moves": 372,
+            "total": 97701
+          },
+          "ends": [
+            89136,
+            92144
+          ],
+          "fixed": 89136,
+          "follow": {
+            "crossings": 1,
+            "losses": 73,
+            "moves": 372,
+            "total": 97701
+          },
+          "greedy": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 89136
+          },
+          "jump": 84504,
+          "learned": {
+            "crossings": 0,
+            "losses": 83,
+            "moves": 254,
+            "total": 91411
+          },
+          "memoryless": {
+            "crossings": 1,
+            "losses": 73,
+            "moves": 372,
+            "total": 97701
+          },
+          "no_loss": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 89136
+          },
+          "path": 89136,
+          "seed": 51028
+        },
+        {
+          "b": 186,
+          "delay": {
+            "crossings": 2,
+            "losses": 95,
+            "moves": 365,
+            "total": 95522
+          },
+          "ends": [
+            88800,
+            92256
+          ],
+          "fixed": 88800,
+          "follow": {
+            "crossings": 2,
+            "losses": 95,
+            "moves": 365,
+            "total": 95522
+          },
+          "greedy": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 88800
+          },
+          "jump": 84336,
+          "learned": {
+            "crossings": 0,
+            "losses": 79,
+            "moves": 230,
+            "total": 90885
+          },
+          "memoryless": {
+            "crossings": 2,
+            "losses": 95,
+            "moves": 365,
+            "total": 95522
+          },
+          "no_loss": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 88800
+          },
+          "path": 88800,
+          "seed": 51029
+        },
+        {
+          "b": 202,
+          "delay": {
+            "crossings": 1,
+            "losses": 112,
+            "moves": 372,
+            "total": 96939
+          },
+          "ends": [
+            89568,
+            92000
+          ],
+          "fixed": 89568,
+          "follow": {
+            "crossings": 1,
+            "losses": 112,
+            "moves": 372,
+            "total": 96939
+          },
+          "greedy": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 89568
+          },
+          "jump": 84720,
+          "learned": {
+            "crossings": 0,
+            "losses": 90,
+            "moves": 262,
+            "total": 91995
+          },
+          "memoryless": {
+            "crossings": 1,
+            "losses": 112,
+            "moves": 372,
+            "total": 96939
+          },
+          "no_loss": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 89568
+          },
+          "path": 89568,
+          "seed": 51030
+        },
+        {
+          "b": 195,
+          "delay": {
+            "crossings": 2,
+            "losses": 76,
+            "moves": 369,
+            "total": 97946
+          },
+          "ends": [
+            89232,
+            92112
+          ],
+          "fixed": 89232,
+          "follow": {
+            "crossings": 2,
+            "losses": 76,
+            "moves": 369,
+            "total": 97946
+          },
+          "greedy": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 89232
+          },
+          "jump": 84552,
+          "learned": {
+            "crossings": 0,
+            "losses": 88,
+            "moves": 257,
+            "total": 91590
+          },
+          "memoryless": {
+            "crossings": 2,
+            "losses": 76,
+            "moves": 369,
+            "total": 97946
+          },
+          "no_loss": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 89232
+          },
+          "path": 89232,
+          "seed": 51031
+        }
+      ],
+      "totals": {
+        "crossings": 0,
+        "losses": 2685,
+        "moves": 8143
+      },
+      "worst": 51018
+    },
+    "shuffle": {
+      "report": {
+        "delay": {
+          "best": 0.0652914909708768,
+          "hi": 0.0259359149548045,
+          "lo": 0.008014947685298151,
+          "mean": 0.016994904396424246,
+          "ties": 0,
+          "wins": 22,
+          "worst": -0.04002185347459534
+        },
+        "fixed": {
+          "best": 0.0,
+          "hi": -0.011347535659954328,
+          "lo": -0.021192405105788275,
+          "mean": -0.015930446798449873,
+          "ties": 1,
+          "wins": 0,
+          "worst": -0.06621200140572835
+        },
+        "follow": {
+          "best": 0.0652914909708768,
+          "hi": 0.0259359149548045,
+          "lo": 0.008014947685298151,
+          "mean": 0.016994904396424246,
+          "ties": 0,
+          "wins": 22,
+          "worst": -0.04002185347459534
+        },
+        "greedy": {
+          "best": 0.082801766437684,
+          "hi": 0.003512360624901737,
+          "lo": -0.012506727343641378,
+          "mean": -0.005254930745302024,
+          "ties": 1,
+          "wins": 6,
+          "worst": -0.0507034632034632
+        },
+        "jump": {
+          "best": -0.004784688995215311,
+          "hi": -0.050270255479696324,
+          "lo": -0.06968143975589043,
+          "mean": -0.059913461118906226,
+          "ties": 0,
+          "wins": 0,
+          "worst": -0.127112937679948
+        },
+        "memoryless": {
+          "best": 0.0652914909708768,
+          "hi": 0.0259359149548045,
+          "lo": 0.008014947685298151,
+          "mean": 0.016994904396424246,
+          "ties": 0,
+          "wins": 22,
+          "worst": -0.04002185347459534
+        },
+        "no_loss": {
+          "best": 0.082801766437684,
+          "hi": 0.003512360624901737,
+          "lo": -0.012506727343641378,
+          "mean": -0.005254930745302024,
+          "ties": 1,
+          "wins": 6,
+          "worst": -0.0507034632034632
+        },
+        "path": {
+          "best": 0.0,
+          "hi": -0.010640742482063864,
+          "lo": -0.01992970917359149,
+          "mean": -0.014974226579568452,
+          "ties": 1,
+          "wins": 0,
+          "worst": -0.06293178011101744
+        }
+      },
+      "rows": [
+        {
+          "b": 119,
+          "delay": {
+            "crossings": 0,
+            "losses": 102,
+            "moves": 237,
+            "total": 87017
+          },
+          "ends": [
+            85584,
+            93328
+          ],
+          "fixed": 85584,
+          "follow": {
+            "crossings": 0,
+            "losses": 102,
+            "moves": 237,
+            "total": 87017
+          },
+          "greedy": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 85584
+          },
+          "jump": 82728,
+          "learned": {
+            "crossings": 0,
+            "losses": 28,
+            "moves": 62,
+            "total": 85943
+          },
+          "memoryless": {
+            "crossings": 0,
+            "losses": 102,
+            "moves": 237,
+            "total": 87017
+          },
+          "no_loss": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 85584
+          },
+          "path": 85584,
+          "seed": 51000
+        },
+        {
+          "b": 192,
+          "delay": {
+            "crossings": 1,
+            "losses": 87,
+            "moves": 360,
+            "total": 96536
+          },
+          "ends": [
+            89088,
+            92160
+          ],
+          "fixed": 89088,
+          "follow": {
+            "crossings": 1,
+            "losses": 87,
+            "moves": 360,
+            "total": 96536
+          },
+          "greedy": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 89088
+          },
+          "jump": 84480,
+          "learned": {
+            "crossings": 0,
+            "losses": 76,
+            "moves": 188,
+            "total": 90406
+          },
+          "memoryless": {
+            "crossings": 1,
+            "losses": 87,
+            "moves": 360,
+            "total": 96536
+          },
+          "no_loss": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 89088
+          },
+          "path": 89088,
+          "seed": 51001
+        },
+        {
+          "b": 128,
+          "delay": {
+            "crossings": 0,
+            "losses": 91,
+            "moves": 256,
+            "total": 89043
+          },
+          "ends": [
+            86016,
+            93184
+          ],
+          "fixed": 86016,
+          "follow": {
+            "crossings": 0,
+            "losses": 91,
+            "moves": 256,
+            "total": 89043
+          },
+          "greedy": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 86016
+          },
+          "jump": 82944,
+          "learned": {
+            "crossings": 0,
+            "losses": 46,
+            "moves": 104,
+            "total": 86683
+          },
+          "memoryless": {
+            "crossings": 0,
+            "losses": 91,
+            "moves": 256,
+            "total": 89043
+          },
+          "no_loss": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 86016
+          },
+          "path": 86016,
+          "seed": 51002
+        },
+        {
+          "b": 272,
+          "delay": {
+            "crossings": 1,
+            "losses": 103,
+            "moves": 238,
+            "total": 92580
+          },
+          "ends": [
+            92928,
+            90880
+          ],
+          "fixed": 90880,
+          "follow": {
+            "crossings": 1,
+            "losses": 103,
+            "moves": 238,
+            "total": 92580
+          },
+          "greedy": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 92928
+          },
+          "jump": 86400,
+          "learned": {
+            "crossings": 1,
+            "losses": 100,
+            "moves": 284,
+            "total": 94432
+          },
+          "memoryless": {
+            "crossings": 1,
+            "losses": 103,
+            "moves": 238,
+            "total": 92580
+          },
+          "no_loss": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 92928
+          },
+          "path": 91157,
+          "seed": 51003
+        },
+        {
+          "b": 175,
+          "delay": {
+            "crossings": 0,
+            "losses": 112,
+            "moves": 345,
+            "total": 93154
+          },
+          "ends": [
+            88272,
+            92432
+          ],
+          "fixed": 88272,
+          "follow": {
+            "crossings": 0,
+            "losses": 112,
+            "moves": 345,
+            "total": 93154
+          },
+          "greedy": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 88272
+          },
+          "jump": 84072,
+          "learned": {
+            "crossings": 0,
+            "losses": 61,
+            "moves": 146,
+            "total": 89239
+          },
+          "memoryless": {
+            "crossings": 0,
+            "losses": 112,
+            "moves": 345,
+            "total": 93154
+          },
+          "no_loss": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 88272
+          },
+          "path": 88272,
+          "seed": 51004
+        },
+        {
+          "b": 70,
+          "delay": {
+            "crossings": 0,
+            "losses": 69,
+            "moves": 140,
+            "total": 83774
+          },
+          "ends": [
+            83232,
+            94112
+          ],
+          "fixed": 83232,
+          "follow": {
+            "crossings": 0,
+            "losses": 69,
+            "moves": 140,
+            "total": 83774
+          },
+          "greedy": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 83232
+          },
+          "jump": 81552,
+          "learned": {
+            "crossings": 0,
+            "losses": 12,
+            "moves": 24,
+            "total": 83307
+          },
+          "memoryless": {
+            "crossings": 0,
+            "losses": 69,
+            "moves": 140,
+            "total": 83774
+          },
+          "no_loss": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 83232
+          },
+          "path": 83232,
+          "seed": 51005
+        },
+        {
+          "b": 254,
+          "delay": {
+            "crossings": 1,
+            "losses": 107,
+            "moves": 272,
+            "total": 93688
+          },
+          "ends": [
+            92064,
+            91168
+          ],
+          "fixed": 91168,
+          "follow": {
+            "crossings": 1,
+            "losses": 107,
+            "moves": 272,
+            "total": 93688
+          },
+          "greedy": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 92064
+          },
+          "jump": 85968,
+          "learned": {
+            "crossings": 1,
+            "losses": 112,
+            "moves": 286,
+            "total": 94440
+          },
+          "memoryless": {
+            "crossings": 1,
+            "losses": 107,
+            "moves": 272,
+            "total": 93688
+          },
+          "no_loss": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 92064
+          },
+          "path": 91399,
+          "seed": 51006
+        },
+        {
+          "b": 374,
+          "delay": {
+            "crossings": 1,
+            "losses": 14,
+            "moves": 36,
+            "total": 89700
+          },
+          "ends": [
+            97824,
+            89248
+          ],
+          "fixed": 89248,
+          "follow": {
+            "crossings": 1,
+            "losses": 14,
+            "moves": 36,
+            "total": 89700
+          },
+          "greedy": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 97824
+          },
+          "jump": 88848,
+          "learned": {
+            "crossings": 1,
+            "losses": 14,
+            "moves": 36,
+            "total": 89724
+          },
+          "memoryless": {
+            "crossings": 1,
+            "losses": 14,
+            "moves": 36,
+            "total": 89700
+          },
+          "no_loss": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 97824
+          },
+          "path": 89660,
+          "seed": 51007
+        },
+        {
+          "b": 291,
+          "delay": {
+            "crossings": 1,
+            "losses": 87,
+            "moves": 200,
+            "total": 91937
+          },
+          "ends": [
+            93840,
+            90576
+          ],
+          "fixed": 90576,
+          "follow": {
+            "crossings": 1,
+            "losses": 87,
+            "moves": 200,
+            "total": 91937
+          },
+          "greedy": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 93840
+          },
+          "jump": 86856,
+          "learned": {
+            "crossings": 1,
+            "losses": 88,
+            "moves": 208,
+            "total": 92506
+          },
+          "memoryless": {
+            "crossings": 1,
+            "losses": 87,
+            "moves": 200,
+            "total": 91937
+          },
+          "no_loss": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 93840
+          },
+          "path": 90850,
+          "seed": 51008
+        },
+        {
+          "b": 316,
+          "delay": {
+            "crossings": 1,
+            "losses": 70,
+            "moves": 152,
+            "total": 91199
+          },
+          "ends": [
+            95040,
+            90176
+          ],
+          "fixed": 90176,
+          "follow": {
+            "crossings": 1,
+            "losses": 70,
+            "moves": 152,
+            "total": 91199
+          },
+          "greedy": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 95040
+          },
+          "jump": 87456,
+          "learned": {
+            "crossings": 1,
+            "losses": 68,
+            "moves": 150,
+            "total": 91224
+          },
+          "memoryless": {
+            "crossings": 1,
+            "losses": 70,
+            "moves": 152,
+            "total": 91199
+          },
+          "no_loss": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 95040
+          },
+          "path": 90536,
+          "seed": 51009
+        },
+        {
+          "b": 81,
+          "delay": {
+            "crossings": 0,
+            "losses": 77,
+            "moves": 161,
+            "total": 84725
+          },
+          "ends": [
+            83760,
+            93936
+          ],
+          "fixed": 83760,
+          "follow": {
+            "crossings": 0,
+            "losses": 77,
+            "moves": 161,
+            "total": 84725
+          },
+          "greedy": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 83760
+          },
+          "jump": 81816,
+          "learned": {
+            "crossings": 0,
+            "losses": 20,
+            "moves": 46,
+            "total": 83980
+          },
+          "memoryless": {
+            "crossings": 0,
+            "losses": 77,
+            "moves": 161,
+            "total": 84725
+          },
+          "no_loss": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 83760
+          },
+          "path": 83760,
+          "seed": 51010
+        },
+        {
+          "b": 165,
+          "delay": {
+            "crossings": 0,
+            "losses": 109,
+            "moves": 328,
+            "total": 91945
+          },
+          "ends": [
+            87792,
+            92592
+          ],
+          "fixed": 87792,
+          "follow": {
+            "crossings": 0,
+            "losses": 109,
+            "moves": 328,
+            "total": 91945
+          },
+          "greedy": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 87792
+          },
+          "jump": 83832,
+          "learned": {
+            "crossings": 0,
+            "losses": 65,
+            "moves": 155,
+            "total": 88834
+          },
+          "memoryless": {
+            "crossings": 0,
+            "losses": 109,
+            "moves": 328,
+            "total": 91945
+          },
+          "no_loss": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 87792
+          },
+          "path": 87792,
+          "seed": 51011
+        },
+        {
+          "b": 141,
+          "delay": {
+            "crossings": 0,
+            "losses": 107,
+            "moves": 282,
+            "total": 89252
+          },
+          "ends": [
+            86640,
+            92976
+          ],
+          "fixed": 86640,
+          "follow": {
+            "crossings": 0,
+            "losses": 107,
+            "moves": 282,
+            "total": 89252
+          },
+          "greedy": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 86640
+          },
+          "jump": 83256,
+          "learned": {
+            "crossings": 0,
+            "losses": 47,
+            "moves": 108,
+            "total": 87314
+          },
+          "memoryless": {
+            "crossings": 0,
+            "losses": 107,
+            "moves": 282,
+            "total": 89252
+          },
+          "no_loss": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 86640
+          },
+          "path": 86640,
+          "seed": 51012
+        },
+        {
+          "b": 271,
+          "delay": {
+            "crossings": 1,
+            "losses": 108,
+            "moves": 240,
+            "total": 92395
+          },
+          "ends": [
+            92880,
+            90896
+          ],
+          "fixed": 90896,
+          "follow": {
+            "crossings": 1,
+            "losses": 108,
+            "moves": 240,
+            "total": 92395
+          },
+          "greedy": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 92880
+          },
+          "jump": 86376,
+          "learned": {
+            "crossings": 1,
+            "losses": 106,
+            "moves": 242,
+            "total": 92677
+          },
+          "memoryless": {
+            "crossings": 1,
+            "losses": 108,
+            "moves": 240,
+            "total": 92395
+          },
+          "no_loss": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 92880
+          },
+          "path": 91072,
+          "seed": 51013
+        },
+        {
+          "b": 266,
+          "delay": {
+            "crossings": 1,
+            "losses": 98,
+            "moves": 242,
+            "total": 92531
+          },
+          "ends": [
+            92640,
+            90976
+          ],
+          "fixed": 90976,
+          "follow": {
+            "crossings": 1,
+            "losses": 98,
+            "moves": 242,
+            "total": 92531
+          },
+          "greedy": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 92640
+          },
+          "jump": 86256,
+          "learned": {
+            "crossings": 1,
+            "losses": 98,
+            "moves": 224,
+            "total": 92431
+          },
+          "memoryless": {
+            "crossings": 1,
+            "losses": 98,
+            "moves": 242,
+            "total": 92531
+          },
+          "no_loss": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 92640
+          },
+          "path": 90746,
+          "seed": 51014
+        },
+        {
+          "b": 107,
+          "delay": {
+            "crossings": 0,
+            "losses": 86,
+            "moves": 213,
+            "total": 86519
+          },
+          "ends": [
+            85008,
+            93520
+          ],
+          "fixed": 85008,
+          "follow": {
+            "crossings": 0,
+            "losses": 86,
+            "moves": 213,
+            "total": 86519
+          },
+          "greedy": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 85008
+          },
+          "jump": 82440,
+          "learned": {
+            "crossings": 0,
+            "losses": 29,
+            "moves": 68,
+            "total": 85421
+          },
+          "memoryless": {
+            "crossings": 0,
+            "losses": 86,
+            "moves": 213,
+            "total": 86519
+          },
+          "no_loss": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 85008
+          },
+          "path": 85008,
+          "seed": 51015
+        },
+        {
+          "b": 137,
+          "delay": {
+            "crossings": 0,
+            "losses": 97,
+            "moves": 273,
+            "total": 89768
+          },
+          "ends": [
+            86448,
+            93040
+          ],
+          "fixed": 86448,
+          "follow": {
+            "crossings": 0,
+            "losses": 97,
+            "moves": 273,
+            "total": 89768
+          },
+          "greedy": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 86448
+          },
+          "jump": 83160,
+          "learned": {
+            "crossings": 0,
+            "losses": 46,
+            "moves": 116,
+            "total": 87307
+          },
+          "memoryless": {
+            "crossings": 0,
+            "losses": 97,
+            "moves": 273,
+            "total": 89768
+          },
+          "no_loss": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 86448
+          },
+          "path": 86448,
+          "seed": 51016
+        },
+        {
+          "b": 205,
+          "delay": {
+            "crossings": 1,
+            "losses": 94,
+            "moves": 344,
+            "total": 95782
+          },
+          "ends": [
+            89712,
+            91952
+          ],
+          "fixed": 89712,
+          "follow": {
+            "crossings": 1,
+            "losses": 94,
+            "moves": 344,
+            "total": 95782
+          },
+          "greedy": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 89712
+          },
+          "jump": 84792,
+          "learned": {
+            "crossings": 0,
+            "losses": 79,
+            "moves": 218,
+            "total": 91630
+          },
+          "memoryless": {
+            "crossings": 1,
+            "losses": 94,
+            "moves": 344,
+            "total": 95782
+          },
+          "no_loss": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 89712
+          },
+          "path": 89712,
+          "seed": 51017
+        },
+        {
+          "b": 319,
+          "delay": {
+            "crossings": 1,
+            "losses": 65,
+            "moves": 146,
+            "total": 91196
+          },
+          "ends": [
+            95184,
+            90128
+          ],
+          "fixed": 90128,
+          "follow": {
+            "crossings": 1,
+            "losses": 65,
+            "moves": 146,
+            "total": 91196
+          },
+          "greedy": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 95184
+          },
+          "jump": 87528,
+          "learned": {
+            "crossings": 1,
+            "losses": 65,
+            "moves": 156,
+            "total": 91528
+          },
+          "memoryless": {
+            "crossings": 1,
+            "losses": 65,
+            "moves": 146,
+            "total": 91196
+          },
+          "no_loss": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 95184
+          },
+          "path": 90480,
+          "seed": 51018
+        },
+        {
+          "b": 184,
+          "delay": {
+            "crossings": 2,
+            "losses": 86,
+            "moves": 358,
+            "total": 95585
+          },
+          "ends": [
+            88704,
+            92288
+          ],
+          "fixed": 88704,
+          "follow": {
+            "crossings": 2,
+            "losses": 86,
+            "moves": 358,
+            "total": 95585
+          },
+          "greedy": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 88704
+          },
+          "jump": 84288,
+          "learned": {
+            "crossings": 0,
+            "losses": 68,
+            "moves": 168,
+            "total": 89889
+          },
+          "memoryless": {
+            "crossings": 2,
+            "losses": 86,
+            "moves": 358,
+            "total": 95585
+          },
+          "no_loss": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 88704
+          },
+          "path": 88704,
+          "seed": 51019
+        },
+        {
+          "b": 186,
+          "delay": {
+            "crossings": 0,
+            "losses": 107,
+            "moves": 362,
+            "total": 94838
+          },
+          "ends": [
+            88800,
+            92256
+          ],
+          "fixed": 88800,
+          "follow": {
+            "crossings": 0,
+            "losses": 107,
+            "moves": 362,
+            "total": 94838
+          },
+          "greedy": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 88800
+          },
+          "jump": 84336,
+          "learned": {
+            "crossings": 0,
+            "losses": 69,
+            "moves": 158,
+            "total": 89748
+          },
+          "memoryless": {
+            "crossings": 0,
+            "losses": 107,
+            "moves": 362,
+            "total": 94838
+          },
+          "no_loss": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 88800
+          },
+          "path": 88800,
+          "seed": 51020
+        },
+        {
+          "b": 220,
+          "delay": {
+            "crossings": 1,
+            "losses": 97,
+            "moves": 335,
+            "total": 95716
+          },
+          "ends": [
+            90432,
+            91712
+          ],
+          "fixed": 90432,
+          "follow": {
+            "crossings": 1,
+            "losses": 97,
+            "moves": 335,
+            "total": 95716
+          },
+          "greedy": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 90432
+          },
+          "jump": 85152,
+          "learned": {
+            "crossings": 0,
+            "losses": 86,
+            "moves": 232,
+            "total": 92264
+          },
+          "memoryless": {
+            "crossings": 1,
+            "losses": 97,
+            "moves": 335,
+            "total": 95716
+          },
+          "no_loss": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 90432
+          },
+          "path": 90432,
+          "seed": 51021
+        },
+        {
+          "b": 191,
+          "delay": {
+            "crossings": 0,
+            "losses": 103,
+            "moves": 372,
+            "total": 96521
+          },
+          "ends": [
+            89040,
+            92176
+          ],
+          "fixed": 89040,
+          "follow": {
+            "crossings": 0,
+            "losses": 103,
+            "moves": 372,
+            "total": 96521
+          },
+          "greedy": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 89040
+          },
+          "jump": 84456,
+          "learned": {
+            "crossings": 0,
+            "losses": 72,
+            "moves": 176,
+            "total": 90219
+          },
+          "memoryless": {
+            "crossings": 0,
+            "losses": 103,
+            "moves": 372,
+            "total": 96521
+          },
+          "no_loss": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 89040
+          },
+          "path": 89040,
+          "seed": 51022
+        },
+        {
+          "b": 223,
+          "delay": {
+            "crossings": 1,
+            "losses": 97,
+            "moves": 331,
+            "total": 95945
+          },
+          "ends": [
+            90576,
+            91664
+          ],
+          "fixed": 90576,
+          "follow": {
+            "crossings": 1,
+            "losses": 97,
+            "moves": 331,
+            "total": 95945
+          },
+          "greedy": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 90576
+          },
+          "jump": 85224,
+          "learned": {
+            "crossings": 0,
+            "losses": 90,
+            "moves": 252,
+            "total": 92881
+          },
+          "memoryless": {
+            "crossings": 1,
+            "losses": 97,
+            "moves": 331,
+            "total": 95945
+          },
+          "no_loss": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 90576
+          },
+          "path": 90477,
+          "seed": 51023
+        },
+        {
+          "b": 197,
+          "delay": {
+            "crossings": 1,
+            "losses": 94,
+            "moves": 366,
+            "total": 96241
+          },
+          "ends": [
+            89328,
+            92080
+          ],
+          "fixed": 89328,
+          "follow": {
+            "crossings": 1,
+            "losses": 94,
+            "moves": 366,
+            "total": 96241
+          },
+          "greedy": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 89328
+          },
+          "jump": 84600,
+          "learned": {
+            "crossings": 0,
+            "losses": 82,
+            "moves": 208,
+            "total": 91175
+          },
+          "memoryless": {
+            "crossings": 1,
+            "losses": 94,
+            "moves": 366,
+            "total": 96241
+          },
+          "no_loss": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 89328
+          },
+          "path": 89328,
+          "seed": 51024
+        },
+        {
+          "b": 261,
+          "delay": {
+            "crossings": 1,
+            "losses": 103,
+            "moves": 262,
+            "total": 93349
+          },
+          "ends": [
+            92400,
+            91056
+          ],
+          "fixed": 91056,
+          "follow": {
+            "crossings": 1,
+            "losses": 103,
+            "moves": 262,
+            "total": 93349
+          },
+          "greedy": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 92400
+          },
+          "jump": 86136,
+          "learned": {
+            "crossings": 0,
+            "losses": 93,
+            "moves": 329,
+            "total": 97085
+          },
+          "memoryless": {
+            "crossings": 1,
+            "losses": 103,
+            "moves": 262,
+            "total": 93349
+          },
+          "no_loss": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 92400
+          },
+          "path": 91337,
+          "seed": 51025
+        },
+        {
+          "b": 95,
+          "delay": {
+            "crossings": 0,
+            "losses": 79,
+            "moves": 190,
+            "total": 85674
+          },
+          "ends": [
+            84432,
+            93712
+          ],
+          "fixed": 84432,
+          "follow": {
+            "crossings": 0,
+            "losses": 79,
+            "moves": 190,
+            "total": 85674
+          },
+          "greedy": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 84432
+          },
+          "jump": 82152,
+          "learned": {
+            "crossings": 0,
+            "losses": 27,
+            "moves": 56,
+            "total": 84704
+          },
+          "memoryless": {
+            "crossings": 0,
+            "losses": 79,
+            "moves": 190,
+            "total": 85674
+          },
+          "no_loss": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 84432
+          },
+          "path": 84432,
+          "seed": 51026
+        },
+        {
+          "b": 16,
+          "delay": {
+            "crossings": 0,
+            "losses": 16,
+            "moves": 32,
+            "total": 80720
+          },
+          "ends": [
+            80640,
+            94976
+          ],
+          "fixed": 80640,
+          "follow": {
+            "crossings": 0,
+            "losses": 16,
+            "moves": 32,
+            "total": 80720
+          },
+          "greedy": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 80640
+          },
+          "jump": 80256,
+          "learned": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 80640
+          },
+          "memoryless": {
+            "crossings": 0,
+            "losses": 16,
+            "moves": 32,
+            "total": 80720
+          },
+          "no_loss": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 80640
+          },
+          "path": 80640,
+          "seed": 51027
+        },
+        {
+          "b": 253,
+          "delay": {
+            "crossings": 1,
+            "losses": 114,
+            "moves": 275,
+            "total": 93495
+          },
+          "ends": [
+            92016,
+            91184
+          ],
+          "fixed": 91184,
+          "follow": {
+            "crossings": 1,
+            "losses": 114,
+            "moves": 275,
+            "total": 93495
+          },
+          "greedy": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 92016
+          },
+          "jump": 85944,
+          "learned": {
+            "crossings": 1,
+            "losses": 114,
+            "moves": 275,
+            "total": 93535
+          },
+          "memoryless": {
+            "crossings": 1,
+            "losses": 114,
+            "moves": 275,
+            "total": 93495
+          },
+          "no_loss": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 92016
+          },
+          "path": 91461,
+          "seed": 51028
+        },
+        {
+          "b": 135,
+          "delay": {
+            "crossings": 0,
+            "losses": 104,
+            "moves": 270,
+            "total": 88849
+          },
+          "ends": [
+            86352,
+            93072
+          ],
+          "fixed": 86352,
+          "follow": {
+            "crossings": 0,
+            "losses": 104,
+            "moves": 270,
+            "total": 88849
+          },
+          "greedy": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 86352
+          },
+          "jump": 83112,
+          "learned": {
+            "crossings": 0,
+            "losses": 40,
+            "moves": 90,
+            "total": 86784
+          },
+          "memoryless": {
+            "crossings": 0,
+            "losses": 104,
+            "moves": 270,
+            "total": 88849
+          },
+          "no_loss": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 86352
+          },
+          "path": 86352,
+          "seed": 51029
+        },
+        {
+          "b": 260,
+          "delay": {
+            "crossings": 1,
+            "losses": 108,
+            "moves": 264,
+            "total": 93182
+          },
+          "ends": [
+            92352,
+            91072
+          ],
+          "fixed": 91072,
+          "follow": {
+            "crossings": 1,
+            "losses": 108,
+            "moves": 264,
+            "total": 93182
+          },
+          "greedy": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 92352
+          },
+          "jump": 86112,
+          "learned": {
+            "crossings": 1,
+            "losses": 101,
+            "moves": 294,
+            "total": 94930
+          },
+          "memoryless": {
+            "crossings": 1,
+            "losses": 108,
+            "moves": 264,
+            "total": 93182
+          },
+          "no_loss": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 92352
+          },
+          "path": 91466,
+          "seed": 51030
+        },
+        {
+          "b": 99,
+          "delay": {
+            "crossings": 0,
+            "losses": 88,
+            "moves": 197,
+            "total": 85741
+          },
+          "ends": [
+            84624,
+            93648
+          ],
+          "fixed": 84624,
+          "follow": {
+            "crossings": 0,
+            "losses": 88,
+            "moves": 197,
+            "total": 85741
+          },
+          "greedy": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 84624
+          },
+          "jump": 82248,
+          "learned": {
+            "crossings": 0,
+            "losses": 24,
+            "moves": 48,
+            "total": 84804
+          },
+          "memoryless": {
+            "crossings": 0,
+            "losses": 88,
+            "moves": 197,
+            "total": 85741
+          },
+          "no_loss": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 84624
+          },
+          "path": 84624,
+          "seed": 51031
+        }
+      ],
+      "totals": {
+        "crossings": 10,
+        "losses": 2026,
+        "moves": 5107
+      },
+      "worst": 51025
+    },
+    "test": {
+      "report": {
+        "delay": {
+          "best": 0.0024717295927825494,
+          "hi": 0.00035337643185484743,
+          "lo": -0.00020304129709979078,
+          "mean": 6.172370634658426e-05,
+          "ties": 0,
+          "wins": 14,
+          "worst": -0.0013307025191575277
+        },
+        "fixed": {
+          "best": 0.04082759229818053,
+          "hi": 0.023088589300886257,
+          "lo": 0.01480798758210827,
+          "mean": 0.01889394305591106,
+          "ties": 0,
+          "wins": 30,
+          "worst": -0.006554768734313374
+        },
+        "follow": {
+          "best": 0.0024717295927825494,
+          "hi": 0.00035337643185484743,
+          "lo": -0.00020304129709979078,
+          "mean": 6.172370634658426e-05,
+          "ties": 0,
+          "wins": 14,
+          "worst": -0.0013307025191575277
+        },
+        "greedy": {
+          "best": 0.0816875204448806,
+          "hi": 0.03653540388122987,
+          "lo": 0.02249853702631998,
+          "mean": 0.029240434416048282,
+          "ties": 0,
+          "wins": 31,
+          "worst": -0.0009300595238095238
+        },
+        "jump": {
+          "best": -0.005719198564593302,
+          "hi": -0.020575724997539593,
+          "lo": -0.025981789587532847,
+          "mean": -0.02328321447964414,
+          "ties": 0,
+          "wins": 0,
+          "worst": -0.038765747845031735
+        },
+        "memoryless": {
+          "best": 0.0024717295927825494,
+          "hi": 0.00035337643185484743,
+          "lo": -0.00020304129709979078,
+          "mean": 6.172370634658426e-05,
+          "ties": 0,
+          "wins": 14,
+          "worst": -0.0013307025191575277
+        },
+        "no_loss": {
+          "best": 0.0816875204448806,
+          "hi": 0.03653540388122987,
+          "lo": 0.02249853702631998,
+          "mean": 0.029240434416048282,
+          "ties": 0,
+          "wins": 31,
+          "worst": -0.0009300595238095238
+        },
+        "path": {
+          "best": -0.0009300595238095238,
+          "hi": -0.005867671374246662,
+          "lo": -0.007711388184186153,
+          "mean": -0.006780420735473635,
+          "ties": 0,
+          "wins": 0,
+          "worst": -0.011712252034084351
+        }
+      },
+      "rows": [
+        {
+          "b": 119,
+          "delay": {
+            "crossings": 2,
+            "losses": 14,
+            "moves": 50,
+            "total": 84230
+          },
+          "ends": [
+            85584,
+            93328
+          ],
+          "fixed": 85584,
+          "follow": {
+            "crossings": 2,
+            "losses": 14,
+            "moves": 50,
+            "total": 84230
+          },
+          "greedy": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 85584
+          },
+          "jump": 82728,
+          "learned": {
+            "crossings": 2,
+            "losses": 13,
+            "moves": 46,
+            "total": 84205
+          },
+          "memoryless": {
+            "crossings": 2,
+            "losses": 14,
+            "moves": 50,
+            "total": 84230
+          },
+          "no_loss": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 85584
+          },
+          "path": 83726,
+          "seed": 51000
+        },
+        {
+          "b": 192,
+          "delay": {
+            "crossings": 4,
+            "losses": 20,
+            "moves": 72,
+            "total": 86790
+          },
+          "ends": [
+            89088,
+            92160
+          ],
+          "fixed": 89088,
+          "follow": {
+            "crossings": 4,
+            "losses": 20,
+            "moves": 72,
+            "total": 86790
+          },
+          "greedy": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 89088
+          },
+          "jump": 84480,
+          "learned": {
+            "crossings": 4,
+            "losses": 18,
+            "moves": 68,
+            "total": 86798
+          },
+          "memoryless": {
+            "crossings": 4,
+            "losses": 20,
+            "moves": 72,
+            "total": 86790
+          },
+          "no_loss": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 89088
+          },
+          "path": 86143,
+          "seed": 51001
+        },
+        {
+          "b": 128,
+          "delay": {
+            "crossings": 4,
+            "losses": 19,
+            "moves": 70,
+            "total": 85210
+          },
+          "ends": [
+            86016,
+            93184
+          ],
+          "fixed": 86016,
+          "follow": {
+            "crossings": 4,
+            "losses": 19,
+            "moves": 70,
+            "total": 85210
+          },
+          "greedy": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 86016
+          },
+          "jump": 82944,
+          "learned": {
+            "crossings": 4,
+            "losses": 17,
+            "moves": 66,
+            "total": 85248
+          },
+          "memoryless": {
+            "crossings": 4,
+            "losses": 19,
+            "moves": 70,
+            "total": 85210
+          },
+          "no_loss": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 86016
+          },
+          "path": 84573,
+          "seed": 51002
+        },
+        {
+          "b": 272,
+          "delay": {
+            "crossings": 3,
+            "losses": 14,
+            "moves": 52,
+            "total": 87998
+          },
+          "ends": [
+            92928,
+            90880
+          ],
+          "fixed": 90880,
+          "follow": {
+            "crossings": 3,
+            "losses": 14,
+            "moves": 52,
+            "total": 87998
+          },
+          "greedy": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 92928
+          },
+          "jump": 86400,
+          "learned": {
+            "crossings": 3,
+            "losses": 14,
+            "moves": 52,
+            "total": 88046
+          },
+          "memoryless": {
+            "crossings": 3,
+            "losses": 14,
+            "moves": 52,
+            "total": 87998
+          },
+          "no_loss": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 92928
+          },
+          "path": 87662,
+          "seed": 51003
+        },
+        {
+          "b": 175,
+          "delay": {
+            "crossings": 2,
+            "losses": 12,
+            "moves": 44,
+            "total": 85448
+          },
+          "ends": [
+            88272,
+            92432
+          ],
+          "fixed": 88272,
+          "follow": {
+            "crossings": 2,
+            "losses": 12,
+            "moves": 44,
+            "total": 85448
+          },
+          "greedy": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 88272
+          },
+          "jump": 84072,
+          "learned": {
+            "crossings": 2,
+            "losses": 12,
+            "moves": 42,
+            "total": 85440
+          },
+          "memoryless": {
+            "crossings": 2,
+            "losses": 12,
+            "moves": 44,
+            "total": 85448
+          },
+          "no_loss": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 88272
+          },
+          "path": 85034,
+          "seed": 51004
+        },
+        {
+          "b": 70,
+          "delay": {
+            "crossings": 2,
+            "losses": 16,
+            "moves": 52,
+            "total": 83052
+          },
+          "ends": [
+            83232,
+            94112
+          ],
+          "fixed": 83232,
+          "follow": {
+            "crossings": 2,
+            "losses": 16,
+            "moves": 52,
+            "total": 83052
+          },
+          "greedy": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 83232
+          },
+          "jump": 81552,
+          "learned": {
+            "crossings": 2,
+            "losses": 12,
+            "moves": 44,
+            "total": 82994
+          },
+          "memoryless": {
+            "crossings": 2,
+            "losses": 16,
+            "moves": 52,
+            "total": 83052
+          },
+          "no_loss": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 83232
+          },
+          "path": 82562,
+          "seed": 51005
+        },
+        {
+          "b": 254,
+          "delay": {
+            "crossings": 3,
+            "losses": 18,
+            "moves": 64,
+            "total": 87876
+          },
+          "ends": [
+            92064,
+            91168
+          ],
+          "fixed": 91168,
+          "follow": {
+            "crossings": 3,
+            "losses": 18,
+            "moves": 64,
+            "total": 87876
+          },
+          "greedy": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 92064
+          },
+          "jump": 85968,
+          "learned": {
+            "crossings": 3,
+            "losses": 17,
+            "moves": 62,
+            "total": 87904
+          },
+          "memoryless": {
+            "crossings": 3,
+            "losses": 18,
+            "moves": 64,
+            "total": 87876
+          },
+          "no_loss": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 92064
+          },
+          "path": 87379,
+          "seed": 51006
+        },
+        {
+          "b": 374,
+          "delay": {
+            "crossings": 1,
+            "losses": 12,
+            "moves": 36,
+            "total": 89809
+          },
+          "ends": [
+            97824,
+            89248
+          ],
+          "fixed": 89248,
+          "follow": {
+            "crossings": 1,
+            "losses": 12,
+            "moves": 36,
+            "total": 89809
+          },
+          "greedy": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 97824
+          },
+          "jump": 88848,
+          "learned": {
+            "crossings": 1,
+            "losses": 12,
+            "moves": 36,
+            "total": 89833
+          },
+          "memoryless": {
+            "crossings": 1,
+            "losses": 12,
+            "moves": 36,
+            "total": 89809
+          },
+          "no_loss": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 97824
+          },
+          "path": 89660,
+          "seed": 51007
+        },
+        {
+          "b": 291,
+          "delay": {
+            "crossings": 2,
+            "losses": 19,
+            "moves": 62,
+            "total": 88808
+          },
+          "ends": [
+            93840,
+            90576
+          ],
+          "fixed": 90576,
+          "follow": {
+            "crossings": 2,
+            "losses": 19,
+            "moves": 62,
+            "total": 88808
+          },
+          "greedy": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 93840
+          },
+          "jump": 86856,
+          "learned": {
+            "crossings": 2,
+            "losses": 18,
+            "moves": 60,
+            "total": 88795
+          },
+          "memoryless": {
+            "crossings": 2,
+            "losses": 19,
+            "moves": 62,
+            "total": 88808
+          },
+          "no_loss": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 93840
+          },
+          "path": 88146,
+          "seed": 51008
+        },
+        {
+          "b": 316,
+          "delay": {
+            "crossings": 1,
+            "losses": 14,
+            "moves": 40,
+            "total": 88612
+          },
+          "ends": [
+            95040,
+            90176
+          ],
+          "fixed": 90176,
+          "follow": {
+            "crossings": 1,
+            "losses": 14,
+            "moves": 40,
+            "total": 88612
+          },
+          "greedy": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 95040
+          },
+          "jump": 87456,
+          "learned": {
+            "crossings": 1,
+            "losses": 14,
+            "moves": 40,
+            "total": 88636
+          },
+          "memoryless": {
+            "crossings": 1,
+            "losses": 14,
+            "moves": 40,
+            "total": 88612
+          },
+          "no_loss": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 95040
+          },
+          "path": 88321,
+          "seed": 51009
+        },
+        {
+          "b": 81,
+          "delay": {
+            "crossings": 2,
+            "losses": 17,
+            "moves": 68,
+            "total": 83792
+          },
+          "ends": [
+            83760,
+            93936
+          ],
+          "fixed": 83760,
+          "follow": {
+            "crossings": 2,
+            "losses": 17,
+            "moves": 68,
+            "total": 83792
+          },
+          "greedy": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 83760
+          },
+          "jump": 81816,
+          "learned": {
+            "crossings": 2,
+            "losses": 17,
+            "moves": 62,
+            "total": 83690
+          },
+          "memoryless": {
+            "crossings": 2,
+            "losses": 17,
+            "moves": 68,
+            "total": 83792
+          },
+          "no_loss": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 83760
+          },
+          "path": 83030,
+          "seed": 51010
+        },
+        {
+          "b": 165,
+          "delay": {
+            "crossings": 4,
+            "losses": 18,
+            "moves": 68,
+            "total": 86069
+          },
+          "ends": [
+            87792,
+            92592
+          ],
+          "fixed": 87792,
+          "follow": {
+            "crossings": 4,
+            "losses": 18,
+            "moves": 68,
+            "total": 86069
+          },
+          "greedy": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 87792
+          },
+          "jump": 83832,
+          "learned": {
+            "crossings": 4,
+            "losses": 17,
+            "moves": 66,
+            "total": 86097
+          },
+          "memoryless": {
+            "crossings": 4,
+            "losses": 18,
+            "moves": 68,
+            "total": 86069
+          },
+          "no_loss": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 87792
+          },
+          "path": 85447,
+          "seed": 51011
+        },
+        {
+          "b": 141,
+          "delay": {
+            "crossings": 3,
+            "losses": 23,
+            "moves": 80,
+            "total": 85613
+          },
+          "ends": [
+            86640,
+            92976
+          ],
+          "fixed": 86640,
+          "follow": {
+            "crossings": 3,
+            "losses": 23,
+            "moves": 80,
+            "total": 85613
+          },
+          "greedy": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 86640
+          },
+          "jump": 83256,
+          "learned": {
+            "crossings": 3,
+            "losses": 22,
+            "moves": 74,
+            "total": 85587
+          },
+          "memoryless": {
+            "crossings": 3,
+            "losses": 23,
+            "moves": 80,
+            "total": 85613
+          },
+          "no_loss": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 86640
+          },
+          "path": 84919,
+          "seed": 51012
+        },
+        {
+          "b": 271,
+          "delay": {
+            "crossings": 4,
+            "losses": 28,
+            "moves": 92,
+            "total": 89322
+          },
+          "ends": [
+            92880,
+            90896
+          ],
+          "fixed": 90896,
+          "follow": {
+            "crossings": 4,
+            "losses": 28,
+            "moves": 92,
+            "total": 89322
+          },
+          "greedy": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 92880
+          },
+          "jump": 86376,
+          "learned": {
+            "crossings": 4,
+            "losses": 27,
+            "moves": 90,
+            "total": 89365
+          },
+          "memoryless": {
+            "crossings": 4,
+            "losses": 28,
+            "moves": 92,
+            "total": 89322
+          },
+          "no_loss": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 92880
+          },
+          "path": 88456,
+          "seed": 51013
+        },
+        {
+          "b": 266,
+          "delay": {
+            "crossings": 4,
+            "losses": 17,
+            "moves": 66,
+            "total": 88464
+          },
+          "ends": [
+            92640,
+            90976
+          ],
+          "fixed": 90976,
+          "follow": {
+            "crossings": 4,
+            "losses": 17,
+            "moves": 66,
+            "total": 88464
+          },
+          "greedy": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 92640
+          },
+          "jump": 86256,
+          "learned": {
+            "crossings": 4,
+            "losses": 17,
+            "moves": 66,
+            "total": 88512
+          },
+          "memoryless": {
+            "crossings": 4,
+            "losses": 17,
+            "moves": 66,
+            "total": 88464
+          },
+          "no_loss": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 92640
+          },
+          "path": 87836,
+          "seed": 51014
+        },
+        {
+          "b": 107,
+          "delay": {
+            "crossings": 2,
+            "losses": 16,
+            "moves": 58,
+            "total": 84088
+          },
+          "ends": [
+            85008,
+            93520
+          ],
+          "fixed": 85008,
+          "follow": {
+            "crossings": 2,
+            "losses": 16,
+            "moves": 58,
+            "total": 84088
+          },
+          "greedy": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 85008
+          },
+          "jump": 82440,
+          "learned": {
+            "crossings": 2,
+            "losses": 15,
+            "moves": 50,
+            "total": 84002
+          },
+          "memoryless": {
+            "crossings": 2,
+            "losses": 16,
+            "moves": 58,
+            "total": 84088
+          },
+          "no_loss": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 85008
+          },
+          "path": 83522,
+          "seed": 51015
+        },
+        {
+          "b": 137,
+          "delay": {
+            "crossings": 3,
+            "losses": 17,
+            "moves": 62,
+            "total": 84970
+          },
+          "ends": [
+            86448,
+            93040
+          ],
+          "fixed": 86448,
+          "follow": {
+            "crossings": 3,
+            "losses": 17,
+            "moves": 62,
+            "total": 84970
+          },
+          "greedy": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 86448
+          },
+          "jump": 83160,
+          "learned": {
+            "crossings": 3,
+            "losses": 15,
+            "moves": 58,
+            "total": 84961
+          },
+          "memoryless": {
+            "crossings": 3,
+            "losses": 17,
+            "moves": 62,
+            "total": 84970
+          },
+          "no_loss": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 86448
+          },
+          "path": 84510,
+          "seed": 51016
+        },
+        {
+          "b": 205,
+          "delay": {
+            "crossings": 3,
+            "losses": 16,
+            "moves": 70,
+            "total": 86911
+          },
+          "ends": [
+            89712,
+            91952
+          ],
+          "fixed": 89712,
+          "follow": {
+            "crossings": 3,
+            "losses": 16,
+            "moves": 70,
+            "total": 86911
+          },
+          "greedy": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 89712
+          },
+          "jump": 84792,
+          "learned": {
+            "crossings": 3,
+            "losses": 18,
+            "moves": 66,
+            "total": 86805
+          },
+          "memoryless": {
+            "crossings": 3,
+            "losses": 16,
+            "moves": 70,
+            "total": 86911
+          },
+          "no_loss": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 89712
+          },
+          "path": 86248,
+          "seed": 51017
+        },
+        {
+          "b": 319,
+          "delay": {
+            "crossings": 2,
+            "losses": 21,
+            "moves": 70,
+            "total": 89695
+          },
+          "ends": [
+            95184,
+            90128
+          ],
+          "fixed": 90128,
+          "follow": {
+            "crossings": 2,
+            "losses": 21,
+            "moves": 70,
+            "total": 89695
+          },
+          "greedy": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 95184
+          },
+          "jump": 87528,
+          "learned": {
+            "crossings": 2,
+            "losses": 20,
+            "moves": 68,
+            "total": 89682
+          },
+          "memoryless": {
+            "crossings": 2,
+            "losses": 21,
+            "moves": 70,
+            "total": 89695
+          },
+          "no_loss": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 95184
+          },
+          "path": 88978,
+          "seed": 51018
+        },
+        {
+          "b": 184,
+          "delay": {
+            "crossings": 5,
+            "losses": 23,
+            "moves": 90,
+            "total": 87172
+          },
+          "ends": [
+            88704,
+            92288
+          ],
+          "fixed": 88704,
+          "follow": {
+            "crossings": 5,
+            "losses": 23,
+            "moves": 90,
+            "total": 87172
+          },
+          "greedy": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 88704
+          },
+          "jump": 84288,
+          "learned": {
+            "crossings": 5,
+            "losses": 25,
+            "moves": 92,
+            "total": 87288
+          },
+          "memoryless": {
+            "crossings": 5,
+            "losses": 23,
+            "moves": 90,
+            "total": 87172
+          },
+          "no_loss": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 88704
+          },
+          "path": 86345,
+          "seed": 51019
+        },
+        {
+          "b": 186,
+          "delay": {
+            "crossings": 3,
+            "losses": 12,
+            "moves": 48,
+            "total": 85830
+          },
+          "ends": [
+            88800,
+            92256
+          ],
+          "fixed": 88800,
+          "follow": {
+            "crossings": 3,
+            "losses": 12,
+            "moves": 48,
+            "total": 85830
+          },
+          "greedy": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 88800
+          },
+          "jump": 84336,
+          "learned": {
+            "crossings": 3,
+            "losses": 12,
+            "moves": 48,
+            "total": 85878
+          },
+          "memoryless": {
+            "crossings": 3,
+            "losses": 12,
+            "moves": 48,
+            "total": 85830
+          },
+          "no_loss": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 88800
+          },
+          "path": 85491,
+          "seed": 51020
+        },
+        {
+          "b": 220,
+          "delay": {
+            "crossings": 4,
+            "losses": 17,
+            "moves": 66,
+            "total": 87360
+          },
+          "ends": [
+            90432,
+            91712
+          ],
+          "fixed": 90432,
+          "follow": {
+            "crossings": 4,
+            "losses": 17,
+            "moves": 66,
+            "total": 87360
+          },
+          "greedy": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 90432
+          },
+          "jump": 85152,
+          "learned": {
+            "crossings": 4,
+            "losses": 17,
+            "moves": 66,
+            "total": 87408
+          },
+          "memoryless": {
+            "crossings": 4,
+            "losses": 17,
+            "moves": 66,
+            "total": 87360
+          },
+          "no_loss": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 90432
+          },
+          "path": 86724,
+          "seed": 51021
+        },
+        {
+          "b": 191,
+          "delay": {
+            "crossings": 5,
+            "losses": 28,
+            "moves": 110,
+            "total": 87889
+          },
+          "ends": [
+            89040,
+            92176
+          ],
+          "fixed": 89040,
+          "follow": {
+            "crossings": 5,
+            "losses": 28,
+            "moves": 110,
+            "total": 87889
+          },
+          "greedy": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 89040
+          },
+          "jump": 84456,
+          "learned": {
+            "crossings": 5,
+            "losses": 29,
+            "moves": 102,
+            "total": 87730
+          },
+          "memoryless": {
+            "crossings": 5,
+            "losses": 28,
+            "moves": 110,
+            "total": 87889
+          },
+          "no_loss": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 89040
+          },
+          "path": 86746,
+          "seed": 51022
+        },
+        {
+          "b": 223,
+          "delay": {
+            "crossings": 3,
+            "losses": 15,
+            "moves": 54,
+            "total": 86835
+          },
+          "ends": [
+            90576,
+            91664
+          ],
+          "fixed": 90576,
+          "follow": {
+            "crossings": 3,
+            "losses": 15,
+            "moves": 54,
+            "total": 86835
+          },
+          "greedy": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 90576
+          },
+          "jump": 85224,
+          "learned": {
+            "crossings": 3,
+            "losses": 14,
+            "moves": 52,
+            "total": 86878
+          },
+          "memoryless": {
+            "crossings": 3,
+            "losses": 15,
+            "moves": 54,
+            "total": 86835
+          },
+          "no_loss": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 90576
+          },
+          "path": 86449,
+          "seed": 51023
+        },
+        {
+          "b": 197,
+          "delay": {
+            "crossings": 4,
+            "losses": 22,
+            "moves": 82,
+            "total": 87337
+          },
+          "ends": [
+            89328,
+            92080
+          ],
+          "fixed": 89328,
+          "follow": {
+            "crossings": 4,
+            "losses": 22,
+            "moves": 82,
+            "total": 87337
+          },
+          "greedy": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 89328
+          },
+          "jump": 84600,
+          "learned": {
+            "crossings": 4,
+            "losses": 22,
+            "moves": 82,
+            "total": 87385
+          },
+          "memoryless": {
+            "crossings": 4,
+            "losses": 22,
+            "moves": 82,
+            "total": 87337
+          },
+          "no_loss": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 89328
+          },
+          "path": 86397,
+          "seed": 51024
+        },
+        {
+          "b": 261,
+          "delay": {
+            "crossings": 2,
+            "losses": 13,
+            "moves": 44,
+            "total": 87547
+          },
+          "ends": [
+            92400,
+            91056
+          ],
+          "fixed": 91056,
+          "follow": {
+            "crossings": 2,
+            "losses": 13,
+            "moves": 44,
+            "total": 87547
+          },
+          "greedy": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 92400
+          },
+          "jump": 86136,
+          "learned": {
+            "crossings": 2,
+            "losses": 13,
+            "moves": 44,
+            "total": 87571
+          },
+          "memoryless": {
+            "crossings": 2,
+            "losses": 13,
+            "moves": 44,
+            "total": 87547
+          },
+          "no_loss": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 92400
+          },
+          "path": 87146,
+          "seed": 51025
+        },
+        {
+          "b": 95,
+          "delay": {
+            "crossings": 2,
+            "losses": 13,
+            "moves": 42,
+            "total": 83409
+          },
+          "ends": [
+            84432,
+            93712
+          ],
+          "fixed": 84432,
+          "follow": {
+            "crossings": 2,
+            "losses": 13,
+            "moves": 42,
+            "total": 83409
+          },
+          "greedy": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 84432
+          },
+          "jump": 82152,
+          "learned": {
+            "crossings": 2,
+            "losses": 10,
+            "moves": 36,
+            "total": 83388
+          },
+          "memoryless": {
+            "crossings": 2,
+            "losses": 13,
+            "moves": 42,
+            "total": 83409
+          },
+          "no_loss": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 84432
+          },
+          "path": 83042,
+          "seed": 51026
+        },
+        {
+          "b": 16,
+          "delay": {
+            "crossings": 0,
+            "losses": 12,
+            "moves": 32,
+            "total": 80915
+          },
+          "ends": [
+            80640,
+            94976
+          ],
+          "fixed": 80640,
+          "follow": {
+            "crossings": 0,
+            "losses": 12,
+            "moves": 32,
+            "total": 80915
+          },
+          "greedy": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 80640
+          },
+          "jump": 80256,
+          "learned": {
+            "crossings": 0,
+            "losses": 9,
+            "moves": 18,
+            "total": 80715
+          },
+          "memoryless": {
+            "crossings": 0,
+            "losses": 12,
+            "moves": 32,
+            "total": 80915
+          },
+          "no_loss": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 80640
+          },
+          "path": 80640,
+          "seed": 51027
+        },
+        {
+          "b": 253,
+          "delay": {
+            "crossings": 4,
+            "losses": 19,
+            "moves": 76,
+            "total": 88453
+          },
+          "ends": [
+            92016,
+            91184
+          ],
+          "fixed": 91184,
+          "follow": {
+            "crossings": 4,
+            "losses": 19,
+            "moves": 76,
+            "total": 88453
+          },
+          "greedy": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 92016
+          },
+          "jump": 85944,
+          "learned": {
+            "crossings": 4,
+            "losses": 21,
+            "moves": 78,
+            "total": 88545
+          },
+          "memoryless": {
+            "crossings": 4,
+            "losses": 19,
+            "moves": 76,
+            "total": 88453
+          },
+          "no_loss": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 92016
+          },
+          "path": 87723,
+          "seed": 51028
+        },
+        {
+          "b": 135,
+          "delay": {
+            "crossings": 4,
+            "losses": 19,
+            "moves": 74,
+            "total": 85487
+          },
+          "ends": [
+            86352,
+            93072
+          ],
+          "fixed": 86352,
+          "follow": {
+            "crossings": 4,
+            "losses": 19,
+            "moves": 74,
+            "total": 85487
+          },
+          "greedy": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 86352
+          },
+          "jump": 83112,
+          "learned": {
+            "crossings": 4,
+            "losses": 18,
+            "moves": 70,
+            "total": 85501
+          },
+          "memoryless": {
+            "crossings": 4,
+            "losses": 19,
+            "moves": 74,
+            "total": 85487
+          },
+          "no_loss": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 86352
+          },
+          "path": 84756,
+          "seed": 51029
+        },
+        {
+          "b": 260,
+          "delay": {
+            "crossings": 5,
+            "losses": 29,
+            "moves": 108,
+            "total": 89401
+          },
+          "ends": [
+            92352,
+            91072
+          ],
+          "fixed": 91072,
+          "follow": {
+            "crossings": 5,
+            "losses": 29,
+            "moves": 108,
+            "total": 89401
+          },
+          "greedy": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 92352
+          },
+          "jump": 86112,
+          "learned": {
+            "crossings": 5,
+            "losses": 28,
+            "moves": 104,
+            "total": 89404
+          },
+          "memoryless": {
+            "crossings": 5,
+            "losses": 29,
+            "moves": 108,
+            "total": 89401
+          },
+          "no_loss": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 92352
+          },
+          "path": 88369,
+          "seed": 51030
+        },
+        {
+          "b": 99,
+          "delay": {
+            "crossings": 2,
+            "losses": 12,
+            "moves": 44,
+            "total": 83588
+          },
+          "ends": [
+            84624,
+            93648
+          ],
+          "fixed": 84624,
+          "follow": {
+            "crossings": 2,
+            "losses": 12,
+            "moves": 44,
+            "total": 83588
+          },
+          "greedy": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 84624
+          },
+          "jump": 82248,
+          "learned": {
+            "crossings": 2,
+            "losses": 12,
+            "moves": 40,
+            "total": 83548
+          },
+          "memoryless": {
+            "crossings": 2,
+            "losses": 12,
+            "moves": 44,
+            "total": 83588
+          },
+          "no_loss": {
+            "crossings": 0,
+            "losses": 0,
+            "moves": 0,
+            "total": 84624
+          },
+          "path": 83162,
+          "seed": 51031
+        }
+      ],
+      "totals": {
+        "crossings": 94,
+        "losses": 545,
+        "moves": 1948
+      },
+      "worst": 51007
+    }
+  }
+}
