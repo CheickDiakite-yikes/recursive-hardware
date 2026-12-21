@@ -218,3 +218,11 @@ crossing-paper:
 	$(MAKE) crossing-audit
 	$(REPORT_PY) -B -m crossing.paper
 	pdftotext -layout output/pdf/sixteen.pdf - | python3 -B -m crossing.check_paper
+
+.PHONY: unseen-audit unseen-full
+unseen-audit:
+	python3 -B -m unseen.audit
+unseen-full:
+	. tools/env.sh && python3 -B -m unseen.board runs/unseen-board-$(TAG)
+	. tools/env.sh && python3 -B -m unseen.study run runs/unseen-full-$(TAG) runs/unseen-board-$(TAG)
+	python3 -B -m unseen.audit --live runs/unseen-full-$(TAG)
