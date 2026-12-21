@@ -1,0 +1,1242 @@
+[
+  {
+    "events": [
+      {
+        "command": [
+          "yosys",
+          "-p",
+          "read_verilog vendor/picorv32.v runs/drift/screen/d/extension.v runs/drift/screen/d/system.v; synth_ecp5 -top system -json runs/drift/screen/d/net.json"
+        ],
+        "exit": 0,
+        "peak_rss_bytes": 144703488,
+        "stage": "synth",
+        "stdout_sha": "742a19b05ce7780a0559831ed12217888e5e4e0a9e48e14da8c2b99dccdd0f43",
+        "timeout_s": 90,
+        "utc": "2026-12-21T00:02:47Z",
+        "wall_s": 1.6448506669839844
+      },
+      {
+        "command": [
+          "nextpnr-ecp5",
+          "--25k",
+          "--package",
+          "CABGA381",
+          "--speed",
+          "6",
+          "--freq",
+          "25",
+          "--seed",
+          "7",
+          "--threads",
+          "1",
+          "--json",
+          "runs/drift/screen/d/net.json",
+          "--report",
+          "runs/drift/screen/d/route7.json",
+          "--timing-allow-fail",
+          "--lpf-allow-unconstrained"
+        ],
+        "exit": 0,
+        "peak_rss_bytes": 238632960,
+        "stage": "pnr7",
+        "stdout_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "timeout_s": 90,
+        "utc": "2026-12-21T00:02:49Z",
+        "wall_s": 2.4154219169868156
+      }
+    ],
+    "fits": true,
+    "kind": "d",
+    "routes": [
+      {
+        "ALU54B": 0,
+        "DP16KD": 16,
+        "MULT18X18D": 0,
+        "TRELLIS_COMB": 2127,
+        "TRELLIS_FF": 509,
+        "mhz": 75.31254577636719,
+        "seed": 7
+      }
+    ],
+    "series": "screen",
+    "source": "a63724a842809fc4bc927accb8bfa014a496dd3625551414dc520ac4f7b60f3d"
+  },
+  {
+    "events": [
+      {
+        "command": [
+          "yosys",
+          "-p",
+          "read_verilog vendor/picorv32.v runs/drift/screen/d0/extension.v runs/drift/screen/d0/system.v; synth_ecp5 -top system -json runs/drift/screen/d0/net.json"
+        ],
+        "exit": 0,
+        "peak_rss_bytes": 138657792,
+        "stage": "synth",
+        "stdout_sha": "1821fe861cf95e270579b39140b2c0e245e5c53f1631b6da220dafeba78160ab",
+        "timeout_s": 90,
+        "utc": "2026-12-21T00:02:41Z",
+        "wall_s": 2.2388401250354946
+      },
+      {
+        "command": [
+          "nextpnr-ecp5",
+          "--25k",
+          "--package",
+          "CABGA381",
+          "--speed",
+          "6",
+          "--freq",
+          "25",
+          "--seed",
+          "7",
+          "--threads",
+          "1",
+          "--json",
+          "runs/drift/screen/d0/net.json",
+          "--report",
+          "runs/drift/screen/d0/route7.json",
+          "--timing-allow-fail",
+          "--lpf-allow-unconstrained"
+        ],
+        "exit": 0,
+        "peak_rss_bytes": 244727808,
+        "stage": "pnr7",
+        "stdout_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "timeout_s": 90,
+        "utc": "2026-12-21T00:02:44Z",
+        "wall_s": 3.5555869590025395
+      }
+    ],
+    "fits": true,
+    "kind": "d0",
+    "routes": [
+      {
+        "ALU54B": 0,
+        "DP16KD": 16,
+        "MULT18X18D": 0,
+        "TRELLIS_COMB": 2355,
+        "TRELLIS_FF": 509,
+        "mhz": 72.4532699584961,
+        "seed": 7
+      }
+    ],
+    "series": "screen",
+    "source": "26d9f6f79ac21aaceb20bd960f342ee58c342c75f86eb67d82ca477b4a4e60bf"
+  },
+  {
+    "events": [
+      {
+        "command": [
+          "yosys",
+          "-p",
+          "read_verilog vendor/picorv32.v runs/drift/screen/d01/extension.v runs/drift/screen/d01/system.v; synth_ecp5 -top system -json runs/drift/screen/d01/net.json"
+        ],
+        "exit": 0,
+        "peak_rss_bytes": 157417472,
+        "stage": "synth",
+        "stdout_sha": "01257474aaf0df5715b146d490d914ae0a5fc3b7e04ab8bd697a624ec6c8ca98",
+        "timeout_s": 90,
+        "utc": "2026-12-21T00:02:51Z",
+        "wall_s": 2.0232142920140177
+      },
+      {
+        "command": [
+          "nextpnr-ecp5",
+          "--25k",
+          "--package",
+          "CABGA381",
+          "--speed",
+          "6",
+          "--freq",
+          "25",
+          "--seed",
+          "7",
+          "--threads",
+          "1",
+          "--json",
+          "runs/drift/screen/d01/net.json",
+          "--report",
+          "runs/drift/screen/d01/route7.json",
+          "--timing-allow-fail",
+          "--lpf-allow-unconstrained"
+        ],
+        "exit": 0,
+        "peak_rss_bytes": 250626048,
+        "stage": "pnr7",
+        "stdout_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "timeout_s": 90,
+        "utc": "2026-12-21T00:02:53Z",
+        "wall_s": 3.4488721669185907
+      }
+    ],
+    "fits": false,
+    "kind": "d01",
+    "routes": [
+      {
+        "ALU54B": 0,
+        "DP16KD": 16,
+        "MULT18X18D": 0,
+        "TRELLIS_COMB": 2474,
+        "TRELLIS_FF": 509,
+        "mhz": 68.61063385009766,
+        "seed": 7
+      }
+    ],
+    "series": "screen",
+    "source": "c37967a5034682c2ede37913289582e26999a89f2324a05a0c144ae219222197"
+  },
+  {
+    "events": [
+      {
+        "command": [
+          "yosys",
+          "-p",
+          "read_verilog vendor/picorv32.v runs/drift/screen/d012/extension.v runs/drift/screen/d012/system.v; synth_ecp5 -top system -json runs/drift/screen/d012/net.json"
+        ],
+        "exit": 0,
+        "peak_rss_bytes": 167821312,
+        "stage": "synth",
+        "stdout_sha": "a0db3f3b8e621adb9ad3b0197a8824cd757b0bade7e048026ac44a47328a0984",
+        "timeout_s": 90,
+        "utc": "2026-12-21T00:02:57Z",
+        "wall_s": 2.1022237080615014
+      },
+      {
+        "command": [
+          "nextpnr-ecp5",
+          "--25k",
+          "--package",
+          "CABGA381",
+          "--speed",
+          "6",
+          "--freq",
+          "25",
+          "--seed",
+          "7",
+          "--threads",
+          "1",
+          "--json",
+          "runs/drift/screen/d012/net.json",
+          "--report",
+          "runs/drift/screen/d012/route7.json",
+          "--timing-allow-fail",
+          "--lpf-allow-unconstrained"
+        ],
+        "exit": 0,
+        "peak_rss_bytes": 255836160,
+        "stage": "pnr7",
+        "stdout_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "timeout_s": 90,
+        "utc": "2026-12-21T00:02:59Z",
+        "wall_s": 3.557525790994987
+      }
+    ],
+    "fits": false,
+    "kind": "d012",
+    "routes": [
+      {
+        "ALU54B": 0,
+        "DP16KD": 16,
+        "MULT18X18D": 0,
+        "TRELLIS_COMB": 2687,
+        "TRELLIS_FF": 509,
+        "mhz": 69.75446319580078,
+        "seed": 7
+      }
+    ],
+    "series": "screen",
+    "source": "cef06b685bb509f345f262a317355afeded194beb8a3ed20686bfb7cd8f4ebbe"
+  },
+  {
+    "events": [
+      {
+        "command": [
+          "yosys",
+          "-p",
+          "read_verilog vendor/picorv32.v runs/drift/screen/d0123/extension.v runs/drift/screen/d0123/system.v; synth_ecp5 -top system -json runs/drift/screen/d0123/net.json"
+        ],
+        "exit": 0,
+        "peak_rss_bytes": 171606016,
+        "stage": "synth",
+        "stdout_sha": "774817583db94c5e2c92d4df16d9045ffb24d453fc93210088f096de76ffdbe2",
+        "timeout_s": 90,
+        "utc": "2026-12-21T00:03:02Z",
+        "wall_s": 2.2754678749479353
+      },
+      {
+        "command": [
+          "nextpnr-ecp5",
+          "--25k",
+          "--package",
+          "CABGA381",
+          "--speed",
+          "6",
+          "--freq",
+          "25",
+          "--seed",
+          "7",
+          "--threads",
+          "1",
+          "--json",
+          "runs/drift/screen/d0123/net.json",
+          "--report",
+          "runs/drift/screen/d0123/route7.json",
+          "--timing-allow-fail",
+          "--lpf-allow-unconstrained"
+        ],
+        "exit": 0,
+        "peak_rss_bytes": 264257536,
+        "stage": "pnr7",
+        "stdout_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "timeout_s": 90,
+        "utc": "2026-12-21T00:03:05Z",
+        "wall_s": 5.036288167000748
+      }
+    ],
+    "fits": false,
+    "kind": "d0123",
+    "routes": [
+      {
+        "ALU54B": 0,
+        "DP16KD": 16,
+        "MULT18X18D": 0,
+        "TRELLIS_COMB": 2875,
+        "TRELLIS_FF": 509,
+        "mhz": 67.5858383178711,
+        "seed": 7
+      }
+    ],
+    "series": "screen",
+    "source": "7e8c423cdad9943be049ed35095f0b5e898fdfb9b967bfe1623fa55e88d96320"
+  },
+  {
+    "events": [
+      {
+        "command": [
+          "yosys",
+          "-p",
+          "read_verilog vendor/picorv32.v runs/drift/screen/d01234567/extension.v runs/drift/screen/d01234567/system.v; synth_ecp5 -top system -json runs/drift/screen/d01234567/net.json"
+        ],
+        "exit": 0,
+        "peak_rss_bytes": 186777600,
+        "stage": "synth",
+        "stdout_sha": "a745498fa23e9604848e7b1df415bc1bb1774e75e68ff9e1c1e75b795b101521",
+        "timeout_s": 90,
+        "utc": "2026-12-21T00:03:10Z",
+        "wall_s": 2.583533333032392
+      },
+      {
+        "command": [
+          "nextpnr-ecp5",
+          "--25k",
+          "--package",
+          "CABGA381",
+          "--speed",
+          "6",
+          "--freq",
+          "25",
+          "--seed",
+          "7",
+          "--threads",
+          "1",
+          "--json",
+          "runs/drift/screen/d01234567/net.json",
+          "--report",
+          "runs/drift/screen/d01234567/route7.json",
+          "--timing-allow-fail",
+          "--lpf-allow-unconstrained"
+        ],
+        "exit": 0,
+        "peak_rss_bytes": 283738112,
+        "stage": "pnr7",
+        "stdout_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "timeout_s": 90,
+        "utc": "2026-12-21T00:03:12Z",
+        "wall_s": 5.542949083959684
+      }
+    ],
+    "fits": false,
+    "kind": "d01234567",
+    "routes": [
+      {
+        "ALU54B": 0,
+        "DP16KD": 16,
+        "MULT18X18D": 0,
+        "TRELLIS_COMB": 3256,
+        "TRELLIS_FF": 509,
+        "mhz": 59.520263671875,
+        "seed": 7
+      }
+    ],
+    "series": "screen",
+    "source": "b086686310f00f85df61b992d5480ca0fd67c986d0cf8b142d8d6b732a4fb22f"
+  },
+  {
+    "events": [
+      {
+        "command": [
+          "yosys",
+          "-p",
+          "read_verilog vendor/picorv32.v runs/drift/screen/s1/extension.v runs/drift/screen/s1/system.v; synth_ecp5 -top system -json runs/drift/screen/s1/net.json"
+        ],
+        "exit": 0,
+        "peak_rss_bytes": 155811840,
+        "stage": "synth",
+        "stdout_sha": "19348a79c651bc16b9dd27d7ddf7466eff9ed7879e8dc5cd8681e83cc143e67b",
+        "timeout_s": 90,
+        "utc": "2026-12-21T00:03:18Z",
+        "wall_s": 1.7742854999378324
+      },
+      {
+        "command": [
+          "nextpnr-ecp5",
+          "--25k",
+          "--package",
+          "CABGA381",
+          "--speed",
+          "6",
+          "--freq",
+          "25",
+          "--seed",
+          "7",
+          "--threads",
+          "1",
+          "--json",
+          "runs/drift/screen/s1/net.json",
+          "--report",
+          "runs/drift/screen/s1/route7.json",
+          "--timing-allow-fail",
+          "--lpf-allow-unconstrained"
+        ],
+        "exit": 0,
+        "peak_rss_bytes": 247660544,
+        "stage": "pnr7",
+        "stdout_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "timeout_s": 90,
+        "utc": "2026-12-21T00:03:20Z",
+        "wall_s": 3.7432439590338618
+      }
+    ],
+    "fits": true,
+    "kind": "s1",
+    "routes": [
+      {
+        "ALU54B": 0,
+        "DP16KD": 16,
+        "MULT18X18D": 0,
+        "TRELLIS_COMB": 2307,
+        "TRELLIS_FF": 576,
+        "mhz": 72.49003601074219,
+        "seed": 7
+      }
+    ],
+    "series": "screen",
+    "source": "090138a70f0bc929153431b0d7d7aee77b45e6709c2259e83ff95ceda6cf72b0"
+  },
+  {
+    "events": [
+      {
+        "command": [
+          "yosys",
+          "-p",
+          "read_verilog vendor/picorv32.v runs/drift/screen/s2/extension.v runs/drift/screen/s2/system.v; synth_ecp5 -top system -json runs/drift/screen/s2/net.json"
+        ],
+        "exit": 0,
+        "peak_rss_bytes": 151797760,
+        "stage": "synth",
+        "stdout_sha": "9c4d9d6b8cec12c96a14210b8408bd18afb84a3e17afc84c43f662c514090bcd",
+        "timeout_s": 90,
+        "utc": "2026-12-21T00:03:23Z",
+        "wall_s": 1.7567373330239207
+      },
+      {
+        "command": [
+          "nextpnr-ecp5",
+          "--25k",
+          "--package",
+          "CABGA381",
+          "--speed",
+          "6",
+          "--freq",
+          "25",
+          "--seed",
+          "7",
+          "--threads",
+          "1",
+          "--json",
+          "runs/drift/screen/s2/net.json",
+          "--report",
+          "runs/drift/screen/s2/route7.json",
+          "--timing-allow-fail",
+          "--lpf-allow-unconstrained"
+        ],
+        "exit": 0,
+        "peak_rss_bytes": 244367360,
+        "stage": "pnr7",
+        "stdout_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "timeout_s": 90,
+        "utc": "2026-12-21T00:03:25Z",
+        "wall_s": 3.437372124986723
+      }
+    ],
+    "fits": true,
+    "kind": "s2",
+    "routes": [
+      {
+        "ALU54B": 0,
+        "DP16KD": 16,
+        "MULT18X18D": 0,
+        "TRELLIS_COMB": 2295,
+        "TRELLIS_FF": 576,
+        "mhz": 68.27336883544922,
+        "seed": 7
+      }
+    ],
+    "series": "screen",
+    "source": "f051350882d2f5d05d392f8c3c75bccfbac5143f1f3a295a519b07059173c9c3"
+  },
+  {
+    "events": [
+      {
+        "command": [
+          "yosys",
+          "-p",
+          "read_verilog vendor/picorv32.v runs/drift/screen/s4/extension.v runs/drift/screen/s4/system.v; synth_ecp5 -top system -json runs/drift/screen/s4/net.json"
+        ],
+        "exit": 0,
+        "peak_rss_bytes": 163069952,
+        "stage": "synth",
+        "stdout_sha": "4396613c07ef7b622b98607ce18e35b6205d20dd0b1854cd08080fc45929f16b",
+        "timeout_s": 90,
+        "utc": "2026-12-21T00:03:29Z",
+        "wall_s": 2.0154348330106586
+      },
+      {
+        "command": [
+          "nextpnr-ecp5",
+          "--25k",
+          "--package",
+          "CABGA381",
+          "--speed",
+          "6",
+          "--freq",
+          "25",
+          "--seed",
+          "7",
+          "--threads",
+          "1",
+          "--json",
+          "runs/drift/screen/s4/net.json",
+          "--report",
+          "runs/drift/screen/s4/route7.json",
+          "--timing-allow-fail",
+          "--lpf-allow-unconstrained"
+        ],
+        "exit": 0,
+        "peak_rss_bytes": 204800000,
+        "stage": "pnr7",
+        "stdout_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "timeout_s": 90,
+        "utc": "2026-12-21T00:03:31Z",
+        "wall_s": 3.5949045829474926
+      }
+    ],
+    "fits": false,
+    "kind": "s4",
+    "routes": [
+      {
+        "ALU54B": 0,
+        "DP16KD": 16,
+        "MULT18X18D": 0,
+        "TRELLIS_COMB": 2535,
+        "TRELLIS_FF": 576,
+        "mhz": 70.24445343017578,
+        "seed": 7
+      }
+    ],
+    "series": "screen",
+    "source": "e66af9db392a64195a4a593c8fbc1f44fbf4d17e0ed57439f0af7d6857a37b74"
+  },
+  {
+    "events": [
+      {
+        "command": [
+          "yosys",
+          "-p",
+          "read_verilog vendor/picorv32.v runs/drift/compact/d/extension.v runs/drift/compact/d/system.v; synth_ecp5 -top system -json runs/drift/compact/d/net.json"
+        ],
+        "exit": 0,
+        "peak_rss_bytes": 151207936,
+        "stage": "synth",
+        "stdout_sha": "cb79e33c08cecc5e88bd0993252d7128f86b6ec2c545604604b7310b9ccc9cb6",
+        "timeout_s": 90,
+        "utc": "2026-12-21T00:04:01Z",
+        "wall_s": 1.6742962079588324
+      },
+      {
+        "command": [
+          "nextpnr-ecp5",
+          "--25k",
+          "--package",
+          "CABGA381",
+          "--speed",
+          "6",
+          "--freq",
+          "25",
+          "--seed",
+          "7",
+          "--threads",
+          "1",
+          "--json",
+          "runs/drift/compact/d/net.json",
+          "--report",
+          "runs/drift/compact/d/route7.json",
+          "--timing-allow-fail",
+          "--lpf-allow-unconstrained"
+        ],
+        "exit": 0,
+        "peak_rss_bytes": 236519424,
+        "stage": "pnr7",
+        "stdout_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "timeout_s": 90,
+        "utc": "2026-12-21T00:04:03Z",
+        "wall_s": 3.3637067079544067
+      }
+    ],
+    "fits": true,
+    "kind": "d",
+    "routes": [
+      {
+        "ALU54B": 0,
+        "DP16KD": 16,
+        "MULT18X18D": 0,
+        "TRELLIS_COMB": 2102,
+        "TRELLIS_FF": 509,
+        "mhz": 73.14754486083984,
+        "seed": 7
+      }
+    ],
+    "series": "compact",
+    "source": "f17206ba998587def0c647ddbf294944d450fa1e3ecb656d2db7aa6d49eb82ae"
+  },
+  {
+    "events": [
+      {
+        "command": [
+          "yosys",
+          "-p",
+          "read_verilog vendor/picorv32.v runs/drift/compact/d0/extension.v runs/drift/compact/d0/system.v; synth_ecp5 -top system -json runs/drift/compact/d0/net.json"
+        ],
+        "exit": 0,
+        "peak_rss_bytes": 159924224,
+        "stage": "synth",
+        "stdout_sha": "7738130d1aa830337986d0366c7d713ac3e4ad317e7d9baae162c6f1077e6a8a",
+        "timeout_s": 90,
+        "utc": "2026-12-21T00:03:56Z",
+        "wall_s": 1.7736880419543013
+      },
+      {
+        "command": [
+          "nextpnr-ecp5",
+          "--25k",
+          "--package",
+          "CABGA381",
+          "--speed",
+          "6",
+          "--freq",
+          "25",
+          "--seed",
+          "7",
+          "--threads",
+          "1",
+          "--json",
+          "runs/drift/compact/d0/net.json",
+          "--report",
+          "runs/drift/compact/d0/route7.json",
+          "--timing-allow-fail",
+          "--lpf-allow-unconstrained"
+        ],
+        "exit": 0,
+        "peak_rss_bytes": 215285760,
+        "stage": "pnr7",
+        "stdout_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "timeout_s": 90,
+        "utc": "2026-12-21T00:03:58Z",
+        "wall_s": 3.1496477499604225
+      }
+    ],
+    "fits": true,
+    "kind": "d0",
+    "routes": [
+      {
+        "ALU54B": 0,
+        "DP16KD": 16,
+        "MULT18X18D": 0,
+        "TRELLIS_COMB": 2289,
+        "TRELLIS_FF": 509,
+        "mhz": 75.13712310791016,
+        "seed": 7
+      }
+    ],
+    "series": "compact",
+    "source": "1c7778a2ada8738f58acf34230113c1d5ee308c38724553168f432f55cc24c72"
+  },
+  {
+    "events": [
+      {
+        "command": [
+          "yosys",
+          "-p",
+          "read_verilog vendor/picorv32.v runs/drift/compact/d01/extension.v runs/drift/compact/d01/system.v; synth_ecp5 -top system -json runs/drift/compact/d01/net.json"
+        ],
+        "exit": 0,
+        "peak_rss_bytes": 165937152,
+        "stage": "synth",
+        "stdout_sha": "c5bdf48e70195aa44b7ccefedc954224e89e3e062d7b8441c823898d679ff0d9",
+        "timeout_s": 90,
+        "utc": "2026-12-21T00:03:50Z",
+        "wall_s": 1.8962302090367302
+      },
+      {
+        "command": [
+          "nextpnr-ecp5",
+          "--25k",
+          "--package",
+          "CABGA381",
+          "--speed",
+          "6",
+          "--freq",
+          "25",
+          "--seed",
+          "7",
+          "--threads",
+          "1",
+          "--json",
+          "runs/drift/compact/d01/net.json",
+          "--report",
+          "runs/drift/compact/d01/route7.json",
+          "--timing-allow-fail",
+          "--lpf-allow-unconstrained"
+        ],
+        "exit": 0,
+        "peak_rss_bytes": 250626048,
+        "stage": "pnr7",
+        "stdout_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "timeout_s": 90,
+        "utc": "2026-12-21T00:03:52Z",
+        "wall_s": 3.8795943330042064
+      }
+    ],
+    "fits": true,
+    "kind": "d01",
+    "routes": [
+      {
+        "ALU54B": 0,
+        "DP16KD": 16,
+        "MULT18X18D": 0,
+        "TRELLIS_COMB": 2394,
+        "TRELLIS_FF": 509,
+        "mhz": 75.24454498291016,
+        "seed": 7
+      }
+    ],
+    "series": "compact",
+    "source": "5ef3913ff5559619a6403d5c16f41acad4671edd975de26713d0f8533881780d"
+  },
+  {
+    "events": [
+      {
+        "command": [
+          "yosys",
+          "-p",
+          "read_verilog vendor/picorv32.v runs/drift/compact/d01234567/extension.v runs/drift/compact/d01234567/system.v; synth_ecp5 -top system -json runs/drift/compact/d01234567/net.json"
+        ],
+        "exit": 0,
+        "peak_rss_bytes": 173981696,
+        "stage": "synth",
+        "stdout_sha": "9e768c8642ec3a41e347496642ac186a48aea52674a7eaa076d9952bef32b9e9",
+        "timeout_s": 90,
+        "utc": "2026-12-21T00:04:11Z",
+        "wall_s": 2.6452500000596046
+      },
+      {
+        "command": [
+          "nextpnr-ecp5",
+          "--25k",
+          "--package",
+          "CABGA381",
+          "--speed",
+          "6",
+          "--freq",
+          "25",
+          "--seed",
+          "7",
+          "--threads",
+          "1",
+          "--json",
+          "runs/drift/compact/d01234567/net.json",
+          "--report",
+          "runs/drift/compact/d01234567/route7.json",
+          "--timing-allow-fail",
+          "--lpf-allow-unconstrained"
+        ],
+        "exit": 0,
+        "peak_rss_bytes": 264486912,
+        "stage": "pnr7",
+        "stdout_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "timeout_s": 90,
+        "utc": "2026-12-21T00:04:13Z",
+        "wall_s": 4.592769374954514
+      }
+    ],
+    "fits": false,
+    "kind": "d01234567",
+    "routes": [
+      {
+        "ALU54B": 0,
+        "DP16KD": 16,
+        "MULT18X18D": 0,
+        "TRELLIS_COMB": 3042,
+        "TRELLIS_FF": 509,
+        "mhz": 71.2199935913086,
+        "seed": 7
+      }
+    ],
+    "series": "compact",
+    "source": "e9e7e7c84b4a245e7d81142f2e06012a511fa61a4fd98b3aab417a07288a1fbb"
+  },
+  {
+    "events": [
+      {
+        "command": [
+          "yosys",
+          "-p",
+          "read_verilog vendor/picorv32.v runs/drift/compact/s1/extension.v runs/drift/compact/s1/system.v; synth_ecp5 -top system -json runs/drift/compact/s1/net.json"
+        ],
+        "exit": 0,
+        "peak_rss_bytes": 159973376,
+        "stage": "synth",
+        "stdout_sha": "3274850eead7702c7997bedd1e9ad71f2c2364738b8cb4bc6c67821ae8b7fc30",
+        "timeout_s": 90,
+        "utc": "2026-12-21T00:04:06Z",
+        "wall_s": 1.8007195419631898
+      },
+      {
+        "command": [
+          "nextpnr-ecp5",
+          "--25k",
+          "--package",
+          "CABGA381",
+          "--speed",
+          "6",
+          "--freq",
+          "25",
+          "--seed",
+          "7",
+          "--threads",
+          "1",
+          "--json",
+          "runs/drift/compact/s1/net.json",
+          "--report",
+          "runs/drift/compact/s1/route7.json",
+          "--timing-allow-fail",
+          "--lpf-allow-unconstrained"
+        ],
+        "exit": 0,
+        "peak_rss_bytes": 247873536,
+        "stage": "pnr7",
+        "stdout_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "timeout_s": 90,
+        "utc": "2026-12-21T00:04:08Z",
+        "wall_s": 2.8132000420009717
+      }
+    ],
+    "fits": false,
+    "kind": "s1",
+    "routes": [
+      {
+        "ALU54B": 0,
+        "DP16KD": 16,
+        "MULT18X18D": 0,
+        "TRELLIS_COMB": 2407,
+        "TRELLIS_FF": 576,
+        "mhz": 70.33338165283203,
+        "seed": 7
+      }
+    ],
+    "series": "compact",
+    "source": "710da9870635b34889f615091f18062d2978986661ad7a946c4e92f53103bdad"
+  },
+  {
+    "events": [
+      {
+        "command": [
+          "yosys",
+          "-p",
+          "read_verilog vendor/picorv32.v runs/drift/compact/s2/extension.v runs/drift/compact/s2/system.v; synth_ecp5 -top system -json runs/drift/compact/s2/net.json"
+        ],
+        "exit": 0,
+        "peak_rss_bytes": 153174016,
+        "stage": "synth",
+        "stdout_sha": "e4bdd3d302880d8daeae1cd419e348a00223c0204df9439b584a2c9c9fa9f019",
+        "timeout_s": 90,
+        "utc": "2026-12-21T00:03:45Z",
+        "wall_s": 1.7892904590116814
+      },
+      {
+        "command": [
+          "nextpnr-ecp5",
+          "--25k",
+          "--package",
+          "CABGA381",
+          "--speed",
+          "6",
+          "--freq",
+          "25",
+          "--seed",
+          "7",
+          "--threads",
+          "1",
+          "--json",
+          "runs/drift/compact/s2/net.json",
+          "--report",
+          "runs/drift/compact/s2/route7.json",
+          "--timing-allow-fail",
+          "--lpf-allow-unconstrained"
+        ],
+        "exit": 0,
+        "peak_rss_bytes": 248102912,
+        "stage": "pnr7",
+        "stdout_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "timeout_s": 90,
+        "utc": "2026-12-21T00:03:47Z",
+        "wall_s": 3.3686477500014007
+      }
+    ],
+    "fits": true,
+    "kind": "s2",
+    "routes": [
+      {
+        "ALU54B": 0,
+        "DP16KD": 16,
+        "MULT18X18D": 0,
+        "TRELLIS_COMB": 2397,
+        "TRELLIS_FF": 576,
+        "mhz": 72.39032745361328,
+        "seed": 7
+      }
+    ],
+    "series": "compact",
+    "source": "32d24d9a8d5dbd187f61cc4e5bb60ca2268951a412100693595cb0d742dcde0d"
+  },
+  {
+    "events": [
+      {
+        "command": [
+          "yosys",
+          "-p",
+          "read_verilog vendor/picorv32.v runs/drift/compact/s4/extension.v runs/drift/compact/s4/system.v; synth_ecp5 -top system -json runs/drift/compact/s4/net.json"
+        ],
+        "exit": 0,
+        "peak_rss_bytes": 147406848,
+        "stage": "synth",
+        "stdout_sha": "fb31859bda3ac27f20a27657f2335feec1c69a3859dd8937f98ce8e940ccbd94",
+        "timeout_s": 90,
+        "utc": "2026-12-21T00:03:39Z",
+        "wall_s": 2.029532042099163
+      },
+      {
+        "command": [
+          "nextpnr-ecp5",
+          "--25k",
+          "--package",
+          "CABGA381",
+          "--speed",
+          "6",
+          "--freq",
+          "25",
+          "--seed",
+          "7",
+          "--threads",
+          "1",
+          "--json",
+          "runs/drift/compact/s4/net.json",
+          "--report",
+          "runs/drift/compact/s4/route7.json",
+          "--timing-allow-fail",
+          "--lpf-allow-unconstrained"
+        ],
+        "exit": 0,
+        "peak_rss_bytes": 200802304,
+        "stage": "pnr7",
+        "stdout_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "timeout_s": 90,
+        "utc": "2026-12-21T00:03:41Z",
+        "wall_s": 3.8021338749676943
+      }
+    ],
+    "fits": false,
+    "kind": "s4",
+    "routes": [
+      {
+        "ALU54B": 0,
+        "DP16KD": 16,
+        "MULT18X18D": 0,
+        "TRELLIS_COMB": 2419,
+        "TRELLIS_FF": 576,
+        "mhz": 73.2064437866211,
+        "seed": 7
+      }
+    ],
+    "series": "compact",
+    "source": "6d4e745b95442d02b0da44a06bfaf0245f056930a7df5900cb5833d263f10ade"
+  },
+  {
+    "events": [
+      {
+        "command": [
+          "yosys",
+          "-p",
+          "read_verilog vendor/picorv32.v runs/drift/challenge/fc/extension.v runs/drift/challenge/fc/system.v; synth_ecp5 -top system -json runs/drift/challenge/fc/net.json"
+        ],
+        "exit": 0,
+        "peak_rss_bytes": 167657472,
+        "stage": "synth",
+        "stdout_sha": "7bf728efb193ef28a3490e73093eb120856f226ec97274b732e3afaef5754cd1",
+        "timeout_s": 90,
+        "utc": "2026-12-21T00:04:37Z",
+        "wall_s": 2.2397102910326794
+      },
+      {
+        "command": [
+          "nextpnr-ecp5",
+          "--25k",
+          "--package",
+          "CABGA381",
+          "--speed",
+          "6",
+          "--freq",
+          "25",
+          "--seed",
+          "7",
+          "--threads",
+          "1",
+          "--json",
+          "runs/drift/challenge/fc/net.json",
+          "--report",
+          "runs/drift/challenge/fc/route7.json",
+          "--timing-allow-fail",
+          "--lpf-allow-unconstrained"
+        ],
+        "exit": 0,
+        "peak_rss_bytes": 213909504,
+        "stage": "pnr7",
+        "stdout_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "timeout_s": 90,
+        "utc": "2026-12-21T00:04:39Z",
+        "wall_s": 4.591642249957658
+      }
+    ],
+    "fits": false,
+    "kind": "fc",
+    "routes": [
+      {
+        "ALU54B": 0,
+        "DP16KD": 16,
+        "MULT18X18D": 0,
+        "TRELLIS_COMB": 2564,
+        "TRELLIS_FF": 542,
+        "mhz": 74.17847442626953,
+        "seed": 7
+      }
+    ],
+    "series": "challenge",
+    "source": "abf2c7e6f605ed64cfdf0cd2373e0af7827774cf66f11a865ec732114278652d"
+  },
+  {
+    "events": [
+      {
+        "command": [
+          "yosys",
+          "-p",
+          "read_verilog vendor/picorv32.v runs/drift/challenge/ft/extension.v runs/drift/challenge/ft/system.v; synth_ecp5 -top system -json runs/drift/challenge/ft/net.json"
+        ],
+        "exit": 0,
+        "peak_rss_bytes": 158646272,
+        "stage": "synth",
+        "stdout_sha": "45ba51a561321ba64f1b61c51865d53053c9ea662ae48899b0131022886cffa7",
+        "timeout_s": 90,
+        "utc": "2026-12-21T00:04:43Z",
+        "wall_s": 2.003790249931626
+      },
+      {
+        "command": [
+          "nextpnr-ecp5",
+          "--25k",
+          "--package",
+          "CABGA381",
+          "--speed",
+          "6",
+          "--freq",
+          "25",
+          "--seed",
+          "7",
+          "--threads",
+          "1",
+          "--json",
+          "runs/drift/challenge/ft/net.json",
+          "--report",
+          "runs/drift/challenge/ft/route7.json",
+          "--timing-allow-fail",
+          "--lpf-allow-unconstrained"
+        ],
+        "exit": 0,
+        "peak_rss_bytes": 254967808,
+        "stage": "pnr7",
+        "stdout_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "timeout_s": 90,
+        "utc": "2026-12-21T00:04:45Z",
+        "wall_s": 4.003972250036895
+      }
+    ],
+    "fits": false,
+    "kind": "ft",
+    "routes": [
+      {
+        "ALU54B": 0,
+        "DP16KD": 16,
+        "MULT18X18D": 0,
+        "TRELLIS_COMB": 2540,
+        "TRELLIS_FF": 542,
+        "mhz": 68.84207916259766,
+        "seed": 7
+      }
+    ],
+    "series": "challenge",
+    "source": "b21f52f4d97e6543a54f447e2a5bc7d666dc222377e930f4971dc9b71e23f620"
+  },
+  {
+    "events": [
+      {
+        "command": [
+          "yosys",
+          "-p",
+          "read_verilog vendor/picorv32.v runs/drift/challenge/uc/extension.v runs/drift/challenge/uc/system.v; synth_ecp5 -top system -json runs/drift/challenge/uc/net.json"
+        ],
+        "exit": 0,
+        "peak_rss_bytes": 168476672,
+        "stage": "synth",
+        "stdout_sha": "4f007b66b7538afdc47778c02a964076f9d37d14f68a674733669c90aec8c935",
+        "timeout_s": 90,
+        "utc": "2026-12-21T00:04:49Z",
+        "wall_s": 2.0569819170050323
+      },
+      {
+        "command": [
+          "nextpnr-ecp5",
+          "--25k",
+          "--package",
+          "CABGA381",
+          "--speed",
+          "6",
+          "--freq",
+          "25",
+          "--seed",
+          "7",
+          "--threads",
+          "1",
+          "--json",
+          "runs/drift/challenge/uc/net.json",
+          "--report",
+          "runs/drift/challenge/uc/route7.json",
+          "--timing-allow-fail",
+          "--lpf-allow-unconstrained"
+        ],
+        "exit": 0,
+        "peak_rss_bytes": 255115264,
+        "stage": "pnr7",
+        "stdout_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "timeout_s": 90,
+        "utc": "2026-12-21T00:04:51Z",
+        "wall_s": 3.9177289590006694
+      }
+    ],
+    "fits": false,
+    "kind": "uc",
+    "routes": [
+      {
+        "ALU54B": 0,
+        "DP16KD": 16,
+        "MULT18X18D": 0,
+        "TRELLIS_COMB": 2618,
+        "TRELLIS_FF": 509,
+        "mhz": 69.2712631225586,
+        "seed": 7
+      }
+    ],
+    "series": "challenge",
+    "source": "6d79326aee10f94d1e98835aafee1356cc831b154ec6913edc4d8f0a37aff6b6"
+  },
+  {
+    "events": [
+      {
+        "command": [
+          "yosys",
+          "-p",
+          "read_verilog vendor/picorv32.v runs/drift/challenge/ut/extension.v runs/drift/challenge/ut/system.v; synth_ecp5 -top system -json runs/drift/challenge/ut/net.json"
+        ],
+        "exit": 0,
+        "peak_rss_bytes": 171802624,
+        "stage": "synth",
+        "stdout_sha": "ea46a085fc0f412cabdc2686e9ee6c6f345b3501138c82f321e12d509cf07b51",
+        "timeout_s": 90,
+        "utc": "2026-12-21T00:04:55Z",
+        "wall_s": 2.1105375409824774
+      },
+      {
+        "command": [
+          "nextpnr-ecp5",
+          "--25k",
+          "--package",
+          "CABGA381",
+          "--speed",
+          "6",
+          "--freq",
+          "25",
+          "--seed",
+          "7",
+          "--threads",
+          "1",
+          "--json",
+          "runs/drift/challenge/ut/net.json",
+          "--report",
+          "runs/drift/challenge/ut/route7.json",
+          "--timing-allow-fail",
+          "--lpf-allow-unconstrained"
+        ],
+        "exit": 0,
+        "peak_rss_bytes": 250970112,
+        "stage": "pnr7",
+        "stdout_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "timeout_s": 90,
+        "utc": "2026-12-21T00:04:58Z",
+        "wall_s": 3.5262233749963343
+      }
+    ],
+    "fits": false,
+    "kind": "ut",
+    "routes": [
+      {
+        "ALU54B": 0,
+        "DP16KD": 16,
+        "MULT18X18D": 0,
+        "TRELLIS_COMB": 2543,
+        "TRELLIS_FF": 509,
+        "mhz": 66.28662109375,
+        "seed": 7
+      }
+    ],
+    "series": "challenge",
+    "source": "afd12e58b17120c8dfe42822c2734d28a56fcef83190ce1aeb9f5ad43a62e1b4"
+  }
+]
