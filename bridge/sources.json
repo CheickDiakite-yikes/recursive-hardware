@@ -1,0 +1,258 @@
+{
+  "designs": [
+    {
+      "cells": 192,
+      "payload_sha256": "b8e64f12c1be075e4aa1cc4d98dc081233940553a721ee194c668bbb76bc46af",
+      "source": ".local/epfl/arithmetic/adder.aig",
+      "source_sha256": "60a28c90dc413ab479e07aba13185ae71ab7ffd3fd256c5e631212ee46170bcd",
+      "widths": {
+        "2": 1,
+        "3": 63,
+        "4": 2,
+        "5": 126
+      }
+    },
+    {
+      "cells": 1540,
+      "payload_sha256": "a0f74e858fc55e2b2f4a4d9ff4aa57387d44d7ad7b332c1814f2c4a69d383e55",
+      "source": ".local/epfl/arithmetic/bar.aig",
+      "source_sha256": "28a3d895fe2821d4dcd04230751a059cb31ff5e28285a61ff7778cf71fb61da3",
+      "widths": {
+        "2": 4,
+        "3": 128,
+        "4": 896,
+        "5": 512
+      }
+    },
+    {
+      "cells": 25073,
+      "payload_sha256": "5f618e90d53fdc2ddb8e04f009a90e904f2e8888518aa37bf00eeca1936d6f34",
+      "source": ".local/epfl/arithmetic/div.aig",
+      "source_sha256": "e65955ae0931e5c7ed91a6210f0f6e6b7bd95eaeef1ffddcfb3e7ec633ed5d82",
+      "widths": {
+        "0": 1,
+        "2": 9342,
+        "3": 6877,
+        "4": 3481,
+        "5": 5373
+      }
+    },
+    {
+      "cells": 55579,
+      "payload_sha256": "b42d0b82446d485564c62a8785e459bf86645ab4dd036da745d660946ba88234",
+      "source": ".local/epfl/arithmetic/hyp.aig",
+      "source_sha256": "b0be478cd838b5fb7bb91ee695aae9e5e8a6ddb3035f965461bb709c21386549",
+      "widths": {
+        "2": 5639,
+        "3": 21348,
+        "4": 14410,
+        "5": 14182
+      }
+    },
+    {
+      "cells": 9219,
+      "payload_sha256": "6f88772ef71846d80771489aa430423dc8f4c1431faf06539322086ab71b4767",
+      "source": ".local/epfl/arithmetic/log2.aig",
+      "source_sha256": "146f031921372d0dc47c73ad2c82ce4e7413caff725204b7938a4cf61b1f15cb",
+      "widths": {
+        "2": 1766,
+        "3": 1313,
+        "4": 2374,
+        "5": 3766
+      }
+    },
+    {
+      "cells": 860,
+      "payload_sha256": "a1c3586286aea7b0aa78ce00750f8b304bfd6a41a414fc1e671931d77fbcc9cc",
+      "source": ".local/epfl/arithmetic/max.aig",
+      "source_sha256": "9a7c45c95cec2afbfd418468d8b5ff6a33161c591892e34ba34ff6ed3fbbb1a9",
+      "widths": {
+        "2": 86,
+        "3": 277,
+        "4": 129,
+        "5": 368
+      }
+    },
+    {
+      "cells": 7065,
+      "payload_sha256": "62ee355a159d9810cfbee73b1bcaf73c4cd254fa4fea61fd9dc4076020ca20b6",
+      "source": ".local/epfl/arithmetic/multiplier.aig",
+      "source_sha256": "543555652101e587c1d1b18a38eb18dfebcb5f85e63e35c781361aa26888946e",
+      "widths": {
+        "2": 1095,
+        "3": 1223,
+        "4": 2406,
+        "5": 2341
+      }
+    },
+    {
+      "cells": 1702,
+      "payload_sha256": "829fe9ebcc413df69d1d667eef8431468f2095a86c808dcb3f97b18a61d32df8",
+      "source": ".local/epfl/arithmetic/sin.aig",
+      "source_sha256": "e1a649d2eca27337787cb4aed79abe120f49597975beaed8bffd6a329c2664b3",
+      "widths": {
+        "2": 398,
+        "3": 360,
+        "4": 393,
+        "5": 551
+      }
+    },
+    {
+      "cells": 5948,
+      "payload_sha256": "9cab6271ddd85613def7dc993bbdc74ef21e6217ced3a7c34a29ff54d5375216",
+      "source": ".local/epfl/arithmetic/sqrt.aig",
+      "source_sha256": "2fdf59877a0f1ceba46a2a3aca5457e05c47ac24ceb69839a4c12d071cf62300",
+      "widths": {
+        "2": 187,
+        "3": 248,
+        "4": 2596,
+        "5": 2917
+      }
+    },
+    {
+      "cells": 5572,
+      "payload_sha256": "3fe4ef7538c0d3377e793c1c08ddfd05c65f8900dd93c400a9f899f2bd2acf0c",
+      "source": ".local/epfl/arithmetic/square.aig",
+      "source_sha256": "c3fe8598cf501743043cf573b7226478a06be9dfb180d17bca77cdfbe667d784",
+      "widths": {
+        "0": 1,
+        "1": 1,
+        "2": 879,
+        "3": 2277,
+        "4": 1104,
+        "5": 1312
+      }
+    },
+    {
+      "cells": 3239,
+      "payload_sha256": "3206b26b6cd2896574788054a6caca56aea87a012f7e62a624f1100dd3eb99cd",
+      "source": ".local/epfl/random_control/arbiter.aig",
+      "source_sha256": "0eacc0a97717bbc91f732ce6814bbfcdefa8a0b65b13ade6f002e35d0e585d82",
+      "widths": {
+        "2": 4,
+        "3": 128,
+        "4": 273,
+        "5": 2834
+      }
+    },
+    {
+      "cells": 193,
+      "payload_sha256": "278c8c70e86e8cf64c46548b6dede9a55ee1626e22fa487ea1639b35aa774041",
+      "source": ".local/epfl/random_control/cavlc.aig",
+      "source_sha256": "125e0fdeb41ccadac5e6ada71f3c416fd026cfcbc8e75ad1c6b57ddc2b100f31",
+      "widths": {
+        "2": 12,
+        "3": 13,
+        "4": 40,
+        "5": 128
+      }
+    },
+    {
+      "cells": 33,
+      "payload_sha256": "5ea61a01b5a6b42daba5121595ca2896432bd5cc8c4ebb8bcdfe0fccabba6448",
+      "source": ".local/epfl/random_control/ctrl.aig",
+      "source_sha256": "9da22b9ba9917569878d750926623d3920a4cd985a0980cc65763c5d3ac0e78b",
+      "widths": {
+        "0": 1,
+        "2": 1,
+        "3": 4,
+        "4": 9,
+        "5": 19
+      }
+    },
+    {
+      "cells": 287,
+      "payload_sha256": "891a890329c5edb7670750e3bb6b6a12bd647e8872f429cbdf262111dafdd055",
+      "source": ".local/epfl/random_control/dec.aig",
+      "source_sha256": "38def606e795975e469273411ee9217bc43656c57e6f6eeda3ea640452fa3443",
+      "widths": {
+        "2": 240,
+        "4": 31,
+        "5": 16
+      }
+    },
+    {
+      "cells": 428,
+      "payload_sha256": "e1b1f8a4676b6c156783389591d3b2a6d61167c942699852f4dc2bb591186274",
+      "source": ".local/epfl/random_control/i2c.aig",
+      "source_sha256": "3f6ab413a3f745c87811fa6565d972146f1f4e6ede78fae71fcb16e469b9b213",
+      "widths": {
+        "0": 1,
+        "1": 14,
+        "2": 49,
+        "3": 68,
+        "4": 118,
+        "5": 193
+      }
+    },
+    {
+      "cells": 66,
+      "payload_sha256": "e232a04a52e04b4f7abc12f56a4055fd946a665ba58df4723250e50d86b8b2c4",
+      "source": ".local/epfl/random_control/int2float.aig",
+      "source_sha256": "ad280bdb8331591998b8184ff70ad00d31184649c245796965fc6777e3016bab",
+      "widths": {
+        "2": 7,
+        "3": 5,
+        "4": 11,
+        "5": 43
+      }
+    },
+    {
+      "cells": 13934,
+      "payload_sha256": "ac5105657ba60ffdfbfd4ae1a2c53a2c6d83bede9c631e9fde9773111c31819e",
+      "source": ".local/epfl/random_control/mem_ctrl.aig",
+      "source_sha256": "390d601836717129b903a5ecc8fd96b41d322d26895d666b303c64b796bd0d1d",
+      "widths": {
+        "0": 1,
+        "1": 273,
+        "2": 1369,
+        "3": 2665,
+        "4": 3185,
+        "5": 6715
+      }
+    },
+    {
+      "cells": 275,
+      "payload_sha256": "9c8a2eb82a762f3f806e8aac9414090b9a06e77f5dfc40f1d6b3736b3245af21",
+      "source": ".local/epfl/random_control/priority.aig",
+      "source_sha256": "9123187c4169189f53f17a84367c4bd5f749b13298f9619ef601c5de4ee90678",
+      "widths": {
+        "2": 35,
+        "3": 65,
+        "4": 62,
+        "5": 113
+      }
+    },
+    {
+      "cells": 87,
+      "payload_sha256": "83640a84a7fb0d784f305f2b8cc4f7612830696f4911edacd5006b959124a8df",
+      "source": ".local/epfl/random_control/router.aig",
+      "source_sha256": "fe8d13d4efe05fc3400ab8c94c0d1ce07ee24dd2ec106f7ae3d24e962e80efbd",
+      "widths": {
+        "0": 27,
+        "2": 19,
+        "3": 20,
+        "4": 11,
+        "5": 37
+      }
+    },
+    {
+      "cells": 3635,
+      "payload_sha256": "1462060c8d4588afd07019e9dbfcbb33d2f2b53a5d16cefcd71cc73e4bd5ea9c",
+      "source": ".local/epfl/random_control/voter.aig",
+      "source_sha256": "10ea098f4fca120ba55dd1abd5fab34d6a4df6099c4f411bc8592a27f9caf324",
+      "widths": {
+        "2": 419,
+        "3": 875,
+        "4": 1015,
+        "5": 1326
+      }
+    }
+  ],
+  "source_commit": "82d8cc6910419298e713a46644ed59fd3df53038",
+  "tools": {
+    "yosys": "6bd381d2e5f1f9cb306dd0050d9841f8d3b7c34511a3db6400f23154abf62f8d",
+    "yosys-abc": "af3be2ee20a313e29fa285734e1fa62bd3cceadf34f75b47ba5a8d204cfb1243"
+  },
+  "uncompressed_sha256": "e542cf8ffc73f3b0136358d7bb6f2cd445545686a598f6f9ec9b8e3392d3c7dd"
+}
