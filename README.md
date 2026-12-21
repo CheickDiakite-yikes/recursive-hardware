@@ -1,8 +1,18 @@
 # Can a processor help design its own successor?
 
+## Three hardware upgrades led to a design software could choose in one pass
+
+[Read the three-page note](output/pdf/self.pdf) · [Methods and evidence](bootstrap/README.md) · [Skeptical review](bootstrap/reviewer.md) · [Latest status](STATUS.md)
+
+A simulated RISC-V processor found instruction pairs in its own selector. We turned them into circuits and measured how they changed the next search. All three helped locally. The final search took **41,027 cycles versus 42,287** from the same saved machine state. An unmodified processor also recovered every decision by projecting instruction counts onto the rewritten binary.
+
+The stronger control changed the conclusion. One guest pass selected the same three instructions in **86,075 cycles including profiling**, compared with **257,322** through staged selection. The original profile already contained all three winners. Twenty triples tied on the guest score and five failed the area limit. This exploratory pilot identifies a way to test whether intermediate hardware contributed to a design decision. It provides no evidence of compounding.
+
+Run `make self-audit` with Python 3.10+ or `make self-live GEN=1` with the hardware tools. The live demo proves a unit, reproduces a deliberate error and forks a fresh simulator. The [command record](bootstrap/README.md#record-and-artifacts) explains the hardware and software boundaries.
+
 ## A software shortcut removes the apparent benefit of switching hardware
 
-[Read the capacity report](output/pdf/drift.pdf) · [Download the interactive replay](https://raw.githubusercontent.com/CheickDiakite-yikes/recursive-hardware/main/output/drift.html) · [Methods and evidence](drift/README.md) · [Quick status](STATUS.md)
+[Read the capacity report](output/pdf/drift.pdf) · [Download the interactive replay](https://raw.githubusercontent.com/CheickDiakite-yikes/recursive-hardware/main/output/drift.html) · [Methods and evidence](drift/README.md) · [Study status](research/drift-status.md)
 
 A simulated processor learned which of eight binary filters to accelerate. Across 32 new streams the primary comparison tied. A fixed circuit that served all candidates with zero extra waits fit below the 2,260-cell budget. We then examined the prespecified 2,120-cell comparison, where none of the tested full circuits fit.
 

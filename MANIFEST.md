@@ -1,5 +1,7 @@
 # Reproduction manifest
 
+The [self-mining experiment](bootstrap/README.md#record-and-artifacts) has its own [archive](bootstrap/evidence.zip), [digest](bootstrap/evidence.sha256), [tables](bootstrap/results.json) and [claim ledger](bootstrap/claims.csv). Run `make self-audit` or `make self-live GEN=1`.
+
 The 96-lineage study has a separate [command and artifact manifest](ring/README.md#original-execution-manifest), [archive schema](ring/results/README.md) and [claim ledger](ring/paper/claims.csv).
 
 ## Earlier pilot
