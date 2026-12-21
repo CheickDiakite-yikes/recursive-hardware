@@ -15,13 +15,13 @@ def tokens(word, ds):
     return best[-1]
 
 
-def encode(words, ds, expected):
-    if len(words) != N or len(ds) > K:
+def encode(words, ds, expected, nwords=N):
+    if len(words) != nwords or len(ds) > K:
         raise ValueError("block")
     stream = [i for w in words for i in tokens(w, ds)]
     if len(stream) != expected:
         raise ValueError("wrong press count")
-    if CONF["table_bits"] + CONF["token_bits"]*len(stream) >= 32*N:
+    if CONF["table_bits"] + CONF["token_bits"]*len(stream) >= 32*nwords:
         return "0" + "".join(f"{v:08b}" for w in words for v in w)
     out = ["1"]
     for stamp in list(ds) + [b"\0\0"]*(K-len(ds)):
@@ -31,7 +31,7 @@ def encode(words, ds, expected):
     return "".join(out)
 
 
-def decode(bits):
+def decode(bits, nwords=N):
     pos = 0
     def read(n):
         nonlocal pos
@@ -40,7 +40,7 @@ def decode(bits):
         pos += n
         return int(bits[pos-n:pos], 2)
     if not read(1):
-        out = [bytes(read(8) for _ in range(4)) for _ in range(N)]
+        out = [bytes(read(8) for _ in range(4)) for _ in range(nwords)]
     else:
         table = []
         for _ in range(K):
@@ -50,7 +50,7 @@ def decode(bits):
                 raise ValueError("malformed stamp")
             table.append(s[:n])
         out = []
-        for _ in range(N):
+        for _ in range(nwords):
             word = b""
             while len(word) < 4:
                 token = read(9)
