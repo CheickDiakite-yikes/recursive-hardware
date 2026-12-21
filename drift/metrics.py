@@ -79,6 +79,7 @@ def summarize(rows,cfg):
 def extract(run):
     costs={}
     for k,res in run['runs'].items():
+        if k=='early':continue
         m='0' if k=='software' else '3' if k[0]!='d' else '1' if k=='d' else '2'
         costs[k]=res[m]['cycles']
     return dict(id=run['key'],choice=run['choice'],race=run['race'],cost=costs)

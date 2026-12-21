@@ -5,20 +5,25 @@ from .streams import batches,manifest,order
 from .data import rng,pack,oracle,COUNT
 from .units import Path,sys,require,sha,save,Run
 from .bank import create
+from .admit import qualify
+from . import quick
 
 def load(p):return json.loads(Path(p).read_text())
 
 def inputs():
-    names=[str(p) for p in Path('drift').glob('*.py') if p.name not in ('audit.py','report.py','export.py','demo.py','negative.py','reproduce.py')]
+    names=['drift/'+name+'.py' for name in (
+        'admit','bank','build','challenge','chisel','compact','data','execute','layout','metrics',
+        'quick','remap','streams','study','sweep','units','freeze','frontier')]
     names+=['drift/guest.c','drift/proof.v','src/link.ld','src/start.S','tools/flat.py','tools/hardware.py','tools/record.py','ring/design/sim.cpp','vendor/picorv32.v','rtl/system.v']
     return {n:sha(n) for n in sorted(names)}
 
 def designs(cfg,base):
     cores={}
     for k in cfg['cores']:
-        doc=(create if k[0] in 'mnpq' else build)(base/'cores',k)
+        doc=qualify(base,k)
         require(doc['proof']=='PASS' and doc['fits'] and len(doc['routes'])==3,'unqualified '+k)
         cores[k]=doc
+    if cfg.get('early'):cores['early']=quick.simulator(base)
     return cores
 
 def modes(k):
@@ -38,17 +43,24 @@ def do_batch(r,name,obs,cfg,cores,fw,sw):
         arms=modes(k) if k!='software' else [0]
         order_rng.shuffle(arms)
         q=Run(r.d/k)
+        if k=='early':
+            runs[k]=quick.early(q,cores[k],fw['early'],obs)
+            continue
         core=cores[k] if k!='software' else cores['s2']
         out=replay(q,core,fw if k!='software' else sw,obs,arms)
         runs[k]=out
     # Reject any clock difference other than logged PCPI waits across folded variants.
     ref=runs['s2']['3']
-    for k in cfg['banks']:
+    for k in cfg.get('all_banks',cfg['banks']):
         x=runs[k]['3']
         require(x['cycles']-x['waits']==ref['cycles']-ref['waits'] and x['retired']==ref['retired'],'non-additivity')
     for k in cfg['cores']:
         if k[0]=='d':require(runs[k]['1']['cycles']==runs['s2']['1']['cycles'],'fallback drift')
-    save(r.d/'outcome.json',dict(key=name,sequence=sequence,choice=gold['choice'],race=gold['race'],runs=runs))
+    trace=(r.d/'s2/m3.out').read_text().splitlines()
+    choice=int(trace[-2].split()[2])>>24
+    race=[int(row.split()[2])>>24 for row in trace[-4:-2]]
+    require(choice==gold['choice'] and race==gold['race'],'offline and guest disagreement')
+    save(r.d/'outcome.json',dict(key=name,sequence=sequence,choice=choice,race=race,runs=runs))
 
 def run(base,root,configfile,lock=None):
     base,root=Path(base),Path(root)
@@ -68,6 +80,9 @@ def run(base,root,configfile,lock=None):
     fw,sw=firmware(base/'fw',8),firmware(base/'fw',4)
     ids={k:sha(c['exe']) for k,c in cores.items()}
     ids.update(guest=fw['hash'],software=sw['hash'])
+    if cfg.get('early'):
+        fw['early']=quick.firmware(base)
+        ids.update(short=fw['early']['hash'])
     identity=root/'machines.json'
     if identity.exists():require(load(identity)==ids,'changed hardware')
     else:save(identity,ids)

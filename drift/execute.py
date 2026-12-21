@@ -6,6 +6,7 @@ from .units import Run,sys,json,Path,require,sha,save
 from .data import pack,filt,oracle,SCREEN,COUNT,synthetic
 
 def config(k):
+    if k=="u":return 255,[0]*9
     if k.startswith(('m','n','p','q')):
         return (511 if k[0] in 'mn' else 255),delays(k)+[0]
     mask,cycles=original_config(k)
