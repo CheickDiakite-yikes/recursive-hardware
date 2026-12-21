@@ -5,7 +5,7 @@ from tools.record import require,sha
 from shared.stage import stage
 from bootstrap.experiment import fit
 
-BASE=['rewire/fabric.py','rtl/system.v','vendor/picorv32.v','bootstrap/experiment.py','tools/record.py','shared/stage.py']
+BASE=['rewire/shared.lpf','rewire/fabric.py','rtl/system.v','vendor/picorv32.v','bootstrap/experiment.py','tools/record.py','shared/stage.py']
 
 
 def table(banks=8):
@@ -32,7 +32,7 @@ def route(r,rtl,seeds,system=None):
         bit=r.d/f'route{s}.bit'
         r.call(f'pnr{s}','nextpnr-ecp5','--25k','--package','CABGA381','--speed','6','--freq','25',
                '--seed',s,'--threads','1','--json',net,'--report',rpt,'--textcfg',config,'--timing-allow-fail',
-               '--lpf-allow-unconstrained',timeout=150)
+               '--lpf','rewire/shared.lpf',timeout=150)
         r.call(f'pack{s}','ecppack','--compress',config,bit)
         rep=json.loads(rpt.read_text())
         f,=rep['fmax'].values()

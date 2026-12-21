@@ -1,0 +1,37 @@
+{
+  "bandwidth": 10000000,
+  "bootstrap": 911704,
+  "deadline": 400000,
+  "files": {
+    "bootstrap/experiment.py": "5d0350a36a349ef8ae16265fa30216990b570ba709980c0ba5f8b74f6b1a4cbc",
+    "rewire/PROTOCOL.md": "f3797141efd6805f176c0b7746bdedf9043bfe014feffbffa261fd44eaba28ba",
+    "rewire/bench.cpp": "33f3d1c5126a01abc049aa4c4528e62e7a82f32c70a5417e2b4a0bc9a24859d6",
+    "rewire/build.py": "90f43038bf19ee6a5e856ad74b4e23ec1c00773c50b50d00e178d7b004c01bc1",
+    "rewire/device.py": "f8b107a65f48da3334bfbf0474aa3bc9475ec8bebecb74b6f92305d7a68c6c9d",
+    "rewire/fabric.py": "660aaeec276e1b461a83abd2decaa5b8af7743a7902d2aeb07d4119dde574d91",
+    "rewire/guest.c": "39acc833e797f43acf79c3f4ef6c1dcb168003bbf346228a7932456908c530b6",
+    "rewire/model.py": "b961d2ef7594abffab4487d17f346a0c767168198d9745716dcaecf2f2878ccf",
+    "rewire/proof.py": "8e6db5ba9a8f64fb2c0bae7065485567969f408ece53f5772fca2cc94a016d5a",
+    "rewire/shared.lpf": "389a507a69a57f550bb46fe7f9eabaac4c7133f77a02ad4965b14ed48acb66c1",
+    "rewire/study.py": "6dee44c34daa126b9fed81ddab01abb59cfbca35dad597ef51535747b25a890a",
+    "rewire/verify.py": "51d43974d08b0ade909ba1d2d52c7650a5f2ea701d5e7023aff9dd1fcd9e6287",
+    "rtl/system.v": "ef3a1c63c9a0741aa8fa6db2635465a9eb68a0ab4f34493962eba1b72907dc42",
+    "shared/stage.py": "901e14a7123e2aea08f0fb23353ac2e94fcb4f443f262c2bcc9b6af4bf7f821c",
+    "src/link.ld": "be0bd26a77afc961bab0751d70949c9322b7b1baf9800a2ecfb1ee8631b2c0f5",
+    "src/start.S": "3aa53172926afc446b990615f34e77a90d7830186008874fbaaaa859462000a7",
+    "tools/flat.py": "35262dc87bdcc8739e0df42ef798289d5578c422f3e309ec6b6650874579f53a",
+    "tools/record.py": "d2ea9e7d190a9182846fb95c601ad50b2d06d27b4733cfbb8871b014e2178bf7",
+    "vendor/picorv32.v": "0836050971b3c6cdd28ac3b1e5719a67fb645161912bef1e472e63995ceb0622"
+  },
+  "hz": 25000000,
+  "lineages": 6,
+  "placements": [
+    7,
+    19,
+    41
+  ],
+  "replicates": 10000,
+  "restart_s": 0.01,
+  "setup_s": 120,
+  "stages": 3
+}
