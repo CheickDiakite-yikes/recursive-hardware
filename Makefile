@@ -265,3 +265,15 @@ rewire-aliases:
 	. tools/env.sh && python3 -B -m rewire.aliases runs/rewire-aliases-$(TAG)
 rewire-bits:
 	. tools/env.sh && python3 -B -m rewire.archive roundtrip
+
+.PHONY: rewire-screens rewire-screen-live rewire-native
+rewire-screens:
+	python3 -B -m rewire.screen_audit
+	python3 -B -m rewire.dual_audit
+rewire-screen-live:
+	. tools/env.sh && python3 -B -m rewire.screen run runs/rewire-$(TAG)
+	python3 -B -m rewire.screen_audit --live runs/rewire-$(TAG)
+	. tools/env.sh && python3 -B -m rewire.dual run runs/rewire-$(TAG)
+	python3 -B -m rewire.dual_audit --live runs/rewire-$(TAG)
+rewire-native:
+	python3 -B -m rewire.native

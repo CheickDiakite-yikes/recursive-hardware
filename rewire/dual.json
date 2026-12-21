@@ -1,0 +1,25 @@
+{
+  "counted": 61,
+  "declared": 18,
+  "early": {
+    "graph": 0,
+    "probes": 4,
+    "sample": 0
+  },
+  "eligible": 252,
+  "false": 0,
+  "first": 13,
+  "max_overhead": 60200,
+  "mean_overhead": 8634.460317460318,
+  "median_overhead": 1941.0,
+  "non_ready": {
+    "graph": 18,
+    "probes": 11,
+    "sample": 2
+  },
+  "ready": 221,
+  "simple": 11,
+  "started": 256,
+  "sum_overhead": 2175884,
+  "timed_simulator_s": 11.80993417405989
+}
