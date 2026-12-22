@@ -1,5 +1,24 @@
 # Can a processor help design its own successor?
 
+## Pulse · The eight that became a one
+
+[Download the offline workbench](https://github.com/CheickDiakite-yikes/recursive-hardware/raw/refs/heads/main/pulse/studio.html) · [Read the illustrated report](output/pdf/pulse.pdf) · [Circuit kit](pulse/pulse-kit.zip) · [Methods and source](pulse/README.md) · [Replay](pulse/reproduction/README.md)
+
+Draw a digit, watch a simulated processor decide which rows to remove, then
+try to break the smaller circuit by changing a single pixel. **The exact
+compiler kept 35 of 64 pixels on one handwriting model and 60 on another.**
+The two reduced classifiers preserve every decision of the originals,
+including their mistakes. An independent checker follows the actual wires
+before FPGA mapping.
+
+The four processor rebuilds lost to a single writable circuit. A small
+timing advantage even survived replacing every input with zeros. That
+control changes the interpretation of the result. See the [review](pulse/REVIEW.md)
+or run `make pulse`. A clean [rebuild](pulse/reproduction/comparison.json)
+matched 68 checkpoints, 68 transcripts, eight firmware images and 21 bitstreams.
+
+## Earlier compression studies
+
 [How much did the clever part save?](analysis/FRAMES.md) We encoded and read back the same circuit data with simpler rivals. Shorter tables and references saved more bits than adding mixed fragments. This exploratory comparison measures the final file contents only.
 
 ## The eighth stamp

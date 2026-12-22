@@ -1,0 +1,90 @@
+. tools/env.sh && python3 -B -m pulse.rebuild runs/pulse-rebuild-clean
+runs/pulse-rebuild-clean/processor/live/try0 [(1895, 514, 67.2, 167568), (1895, 514, 68.0, 168064), (1895, 514, 68.4, 168269)] True
+chain ['ffffffffffffff00', 'ffffffffffff0000', 'ffffff00ffff0000', 'ff00ff00ffff0000'] {'3': 3831506, '5': 2519722, '2': 2519747, '1': 3232438, '0': 2427880, '4': 3232438}
+live0 ['ffffffffffffff00'] {'4': 808209, '1': 808209, '0': 607097, '3': 957958, '5': 630015, '2': 630022}
+runs/pulse-rebuild-clean/processor/fixed-ffffffffffffffff/try0 [(1831, 449, 74.8, 167094), (1831, 449, 74.8, 166606), (1831, 449, 72.7, 166772)] True
+static0 ['ffffffffffffff00'] {'0': 606831, '3': 957958, '2': 630022, '1': 808209, '5': 630015, '4': 808209}
+live1 ['ffffffffffff0000'] {'5': 629845, '0': 606963, '2': 629852, '1': 808042, '4': 808042, '3': 957788}
+runs/pulse-rebuild-clean/processor/fixed-ffffffffffffff00/try0 [(1887, 450, 67.9, 167612), (1887, 450, 72.8, 167332), (1887, 450, 72.5, 167316)] True
+static1 ['ffffffffffff0000'] {'0': 606685, '2': 629852, '4': 808042, '5': 629845, '1': 808042, '3': 957788}
+live2 ['ffffff00ffff0000'] {'0': 606925, '3': 957782, '2': 629846, '4': 808048, '5': 629839, '1': 808048}
+runs/pulse-rebuild-clean/processor/fixed-ffffffffffff0000/try0 [(1879, 450, 71.8, 166977), (1879, 450, 70.9, 167203), (1879, 450, 71.4, 167009)] True
+static2 ['ffffff00ffff0000'] {'3': 957782, '1': 808048, '0': 606647, '5': 629839, '4': 808048, '2': 629846}
+live3 ['ff00ff00ffff0000'] {'4': 808592, '2': 630480, '0': 607528, '1': 808592, '5': 630473, '3': 958416}
+runs/pulse-rebuild-clean/processor/fixed-ffffff00ffff0000/try0 [(1883, 450, 69.6, 167330), (1883, 450, 70.7, 167237), (1883, 450, 67.7, 167390)] True
+static3 ['ff00ff00ffff0000'] {'1': 808592, '4': 808592, '0': 607250, '5': 630473, '3': 958416, '2': 630480}
+runs/pulse-rebuild-clean/processor/fixed-ff00ff00ffff0000/try0 [(1884, 450, 64.6, 167629), (1884, 450, 63.7, 167558), (1884, 450, 68.3, 167509)] True
+chain complete, final circuit built
+deployed0 ['ff00ff00ffff0000'] {'2': 389947, '0': 238007, '1': 1454914}
+deployed1 ['ff00ff00ffff0000'] {'2': 390182, '0': 238018, '1': 1455149}
+deployed2 ['ff00ff00ffff0000'] {'0': 238059, '2': 389967, '1': 1454934}
+deployed3 ['ff00ff00ffff0000'] {'0': 121492, '2': 198934, '1': 741821}
+compiled0 ['ff00ff00ffff0000'] {'2': 389947, '1': 1454914, '0': 237983}
+compiled1 ['ff00ff00ffff0000'] {'2': 390182, '1': 1455149, '0': 237994}
+compiled2 ['ff00ff00ffff0000'] {'0': 238035, '1': 1454934, '2': 389967}
+compiled3 ['ff00ff00ffff0000'] {'2': 198934, '0': 121468, '1': 741821}
+runs/pulse-rebuild-clean/processor/fixed-7c7c7c7c3c3c343c/try0 [(1917, 450, 71.1, 167622), (1917, 450, 75.6, 167893), (1917, 450, 75.9, 167747)] True
+exact0 ['7c7c7c7c3c3c343c'] {'1': 1454199, '0': 237780, '2': 389232}
+exact1 ['7c7c7c7c3c3c343c'] {'2': 389437, '0': 237789, '1': 1454404}
+exact2 ['7c7c7c7c3c3c343c'] {'2': 389027, '1': 1453994, '0': 237707}
+exact3 ['7c7c7c7c3c3c343c'] {'0': 121321, '1': 741386, '2': 198499}
+writeexact0 ['7c7c7c7c3c3c343c'] {'2': 389232, '1': 1454199, '0': 237804}
+writeexact1 ['7c7c7c7c3c3c343c'] {'1': 1454404, '0': 237813, '2': 389437}
+writeexact2 ['7c7c7c7c3c3c343c'] {'2': 389027, '0': 237731, '1': 1453994}
+writeexact3 ['7c7c7c7c3c3c343c'] {'2': 198499, '1': 741386, '0': 121345}
+unpruned0 ['ffffffffffffffff'] {'1': 1454199, '0': 237780, '2': 389232}
+unpruned1 ['ffffffffffffffff'] {'2': 389437, '1': 1454404, '0': 237789}
+unpruned2 ['ffffffffffffffff'] {'0': 237707, '1': 1453994, '2': 389027}
+unpruned3 ['ffffffffffffffff'] {'1': 741386, '2': 198499, '0': 121321}
+direct 1867 [(1128, 68, 38.36), (1128, 68, 37.04), (1128, 68, 37.96)]
+reduced 1867 [(768, 39, 47.37), (768, 39, 47.92), (768, 39, 46.93)]
+Matched firmware, 31 states, images and traces, 21 bitstreams and all route metrics.
+original post-fork cycles / search total / search by window
+  selected 2427880 2366907 [591707, 591567, 591521, 592112]
+  software 3232438 2868557 [717133, 716996, 716962, 717466]
+  generic 2519747 2422106 [605506, 605366, 605320, 605914]
+bytes (12224 bytes) post-fork cycles / search total / search by window
+  selected 2945401 2884687 [884370, 791041, 667290, 541986]
+  software 2797096 2433279 [817628, 672448, 525988, 417215]
+  generic 3134576 3037015 [933012, 825603, 701852, 576548]
+word (11248 bytes) post-fork cycles / search total / search by window
+  selected 2177538 2116824 [643926, 576576, 479830, 416492]
+  software 2560205 2196388 [717246, 588969, 489930, 400243]
+  generic 2366713 2269152 [687448, 611138, 524632, 445934]
+compact (7544 bytes) post-fork cycles / search total / search by window
+  selected 2182766 2122052 [651213, 568885, 482901, 419053]
+  software 2620277 2256460 [694735, 607287, 516183, 438255]
+  generic 2499941 2402380 [703695, 646967, 576343, 475375]
+scaled (11348 bytes) post-fork cycles / search total / search by window
+  selected 2093383 2032669 [626371, 539426, 484940, 381932]
+  software 2394671 2030854 [666942, 544147, 451526, 368239]
+  generic 2269758 2172197 [671173, 573988, 510542, 416494]
+small (7692 bytes) post-fork cycles / search total / search by window
+  selected 2059908 1999194 [615376, 530496, 459861, 393461]
+  software 2471819 2108002 [652498, 562498, 486743, 406263]
+  generic 2351483 2253922 [671698, 607298, 537943, 436983]
+original post-fork cycles / search total / search by window
+  selected 2427880 2366907 [591707, 591567, 591521, 592112]
+  software 3232438 2868557 [717133, 716996, 716962, 717466]
+  generic 2519747 2422106 [605506, 605366, 605320, 605914]
+bytes (12224 bytes) post-fork cycles / search total / search by window
+  selected 2945401 2884687 [884370, 791041, 667290, 541986]
+  software 2797096 2433279 [817628, 672448, 525988, 417215]
+  generic 3134576 3037015 [933012, 825603, 701852, 576548]
+word (11248 bytes) post-fork cycles / search total / search by window
+  selected 2177538 2116824 [643926, 576576, 479830, 416492]
+  software 2560205 2196388 [717246, 588969, 489930, 400243]
+  generic 2366713 2269152 [687448, 611138, 524632, 445934]
+compact (7544 bytes) post-fork cycles / search total / search by window
+  selected 2182766 2122052 [651213, 568885, 482901, 419053]
+  software 2620277 2256460 [694735, 607287, 516183, 438255]
+  generic 2499941 2402380 [703695, 646967, 576343, 475375]
+scaled (11348 bytes) post-fork cycles / search total / search by window
+  selected 2093383 2032669 [626371, 539426, 484940, 381932]
+  software 2394671 2030854 [666942, 544147, 451526, 368239]
+  generic 2269758 2172197 [671173, 573988, 510542, 416494]
+small (7692 bytes) post-fork cycles / search total / search by window
+  selected 2059908 1999194 [615376, 530496, 459861, 393461]
+  software 2471819 2108002 [652498, 562498, 486743, 406263]
+  generic 2351483 2253922 [671698, 607298, 537943, 436983]
+{'states': 68, 'traces': 68, 'firmware': 8, 'bitstreams': 21, 'ram': 68}

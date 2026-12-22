@@ -16,6 +16,21 @@ from .split import partition
 BASE = Path('pulse')
 
 
+def compare_workloads():
+    # These are follow-up runs. Preserve their distinct programs and metric.
+    from . import isolate, noise, transfer
+    matched = isolate.replay()
+    other = transfer.review(transfer.BASE)
+    nulls = noise.check()
+    for name, record in [('matched',matched),('transfer',other),('noise',nulls)]:
+        expected = (json.dumps(record,sort_keys=True,indent=2)+'\n').encode()
+        require((BASE/(name+'.json')).read_bytes()==expected,'follow-up table '+name)
+    cal = [transfer.choose(matched,f)[0] for f in (False,True)]
+    return [['Optical digits',*cal],['Semeion',other['chosen_cycles'],other['fixed_cycles']],
+            *[[label,c['chosen'],c['fixed']] for label,c in zip(
+             ('Random 1','Random 2','Random 3','All zero'),nulls.values(),strict=True)]]
+
+
 def encode(x):
     return f'{x:016x}'
 
@@ -81,6 +96,7 @@ def report(a):
              f'The simulator reproduced the proof tool’s counterexample. '
              f'The damaged unit counted {bad} bits where the correct unit counted {good}.')
     demo = dict(centers=list(map(encode,centers)),stages=entries[:5],exact=entries[5],
+                comparisons=compare_workloads(),
                 windows=[[[encode(x),y] for x,y in window] for window in windows],
                 dedicated=[routes[label][0]['TRELLIS_COMB'] for label in ('direct','reduced')],
                 fork=meta['chain']['state'],fault=fault,

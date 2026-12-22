@@ -136,6 +136,14 @@ h1 i{color:var(--sea)}
 .proof p{max-width:75ch;font-size:14px}
 .proof a,.proof button{display:block;font-size:14px;color:var(--sea);font-weight:600;text-align:left;text-decoration:underline;text-underline-offset:3px;padding:6px 0}
 .proof output{display:block;max-width:28ch;font-size:13px;line-height:1.5}
+.check-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px 44px}
+.check-grid p+p{margin-top:12px}
+.check-grid table{width:100%;border-collapse:collapse}
+.check-grid th,.check-grid td{padding:7px 4px;border-bottom:1px solid var(--line);text-align:right;font-size:13px}
+.check-grid td{font-family:var(--mono)}
+.check-grid th:first-child{text-align:left}
+.check-grid td:last-child{color:var(--sea);font-weight:bold}
+.check-grid tr:last-child{background:var(--fog)}
 .measure{margin:40px 0 0;padding-top:27px;border-top:1px solid #a6b9b3}
 h2{font-size:clamp(32px,3.8vw,46px);margin:7px 0 26px}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,6vw,80px)}
@@ -172,7 +180,8 @@ footer .note{max-width:96ch}
  body{padding-inline:14px}
  header{min-height:59px}.brand{gap:8px}.brand strong{font-size:21px}.brand span{font-size:10px;padding-left:10px}
  .hero h1{font-size:clamp(34px,8.4vw,43px)}.hero{padding:22px 0}.hero p{font-size:15px}
- .studio,.stats,.details,.proof{grid-template-columns:minmax(0,1fr)}
+ .studio,.stats,.details,.proof,.check-grid{grid-template-columns:minmax(0,1fr)}
+ .check-grid th,.check-grid td{font-size:clamp(10px,3vw,13px);padding:8px 2px}
  .proof{padding:18px}.proof output{max-width:none}
  .rail{position:sticky;top:0;z-index:4;box-shadow:0 1px 0 var(--line)}
  .step{padding:12px 0 9px;text-align:center}.step b{font-size:14px}.step small{font-size:11px}.step .ribbon{display:none}
@@ -285,6 +294,21 @@ footer .note{max-width:96ch}
       </div>
     </div>
   </section>
+  <section class="measure" id="controls" hidden>
+    <div class="overline">Follow-up &nbsp; / &nbsp; Simulated cycles including startup</div>
+    <h2>What if there were no digits?</h2>
+    <div class="check-grid">
+      <div>
+        <p>We made the processor read digits the same way every time. Only the search changed. One program used the special instruction for the first two searches, then switched to software. The other kept using the instruction in a smaller program.</p>
+        <p>We chose both programs on Optical Digits, then held them fixed. The saving survived a new dataset, random inputs and even a screen full of zeros. The loops alone can produce nearly the entire gain.</p>
+        <p class="note">These faster programs came after the first experiment. Both use the same writable processor. Neither rebuilds the circuit.</p>
+      </div>
+      <table aria-label="Time for the two search schedules">
+        <thead><tr><th>Input</th><th>Switch</th><th>Keep</th><th>Saved</th></tr></thead>
+        <tbody id="conditions"></tbody>
+      </table>
+    </div>
+  </section>
   <details>
     <summary>How to read the evidence</summary>
     <div class="details">
@@ -380,6 +404,14 @@ const views = data.exact ? [...data.stages,data.exact] : data.stages;
 const masks = views.map(s => word(s.mask));
 const costs = data.costs;
 const probes = data.exact ? probesFor(centers,masks[0],masks[5]) : [];
+if(data.comparisons) {
+  $('controls').hidden=false;
+  for(const [condition,switched,kept] of data.comparisons) {
+    const row=node('tr',$('conditions'));
+    node('th',row,condition).setAttribute('scope','row');
+    for(const n of [switched,kept,kept-switched]) node('td',row,fmt(n));
+  }
+}
 if(data.dedicated && data.windows) {
   $('kit').hidden = false;
   const [before,after] = data.dedicated;

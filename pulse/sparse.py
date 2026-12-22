@@ -26,7 +26,7 @@ def source(name):
     defines = f'#define DIRECT {direct}\n#define SCALED {scaled}\n#define SPLIT {split}\n'
 
     raw = Path('pulse/guest.c').read_text()
-    raw = (raw[:raw.index('INLINE Bits design(')] + Path('pulse/sparse.inc').read_text()
+    raw = (raw[:raw.index('INLINE Bits design(')] + Path('pulse/sparse.inc').read_text() + '\n'
            + raw[raw.index('INLINE void run('):])
     for method in (3,5):
         raw = raw.replace(f'        case {method}:run({method});break;\n','')

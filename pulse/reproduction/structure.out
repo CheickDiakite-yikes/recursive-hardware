@@ -1,0 +1,4 @@
+optdigits-direct 64 pixels {'$add': 630, '$not': 211, '$lt': 9, '$mux': 9} verified
+optdigits-reduced 35 pixels {'$add': 340, '$not': 201, '$lt': 9, '$mux': 9} verified
+semeion-direct 64 pixels {'$add': 630, '$not': 238, '$lt': 9, '$mux': 9} verified
+semeion-reduced 60 pixels {'$add': 590, '$not': 238, '$lt': 9, '$mux': 9} verified

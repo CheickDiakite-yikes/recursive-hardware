@@ -192,3 +192,33 @@ compiler comparison. Only the catalogue was consulted. No Koios circuit
 was tested in the [frame comparison](../analysis/FRAMES.md). Freeze a
 revision, modules, splits, equivalence assumptions, resource limits and
 timeout accounting before using it as outside evidence.
+
+## Pulse · 22 December 2026 UTC
+
+Searches included `nearest neighbor binary Hamming prototypes essential
+coordinates irrelevant features minimum subset nearest prototype classifier
+Boolean cube` and `汉明距离 最近邻 分类器 二值 原型 特征选择 冗余 像素 FPGA 二值 神经网络`.
+This is a targeted check. We make no priority claim. The public input
+sources, access dates, transformations and licensing are recorded with
+[Optical Digits](../pulse/data/README.md) and [Semeion](../pulse/data/SEMEION.md).
+
+* Hajnal, Liu and Turán, [Nearest neighbor representations of Boolean
+  functions, arXiv:2004.01741, definition 1 on page 3](https://arxiv.org/pdf/2004.01741#page=3).
+  That model groups prototypes into positive and negative sets and
+  studies representation size. Here each winning index has a distinct
+  label and we hold all templates fixed, minimizing the number of input
+  positions read. Merging labels defeats our necessity argument in
+  general. See the [four-template example](../pulse/SUPPORT.md). This
+  is a mathematical comparison. We did not use external code.
+* Umuroglu et al., [FINN, arXiv:1612.07119, pages 4-6 and 10](https://arxiv.org/pdf/1612.07119#page=4).
+  The authors already use bit comparisons and population counts for
+  FPGA inference, including measurements on ZC706. FINN uses a streaming
+  accelerator for binarized neural networks. Our ten-template distance
+  classifier is much narrower. We do not claim a new binary primitive
+  or compare speed across their board and our simulations. No FINN code
+  was imported or benchmarked.
+
+The strongest objection is internal to the study. A host can find constant
+columns directly. A writable operator can express every row decision the
+guest makes. An unchanged loop schedule recovers almost the same saving
+on random words as on handwriting. [Responses and scope](../pulse/REVIEW.md).

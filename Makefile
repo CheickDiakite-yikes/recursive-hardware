@@ -2,7 +2,7 @@ SHELL := /bin/sh
 .DEFAULT_GOAL := env
 export PYTHONDONTWRITEBYTECODE := 1
 TAG ?= local
-.PHONY: pulse pulse-test pulse-compile pulse-rebuild
+.PHONY: pulse pulse-test pulse-compile pulse-rebuild pulse-paper
 pulse:
 	python3 -B -m pulse.audit
 	python3 -B -m pulse.support
@@ -20,6 +20,9 @@ pulse-compile:
 	python3 -B -m pulse.compiler check runs/pulse-export-$(TAG)/certificate.json
 pulse-rebuild:
 	. tools/env.sh && python3 -B -m pulse.rebuild runs/pulse-rebuild-$(TAG)
+pulse-paper:
+	$(REPORT_PY) -B -m pulse.paper
+	python3 -B -m pulse.check_paper
 .PHONY: env minimal test demo live pilot adaptive audit paper formal miter
 env:
 	. tools/env.sh && python3 --version && cc --version && zig version && verilator --version && yosys -V && nextpnr-ecp5 --version && sby --version && df -h .

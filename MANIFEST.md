@@ -1,5 +1,20 @@
 # Reproduction manifest
 
+## Pulse
+
+[Commands, raw outputs and three cost ledgers](pulse/reproduction/README.md)
+· [Primary freeze](pulse/PROTOCOL.md) · [Service control](pulse/ISOLATE.md)
+· [Transfer freeze](pulse/TRANSFER.md) · [Adversarial review](pulse/REVIEW.md)
+
+| Command at the repository root | Evidence and product |
+|---|---|
+| `make pulse` | Offline recheck of all bundles, [timing](pulse/results.json), [predictions](pulse/predictions.csv), [workbench](pulse/studio.html) and [kit](pulse/pulse-kit.zip) |
+| `make pulse-test` | Product tests, including input corruptions, forged traces and circuit mutations |
+| `make pulse-compile TAG=mine` | New template export, four Verilog files, certificate and independent witness check |
+| `make pulse-rebuild TAG=mine` | Serial fresh hardware, firmware and transfer replay. [Clean comparison](pulse/reproduction/comparison.json) |
+| `python3 -B -m pulse.structure --rebuild runs/new-graphs` under tools/env.sh | Re-elaborate the four classifiers and check all input wires before mapping |
+| `make pulse-paper REPORT_PY=python3` | [Five-page PDF](output/pdf/pulse.pdf), rendered text test and mutation |
+
 ## Final frame comparison
 
 [Design and results](analysis/FRAMES.md) · [Fixed table](analysis/frames.json) · [Variable count](analysis/compact.json) · [Clean replay](analysis/frames-replay.json).

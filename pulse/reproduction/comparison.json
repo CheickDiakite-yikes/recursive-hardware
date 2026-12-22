@@ -1,0 +1,38 @@
+{
+  "bundles": {
+    "pulse/matched.zip": {
+      "digest": "e08f3610391f56b2f7bc41b9fb9af793116be4000ed1d754ad98ebea521d8782",
+      "members": 8,
+      "original": "ca7833fdaacd1342f3dd09fa45f5cd781b4317307ed7209e3973d4d3cf944431"
+    },
+    "pulse/noise.zip": {
+      "digest": "be3999aa861dafff36ad52c7bc97ce33ac0de84fb26b643c287c368023378574",
+      "members": 24,
+      "original": "02f0a05edb76b782bec404669e8b63d833c71850a3641454ddcd5101f098762e"
+    },
+    "pulse/receipts.zip": {
+      "digest": "e36a4b5c6b32df0d637df307e791c44286d7bb52dd69cc5a3b38a21a926a61b3",
+      "members": 115,
+      "original": "9647648e4693aa8c2b167feef3da438cf513975aa5f959ddffd20c1a5058de18"
+    },
+    "pulse/sparse.zip": {
+      "digest": "fde96ac085cfc6dd711da3a1d876f3c2a2b17de4de3552c8f943a57f078da86d",
+      "members": 80,
+      "original": "8209987ce4665cba6557f04ee61b5a26aa863df431ff9f8aded250037c6895d0"
+    },
+    "pulse/transfer.zip": {
+      "digest": "842fdbdbe27c38f3dd7b1128e995cc3329511b37c7d7a995cf0e6b0fe76c9518",
+      "members": 6,
+      "original": "7660bf867f6874f7f23d62b9109f3134945a14a66438f564e753a6a6bbd0deb3"
+    }
+  },
+  "equal_bytes": {
+    "bitstreams": 21,
+    "firmware": 8,
+    "ram": 68,
+    "states": 68,
+    "traces": 68
+  },
+  "note": "Route measurements agree. Absolute paths, build times and timestamps excluded.",
+  "route_reports": 33
+}

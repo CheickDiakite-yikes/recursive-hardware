@@ -86,4 +86,3 @@ static __attribute__((noinline)) Bits design(const U *p, Bits mask, U method) {
     io[7]=6;
     return mask;
 }
-
