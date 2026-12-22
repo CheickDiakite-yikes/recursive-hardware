@@ -1,0 +1,35 @@
+Pulse · A classifier you can inspect
+
+From https://github.com/CheickDiakite-yikes/recursive-hardware/tree/main/pulse
+The two classifier files define the same module names. Compile one at a time.
+With Icarus Verilog installed, run from this folder
+
+    iverilog -g2012 -s bench -o sim classifier.v check.v
+    vvp sim +file=rows.hex
+    iverilog -g2012 -s bench -o sim reference.v check.v
+    vvp sim +file=rows.hex
+
+Each run should print PASS 1867. The first 1,797 words are binary versions
+of the UCI test images. The last 70 are 35 constructed pairs. Each leading
+hex digit is the full classifier's prediction, not the human label. Each
+remaining 16-digit word is an 8 by 8 bitmap, top left pixel at bit 0.
+The interface takes a 64-bit input at a rising edge and returns the class
+at the next rising edge, with no valid signal. Ignore the first output.
+
+The reference counts all 64 bits. The compiler retained exactly the 35
+varying template positions for classifier.v. The two files agree even when
+the original model makes a mistake. certificate.json holds the templates,
+the input positions and a witness for each. Parse integers without rounding.
+Use Python 3.10+ at the project root to verify the certificate
+
+    python3 -B -m pulse.compiler check /path/to/certificate.json
+
+The two PCPI units are alternatives for the project's processor, separate
+from the standalone classifier. Both take two 32-bit halves of an XOR.
+Custom operation 0 measures selected bits, 2 measures all bits. Only the
+live unit supports operation 1, replacement of the mask. Its reset keeps
+all 64 bits. The static unit keeps 0x7c7c7c7c3c3c343c. No physical device
+was tested. There are no board images or pin assignments in this kit.
+
+The source of the handwriting and the adaptations is credited in DATA.md.
+The data and its adaptations are available under CC BY 4.0.

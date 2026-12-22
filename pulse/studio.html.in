@@ -131,6 +131,11 @@ h1 i{color:var(--sea)}
 .caption{padding-top:14px;display:flex;align-items:baseline;gap:9px}
 .caption::before{content:"";display:block;flex:none;width:8px;height:8px;background:var(--sea);border-radius:50%}
 .caption b{color:var(--ink)}
+.proof{margin:24px 0 0;padding:22px 24px;border-radius:10px;background:var(--fog);display:grid;grid-template-columns:1fr auto;gap:15px 30px;align-items:center}
+.proof[hidden]{display:none}
+.proof p{max-width:75ch;font-size:14px}
+.proof a,.proof button{display:block;font-size:14px;color:var(--sea);font-weight:600;text-align:left;text-decoration:underline;text-underline-offset:3px;padding:6px 0}
+.proof output{display:block;max-width:28ch;font-size:13px;line-height:1.5}
 .measure{margin:40px 0 0;padding-top:27px;border-top:1px solid #a6b9b3}
 h2{font-size:clamp(32px,3.8vw,46px);margin:7px 0 26px}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,6vw,80px)}
@@ -167,7 +172,8 @@ footer .note{max-width:96ch}
  body{padding-inline:14px}
  header{min-height:59px}.brand{gap:8px}.brand strong{font-size:21px}.brand span{font-size:10px;padding-left:10px}
  .hero h1{font-size:clamp(34px,8.4vw,43px)}.hero{padding:22px 0}.hero p{font-size:15px}
- .studio,.stats,.details{grid-template-columns:minmax(0,1fr)}
+ .studio,.stats,.details,.proof{grid-template-columns:minmax(0,1fr)}
+ .proof{padding:18px}.proof output{max-width:none}
  .rail{position:sticky;top:0;z-index:4;box-shadow:0 1px 0 var(--line)}
  .step{padding:12px 0 9px;text-align:center}.step b{font-size:14px}.step small{font-size:11px}.step .ribbon{display:none}
  .panel{padding:20px}.phone{display:block;font-size:14px;color:var(--mint)}
@@ -181,6 +187,7 @@ footer .note{max-width:96ch}
  .details{gap:13px}.caption{font-size:12px}
 }
 @media(max-width:385px){.brand span{display:none}.panel{padding:15px}.control button{padding-inline:8px}.bar b{font-size:11px}}
+@media(max-width:355px){.step small{display:block;max-width:40px;margin-inline:auto;line-height:1.15}.step b{font-size:13px}}
 @media print{body{padding:0}.rail{position:static}button{print-color-adjust:exact}.measure,.panel{break-inside:avoid}}
 </style>
 </head>
@@ -192,7 +199,7 @@ footer .note{max-width:96ch}
 <main>
   <div class="hero">
     <h1>Which rows can we <i>lose?</i></h1>
-    <p>A simulated processor gave up one row of pixels at a time. Move from G0 to G4 to see what it could still read. Then try your own handwriting.</p>
+    <p>This handwritten 8 becomes a 1 when the simulated processor drops four rows. Choose Exact to see why it can ignore 29 individual pixels and keep every answer.</p>
   </div>
   <noscript>This offline demonstration needs JavaScript to run the classifier.</noscript>
   <nav id="stages" class="rail" aria-label="Choose a stage"></nav>
@@ -246,6 +253,18 @@ footer .note{max-width:96ch}
     </section>
   </div>
   <p class="caption note"><span><b>Try the first example at G0 and G4.</b> The gallery includes a change of prediction and a persistent error. <span id="hint"></span> Edits run on your device. The test results stay fixed.</span></p>
+  <section id="kit" class="proof" hidden>
+    <div>
+      <h3>What fits in a smaller circuit?</h3>
+      <p id="area"></p>
+      <p class="note" style="margin-top:7px">Download both classifiers, their 1,867 checks and the proof for the 35 retained pixels. The kit includes Verilog source and a testbench.</p>
+    </div>
+    <div>
+      <a href="data:application/zip;base64,@@KIT@@" download="pulse-kit.zip">Download circuit kit ↓</a>
+      <button id="rerun">Recalculate all four choices</button>
+      <output id="replay" role="status"></output>
+    </div>
+  </section>
   <section class="measure" id="evidence">
     <div class="overline">Recorded experiment &nbsp; / &nbsp; One history</div>
     <h2>What did each change cost?</h2>
@@ -271,7 +290,7 @@ footer .note{max-width:96ch}
     <div class="details">
       <section><strong>Inside the classifier</strong>
         <p>Each original pixel records how much ink fell in one part of a handwritten image. A value of eight or more becomes a lit square. Each digit has a template formed by majority vote over its examples in the first 3,000 training rows.</p>
-        <p>The browser counts differences only on the active rows. Row 1 is at the top, with the least significant bit on the left. You can still draw on hidden rows and recover the ink by moving to an earlier stage.</p>
+        <p>The browser counts differences only at active pixels. Row 1 is at the top, with the least significant bit on the left. You can draw on hidden pixels and see the ink by moving to an earlier stage.</p>
       </section>
       <section><strong>Inside the search</strong>
         <p>For each change the processor tried removing every remaining row in turn. It kept the choice with the most correct answers on a fresh set of 128 design images. The topmost row wins a tie.</p>
@@ -361,6 +380,34 @@ const views = data.exact ? [...data.stages,data.exact] : data.stages;
 const masks = views.map(s => word(s.mask));
 const costs = data.costs;
 const probes = data.exact ? probesFor(centers,masks[0],masks[5]) : [];
+if(data.dedicated && data.windows) {
+  $('kit').hidden = false;
+  const [before,after] = data.dedicated;
+  text('area','The exact classifier used '+fmt(after)+' logic cells, down from '+fmt(before)+
+    '. Inside the full processor we kept the original counting instruction too. That design grew from '+
+    fmt(views[0].comb)+' to '+fmt(views[5].comb)+' cells.');
+  $('rerun').addEventListener('click', () => {
+    let parent=masks[0], n=0;
+    for(let g=0;g<4;g++) {
+      let best=-1, next=0n;
+      const scores=[];
+      for(let j=0;j<8;j++) {
+        if(!active(parent,8*j)) continue;
+        const child=parent ^ (255n << BigInt(8*j));
+        let hits=0;
+        for(const [x,y] of data.windows[g]) hits+=Number(infer(word(x),centers,child).digit===y);
+        if(hits>best){best=hits;next=child;}
+        scores.push([j,hits]);n++;
+      }
+      if(data.windows[g].length!==128 || next!==masks[g+1] ||
+        JSON.stringify(scores)!==JSON.stringify(views[g].scores)) {
+        return text('replay','Mismatch at G'+g+'. The replay failed.');
+      }
+      parent=next;
+    }
+    text('replay','All '+n+' scores and four choices match the processor log. Replayed on 512 design images in this browser.');
+  });
+}
 if (data.exact) text('hint','Exact is a separate compiler pass. Try its one-pixel tests.');
 $('stages').style.gridTemplateColumns = 'repeat('+views.length+',minmax(0,1fr))';
 let stage = 0, sample = 0, image = samples[0][0], cursor = 0, probe = -1;

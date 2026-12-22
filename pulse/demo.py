@@ -1,8 +1,11 @@
 """Build an offline inference playground from a completed Pulse report."""
+import base64
+from io import BytesIO
 import json
 import math
 from pathlib import Path
 import re
+from zipfile import ZipInfo, ZipFile
 
 from tools.record import require
 
@@ -78,11 +81,31 @@ def _validate(data):
                 'separate support pass')
 
 
-def render(report: dict) -> str:
+def kit(archive):
+    """Only verified source files. Deliberately exclude device-specific images."""
+    base = Path(__file__).parent
+    files = {'reference.v':archive.data['direct']['classifier.v'],
+             'classifier.v':archive.data['reduced']['classifier.v'],
+             'live_pcpi.v':archive.data['live']['extension.v'],
+             'static_pcpi.v':archive.data['fixed-7c7c7c7c3c3c343c']['extension.v'],
+             'check.v':archive.data['reduced']['bench.v'],
+             'rows.hex':archive.data['reduced']['rows.hex'],
+             'certificate.json':(base/'support.json').read_bytes(),
+             'DATA.md':(base/'data/README.md').read_bytes(),
+             'CC-BY-4.0.txt':(base/'data/CC-BY-4.0.txt').read_bytes(),
+             'README.txt':(base/'KIT.txt').read_bytes()}
+    data = BytesIO()
+    with ZipFile(data,'w') as z:
+        for name,raw in files.items():
+            z.writestr(ZipInfo(name),raw)
+    return data.getvalue()
+
+
+def render(report: dict, download=b'') -> str:
     _validate(report)
     # Treat the evidence as text, including any diagnostic produced by a tool.
     data = json.dumps(report, sort_keys=True, ensure_ascii=True, allow_nan=False, separators=(',', ':'))
     data = data.replace('<', r'\u003c').replace('>', r'\u003e').replace('&', r'\u0026')
     template = Path(__file__).with_name('studio.html.in').read_text(encoding='utf-8')
     require(template.count('@@REPORT@@') == 1, 'report insertion point')
-    return template.replace('@@REPORT@@', data)
+    return template.replace('@@KIT@@',base64.b64encode(download).decode()).replace('@@REPORT@@', data)
