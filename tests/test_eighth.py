@@ -18,8 +18,10 @@ from eighth.moves import rule_out_shorter, shortcut
 from eighth.orders import count
 from eighth.referee import verify as second_check, inconsistent
 from eighth.six_letters import catalog, check_path, ROUTES
+from eighth.ties import inputs
+from eighth.bytespace import payload
 from bridge.check import initial
-from eighth.witness import E, V, EXAMPLES, instance, evaluate
+from eighth.witness import E, V, EXAMPLES, instance, evaluate, expand
 from seven.coverage import solve as cover
 
 
@@ -195,3 +197,55 @@ class Eighth(unittest.TestCase):
         bad = sum(Fraction(7-t,42)*Fraction(comb(4,t),comb(7,t)) for t in range(1,5))
         self.assertEqual(bad, Fraction(9,70))
         self.assertEqual(bad, 1-Fraction(adverse[0]['safe'], adverse[0]['total']))
+
+    def test_strict_detour(self):
+        block = next(b for k,b in inputs() if k==['mem_ctrl',32,8,129])
+        price = cost_fn(block)
+        start = initial(block,8)
+        for old in start:
+            detour = start-{old}|{bytes.fromhex('ff0000')}
+            after = start-{old}|{bytes(2)}
+            self.assertEqual([price(s) for s in [start,detour,after]], [104,103,100])
+
+    def test_small_static_box(self):
+        job = json.loads((HERE/'examples.json').read_text())[-1]
+        block = [w for w,n in job['words'].items() for _ in range(n)]
+        static = frozenset(job['old'])-{'AACC','AADD'}|{'AA','CC','efgh','abc'}
+        self.assertEqual((payload(static),cost_fn(block)(static)), (35,802))
+        price = cost_fn(block)
+        for path,peak in zip(job['paths'], [32,34,36], strict=True):
+            box = frozenset(job['old'])
+            bills, sizes = [price(box)],[payload(box)]
+            for move in path['steps'].split():
+                a,b = map(expand,move.split('/'))
+                box = box - {a}
+                if b:
+                    box |= {b}
+                bills.append(price(box))
+                sizes.append(payload(box))
+            self.assertEqual(box,frozenset(job['target']))
+            self.assertEqual(bills,path['bills'])
+            self.assertEqual(max(sizes),peak)
+
+    def test_ninth_stamp_before_tenth(self):
+        # Independent minimum over every box by bytes and slots. Fix the
+        # shared stamps, then all other decisions belong to single words.
+        job = json.loads((HERE/'examples.json').read_text())[-1]
+        for pair in [None,*job['shared']]:
+            chosen = frozenset([pair]) if pair else frozenset()
+            table = {(payload(chosen),len(chosen)):0}
+            for word,n in job['words'].items():
+                cost = cost_fn([word]*n)
+                local = set(candidates([word]))-set(job['shared'])
+                nxt = {}
+                for k in range(len(local)+1):
+                    for sub in combinations(local,k):
+                        extra = payload(sub)
+                        price = cost(chosen.union(sub))
+                        for (size,num),bill in table.items():
+                            key = size+extra,num+k
+                            if key[0]<=33:
+                                nxt[key] = min(nxt.get(key,10**6),bill+price)
+                table = nxt
+            self.assertGreaterEqual(min(v for (b,m),v in table.items() if m==9),858)
+            self.assertGreaterEqual(min(v for (b,m),v in table.items() if b<=32),852)

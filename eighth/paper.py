@@ -26,7 +26,7 @@ ink,blue,red,muted = '#142b39','#005e6a','#9d371e','#415967'
 paper,light,warm,rule = '#fdfbf6','#e2efed','#f6e6db','#bccace'
 R,I,T,H,B,M = 'Times-Roman','Times-Italic','Times-Bold','Helvetica','Helvetica-Bold','Courier-Bold'
 page_no=0
-PAGES=14
+PAGES=15
 
 # Static attachments only. Opening the document runs no code.
 attachments = {'referee.txt':here/'referee.py','layer.jsonl.xz':root/'seven/layer.jsonl.xz',
@@ -126,6 +126,7 @@ long_words=read('six_letters.json')
 peaks=[p['peak'] for p in job['paths']]
 blocks=json.loads(zlib.decompress((here/'optima.zlib').read_bytes()))
 trace=next(x['trace'] for a,n,k,i,x in blocks if (a,n,k,i)==('mem_ctrl',32,8,129))
+need(sum(n for r,q,m,o,n in moves if m==4)==8 and sum(n for r,q,m,o,n in moves if o==4)==6,'moves')
 need(peaks==[942,858,852] and job['end']==846 and len(blocks)==12616,'job or data')
 need(ties['targets']==3757054 and ties['by_distance']['6']==2,'tie counts')
 
@@ -181,7 +182,7 @@ para(678,'We also checked all 65 stamps directly. Below 858 with one spare, 1,15
 
 page('04    /    The theorem','Why seven still works')
 para(138,'Start with k different whole four-letter words. Give every word a positive weight, such as the number of copies ordered. Choose any final box of k distinct stamps whose total weighted bill is no higher. Distance counts old entries missing at the end.',210,14)
-para(224,'One move can remove one stamp, add one, or do both at once. A new stamp works immediately. With q spares, the box holds at most k + q stamps. The bill can rise after a saving. It must never exceed the starting bill, and it must return all borrowed space.',300,13.7)
+para(224,'One move can remove one stamp, add one, or do both at once. A new stamp works immediately. With q spares, the box holds at most k + q stamps. The bill can rise after a saving. Keep it at or below the starting bill. Return all borrowed space.',300,13.7)
 rect(49,315,514,158,light)
 para(340,'Fix one shortest spelling per word in the final box. Among old words that leave, forbid any two from using the same two distinct incoming stamps, even in reverse order. One such choice of spellings suffices. A stamp used twice in one word is allowed.',399,13.2,63,486,R,blue)
 para(422,'Under this rule one spare suffices through distance seven. At eight, two always suffice and can be necessary. Without the rule, the first failure of one spare is at seven.',460,13.3,63,486,T,blue)
@@ -206,7 +207,7 @@ for j,(name,values,col) in enumerate([
         dot(x,a,3,col)
         label(x,a-9,v,M,10,col,'center')
 label(49,440,'The vertical scales differ. Read each row from the starting bill through eight swaps.',I,12.6,muted)
-para(478,'A cheaper box, if one existed, was within three entries. Eight cases needed four moves at minimum space. Six still did with one spare. How far away was the cheapest possible box?',532)
+para(478,'A saving was always within three entries when possible. Eight cases took four moves with the fewest spares. Six still did with one spare. How far away was the cheapest box?',532)
 table(565,['Cells / places','Cases','Could improve','Need 7*','Need 8*'],
       [(key.replace('/',' / '),f"{v['total']['cases']:,}",
         f"{v['total']['cases']-v['total']['0']:,}",v['total'].get('7',0),v['total'].get('8',0))
@@ -217,7 +218,7 @@ page('06    /    The tie test','Which eight came first?')
 para(143,'All 32 words in memory-controller block 129 occur once. Put any eight whole words on the shelf and the bill is 104. We had decided to put them in byte order. That innocent decision accounts for seven of the eight changes.',219,15)
 heading(251,'Same price, different starting boxes')
 para(279,'Look again at the final box. Seven of its stamps are whole words. The eighth prints two zero bytes. Choose the seven whole words at the outset and only one change remains. From our recorded start, getting there still costs seven swaps. Each keeps the bill at 104.',373)
-para(376,'Keep the words above the frequency cutoff. Call them H. Let T be the words tied there. If q places remain, take as many as possible from the goal. Calling the whole words in the goal W, the closest starting box shares this many entries with the goal.',468)
+para(376,'Keep the words above the frequency cutoff. Call them H. Let T be the words tied there. If q places remain, take as many as possible from the goal. Let W be the whole words in the goal. The closest start shares this many entries with the goal.',468)
 label(306,469,'size of W in H  +  min(q, size of W in T)',T,14,blue,'center')
 heading(505,'A statement about every cheapest box')
 para(528,'Pick any goal that is cheapest. Its closest tied start is at most six entries away in these data. Reach it by equal-price swaps and apply the six-entry guarantee. The closest start can depend on the goal. Page 12 checks all 31,824 goals of block 129.',609)
@@ -226,26 +227,35 @@ para(650,'Every best whole-word start can reach every cheapest box with one spar
 link(49,730,'Counting proof and both sets of results',source+'RESULTS.md')
 
 page('07    /    The order of moves','Which stamp goes in first?')
-para(141,'The shop kept a record of one good route. Suppose the person on the next shift has the same order and the same stamps, but puts them in another way. Can that alone put the job over budget?',213,15,face=I,col=blue)
-heading(235,'One exception in thirty')
 stats=orders['paths']
 odd,=[v for v in stats if v['safe']!=v['total']]
 need(len(stats)==30 and sum(v['nonincreasing']==v['total'] for v in stats)==29 and
      odd['case']==['mem_ctrl',32,8,75] and odd['safe']*70==61*odd['total'],'orders')
-para(264,'Keep one recorded best box in each of the 30 distant cases on page 5. Take every possible order of departures and arrivals, one swap per absent entry. In 29 cases no direct order ever raises the bill. At memory-controller block 75, nine in seventy orders go over budget.',334,13.8)
-rect(49,350,514,79,warm)
-label(65,375,'Block 75    /    Eight places    /    Start at 101 presses',B,11,red)
-label(65,404,'Remove 0000111f',M,12)
-label(244,404,'Add 0000',M,12)
-label(536,404,'98 presses',T,15,blue,'right')
-label(65,422,'Remove 0000111f',M,12)
-label(244,422,'Add 000000',M,12)
-label(536,422,'102 presses',T,15,red,'right')
-para(460,'Each two digits name a byte. The shorter stamp helps more words. Of the seven departing words, three begin with three zero bytes and four begin with just two. Five arrivals are whole words. Until a short stamp arrives, every swap ties.',527,13.7)
-para(531,'Outside the start, four words contain only the double and one has the triple. Bringing the double first saves at least five at a cost of three and covers any later rise of one. The triple first saves two for the outside word and two per departed triple word. It fails only if all three still remain. Whole-word swaps cannot raise the bill. A later double saves at least four.',628,12.8)
-para(649,'Of 42 ordered positions for the triple and double, 7 - t put the triple at step t and the double later. Independently, the first t departures all come from the four in a fraction C(4,t)/C(7,t) of orders. Multiply the two fractions and sum for t = 1 to 4. The answer is 9/70.',706,12.5)
-link(49,726,'Derivation and counts for every saved destination',source+'RESULTS.md')
-link(370,726,'Check the order count',source+'orders.py')
+para(137,'Take the 30 saved destinations. Try every order of departures and arrivals, one swap per missing entry. In 29 cases no direct order ever raises the bill. In memory-controller block 75, nine in seventy orders go over budget. Here is the entire block, two digits per byte.',204,13.5)
+case75=next(block for key,block in inputs() if key==odd['case'])
+goal75=next(r['target'].split() for a,n,k,i,r in blocks if [a,n,k,i]==odd['case'])
+start75={w.hex() for w in sorted(set(case75),key=lambda w:(-case75.count(w),w))[:8]}
+rect(49,201,514,100,light)
+for i,w in enumerate(case75):
+    col=red if w.hex() in start75-set(goal75) else blue if w.hex() in set(goal75)-start75 else ink
+    x=59+62.5*(i%8)
+    y=224+(i//8)*21
+    if col==red:
+        rect(x-1.8,y-10,57.5,13.7,warm)
+    elif col==blue:
+        line(x,y+2,x+54,y+2,blue,1.2)
+    label(x,y,w.hex(),M,11.25,col)
+para(323,'Keep 44444444, which occurs twice. Every other word occurs once. The seven shaded words leave. Bring in the five underlined words and two short stamps, 0000 and 000000. The five contain neither short stamp.',377,13.1)
+label(49,402,'Eight places    /    Start at 101 presses    /    Remove 0000111f',B,11,muted)
+label(62,429,'Add 0000',M,12)
+label(176,429,'98 presses',T,15,blue)
+label(328,429,'Add 000000',M,12)
+label(466,429,'102 presses',T,15,red)
+para(459,'Three departing words start with three zero bytes. Four start with just two. Outside the start, four words contain only the double and one has the triple. Bring the double first and it saves at least five against three lost. A later triple costs at most one extra press.',535,13.1)
+para(540,'Bring the triple first and it saves two on the outside word and two per departed triple word. The bill exceeds 101 exactly if all three still remain. Whole-word swaps cannot raise the bill. A later double saves at least four.',610,13.1)
+para(619,'Of 42 ordered positions for the triple and double, 7 - t put the triple at step t and the double later. Independently, the first t departures all come from the four in a fraction C(4,t)/C(7,t) of orders. Multiply and sum for t = 1 to 4 to get 9/70. Here C(n,t) counts ways to choose t from n.',705,13.1)
+link(49,722,'Derivation and counts for every saved destination',source+'RESULTS.md')
+link(370,722,'Check the order count',source+'orders.py')
 
 page('A    /    Attainment','The three routes')
 para(139,'Read down a column. The left stamp leaves as the right one arrives. A dash means none. If swaps must be split, one more place suffices. Insert before deleting. Conversely, erase each visit to that extra top size in a split route. Its neighbors differ by at most one swap. Thus the minimum peak is unchanged with that extra place.',211,13.1)
@@ -267,7 +277,7 @@ heading(552,'What if we pay by the byte?')
 need(byte_test['excluded_budget']==35 and byte_test['reachable']==1096 and
      byte_test['boundary']==277842 and byte_test['least_exit']==858,'payload')
 para(579,'Pack each letter into one byte. Let the number of stamps vary. The old box takes 32 bytes and the new one 22. Read down the last column again. Its largest payload is 36 bytes. We can finish with less space than we began with and still need four extra bytes along the way.',655,13.3)
-para(666,'At 35 bytes and at most 852 presses, 1,096 boxes are reachable. None wins at 32 bytes or less. All 277,842 distinct exits cost at least 858. This check keeps private fragments. It omits tags, addresses, alignment and the cost of writing.',714,12.7)
+para(666,'At 35 bytes and at most 852 presses, 1,096 boxes are reachable. None wins at 32 bytes or less. All 277,842 distinct exits cost at least 858. Page 14 proves this limit by hand. We omit tags, addresses, alignment and the cost of writing.',714,12.7)
 link(49,728,'All paths and bills',source+'examples.json')
 link(226,728,'Check the byte limit',source+'bytespace.py')
 link(403,728,'Read the byte trace',source+'bytespace.json')
@@ -326,7 +336,7 @@ shared=orders['example']['shared']
 keys=sorted(set(shared)-{'0000'})
 table(578,['Rival',*keys],[('Alone',*[shared[k][0] for k in keys]),
     ('After 0000',*[shared[k][1] for k in keys])],[58,201,255,307,360,415,470,553],21)
-para(652,'Without 0000, eight stamps save at most 4 + 4 + 6 × 3 = 26. With it, only the eighteen whole words without 0000 still save three. Exactly C(18,7) = 31,824 boxes win at 93. All lose the eight original stamps. Strict descent requires 0000 first. Then each later swap saves one.',726,13.1)
+para(649,'Without 0000, eight stamps save at most 4 + 4 + 6 × 3 = 26. With it, only the eighteen whole words without 0000 still save three. Exactly C(18,7) = 31,824 boxes win at 93. All lose the eight old stamps. A direct eight-swap route to any optimum must install 0000 first to fall at every step. Allow a detour and ff0000 can go first. Replace it with 0000 next. The bill goes from 104 to 103 to 100, then falls by one at each swap.',727,12.5)
 
 page('F    /    External inputs','What the circuits supplied')
 para(137,'We used the 20 arithmetic and control designs from the pinned EPFL suite, excluding the three very large designs. ABC mapped the logic to tables with at most five inputs. For two through five inputs we repeated each truth table to 32 bits and wrote the low byte first. We kept file and pin order. Yosys checked the table values.',217,13.1)
@@ -346,7 +356,19 @@ para(505,'Only the 64-cell cases needed a spare for a first saving. Each tied be
 para(591,'After the first test we asked for a global optimum. For each subset of shared pieces fill remaining places with whole words ranked by frequency times extra presses without that word. A private fragment cannot be optimal. Buying its whole word strictly helps, or it is redundant and we can buy another missing word.',666,13.1)
 para(678,'C++ checked 192,786,831 subsets. Python checked the best prices and tie counts separately. Counting tied choices within cases gave 3,757,054 optimal boxes. Just two were six entries from a closest tied start. None was farther.',726,12.4)
 
-page('G    /    Evidence','How to challenge the result')
+page('G    /    Proof by hand','The ninth stamp')
+para(139,'A box can be cheap and still be out of reach. Take out AACC and AADD. Put in AA, CC, efgh and abc. That box fits in 35 bytes and costs 802 presses. But can we get there one move at a time?',198,14.7,face=I,col=blue)
+para(213,'Suppose the bill stays below 858 with 35 bytes. Until the first tenth stamp, page 3 allows at most one double letter. Reaching two would cost at least 858 with nine or fewer stamps. Adding a tenth must be a pure insertion of at least two bytes. The preceding nine stamps must fit in 33 bytes. We will rule that out.',303,13.1)
+heading(304,'How much can a freed byte buy?')
+para(328,'Every private stamp of AACC contains the middle AC. At most one fits and it overlaps both ends. On each old word keep only the longest private stamp for pricing. Extra stamps still cost bytes. Let H be the sum of the bytes freed in the table.',418,13.1)
+table(402,['Longest private stamp','Whole','Triple','Middle two','None'],
+      [('Bytes freed, h',0,1,2,4),('Least loss with one double',0,42,84,84),
+       ('Loss without a double',0,42,84,126)],[58,283,361,478,552],21)
+para(501,'Old words lose at least 21H presses. Outside private stamps earn at most 21 per byte. Only a whole lowercase word earns that rate. A triple saves at most 56, falling seven short of 63. A private pair saves at most 28. A repeated word saves at most 27 in total.',554,12.8)
+para(570,'With one double and at most 33 bytes, at most H - 1 bytes remain for outside stamps. The double saves 18, so the excess is at least 21 - 18 = 3. Every loose bound costs at least seven more. Equality needs exactly 33 bytes, all in whole words except the double. Four times an integer plus two cannot be 33.',635,12.6)
+para(647,'With no double, at most H + 1 bytes remain. For H at least two we lose at least 21H + 42 and save at most 21H + 21. At H = 1 we lose 42 against at most 28 saved. At H = 0 the ninth stamp cannot fit. A finish at 32 bytes with zero or one double saves nothing. The middle route on page 8 fits in 34 bytes. At both 34 and 35 the best peak is exactly 858.',727,12.6)
+
+page('H    /    Evidence','How to challenge the result')
 para(139,'We measured how much room a change needs while the old order can still be filled. A processor would also pay to plan, check and write a change. We did not measure a speedup or show that improvements compound. The circuit exercise tests a representation we chose. It cannot establish how often real designs need extra space.',224,13.4)
 heading(244,'Check the upper proof with this file alone')
 para(271,'This PDF carries two compressed tables and a plain text verifier. Save the attachments together. Read the verifier before running it with Python 3.10 or later. With Poppler installed the two commands below reproduce the table on page 10 in an empty directory containing this PDF.',339,13.2)
@@ -364,12 +386,11 @@ x=link(49,565,'First test and scope',source+'PROTOCOL.md')
 x=link(x,565,'Data and tie proof',source+'RESULTS.md')
 x=link(x,565,'Proof tables',source+'README.md')
 link(x,565,'Review and answers',source+'REFEREE.md')
-para(592,'Codex wrote the code and text. Gemini Neon Extra High proposed the five-letter alphabet example, challenged the proof and suggested the six-letter test. The move, order and byte checks followed review. This technical report has had no human peer review.',641,12.3)
-para(657,'The related work below considers changing sets under a value or size limit. Here the question is the first failure at a given distance under the stated word and spelling rules. We make no priority claim.',698,12.1)
-link(49,705,'EPFL benchmarks, Amaru et al. (2015)','https://si2.epfl.ch/~demichel/publications/archive/2015/IWLS15.pdf',9.6)
-link(286,705,'Reconfiguration, Ohsaka and Matsuoka','https://arxiv.org/abs/2111.14030',9.6)
-link(49,725,'Vertex cover schedules, Censor-Hillel et al. (2022)','https://doi.org/10.4230/LIPIcs.ITCS.2022.36',9.6)
-link(337,725,'Earlier six-entry proof',base+'seven/PROOF.md',9.6)
+para(589,'Codex wrote the code and text. Gemini Neon Extra High proposed the five-vertex example, challenged the proofs and suggested the six-letter test. Review led to the move, order and byte checks. No human peer review or claim of priority.',636,12)
+para(643,'The first source supplies the circuits. The other two study changes under value or size limits. Here the question is the first failure under specific spelling rules.',676,11.8)
+link(49,688,'L. Amarù, P.-E. Gaillardon and G. De Micheli. The EPFL Combinational Benchmark Suite. IWLS 2015.','https://si2.epfl.ch/~demichel/publications/archive/2015/IWLS15.pdf',9.5)
+link(49,707,'N. Ohsaka and T. Matsuoka. Reconfiguration Problems on Submodular Functions. WSDM 2022.','https://doi.org/10.1145/3488560.3498382',9.5)
+link(49,726,'K. Censor-Hillel, Y. Maus, S. Romem-Peled and T. Tonoyan. Distributed Vertex Cover Reconfiguration. ITCS 2022.','https://doi.org/10.4230/LIPIcs.ITCS.2022.36',9.2)
 need(page_no==PAGES,'page count')
 c.save()
 print(out.name,page_no,'pages')

@@ -8,7 +8,7 @@
 |---|---|
 | `make eighth` | Python 3.10+ standard library. Check the [prior six-change certificate](seven/layer.jsonl.xz), [1,143 classes](eighth/proof.jsonl.xz), [three full examples](eighth/examples.json), [two route bounds](eighth/margin.py) and [all 12,616 classifications](eighth/blocks.zlib). |
 | `python3 -B -m eighth.moves` | Reprice the 2,948 improving cases and verify the [shortest move counts](eighth/moves.json) at minimum space and with one spare. Included in `make eighth`. |
-| `make eighth-test` | Seventeen regression tests including the second checker, route orders, six-letter capacity, shortest paths, a corrupted bill, false uniqueness, a solver false lead, invalid prefixes, omitted orbits, clause logic and brute force on tiny dictionaries with ties. |
+| `make eighth-test` | Twenty regression tests including the second checker, route orders, six-letter capacity, shortest paths, a corrupted bill, false uniqueness, a solver false lead, invalid prefixes, omitted orbits, clause logic and brute force on tiny dictionaries with ties. |
 | `make eighth-optimum` | Python and C++17. [Count all tied completions](eighth/ties.py), [independently enumerate every subset](eighth/enumerate.cpp), [verify saved global optima and high-distance paths](eighth/verify_optimum.py) and [recompute both extreme targets](eighth/edge.py). |
 | `make eighth-review` | A second [certificate verifier](eighth/referee.py), [six-letter counterexample](eighth/six_letters.json), [bytes instead of slots](eighth/bytespace.json) and [all direct swap orders](eighth/orders.json) to the 30 saved distant targets. |
 | `make eighth-audit` | The preceding commands, receipt digests, links, claims and demo reconstruction. No solver, downloads or model service required. |

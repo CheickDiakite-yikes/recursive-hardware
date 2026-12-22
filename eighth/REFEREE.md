@@ -22,6 +22,44 @@ counts. Gemini also helped develop the example in an [earlier
 conversation](REVIEW.md). These are our summaries of automated criticism.
 Neither model agreement nor this exchange constitutes peer review.
 
+### Reread and corrections
+
+Gemini reported reading all 14 pages of the [revision at
+933d863](receipts/manuscript/933d863/eighth.pdf). It gave the matching
+[file digest](receipts/manuscript/933d863/digests.out) and listed the three
+attachments. Its recommendation changed to **accept with minor revision
+as a discrete mathematics technical note**, conditional on checking the
+verifier and correcting page 12. It did not execute the attachments.
+We [ran them in isolation](receipts/manuscript/933d863/alone.out). There
+has been no submission or acceptance by a journal or conference.
+
+* **Does every strictly decreasing route start with 0000?** No. That
+  statement needs the word *direct*. Gemini supplied ff0000 as a detour.
+  We checked all eight possible first removals. The bill falls from 104
+  to 103. Replace ff0000 by 0000 to reach 100, then exchange the seven
+  remaining old words for seven goal words to reach 93. Every move helps.
+  The detour takes nine swaps. A direct eight-swap descent must start
+  with 0000, since any other incoming stamp ties at 104. The final page 12
+  and a [regression test](../tests/test_eighth.py) make this distinction.
+* **Can a reader check 9/70?** We added every word of block 75 to page 7,
+  distinguished the departing and arriving whole words, and gave the
+  frequencies. The last page now includes the titles, authors, years
+  and venues of the three cited papers.
+* **What can readers check without a computer?** Gemini verified the
+  31,824 count by hand. Its strongest remaining technical objection
+  concerned the reliance on enumeration for the byte lower bound. We
+  derived the argument below and sent it back for a fourth challenge.
+  Gemini found it sound and asked us to explain overlapping fragments
+  and the seven-press gap explicitly. The [15-page edition](../output/pdf/eighth.pdf)
+  includes those details. Gemini reviewed the preceding PDFs and this
+  argument separately. The final typeset file was checked locally.
+* **What remains open?** How early can one spare fail at length six?
+  What is the exact worst-case growth beyond eight replacements or
+  under byte budgets? Does any processor pay back the whole cost of
+  redesign? The arithmetic on two example orders settles none of these
+  questions. The upper proof still assumes more mathematics than the
+  print-shop story. The full circuit census requires the repository.
+
 ## Does the threshold survive six letters? (original pages 1, 4, 7)
 
 No. Page 2 said every word had four letters, but the headline and the
@@ -117,6 +155,56 @@ establishes a minimum of four extra payload bytes on this instance.
 The exploratory search at 36 stopped at a size limit. The explicit path
 settles sufficiency. This says nothing about a general byte threshold,
 tag bits, alignment, a physical atomic writer, search cost or throughput.
+
+### A hand proof of the byte threshold
+
+Gemini pointed out that cheap boxes already fit in 35 bytes. Replace
+AACC and AADD by AA, CC, efgh and abc. The resulting ten entries
+cost 802 presses in 35 bytes. Can the shop reach them safely?
+
+Suppose the bill stays below 858 with capacity 35. Before the first ten-entry
+box there can be at most **one** shared double letter. The first two
+would already cost at least 858 with at most nine stamps by the original
+slot bound. A jump from nine to ten requires a pure insertion of at least
+two bytes. Its predecessor must have nine stamps in at most 33 bytes.
+
+Let H be the sum over the eight old words of four minus the length of
+their longest private stamp, using zero length if absent. For AACC the
+private choices AC, AAC, ACC and AACC all cover the middle AC and touch
+both end pairs. Only the longest can help. The same holds for every
+old word. Extra private stamps still occupy space.
+
+| Bytes freed on one old word | 0 | 1 | 2 | 4 |
+|---|---:|---:|---:|---:|
+| Least loss with one shared double | 0 | 42 | 84 | 84 |
+| Loss without a shared double | 0 | 42 | 84 | 126 |
+
+The old words lose at least 21H. Every private stamp outside saves at
+most 21 per byte. Only a whole lowercase word attains that rate. A
+lowercase triple falls short by 63 − 56 = 7, a pair by 42 − 28 = 14.
+These bounds add over disjoint uses. A repeated word can save at most
+27 in total from a private triple or whole word. A shared double earns
+18 on its repeated word and consumes two bytes.
+
+* **One double.** At most H − 1 bytes remain for outside private stamps.
+  The excess is at least 21H − 21(H − 1) − 18 = 3. Any unused byte or
+  redundant old piece loses at least 21, any partial old purchase wastes
+  at least 21 compared with the table bound, and outside purchases lose
+  at least seven unless tight. Thus a bill below 858 requires exactly
+  33 bytes, all in whole words except that double. The size would be
+  two modulo four, an impossibility.
+* **No double.** With H at least two, the table gives a loss of at least
+  21H + 42 against savings of at most 21(H + 1). At H = 1 the loss is
+  42 and two outside bytes save at most 28. At H = 0 the ninth stamp
+  cannot fit. This exhausts all predecessors, even after detours.
+
+If the route never reaches ten entries, it cannot end cheaper in 32
+bytes. The same accounting gives an excess of at least zero without a
+double and 24 with one. The one-spare path fits in 34 bytes. Thus both
+34 and 35 bytes have exact minimum peak 858. At 36 bytes the peak is 852.
+An independent [test](../tests/test_eighth.py) fixes each possible shared
+set of size zero or one and combines **all** private subsets by entry count
+and payload, checking both critical inequalities without a path search.
 
 Recheck the additions with `make eighth-review eighth-test`. Use
 `make eighth-audit` to include the original tables and proof checks.

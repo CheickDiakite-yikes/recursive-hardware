@@ -11,7 +11,7 @@ Two jobs require changing every entry in a box of eight stamps. In one job, **ev
 
 * **What changed under review.** Six-letter words already permit failure at six entries. Charging one byte per letter instead of one slot per stamp, the four-letter example needs exactly 36 bytes to move safely from 32 to 22. A cheaper box may differ in just two stamps yet require four moves. Of the 30 saved distant destinations, 29 tolerate every direct swap order. At the other, 9 in 70 orders exceed the initial bill. [Evidence and scope](eighth/REFEREE.md).
 
-The paper includes both integer tables and a plain-text verifier. Page 14 gives the offline commands. Run `make eighth-audit` with Python 3.10+ and a C++17 compiler. [Commands, raw data and checks](MANIFEST.md) · [Clean rebuild](eighth/receipts/rebuild/rebuild.out). The result concerns a constrained update problem. We have not shown a net advantage from recursive hardware redesign.
+The 15-page paper includes both integer tables and a plain-text verifier. Page 15 gives the offline commands. Run `make eighth-audit` with Python 3.10+ and a C++17 compiler. [Commands, raw data and checks](MANIFEST.md) · [Clean rebuild](eighth/receipts/rebuild/rebuild.out). The result concerns a constrained update problem. We have not shown a net advantage from recursive hardware redesign.
 
 ## The seventh stamp
 

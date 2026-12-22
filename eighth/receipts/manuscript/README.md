@@ -17,7 +17,7 @@ uses a constructive upper bound and searches only at 35 bytes.
 
 ## Clean export
 
-The [ten commands](933d863/events.jsonl) ran in a new export of 933d863
+The [fourteen-page version](933d863/eighth.pdf) is the PDF Gemini read in the third round. The [ten commands](933d863/events.jsonl) ran in a new export of 933d863
 on the same Apple M4 Pro. [131 tests passed](933d863/tests.err).
 The [full audit](933d863/audit.out) ran in 99.9 seconds. The earlier
 seven-entry audit passed too. Both the demo and the revised PDF regenerated
@@ -31,7 +31,7 @@ omitted. No rerouting or physical measurement was part of this review.
 
 In an empty directory with the PDF, use Poppler to list and save three
 static attachments. The verifier is plain text. Inspect it and compare
-the hashes with page 14 before running. No project imports or network
+the hashes with page 15 before running. No project imports or network
 are needed.
 
 ```sh

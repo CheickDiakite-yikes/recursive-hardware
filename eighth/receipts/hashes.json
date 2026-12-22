@@ -21,11 +21,12 @@
   "eighth/optimum.py": "ad5fd0a64f7856a6bb6166dca1defb9178e5a3310e2ec3e15098f6cd40334064",
   "eighth/orders.json": "e8b7360294380ab75e2e563b8fc07e418dce10a94e811a30dd489c0ae712bca0",
   "eighth/orders.py": "6bfb101933bc4e69628f6cc968931502c4ec6e44ae19309a06d1513f52293249",
-  "eighth/paper.py": "1074cdb68ae3401206b545843b2beb6ab2963bf230f9c7e1383668fac72131f6",
+  "eighth/paper.py": "c3fa39a308cbb13bfcbf3fb2192edf2d773d69b935a7f223208d9fa2870d7655",
   "eighth/proof.jsonl.xz": "e034ff0868643f20a9b942953522b69a32753981f1edf0285068f2ae858a6f7a",
   "eighth/protocol.json": "2585f42eb618353cefccebc4e0afc4475d87f91c5caa8c717efe61fdc0369680",
   "eighth/rebuild.py": "5df63a82aa03b1cade6f370429d09005366dccc9b479dd7c97b4fb12d9f599dd",
   "eighth/receipts/manuscript/0d7fab5.pdf": "4b0b90afa6d3fdc3b53491d51e97cbb31234fdf6841323c26cf1726e6ab7d20b",
+  "eighth/receipts/manuscript/933d863/eighth.pdf": "4e4080be17f91b13e8bd6f88ed59fa0a63c763817feaa2bcd240488f34cd9a65",
   "eighth/receipts/manuscript/original.json": "c61731c692d55f34f8239b3ef26cd854dcd13dffb2f9496a2a6c145b78354bc9",
   "eighth/referee.py": "d7352599a45aabca840541e7db0d8a187872e1e2b3437d7516d5971a11c99449",
   "eighth/reprice.py": "c63a1cb3f6f0a3742f4e689908dda4ef6b767f3994501e08705ba0e5885a2b1e",
@@ -39,8 +40,8 @@
   "eighth/ties.zlib": "f339cc1c7399a4923e513c7eed7a9aef766edba4aee79743394c481e9ac853d6",
   "eighth/verify_optimum.py": "fd86475fc389af9407848ba0502ffe59bdcfa53ab04f47b6e465d8472ef44790",
   "eighth/witness.py": "17856d06b5533b92b1321aa573bae1b6c06d0b66a325cad787f46d446f42bae0",
-  "output/pdf/eighth.pdf": "4e4080be17f91b13e8bd6f88ed59fa0a63c763817feaa2bcd240488f34cd9a65",
+  "output/pdf/eighth.pdf": "9f338dd8d82935b39c3111a57a5b6484e46bc422d530b433cb6508e0a9af0599",
   "seven/layer.jsonl.xz": "28cc5168d333f1a9cea5843e0eff18bc31b8bc5e36769a8b630a80c7f4c06ddb",
   "seven/upper.py": "641cb45e632ee49f5c6b68866f940bb8894394b4e86804c151df7422caf00c56",
-  "tests/test_eighth.py": "97aa37fdc29fa7c23dc277c9bda586e78ac9b5701a2fdb22d01e08886b9e57c7"
+  "tests/test_eighth.py": "5508b74bf3c6f595e23951b1b4b404635f9bcc40b22b6ecd7af33fd5758a0218"
 }
