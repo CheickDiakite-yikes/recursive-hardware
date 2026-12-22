@@ -1,0 +1,42 @@
+{
+  "cap": {
+    "ALU54B": 0,
+    "DP16KD": 16,
+    "MULT18X18D": 0,
+    "TRELLIS_COMB": 2400,
+    "TRELLIS_FF": 650
+  },
+  "common_mhz": 25,
+  "date": "2026-12-22",
+  "inputs": {
+    "pulse/data/optdigits.tes.zlib": "9064a8d2ad5eea744fb9def36a4b9f12ad5bde86519ce12afc131b43feeb7466",
+    "pulse/data/optdigits.tra.zlib": "24d04d0a0a2d2d00169748c4ea27b2ae81f5838efda78f517b0dae4981bfaac4",
+    "pulse/data_model.py": "b560788a70b6da9c56aa9802e8002e2f10ad17da4a9099a5d3b7d265ec00eb06",
+    "pulse/split.py": "13159b1a50c9227d8bb9a14854ab37a139157700f2cb5ba9937408221ed8339e"
+  },
+  "limit_cycles": 10000000,
+  "max_loss_pp": 2,
+  "minimum_effect_percent": 5,
+  "route_seeds": [
+    7,
+    19,
+    41
+  ],
+  "rows": [
+    128,
+    32
+  ],
+  "split": [
+    "09e1a30edd84b30233a72f6819e46f95f048b7c240284854770af8b495986d78",
+    "e1802b9393eaa377298600b7f5d586923cc1e92e4a11c04bc37e8ec71ad5b046",
+    "230ff48207e5826f5f6ccde7fc413d2e46a50d74eb4698147d17a8b061a5f631",
+    "b165c0ca7f5416cd13f96bf50799d286e7fb124e78412492a1ca4253c95b5c04",
+    "2182cecbcef94680372c2c79dea6051886477171f77d17c18d6fc274f4c1bceb",
+    "beba1f0039221697403a856322f3ea666fc24a3650b55cc6c81b96ba98e696f5",
+    "89375863a77aadac28f5608323b9fecca7bb95a8fa1ab6cc9781dadcb7913961",
+    "c3915092b49fe2ac604b180fec729a9f89c36d37a002c23c8de88edcdb617faf",
+    "0c3a1ddbf13c6c85c56da2626a89cfc482b254336bcbbc46b4b02dc5e56114d8"
+  ],
+  "stages": 4,
+  "version": 1
+}
