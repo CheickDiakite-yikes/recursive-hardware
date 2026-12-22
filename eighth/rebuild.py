@@ -19,11 +19,14 @@ def main(root):
     run = Run(root/f'attempt-{attempt}')
     for stage, module, path, limit in [
         ('hints','search',root/'hints',420), ('proof','generate',root,500),
-        ('witness','witness',root/'examples.json',100), ('census','census',root,600)
+        ('witness','witness',root/'examples.json',100), ('census','census',root,600),
+        ('optima','optimum',root,600), ('ties','ties',root/'ties.json',180),
+        ('complete','verify_optimum',root/'ties.zlib',230), ('edge','edge',root/'edge.json',80)
     ]:
         output = run.call(stage,'python3','-B','-m','eighth.'+module,path,timeout=limit)
         print(stage,output.strip().splitlines()[-1],flush=True)
-    for name in ('proof.jsonl.xz','examples.json','blocks.zlib','summary.json'):
+    for name in ('proof.jsonl.xz','examples.json','blocks.zlib','summary.json',
+                 'optima.json','optima.zlib','ties.json','ties.zlib','edge.json'):
         if (root/name).read_bytes() != (HERE/name).read_bytes():
             raise ValueError(name+' differs, retain for inspection')
         print(name, 'identical')

@@ -1,5 +1,6 @@
 """Independent adversarial checks on the certificate logic and examples."""
 from itertools import combinations, product
+from collections import Counter
 import json
 import lzma
 import random
@@ -7,7 +8,9 @@ import unittest
 
 from eighth.check import case, verify, impossible, orbit, HERE
 from eighth.census import solve
-from bridge.check import cost_fn
+from bridge.check import cost_fn, candidates
+from eighth.ties import overlap
+from eighth.optimum import optimum
 from eighth.reprice import verify as reprice
 from eighth.witness import E, V, EXAMPLES, instance, evaluate
 from seven.coverage import solve as cover
@@ -102,6 +105,21 @@ class Eighth(unittest.TestCase):
             evaluate(21,14,[12]*5)
         with self.assertRaisesRegex(ValueError, 'second projected'):
             evaluate(21,14,[13]*5)
+
+    def test_ties_against_every_dictionary(self):
+        for v in ([1,1,1,1], [2,1,1,1], [3,2,2,2], [5,5,3,1]):
+            block = [w for w,c in zip([b'AAAA',b'AAAB',b'ABAB',b'BABA'],v) for _ in range(c)]
+            price = cost_fn(block)
+            for k in (2,3):
+                stock = list(map(frozenset,combinations(set(block),k)))
+                s = min(map(price,stock))
+                starts = [a for a in stock if price(a)==s]
+                boxes = list(map(frozenset,combinations(candidates(block),k)))
+                best = min(map(price,boxes))
+                obs = Counter(min(len(a-b) for a in starts) for b in boxes if price(b)==best)
+                self.assertEqual(optimum(block,k)[0],best)
+                hist, _, num = overlap(block,k,best)
+                self.assertEqual((hist,num),(obs,len(starts)))
 
     def test_circuit_check_rejects_tampering(self):
         x = [b'ABCD']*7+[b'ABCE']*7+[b'FGHI']*5+[b'FGHJ']*5

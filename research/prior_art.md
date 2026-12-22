@@ -150,3 +150,34 @@ Searched for “tokenization reconfiguration dictionary buffer swaps optimal par
 * [Ohsaka and Matsuoka, Reconfiguration Problems on Submodular Functions, §3, pp. 3–4](https://arxiv.org/pdf/2111.14030#page=3) provide the strongest direct objection. Maintaining a value threshold through small changes to selected sets is an established problem. Our independent weighted coverage examples are monotone submodular, and the no-spare version permits replacement at fixed size. With spare space we ask for the smallest additive capacity guaranteeing **no** loss over the source in a restricted intersection model. The row-overlap constraints, multiplicity bound, and exact first failures matter. The general problem statement cannot be claimed as new.
 
 These are comparisons of definitions and results from the papers. No external implementation, benchmark speed or processor claim enters this mathematical argument. This focused search does not establish priority.
+
+## 22 December 2026 UTC · One old row per distinct pair
+
+The [eight-change result](../eighth/README.md) concerns the amount of live
+capacity sufficient for every weighting, conditional on a multiplicity and
+a private-weight bound. I searched “vertex cover reconfiguration additive
+bipartite monotone schedule cycles graphs”, “Reconfiguration Problems on
+Submodular Functions coverage new results reconfiguration approximation”,
+“顶点覆盖 重构 问题 二部图 组合重构 集合覆盖 子模函数 交换” and
+“组合重构 顶点覆盖 独立集 可重构 二部图 算法 令牌”. The Chinese searches
+did not yield a closer primary theorem. This check does not establish priority.
+
+The strongest comparison is still [Ohsaka and Matsuoka, §3, problems
+3.2–3.4](https://arxiv.org/pdf/2111.14030#page=3). A threshold on covered
+weight along a sequence of exchanges is an established problem. For another
+direct challenge see Censor-Hillel, Maus, Romem-Peled and Tonoyan,
+[Distributed Vertex Cover Reconfiguration, ITCS 2022, Theorem 8 and
+§3.1](https://drops.dagstuhl.de/storage/00lipics/lipics-vol215-itcs2022/LIPIcs.ITCS.2022.36/LIPIcs.ITCS.2022.36.pdf).
+They give monotone schedules with an additive allowance of two on cactus
+graphs. Their intermediate sets must cover every edge. We allow losses of
+particular items provided the starting total weight is maintained. Also,
+a single move here can replace a stamp atomically. A simple overlap graph
+can have many intersecting cycles. The additive constants cannot be
+identified without a reduction between the two models.
+
+These are mathematical comparisons. Neither used a hardware speed result
+or a borrowed code implementation. The [EPFL source and mapping](../bridge/README.md)
+are the same as in the study above. Alphabetical tie breaking and the
+press objective are our choices. We found no justification for treating
+a case count or a count of optimal dictionaries as independent evidence
+about processors.

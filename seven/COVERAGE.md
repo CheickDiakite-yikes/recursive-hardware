@@ -1,6 +1,6 @@
 # Why the order of two pieces matters
 
-A word made from two different pairs has room for those pairs in only two orders. Is that detail doing any work in the proof? We can remove spelling from the problem and change just this one bound. The first failure moves twice.
+A word made from two different pairs has room for those pairs in only two orders. Is that detail doing any work in the proof? We can remove spelling from the problem and change just this one bound. The first failure changes with the allowed number of copies.
 
 ## The coverage problem
 
@@ -17,11 +17,12 @@ We allow unrelated choices during the update. The upper proof never needs them. 
 
 | Allowed maximum m | One spare always suffices through | First r where two can be necessary |
 |---|---:|---:|
+| [1](../eighth/README.md) | 7 | 8 |
 | 2 | 6 | 7 |
 | 3 or 4 | 5 | 6 |
 | 5 or more | 4 | 5 |
 
-Two always suffice at each stated first failure. The m = 1 subclass inherits the upper guarantee through six. We leave its first failure open.
+Two always suffice at each stated first failure. The [follow-up](../eighth/README.md) closes the m = 1 case that was open in the seven-entry paper. Its proof and examples have a separate checker.
 
 **Upper bound.** Set b[j] to the weight new set j covers outside the old sets. Then sum b >= sum d. After removing old sets R and adding new sets S, the loss of covered weight is exactly the private loss on R plus the overlaps of R with missing columns minus the outside gains on S. Charge each of the two overlaps at d[i], a single one at 2d[i] and a missing one by any loop. The [same argument and integer checker](upper.py) apply. The [extended certificate](extra.jsonl.xz) supplies 30 further classes, covering every pattern through four, and through five when m <= 4. The existing six-set proof requires m <= 2. To add one more row and column, use the largest d and smallest b argument in the main proof. It adds one spare and no new distinct pairs.
 

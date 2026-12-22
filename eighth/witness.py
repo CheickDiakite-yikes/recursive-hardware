@@ -1,4 +1,4 @@
-"""Full dictionary and coverage checks for two eight-entry examples."""
+"""Full dictionary and coverage checks for three eight-entry examples."""
 from collections import Counter
 from itertools import combinations
 from pathlib import Path
@@ -13,7 +13,7 @@ HERE = Path(__file__).resolve().parent
 V = 'ABCDE'
 E = [''.join(p) for p in combinations(V, 2) if p not in [('A','B'),('C','D')]]
 PRIVATE = ['abcd', 'efgh', 'ijkl']
-EXAMPLES = [(15, 10, [6,6,6,6,7]), (21, 14, [9]*5)]
+EXAMPLES = [(15, 10, [6,6,6,6,7]), (21, 14, [9]*5), (42, 28, [18]*5, True)]
 
 
 def need(ok, why):
@@ -29,10 +29,15 @@ def expand(name):
     return ''.join(x*2 for x in name)
 
 
-def instance(w, h, b):
+def instance(w, h, b, twice=False):
     old = {expand(edge): w for edge in E}
     words = {**old, **dict.fromkeys(PRIVATE, h),
              **{v*2 + s: x for v,s,x in zip(V, ['mn','op','qr','st','uv'], b, strict=True)}}
+    if twice:
+        for v, suffix, credit in zip(V,['mn','op','qr','st','uv'],b,strict=True):
+            need(credit%2==0,'noninteger repeat count')
+            del words[v*2+suffix]
+            words[v*4]=credit//2
     return words, frozenset(old), frozenset(PRIVATE+[x*2 for x in V])
 
 
@@ -66,11 +71,11 @@ def component(start, price, pool, extra, limit):
                 sizes={str(i):n for i,n in Counter(map(len,inside)).items()})
 
 
-def evaluate(w,h,b):
-    words, start, target = instance(w,h,b)
+def evaluate(w,h,b,twice=False):
+    words, start, target = instance(w,h,b,twice)
     pool = frozenset(candidates(words))
     shared = sorted(p for p in pool if sum(p in word for word in words)>1)
-    need(len(pool)==80 and shared==[v*2 for v in V], 'unexpected sharing')
+    need(len(pool)==(65 if twice else 80) and shared==[v*2 for v in V], 'unexpected sharing')
     price = cost_fn([s for s,n in words.items() for _ in range(n)])
     need(max(words[x] for x in words.keys()-start) < w, 'private start')
     # Compare all projected terminal boxes by pricing every completion of

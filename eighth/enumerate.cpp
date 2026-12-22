@@ -15,6 +15,13 @@
 using namespace std;
 using Mask = uint64_t;
 
+uint64_t choose(int n, int r) {
+    if (r<0 || r>n || n>64 || r>8) throw invalid_argument("binomial");
+    uint64_t result = 1;
+    for (int i=1;i<=r;++i) result=result*(n+1-i)/i;
+    return result;
+}
+
 struct Word {
     int copies = 0;
     vector<pair<int,Mask>> prices;
@@ -31,7 +38,8 @@ struct Census {
     vector<vector<int>> affected;
     array<int,64> reward{};
     pair<int,int> best;
-    uint64_t count = 0;
+    uint64_t count = 0, starts = 0, targets = 0;
+    int near=0, far=0, quota=0, cutoff=0;
 
     void read(int size, int slots) {
         if (size < 1 || size>64 || slots < 1 || slots > 8) throw invalid_argument("size");
@@ -86,6 +94,11 @@ struct Census {
             reward[i]=x.prize(0);
         }
         best={4*n+1,k+1};
+        cutoff=words[k-1].copies;
+        for (int i=0; i<k; ++i) quota+=words[i].copies==cutoff;
+        int eligible=0;
+        for (const Word &w : words) eligible+=w.copies==cutoff;
+        starts=choose(eligible,quota);
     }
 
     void visit(int next, int free, Mask picked, int price) {
@@ -110,7 +123,37 @@ struct Census {
             bill-=top[i]/2;
             distance-=top[i]&1;
         }
-        best=min(best,make_pair(bill,distance));
+        if (bill<=best.first) {
+            // For this shared subset all completions take all prizes
+            // above the purchase cutoff and some at it. Classes 0,1,2
+            // denote forced, tied and excluded in a best whole-word start.
+            int forced[3]={}, tied[3]={};
+            int buy=free;
+            if (free) {
+                const int last=top[free-1]/2;
+                for (int i=0;i<num;++i) {
+                    int cls=words[i].copies>cutoff ? 0 : words[i].copies==cutoff ? 1 : 2;
+                    if (reward[i]>last) { ++forced[cls]; --buy; }
+                    else if (reward[i]==last) ++tied[cls];
+                }
+            }
+            auto distance_to_best_start = [&](bool closest) {
+                int need=buy, kept[3]={forced[0],forced[1],forced[2]};
+                for (int j=0;j<3;++j) {
+                    const int cls=closest ? j : 2-j;
+                    int take=min(need,tied[cls]);
+                    kept[cls]+=take;
+                    need-=take;
+                }
+                if (need!=0) throw logic_error("insufficient whole words");
+                return k-kept[0]-min(quota,kept[1]);
+            };
+            const int a=distance_to_best_start(true), b=distance_to_best_start(false);
+            if (bill<best.first) { near=a; far=b; targets=0; }
+            else { near=min(near,a); far=max(far,b); }
+            targets+=choose(tied[0]+tied[1]+tied[2],buy);
+            best=min(best,make_pair(bill,distance));
+        }
         if (!free) return;
         for (int j=next;j<int(affected.size());++j) {
             Mask extended=picked | (Mask(1)<<j);
@@ -133,7 +176,7 @@ int main() {
         Census c;
         c.read(n,k);
         c.visit(0,c.k,0,4*n);
-        cout<<c.best.first<<' '<<c.best.second<<' '<<c.count<<'\n';
+        cout<<c.best.first<<' '<<c.best.second<<' '<<c.count<<' '<<c.near<<' '<<c.far<<' '<<c.starts<<' '<<c.targets<<'\n';
     }
     return cin.eof() ? 0 : 1;
 }

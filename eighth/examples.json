@@ -262,5 +262,137 @@
       "efgh": 14,
       "ijkl": 14
     }
+  },
+  {
+    "coverage": {
+      "better": 1,
+      "end": 1014,
+      "floors": [
+        918,
+        1002,
+        1008
+      ],
+      "items": 32,
+      "sets": 16,
+      "start": 1008,
+      "subsets": 65536
+    },
+    "end": 846,
+    "old": [
+      "AACC",
+      "AADD",
+      "AAEE",
+      "BBCC",
+      "BBDD",
+      "BBEE",
+      "CCEE",
+      "DDEE"
+    ],
+    "paths": [
+      {
+        "bills": [
+          852,
+          918,
+          942,
+          924,
+          924,
+          906,
+          906,
+          888,
+          846
+        ],
+        "closed": {
+          "outside": 139260,
+          "sizes": {
+            "8": 724
+          },
+          "states": 724
+        },
+        "extra": 0,
+        "peak": 942,
+        "steps": "AC/A AE/C CE/E AD/1 DE/D BC/2 BD/B BE/3"
+      },
+      {
+        "bills": [
+          852,
+          834,
+          858,
+          858,
+          840,
+          840,
+          822,
+          822,
+          804,
+          846
+        ],
+        "closed": {
+          "outside": 280770,
+          "sizes": {
+            "8": 1,
+            "9": 1155
+          },
+          "states": 1156
+        },
+        "extra": 1,
+        "peak": 858,
+        "steps": "/A AC/C AE/1 CE/E AD/2 DE/D BC/3 BD/B BE/"
+      },
+      {
+        "bills": [
+          852,
+          834,
+          816,
+          816,
+          798,
+          798,
+          780,
+          780,
+          762,
+          804,
+          846
+        ],
+        "closed": null,
+        "extra": 2,
+        "peak": 852,
+        "steps": "/A /C AE/1 CE/E AD/2 DE/D BC/3 BD/B BE/ AC/"
+      }
+    ],
+    "shared": [
+      "AA",
+      "BB",
+      "CC",
+      "DD",
+      "EE"
+    ],
+    "stamps": 65,
+    "start": 852,
+    "target": [
+      "AA",
+      "BB",
+      "CC",
+      "DD",
+      "EE",
+      "abcd",
+      "efgh",
+      "ijkl"
+    ],
+    "words": {
+      "AAAA": 9,
+      "AACC": 42,
+      "AADD": 42,
+      "AAEE": 42,
+      "BBBB": 9,
+      "BBCC": 42,
+      "BBDD": 42,
+      "BBEE": 42,
+      "CCCC": 9,
+      "CCEE": 42,
+      "DDDD": 9,
+      "DDEE": 42,
+      "EEEE": 9,
+      "abcd": 28,
+      "efgh": 28,
+      "ijkl": 28
+    }
   }
 ]

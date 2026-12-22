@@ -141,7 +141,23 @@ the original 80-stamp dictionary without projecting away a single stamp.
 ## Reproduce
 
 Run `make eighth eighth-test` from the repository root with Python 3.10+.
-Rebuild with `make eighth-rebuild TAG=fresh` and the same Z3 4.15.5 executable.
+Rebuild with `make eighth-rebuild TAG=fresh`, C++17 and the same Z3 4.15.5 executable.
 The [circuit protocol](PROTOCOL.md) and [results by design](summary.json)
 ask about the cheapest distance to any improvement. The [follow-up](OPTIMUM.md)
 asks about reaching a global optimum. The two endpoints must be kept separate.
+
+## What the reviewers changed
+
+[The larger margin](MARGIN.md) came from a counterexample proposed by
+Gemini. Using AA twice in AAAA increased the guaranteed margin relative to
+the starting bill. The improved order costs 852 at the start and 846 at
+the end. One spare forces 858. Both bounds were checked against all legal
+substrings. A separate objection exposed a gap between proving a unique
+minimum and ruling out every other saving. In the code we now compare
+the last purchase with the first rejected purchase and charge for replacing
+a whole word with a private piece. In the 852 order those penalties are
+at least 42 and 28 respectively, both greater than the six-press saving.
+
+[The full circuit results](RESULTS.md) establish a different, finite
+guarantee. Run `make eighth-optimum` with a C++17 compiler for the
+all-target check. See the [review record](REVIEW.md) for remaining limits.

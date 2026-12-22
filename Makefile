@@ -389,6 +389,8 @@ seven-audit: seven seven-test seven-coverage
 
 .PHONY: eighth eighth-test eighth-rebuild
 eighth:
+	python3 -B -m eighth.margin
+	python3 -B seven/upper.py
 	python3 -B eighth/check.py
 	python3 -B -m eighth.witness
 	python3 -B -m eighth.reprice
@@ -402,4 +404,6 @@ eighth-rebuild:
 
 .PHONY: eighth-optimum
 eighth-optimum:
+	python3 -B -m eighth.ties
 	python3 -B -m eighth.verify_optimum
+	python3 -B -m eighth.edge
