@@ -5,6 +5,7 @@ TAG ?= local
 .PHONY: edgepulse edgepulse-test edgepulse-rebuild edgepulse-paper edgepulse-terminal
 edgepulse:
 	python3 -B -m edgepulse.report
+	python3 -B -m edgepulse.ticks
 	python3 -B -m edgepulse.repeat
 	python3 -B -m edgepulse.fault
 	python3 -B -m edgepulse.separate

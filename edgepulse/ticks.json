@@ -1,0 +1,122 @@
+{
+  "aligned_candidate_calls_per_program": 69120,
+  "generations": [
+    1,
+    2,
+    3
+  ],
+  "inputs": {
+    "comparison.json": "8b69a00ad0bc7a5f2d0be6945d0a07dee96d03e8a6c8a35db8986a6c8daa56b6",
+    "evidence.zip": "4c92d114dbc3da254dcf0e8e7d95e06c1f2d351cd9dd52e33b8ab5852915728d",
+    "paired.zip": "6a906b81159dbd3388d607d641799a5c3251d8b29deb919348456dc16447a342"
+  },
+  "issues_per_search": 1280,
+  "pairs_per_program": 9,
+  "programs": {
+    "original": {
+      "candidate_shift": 60,
+      "first_gap": 0,
+      "last_gap": 76740,
+      "previous_newest_cycles": {
+        "optical": [
+          [
+            1171584,
+            1094784
+          ],
+          [
+            1040741,
+            963941
+          ],
+          [
+            909201,
+            832401
+          ]
+        ],
+        "semeion": [
+          [
+            1171336,
+            1094536
+          ],
+          [
+            1040823,
+            964023
+          ],
+          [
+            908817,
+            832017
+          ]
+        ],
+        "zero": [
+          [
+            1179999,
+            1103199
+          ],
+          [
+            1047558,
+            970758
+          ],
+          [
+            915117,
+            838317
+          ]
+        ]
+      },
+      "saving": 76800,
+      "step": 60,
+      "tail": 60
+    },
+    "paired": {
+      "candidate_shift": 39,
+      "first_gap": 0,
+      "last_gap": 49881,
+      "previous_newest_cycles": {
+        "optical": [
+          [
+            1155167,
+            1105247
+          ],
+          [
+            1024324,
+            974404
+          ],
+          [
+            892784,
+            842864
+          ]
+        ],
+        "semeion": [
+          [
+            1154919,
+            1104999
+          ],
+          [
+            1024406,
+            974486
+          ],
+          [
+            892400,
+            842480
+          ]
+        ],
+        "zero": [
+          [
+            1163582,
+            1113662
+          ],
+          [
+            1031141,
+            981221
+          ],
+          [
+            898700,
+            848780
+          ]
+        ]
+      },
+      "saving": 49920,
+      "step": 39,
+      "tail": 39
+    }
+  },
+  "units": "cycles, previous minus newest"
+}
