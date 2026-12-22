@@ -399,3 +399,7 @@ eighth-test:
 eighth-rebuild:
 	@test -n "$(TAG)" || (echo "use TAG=fresh"; exit 1)
 	. tools/env.sh && python3 -B -m eighth.rebuild runs/eighth-$(TAG)
+
+.PHONY: eighth-optimum
+eighth-optimum:
+	python3 -B -m eighth.verify_optimum

@@ -82,11 +82,17 @@ def evaluate(w,h,b):
             ranks = sorted(((price(g)-price(g|{x}), x) for x in words), reverse=True)
             winner = g | frozenset(x for _,x in ranks[:8-m])
             if price(winner) < price(start):
-                need(ranks[7-m][0] > ranks[8-m][0], 'tied completion')
+                # With the same shared pieces the runner-up may still beat
+                # the start even if it loses to this completion.
+                gap = ranks[7-m][0]-ranks[8-m][0]
+                need(gap >= price(start)-price(winner), 'second projected win')
                 winners.append(winner)
     need(winners==[target] and price(target)<price(start), 'unique projected win')
-    # A private fragment can tie the winning box only if it prints an
-    # entire private word in one press, hence only if it is that word.
+    # All 8 places are occupied in the unique winning projection. A
+    # preimage must use one distinct preimage for each of its 8 pieces.
+    # Shortening any private whole word costs at least its weight.
+    need(min(words[x] for x in target if x not in shared) >= price(start)-price(target),
+         'private fragment could still win')
     cov = coverage([(w, V.index(a), V.index(c)) for a,c in E], b+[3*h]*3)
     need(cov['better'] == 1, 'coverage multiplicity')
     steps = [

@@ -7,8 +7,9 @@ import unittest
 
 from eighth.check import case, verify, impossible, orbit, HERE
 from eighth.census import solve
+from bridge.check import cost_fn
 from eighth.reprice import verify as reprice
-from eighth.witness import E, V, EXAMPLES, instance
+from eighth.witness import E, V, EXAMPLES, instance, evaluate
 from seven.coverage import solve as cover
 
 
@@ -89,6 +90,18 @@ class Eighth(unittest.TestCase):
             row = solve(block,8)
             self.assertEqual((row['status'],row['radius']),('more',8))
             self.assertEqual(set(row['target'].split()), {w.encode().hex() for w in target})
+
+    def test_best_can_have_a_second_improvement(self):
+        # The unique best projected box survives, but one private word
+        # shortened to three letters still yields a four-press gain.
+        words, start, target = instance(21, 14, [12]*5)
+        cost = cost_fn([w for w, c in words.items() for _ in range(c)])
+        self.assertEqual(cost(start)-cost(target),18)
+        self.assertEqual(cost(start)-cost(target-{'abcd'}|{'abc'}),4)
+        with self.assertRaisesRegex(ValueError, 'private fragment'):
+            evaluate(21,14,[12]*5)
+        with self.assertRaisesRegex(ValueError, 'second projected'):
+            evaluate(21,14,[13]*5)
 
     def test_circuit_check_rejects_tampering(self):
         x = [b'ABCD']*7+[b'ABCE']*7+[b'FGHI']*5+[b'FGHJ']*5
