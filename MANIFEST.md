@@ -1,5 +1,10 @@
 # Reproduction manifest
 
+## Final frame comparison
+
+[Design and results](analysis/FRAMES.md) · [Fixed table](analysis/frames.json) · [Variable count](analysis/compact.json) · [Clean replay](analysis/frames-replay.json).
+Run `python3 -B -m analysis.frames`, `python3 -B -m analysis.check_frames` and `python3 -B -m analysis.compact`. The two frame encoders accept `--rows`. The separate C++ check covers fixed-table tagged prices. Both experiments reuse the published EPFL data.
+
 ## The eighth stamp
 
 [Theorem](eighth/README.md) · [Margin proof](eighth/MARGIN.md) · [Full circuit tables](eighth/RESULTS.md) · [Review](eighth/REVIEW.md) · [Paper](output/pdf/eighth.pdf) · [Replay](eighth/eighth.html) · [Claims](paper/claims.csv)

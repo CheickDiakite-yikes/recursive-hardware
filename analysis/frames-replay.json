@@ -1,0 +1,55 @@
+{
+  "commit": "760e44a888ebf20bde2d272b7b38fde3541ff088",
+  "events": [
+    {
+      "step": "compact",
+      "command": "python3 -B -m analysis.compact",
+      "exit": 0,
+      "seconds": 11.197,
+      "stdout_sha256": "f471b4d8e044796ef3d6d1c442cf4afb9cdc255d9c134ec23f49473d065131e9",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "matches": true
+    },
+    {
+      "step": "frames",
+      "command": "python3 -B -m analysis.frames",
+      "exit": 0,
+      "seconds": 9.678,
+      "stdout_sha256": "3ef5cd1aec5ed50e0241d455df04eadbf701866db482a268d5ece427cdcedb6c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "matches": true
+    },
+    {
+      "step": "crosscheck",
+      "command": "python3 -B -m analysis.check_frames",
+      "exit": 0,
+      "seconds": 6.777,
+      "stdout_sha256": "e00e090b6b505364bb45e7db1edaf2978892e931dfd6ad9eebbc072e5da161bd",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "answer": "12616 tagged optima agree across 192786831 shared subsets"
+    },
+    {
+      "step": "cases",
+      "command": "python3 -B -m analysis.compact --rows",
+      "exit": 0,
+      "seconds": 12.268,
+      "stdout_sha256": "123ee651229aae9e0702698346a00d948c4bd9d417111b258b326ebe82ea482b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "count": 12616
+    },
+    {
+      "step": "test",
+      "command": "python3 -B -m unittest discover -s tests -v",
+      "exit": 0,
+      "seconds": 14.143,
+      "stdout_sha256": "02f25936469f94b8b7225a0bf15b300bb9725ab161d276bf88f95de39b2c171a",
+      "stderr_sha256": "6c54c671f82484dd15a64302ac4296d7f22eee4881f1d21aec45c09ecb9d275c",
+      "summary": [
+        "Ran 140 tests in 13.737s",
+        "",
+        "OK"
+      ]
+    }
+  ],
+  "peak_child_rss_bytes": 361775104
+}

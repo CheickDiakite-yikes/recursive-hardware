@@ -181,3 +181,14 @@ are the same as in the study above. Alphabetical tie breaking and the
 press objective are our choices. We found no justification for treating
 a case count or a count of optimal dictionaries as independent evidence
 about processors.
+
+## Candidate outside workloads · 22 December 2026 UTC
+
+Query `VTR Koios deep learning benchmark FPGA Verilog RTL circuits`.
+[Verilog-to-Routing 9.0.0-dev documentation, Koios 2.0, table 3](https://docs.verilogtorouting.org/en/latest/vtr/benchmarks/#koios-2-0-benchmarks)
+lists reduction, matrix multiplication and attention designs and identifies
+the Verilog source directory. This is a possible input source for a
+compiler comparison. Only the catalogue was consulted. No Koios circuit
+was tested in the [frame comparison](../analysis/FRAMES.md). Freeze a
+revision, modules, splits, equivalence assumptions, resource limits and
+timeout accounting before using it as outside evidence.

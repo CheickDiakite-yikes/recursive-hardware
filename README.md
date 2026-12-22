@@ -1,5 +1,7 @@
 # Can a processor help design its own successor?
 
+[How much did the clever part save?](analysis/FRAMES.md) We encoded and read back the same circuit data with simpler rivals. Shorter tables and references saved more bits than adding mixed fragments. This exploratory comparison measures the final file contents only.
+
 ## The eighth stamp
 
 [Read the revised paper](output/pdf/eighth.pdf) · [Download the interactive replay](https://github.com/CheickDiakite-yikes/recursive-hardware/raw/refs/heads/main/eighth/eighth.html) · [Check the proof](eighth/README.md) · [Circuit results](eighth/RESULTS.md) · [Manuscript review and response](eighth/REFEREE.md)
