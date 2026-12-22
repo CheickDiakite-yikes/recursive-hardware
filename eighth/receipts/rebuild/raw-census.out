@@ -1,0 +1,21 @@
+adder 18 {'optimal': 18}
+bar 144 {'optimal': 142, 'zero': 2}
+div 2348 {'optimal': 2066, 'zero': 282}
+hyp 5208 {'optimal': 4798, 'zero': 410}
+log2 864 {'optimal': 404, 'zero': 452, 'one': 8}
+max 78 {'zero': 10, 'optimal': 68}
+multiplier 660 {'optimal': 435, 'zero': 218, 'one': 7}
+sin 158 {'zero': 116, 'optimal': 41, 'one': 1}
+sqrt 554 {'optimal': 467, 'zero': 87}
+square 522 {'zero': 70, 'optimal': 452}
+arbiter 302 {'optimal': 302}
+cavlc 18 {'zero': 18}
+ctrl 2 {'zero': 2}
+dec 24 {'optimal': 24}
+i2c 38 {'zero': 30, 'optimal': 8}
+int2float 6 {'zero': 6}
+mem_ctrl 1304 {'zero': 1220, 'optimal': 84}
+priority 24 {'optimal': 24}
+router 6 {'zero': 6}
+voter 338 {'optimal': 335, 'zero': 3}
+{'32/7': {'blocks': 4208, 'optimal': 3297, 'zero': 911, 'r2': 92, 'r1': 811, 'r3': 8}, '32/8': {'blocks': 4208, 'optimal': 3223, 'zero': 985, 'r2': 109, 'r1': 852, 'r3': 24}, '64/7': {'blocks': 2100, 'optimal': 1594, 'zero': 499, 'r1': 476, 'r2': 25, 'one': 7, 'r3': 5}, '64/8': {'blocks': 2100, 'optimal': 1554, 'zero': 537, 'r1': 503, 'r2': 39, 'one': 9, 'r3': 4}}

@@ -1,0 +1,21 @@
+adder 8 {'optimal': 8}
+bar 8 {'optimal': 7, 'zero': 1}
+div 8 {'optimal': 8}
+hyp 8 {'optimal': 8}
+log2 8 {'optimal': 2, 'zero': 5, 'one': 1}
+max 8 {'zero': 6, 'optimal': 2}
+multiplier 8 {'optimal': 7, 'zero': 1}
+sin 8 {'zero': 8}
+sqrt 8 {'optimal': 8}
+square 8 {'zero': 4, 'optimal': 4}
+arbiter 8 {'optimal': 8}
+cavlc 8 {'zero': 8}
+ctrl 2 {'zero': 2}
+dec 8 {'optimal': 8}
+i2c 8 {'zero': 8}
+int2float 6 {'zero': 6}
+mem_ctrl 8 {'zero': 6, 'optimal': 2}
+priority 8 {'optimal': 8}
+router 6 {'zero': 6}
+voter 8 {'optimal': 8}
+{'32/7': {'blocks': 39, 'optimal': 22, 'zero': 17, 'r1': 17}, '32/8': {'blocks': 39, 'optimal': 22, 'zero': 17, 'r1': 17}, '64/7': {'blocks': 36, 'optimal': 21, 'zero': 15, 'r1': 14, 'r2': 1}, '64/8': {'blocks': 36, 'optimal': 23, 'zero': 12, 'r1': 12, 'one': 1, 'r2': 1}}

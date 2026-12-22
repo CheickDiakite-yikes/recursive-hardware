@@ -1,0 +1,3 @@
+364 363 [396, 366, 364] {'items': 32, 'sets': 16, 'subsets': 65536, 'start': 360, 'end': 361, 'better': 1, 'floors': [328, 358, 360]}
+516 513 [561, 519, 516] {'items': 32, 'sets': 16, 'subsets': 65536, 'start': 504, 'end': 507, 'better': 1, 'floors': [459, 501, 504]}
+852 846 [942, 858, 852] {'items': 32, 'sets': 16, 'subsets': 65536, 'start': 1008, 'end': 1014, 'better': 1, 'floors': [918, 1002, 1008]}

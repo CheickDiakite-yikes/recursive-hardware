@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The eighth stamp · Live route check</title>
+<style>
+:root{color-scheme:light;--ink:#142b39;--blue:#005e6a;--red:#9d371e;--line:#b5c6c8;--paper:#fdfbf6;--pale:#e2efed}
+*{box-sizing:border-box}body{margin:auto;max-width:920px;padding:24px 34px 48px;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+header,.spread,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header,footer{color:var(--blue);font:700 12px/1.4 system-ui;letter-spacing:.09em;padding-bottom:12px;border-bottom:1px solid var(--line)}
+h1{font:normal clamp(40px,7vw,68px)/1 Georgia,serif;letter-spacing:-.045em;margin:22px 0 8px}
+h2{font:normal 25px/1.15 Georgia,serif;color:var(--blue);margin:0}p{max-width:74ch;margin:12px 0}button{font:600 15px/1.2 system-ui;border:1px solid var(--line);background:transparent;color:var(--blue);padding:12px 15px;border-radius:5px;cursor:pointer}
+button[aria-pressed=true],#next{background:var(--blue);color:white;border-color:var(--blue)}
+button:hover{box-shadow:0 0 0 2px #88b5b5}button:disabled{opacity:.45;cursor:default}button:focus-visible,input:focus-visible{outline:3px solid #c46722;outline-offset:4px}
+nav{justify-content:flex-start;margin:24px 0 12px}#panel{border-block:1px solid var(--line);padding:18px 0 20px}
+#shelf{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:15px 0}
+.cell{font:bold 17px/1 monospace;text-align:center;border:1px solid var(--line);border-bottom:4px solid var(--line);border-radius:5px;padding:15px 1px;background:#fff}
+.new{background:var(--pale);border-color:#61a19e;color:var(--blue)}.blank{background:transparent;border:1px dashed var(--line);font:italic 15px/1 Georgia;color:#526671}.changed{outline:2px solid var(--blue);outline-offset:-3px}
+figcaption,#note,small{font-size:14px}figure{margin:0}#prices{display:flex;gap:5px;margin:10px 0 7px;align-items:stretch}
+#prices button{font:600 15px/1.2 monospace;padding:12px 0;flex:1;min-width:0;border-radius:3px;border:0;background:var(--pale)}
+#prices button.over{background:#f7e0d2;color:var(--red)}
+#prices button[aria-current=true]{outline:2px solid currentColor;outline-offset:1px}
+#scrub{width:100%;margin:7px 0;accent-color:var(--blue);cursor:pointer}
+#price{font:normal 34px Georgia;color:var(--blue)}#price.over{color:var(--red)}
+#detail{font:18px/1.42 Georgia;margin:14px 0}#toggle{margin:14px 0;font-size:14px}
+strong{color:var(--blue)}footer{border-top:1px solid var(--line);border-bottom:none;margin-top:24px;padding-top:15px}a{color:inherit}
+@media(max-width:620px){body{padding:16px 15px}header,footer{font-size:10px}nav{display:grid;grid-template-columns:1fr 1fr;gap:6px}button{padding:10px 8px;font-size:14px}#shelf{grid-template-columns:repeat(3,1fr);gap:5px}.cell{font-size:14px}#prices{gap:4px}#prices button{font-size:12px;padding:10px 0}h2{font-size:22px}#price{font-size:28px}.spread{gap:6px}}
+</style>
+<header><span>RECURSIVE HARDWARE</span><span>EXPERIMENT REPLAY &nbsp; / &nbsp; 08</span></header>
+<main>
+<h1>The eighth stamp</h1>
+<p id="prompt"></p>
+<nav aria-label="Choose a route">
+<button>No spare</button><button>One spare</button><button>Two spares</button><button>Memory controller</button>
+</nav>
+<section id="panel">
+<div class="spread"><h2 id="step"></h2><output aria-live="polite" id="price"></output></div>
+<div id="shelf" aria-label="Live stamps"></div>
+<div class="spread"><span id="change"></span><small id="usage"></small></div>
+<figure>
+<div id="prices" aria-label="Price at every step"></div>
+<figcaption id="note"></figcaption>
+</figure>
+<input aria-label="Select step" type="range" id="scrub" min="0" max="9" value="2">
+<div class="spread"><button id="prev">Previous</button><button id="start">Restart</button><button id="next">Next step</button></div>
+</section>
+<p id="detail"></p>
+<details><summary>How the check works</summary>
+<p>This page finds the cheapest spelling of each word again, one position at a time. It checks every saved bill, slot count and move. A stamp works as soon as it arrives. Blue stamps are new. A single letter or byte always costs one press.</p>
+<p>The print-shop minimum peaks require a separate proof. The Python checker tests every exit from the reachable region below each claimed peak. The memory-controller route is a saved example from EPFL block 129. The bytes appear as pairs of hexadecimal digits.</p>
+<button id="toggle">Test a wrong bill</button> <strong id="test" role="status"></strong>
+</details>
+</main>
+<footer><span id="verified"></span><a href="https://github.com/CheickDiakite-yikes/recursive-hardware/tree/main/eighth">PROOF AND DATA</a></footer>
+<script>
+'use strict';
+const routes=[{"boxes":[["AACC","AADD","AAEE","BBCC","BBDD","BBEE","CCEE","DDEE"],["AA","AADD","AAEE","BBCC","BBDD","BBEE","CCEE","DDEE"],["AA","AADD","CC","BBCC","BBDD","BBEE","CCEE","DDEE"],["AA","AADD","CC","BBCC","BBDD","BBEE","EE","DDEE"],["AA","abcd","CC","BBCC","BBDD","BBEE","EE","DDEE"],["AA","abcd","CC","BBCC","BBDD","BBEE","EE","DD"],["AA","abcd","CC","efgh","BBDD","BBEE","EE","DD"],["AA","abcd","CC","efgh","BB","BBEE","EE","DD"],["AA","abcd","CC","efgh","BB","ijkl","EE","DD"]],"bills":[852,918,942,924,924,906,906,888,846],"peak":942,"words":{"AAAA":9,"AACC":42,"AADD":42,"AAEE":42,"BBBB":9,"BBCC":42,"BBDD":42,"BBEE":42,"CCCC":9,"CCEE":42,"DDDD":9,"DDEE":42,"EEEE":9,"abcd":28,"efgh":28,"ijkl":28},"closed":{"outside":139260,"sizes":{"8":724},"states":724},"unit":1},{"boxes":[["AACC","AADD","AAEE","BBCC","BBDD","BBEE","CCEE","DDEE",null],["AACC","AADD","AAEE","BBCC","BBDD","BBEE","CCEE","DDEE","AA"],["CC","AADD","AAEE","BBCC","BBDD","BBEE","CCEE","DDEE","AA"],["CC","AADD","abcd","BBCC","BBDD","BBEE","CCEE","DDEE","AA"],["CC","AADD","abcd","BBCC","BBDD","BBEE","EE","DDEE","AA"],["CC","efgh","abcd","BBCC","BBDD","BBEE","EE","DDEE","AA"],["CC","efgh","abcd","BBCC","BBDD","BBEE","EE","DD","AA"],["CC","efgh","abcd","ijkl","BBDD","BBEE","EE","DD","AA"],["CC","efgh","abcd","ijkl","BB","BBEE","EE","DD","AA"],["CC","efgh","abcd","ijkl","BB",null,"EE","DD","AA"]],"bills":[852,834,858,858,840,840,822,822,804,846],"peak":858,"words":{"AAAA":9,"AACC":42,"AADD":42,"AAEE":42,"BBBB":9,"BBCC":42,"BBDD":42,"BBEE":42,"CCCC":9,"CCEE":42,"DDDD":9,"DDEE":42,"EEEE":9,"abcd":28,"efgh":28,"ijkl":28},"closed":{"outside":280770,"sizes":{"8":1,"9":1155},"states":1156},"unit":1},{"boxes":[["AACC","AADD","AAEE","BBCC","BBDD","BBEE","CCEE","DDEE",null,null],["AACC","AADD","AAEE","BBCC","BBDD","BBEE","CCEE","DDEE","AA",null],["AACC","AADD","AAEE","BBCC","BBDD","BBEE","CCEE","DDEE","AA","CC"],["AACC","AADD","abcd","BBCC","BBDD","BBEE","CCEE","DDEE","AA","CC"],["AACC","AADD","abcd","BBCC","BBDD","BBEE","EE","DDEE","AA","CC"],["AACC","efgh","abcd","BBCC","BBDD","BBEE","EE","DDEE","AA","CC"],["AACC","efgh","abcd","BBCC","BBDD","BBEE","EE","DD","AA","CC"],["AACC","efgh","abcd","ijkl","BBDD","BBEE","EE","DD","AA","CC"],["AACC","efgh","abcd","ijkl","BB","BBEE","EE","DD","AA","CC"],["AACC","efgh","abcd","ijkl","BB",null,"EE","DD","AA","CC"],[null,"efgh","abcd","ijkl","BB",null,"EE","DD","AA","CC"]],"bills":[852,834,816,816,798,798,780,780,762,804,846],"peak":852,"words":{"AAAA":9,"AACC":42,"AADD":42,"AAEE":42,"BBBB":9,"BBCC":42,"BBDD":42,"BBEE":42,"CCCC":9,"CCEE":42,"DDDD":9,"DDEE":42,"EEEE":9,"abcd":28,"efgh":28,"ijkl":28},"closed":null,"unit":1},{"boxes":[["00003f5f","00004f00","0000df0f","0000f077","0000f0ee","0000fd00","0000fe00","0000ff01"],["0000","00004f00","0000df0f","0000f077","0000f0ee","0000fd00","0000fe00","0000ff01"],["0000","00e000e0","0000df0f","0000f077","0000f0ee","0000fd00","0000fe00","0000ff01"],["0000","00e000e0","00f400f4","0000f077","0000f0ee","0000fd00","0000fe00","0000ff01"],["0000","00e000e0","00f400f4","0c050c05","0000f0ee","0000fd00","0000fe00","0000ff01"],["0000","00e000e0","00f400f4","0c050c05","0c5f0c5f","0000fd00","0000fe00","0000ff01"],["0000","00e000e0","00f400f4","0c050c05","0c5f0c5f","0d000d00","0000fe00","0000ff01"],["0000","00e000e0","00f400f4","0c050c05","0c5f0c5f","0d000d00","11111111","0000ff01"],["0000","00e000e0","00f400f4","0c050c05","0c5f0c5f","0d000d00","11111111","1f001f00"]],"bills":[104,100,99,98,97,96,95,94,93],"peak":104,"words":{"44444444":1,"11111111":1,"70707070":1,"bb000f0f":1,"1f001f00":1,"f1f1ff00":1,"8fff0000":1,"bf00bf00":1,"00003f5f":1,"ef00ef00":1,"0000ff01":1,"fffe0000":1,"0fef0000":1,"0000fd00":1,"3300fa00":1,"00e000e0":1,"0000f0ee":1,"fefefe00":1,"0c5f0c5f":1,"f000ccaa":1,"0000f077":1,"bbb0bbb0":1,"0d000d00":1,"f4ff0000":1,"0000fe00":1,"00004f00":1,"f0004400":1,"0000df0f":1,"ff100000":1,"00f400f4":1,"cf5f0000":1,"0c050c05":1},"closed":null,"unit":2}];
+const el=id=>document.getElementById(id), tabs=[...document.querySelectorAll('nav button')];
+function price(route,box){
+ let total=0;
+ for (const [word,copies] of Object.entries(route.words)){
+  const cost=[0];
+  for(let i=1;i<=4;i++){
+   cost[i]=1+cost[i-1];
+   for(let j=0;j<i-1;j++){
+    if(box.includes(word.slice(j*route.unit,i*route.unit)))cost[i]=Math.min(cost[i],1+cost[j]);
+   }
+  }
+  total+=copies*cost[4];
+ }
+ return total;
+}
+function verify(r,id){
+ if(r.bills.length!==r.boxes.length||Math.max(...r.bills)!==r.peak)throw Error('summary');
+ let before=[];
+ for(const [i,box] of r.boxes.entries()){
+  const now=box.filter(Boolean);
+  if(new Set(now).size!==now.length||box.length!==8+(id===3?0:id)||(!i||i===r.bills.length-1)&&now.length!==8)throw Error('capacity');
+  if(now.some(x=>x.length<2*r.unit||x.length%r.unit||!Object.keys(r.words).some(w=>{for(let j=0;j<w.length;j+=r.unit)if(w.startsWith(x,j))return true;return false})))throw Error('stamp');
+  if(i&&Math.max(now.filter(x=>!before.includes(x)).length,before.filter(x=>!now.includes(x)).length)!==1)throw Error('move');
+  if(price(r,box)!==r.bills[i])throw Error('price');
+  before=now;
+ }
+}
+let active=1,index=2;
+function paint(){
+ const r=routes[active], box=r.boxes[index], old=r.boxes[Math.max(0,index-1)], cost=price(r,box), cap=r.bills[0], gap=cost-cap, last=r.bills.length-1, chip=active===3;
+ tabs.forEach((b,i)=>b.setAttribute('aria-pressed',String(active===i)));
+ el('prompt').textContent=chip?'All 32 words occur once. Can you reach 93 presses from 104 while replacing all eight stamps?':'The shop can print the order in 852 presses. Can you reach 846 without ever going over 852?';
+ el('step').textContent='Step '+index+' of '+last;
+ el('price').textContent=cost+' presses';
+ el('price').className=gap>0?'over':'';
+ el('shelf').replaceChildren(...box.map((v,i)=>{
+  const a=document.createElement('span');
+  a.className='cell'+(!v?' blank':r.boxes[0].includes(v)?'':' new')+(old[i]!==v?' changed':'');
+  a.textContent=v||'empty';return a;
+ }));
+ const dropped=old.find(x=>x&&!box.includes(x)), added=box.find(x=>x&&!old.includes(x));
+ el('change').textContent=index?[dropped?'Remove '+dropped:'',added?'Add '+added:''].filter(Boolean).join('  /  '):'Starting box';
+ el('usage').textContent=box.filter(Boolean).length+' of '+box.length+' places used';
+ el('prices').replaceChildren(...r.bills.map((v,i)=>{
+  const b=document.createElement('button');b.textContent=v;b.className=v>cap?'over':'';
+  b.setAttribute('aria-current',String(i===index));b.setAttribute('aria-label','Step '+i+', '+v+' presses');
+  b.onclick=()=>{index=i;paint();el('prices').children[i].focus()};return b;
+ }));
+ el('note').textContent=(gap>0?gap+' over budget':gap===0?'At the starting price':(-gap)+' under budget')+'. Select a price or move the slider.';
+ el('scrub').max=last;el('scrub').value=index;
+ el('prev').disabled=!index;el('next').disabled=index===last;
+ el('detail').textContent=[
+  'No spare. Even the best route reaches 942 presses. Once the second shared pair arrives, the job costs at least 90 extra presses.',
+  'One spare. A place on the shelf is worth at most 84 presses. At the second shared pair, that still leaves six presses unpaid. The final bill of 846 comes only after the spare is returned.',
+  'Two spares. The shop can add AA and CC before taking out an old stamp. The bill never exceeds 852. Both extra places are empty at the end.',
+  'A different eight-swap route. Seven of the final stamps are whole words that were tied for a starting place. A different tie choice would leave only one change. Here every recorded swap makes printing cheaper.'
+ ][active];
+ el('test').textContent='';
+}
+tabs.forEach((b,i)=>b.onclick=()=>{active=i;index=2;paint()});
+el('prev').onclick=()=>{index--;paint()};el('next').onclick=()=>{index++;paint()};
+el('start').onclick=()=>{index=0;paint()};el('scrub').oninput=e=>{index=+e.target.value;paint()};
+el('toggle').onclick=()=>{
+ const trial=JSON.parse(JSON.stringify(routes[active]));trial.bills[1]--;
+ try{verify(trial,active);el('test').textContent='Unexpected acceptance'}catch(e){el('test').textContent=e.message==='price'?'Rejected the altered price.':'Check failed.'}
+};
+try{routes.forEach(verify);paint();el('verified').textContent='ALL FOUR ROUTES CHECKED LOCALLY'}catch(e){el('verified').textContent='CHECK FAILED';throw e}
+</script>
+</html>

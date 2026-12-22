@@ -411,3 +411,10 @@ eighth-optimum:
 .PHONY: eighth-paper
 eighth-paper:
 	$(REPORT_PY) -B -m eighth.paper
+
+.PHONY: eighth-demo eighth-audit
+eighth-demo:
+	python3 -B -m eighth.demo
+
+eighth-audit: eighth eighth-test eighth-optimum
+	python3 -B -m eighth.audit

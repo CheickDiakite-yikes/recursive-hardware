@@ -1,0 +1,2 @@
+{"command": ["make", "eighth-rebuild", "TAG=cold"], "stage": "rebuild", "timeout_s": 850, "utc": "2026-12-22T02:42:03Z", "exit": 0, "wall_s": 189.9564126250334, "peak_rss_bytes": 335003648, "stdout_sha": "1493d515662690163757f826378a0d5e0f7441d9e373fc9751951591b5d2d44e"}
+{"command": ["make", "eighth-test"], "stage": "tests", "timeout_s": 90, "utc": "2026-12-22T02:45:13Z", "exit": 0, "wall_s": 0.3819763340288773, "peak_rss_bytes": 37847040, "stdout_sha": "d6581786efa4911d346269b8f4228de5ef434e7d8b6418cd8f3ab588e71999bb"}

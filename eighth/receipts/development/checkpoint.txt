@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "<project>/tmp/eight-p1eqy0u9/eighth/rebuild.py", line 37, in <module>
+    main(Path(sys.argv[1]))
+    ~~~~^^^^^^^^^^^^^^^^^^^
+  File "<project>/tmp/eight-p1eqy0u9/eighth/rebuild.py", line 26, in main
+    output = run.call(stage,'python3','-B','-m','eighth.'+module,path,timeout=limit)
+  File "<project>/tmp/eight-p1eqy0u9/tools/record.py", line 42, in call
+    raise RuntimeError(event)

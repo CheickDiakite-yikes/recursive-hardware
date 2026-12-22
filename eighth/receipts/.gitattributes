@@ -1,0 +1,2 @@
+# Raw stdout is hashed byte for byte. Some wrappers print a trailing blank line.
+*.out -text whitespace=-blank-at-eof

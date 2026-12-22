@@ -1,0 +1,15 @@
+. tools/env.sh && python3 -B -m eighth.rebuild runs/eighth-cold
+hints {0: 1046, 1: 97}
+proof total 1143 83237
+witness 852 846 [942, 858, 852] {'items': 32, 'sets': 16, 'subsets': 65536, 'start': 1008, 'end': 1014, 'better': 1, 'floors': [918, 1002, 1008]}
+census {'32/7': {'blocks': 4208, 'optimal': 3297, 'zero': 911, 'r2': 92, 'r1': 811, 'r3': 8}, '32/8': {'blocks': 4208, 'optimal': 3223, 'zero': 985, 'r2': 109, 'r1': 852, 'r3': 24}, '64/7': {'blocks': 2100, 'optimal': 1594, 'zero': 499, 'r1': 476, 'r2': 25, 'one': 7, 'r3': 5}, '64/8': {'blocks': 2100, 'optimal': 1554, 'zero': 537, 'r1': 503, 'r2': 39, 'one': 9, 'r3': 4}}
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "<project>/tmp/eight-p1eqy0u9/eighth/optimum.py", line 143, in <module>
+    run(Path(sys.argv[1]), '--sample' in sys.argv)
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/tmp/eight-p1eqy0u9/eighth/optimum.py", line 118, in run
+    raise ValueError('wrong version')
+ValueError: wrong version
+
