@@ -1,6 +1,6 @@
 # When should a processor build its next circuit?
 
-[Read the 28-page paper](../output/pdf/successor.pdf) · [Download its interactive figure](https://github.com/CheickDiakite-yikes/recursive-hardware/raw/refs/heads/main/flagship/figure.html) · [Read the objections](REVIEW.md)
+[Read the 28-page paper](../output/pdf/successor.pdf) · [Download its interactive figure](https://github.com/CheickDiakite-yikes/recursive-hardware/raw/refs/heads/main/flagship/figure.html) · [Full-paper review](READER_REVIEW.md) · [Earlier objections](REVIEW.md)
 
 A circuit helped a processor look for another circuit. That same search
 finished sooner on a fixed processor built to handle any of the rules in
@@ -8,10 +8,20 @@ the experiment. Pages 3–5 give the paired experiment. Pages 11–15 and 25
 ask a new question about the timing of a build. The mathematics starts
 on page 16. It has its own assumptions and proofs.
 
+**On review we found an unequal comparison inside the timer.** The
+original custom program prepared lists of missing rules while reading.
+In a [follow-up test](matched/README.md) both processors ran one shared
+program with routines for their different outputs. They made the same
+predictions. With each side's fastest tested routine, the custom circuit
+read faster in all nine batches. Using 24 bits for the digit on both
+made the programmable rival faster in all nine. The projected schedules
+below use the original programs throughout. They cannot establish the
+winner of a complete schedule with the revised routines.
+
 The paper links the original 14 reports on page 27. They share inputs,
 methods and decisions. We treat them as a sequence of investigations.
 Only Ring has the specific 96-pair result on the cover and in the opening.
-The new work uses earlier data. Nothing here has received independent peer
+The new work uses earlier data and fresh reading simulations. Nothing here has received independent peer
 review or been measured on a physical board.
 
 ## Reproduce the paper
@@ -41,6 +51,13 @@ per gap. Uncheck **Equal work** to vary the three volumes independently.
 The controls use the original price list. The test on page 25 deliberately
 changes those prices.
 
+Switch to the [single batch view](figure.html#batch). On Optical
+Digits after choice 2, compare four bits with 24, then try storing the
+digit separately. All three methods return the same 32 answers. Moving
+the score changes which circuit finishes first. The control changes
+one reading measurement at a time. It cannot reprice the search or bill
+for a change of program.
+
 To check changes to the interactive figure run
 `python3 -B -m flagship.figure --write` and, optionally, with Chrome
 and Playwright installed, `node flagship/figure.test.cjs`. No web server
@@ -52,8 +69,10 @@ or live images are required.
 |---|---|
 | 1–7, 22, 24 | [Search records](search.py) reconstruct the 96 capped pairs and the 20,000-resample interval. [Evidence](evidence.py) checks the whole deadline curve and three placements per listed design. |
 | 7–10, 23 | [Circuit records](circuits.py) check the small sets of effective designs, pixel masks, instruction timings, correctness counts and identical final builds. |
+| 8–9, 23 | [Handwriting audit](handwriting.py) rebuilds the two sets of reference pictures from the UCI tables, checks all choices and tests the effect of excluding repeated binary grids. [Saved numbers](handwriting.json) |
 | 11–14 | [Eight plans](schedules.py) splice measured launches only after validating inputs, choices, predictions, scores and markers. [Prices](schedules.json) include the three layout seeds, the empty-grid control and the fee cutoffs. |
 | 15, 25 | [Service](service.py) compares all ten plans. [Coefficients](service.json) include each of the three gaps separately, two startup conditions, the repeat receipts and the counterexample. |
+| 15, 24 | [Matched programs](matched/study.py) check 54 fresh simulator traces and answers. [Second check](matched/check.py) reads the compiled code, tests timing differences and corrupts six traces. [Reproduction](matched/README.md) |
 | 16–20 | [Printing](moves.py) enumerates the small example, checks paths, compares circuit counts and recomputes the decision intervals. It reads certificates from the larger studies. The full mathematical proofs are linked in the paper. |
 | 26–28 | [Registry](evidence.json) records input hashes, original PDFs and page counts. [PDF checks](check.py) read the printed numbers and test deliberate substitutions. |
 
@@ -81,6 +100,11 @@ the remaining rules. Every round restarts from the recorded inputs
 even when the circuit stays. We required the same 128 predictions,
 26 scores and four choices. Every plan pays for the same final build
 and loads its memory. Each combination uses only one chip at a time.
+
+In the original programs, preparing the list of missing rules is part
+of the measured custom reading time. Repeating that entire interval
+charges this work again even if a different implementation could
+prepare it only once.
 
 The ninth plan lets the original run continuously. It saves 34,164
 ticks of restart work with no change to service intervals. The tenth

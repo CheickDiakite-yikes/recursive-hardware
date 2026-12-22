@@ -2,16 +2,19 @@
 
 ## Integrated paper
 
-[Paper](output/pdf/successor.pdf) · [Methods](flagship/README.md) · [Review](flagship/REVIEW.md) · [Claim ledger](paper/claims.csv)
+[Paper](output/pdf/successor.pdf) · [Methods](flagship/README.md) · [Full review](flagship/READER_REVIEW.md) · [Earlier objections](flagship/REVIEW.md) · [Claim ledger](paper/claims.csv)
 
 | Command | Outputs and checks |
 |---|---|
-| `make successor` | Check 14 source reports and 92 hashed inputs, derive the results again, run independent schedule tests, verify the figure and the PDF text. |
+| `make successor` | Check 14 reports and 92 original hashed inputs, then verify the new drawing and reading studies, schedule tests, both figure views and printed claims. |
+| `python3 -B -m flagship.handwriting` | Recreate [the digit results](flagship/handwriting.json) from the three raw tables and check choices, ties, pixel witnesses, accuracy and repeated grids. |
+| `python3 -B -m flagship.matched.study` | Check [54 simulator runs](flagship/matched/traces.zip) from three intervals, three datasets, three scoring routines and two processors. See [instructions for new runs](flagship/matched/README.md). |
+| `python3 -B -m flagship.matched.check` | Check compiled shifts, timing at each comparison and prediction, and six deliberate faults. |
 | `python3 -B -m flagship.schedules` | Reconstruct every install-or-wait plan in [schedules.json](flagship/schedules.json) and compute the equal-price thresholds. |
 | `python3 -B -m flagship.service` | Check [service.json](flagship/service.json) including the second startup timing, three-gap comparison and unmatched-price reversal. |
 | `make successor-paper REPORT_PY=python3` | Draw [successor.pdf](output/pdf/successor.pdf) from [paper.py](flagship/paper.py) and the saved records. Check 28 pages and deliberate changes. |
 | `python3 -B -m flagship.navigation` | Optional inspection of the PDF and pinned Git objects with pypdf and pdfplumber. |
-| `node flagship/figure.test.cjs` | Optional offline figure checks with Playwright and Chrome. |
+| `node flagship/figure.test.cjs` | Optional offline tests of 216 schedule states and 180 reading comparisons with Playwright and Chrome. |
 
 [The design note](flagship/PLAN.md) and [later stress tests](flagship/STRESS.md)
 distinguish this exploratory work from the primary Ring experiment.

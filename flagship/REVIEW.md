@@ -1,5 +1,10 @@
 # What could make this paper wrong?
 
+**[Read the second review of the full 28 pages](READER_REVIEW.md).**
+It prompted a [new experiment](matched/README.md) that reversed the reading
+result in all nine batches. The schedule bound below applies to the original
+programs. This page records the first release.
+
 22 December 2026 UTC. Internal review of the synthesis and its new
 comparisons. This is a record of objections, checks and changes.
 

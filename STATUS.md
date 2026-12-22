@@ -1,27 +1,30 @@
 # Status · 22 December 2026 UTC
 
-[Full paper, 28 pages](output/pdf/successor.pdf) · [Interactive figure](flagship/figure.html) · [Methods](flagship/README.md) · [Review](flagship/REVIEW.md) · [Original study notes](https://github.com/CheickDiakite-yikes/recursive-hardware/blob/b245b5e556df6fbadfb7fd12337e2a38bb6606a9/STATUS.md)
+[Full paper, 28 pages](output/pdf/successor.pdf) · [Interactive figure](flagship/figure.html) · [Methods](flagship/README.md) · [Second full review](flagship/READER_REVIEW.md) · [Earlier checks](flagship/REVIEW.md)
 
-A circuit chosen by the simulated processor saved 9.64% of its next
-search budget across 96 paired trials. The fixed programmable design
-finished first in all 264 full comparisons across 88 accepted histories.
-We have no evidence that redesign compounded after costs.
+Across 96 paired simulated searches, using a circuit the processor
+had chosen saved 9.64% of the next deadline. Two extra searches
+delivered a useful answer in time. The programmable rival won every
+full search in 88 accepted three-stage sequences. We have no evidence
+of compounding after costs.
 
-The new handwriting comparison holds the final circuit fixed. All
-seven early schedules lose to waiting. At the original and repeated
-matched prices, no distribution of additional batches across the
-three gaps makes early building beat both ways of waiting. The identity
-of the faster waiting strategy depends on workload and startup.
-[Page 25](output/pdf/successor.pdf#page=25) shows an adverse price change.
+**Review changed the interpretation of page 15.** Only the custom
+program prepared rule lists inside the timer. We ran 54 fresh simulations
+on the same hardware models. The fastest tested custom routine beat
+the fastest tested programmable routine on all nine batches by
+1,153–1,220 ticks per 32 drawings. [Reading evidence](flagship/matched/README.md).
+The original schedule bound holds only at the earlier rates and prices.
+Pulse II failed its prespecified accuracy requirement. [Drawing audit](flagship/handwriting.json).
 
-Run `make successor` next. A clean export of `b245b5e` checked 14 source
-papers and 92 inputs in 17.48 seconds. `make successor-paper REPORT_PY=python3`
-with ReportLab 4.4.10 rebuilt identical bytes. Also ran `make test`
-(277 passed), `python3 -B -m flagship.navigation` and
-`node flagship/figure.test.cjs` (216 offline states). Local logs are in
-`runs/flagship/`. [Full reproduction commands](MANIFEST.md).
+Run `make successor` next. From a clean export of `251181f` this took
+13.945 s. `make successor-paper REPORT_PY=python3` with ReportLab 4.4.10
+produced identical bytes in 0.668 s. Largest child used 239,501,312 bytes.
+We ran `make test` (281 passed), `python3 -B -m flagship.navigation`
+and `node flagship/figure.test.cjs` (396 offline comparisons).
+[Commands and evidence](MANIFEST.md). Local logs are in `runs/review28/`
+and `runs/flagship/replay-251181f.log`.
 
-No new routing, physical tests, independent replication or formal
-review in this synthesis. The open hardware test needs unfamiliar
-work with useful operations that cannot all fit in a single fixed
-design and prices measured for those changes. No blocker to replay.
+No replay blocker. The revised routines still need full schedules with
+search, missing rules, program changes and repeated build measurements.
+No new routing, physical board, human comprehension study, outside
+replication or peer review in this revision.

@@ -1,19 +1,25 @@
 # Can a processor help design its own successor?
 
-**[Read the full 28-page research paper](output/pdf/successor.pdf)** · [Download the interactive figure](https://github.com/CheickDiakite-yikes/recursive-hardware/raw/refs/heads/main/flagship/figure.html) · [Reproduce the results](flagship/README.md) · [Read the review](flagship/REVIEW.md)
+**[Read the full 28-page research paper](output/pdf/successor.pdf)** · [Download the interactive figure](https://github.com/CheickDiakite-yikes/recursive-hardware/raw/refs/heads/main/flagship/figure.html) · [Reproduce the results](flagship/README.md) · [Read the full-paper review](flagship/READER_REVIEW.md)
 
-A processor used a circuit it had chosen to find its next circuit
-sooner. Of 96 searches, 82 produced an acceptable answer on time using
-software. The circuit raised that to 84. A fixed programmable design
-reached 88 and finished first in all 264 searches across the 88 cases
-that passed all three stages.
+A simulated processor chose a circuit that helped it find the next
+one sooner. Across 96 searches, software produced 82 useful answers
+by the deadline. Using the circuit raised that to 84. A programmable
+processor that could run every rule reached 88. It finished first in all
+264 full searches in the sequences that passed three rounds of checks.
 
 **When should it build?** On two handwriting collections we tested
 eight schedules with the same final circuit. Waiting until the last
-choice won. Then we let the machines read extra drawings between
-choices. At the recorded prices, however we divided those batches,
-at least one of two ways to wait beat every early build. Page 15
-shows why. Page 25 shows how a change in accounting can reverse a result.
+choice won. If two plans end with the same machine, earlier upgrades
+must repay their costs before the last change.
+
+**The program changed who won.** During [review](flagship/READER_REVIEW.md)
+we found that only one program prepared a list of rules while we timed
+reading. We ran a [new test](flagship/matched/README.md) with the same
+drawings and three ways to record a score. With each processor's best
+tested routine, the custom circuit went from slower to faster in all
+nine batches. This measures reading alone. We have yet to run the full
+schedules with those programs. Pages 15 and 24 show what changed.
 
 The paper brings together 14 reports, a new comparison and a separate
 mathematical study of changing a design in limited space. The processor
