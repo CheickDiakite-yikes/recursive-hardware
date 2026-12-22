@@ -2,6 +2,41 @@ SHELL := /bin/sh
 .DEFAULT_GOAL := env
 export PYTHONDONTWRITEBYTECODE := 1
 TAG ?= local
+.PHONY: journal journal-audit journal-paper
+journal:
+	python3 -B -m journal.inputs.build
+	python3 -B -m journal.compare
+	python3 -B -m journal.crosscheck
+	python3 -B -m journal.volume
+	python3 -B -m journal.intervals
+	python3 -B -m journal.decision
+	python3 -B -m journal.overlap
+	python3 -B -m journal.layout
+	python3 -B -m journal.robust
+	python3 -B -m journal.lookahead.check
+	python3 -B -m journal.mechanism
+	python3 -B -m journal.supplement.make --verify
+	python3 -B -m unittest -v journal.test_comparison
+	python3 -B -m journal.verify
+journal-audit: journal
+	python3 -B -m flagship.handwriting
+	python3 -B -m unittest -v journal.inputs.test_inputs journal.prices.test_audit
+	python3 -B -m journal.prices.audit
+	python3 -B -m journal.device.study
+	python3 -B -m journal.device.negative
+	python3 -B -m journal.diverse.study
+	python3 -B -m journal.stale.study
+	python3 -B -m journal.stale.check
+	python3 -B -m journal.replay_unequal
+	python3 -B -m journal.longer.study
+	python3 -B -m journal.longer.check
+	python3 -B -m journal.deadline.study
+	python3 -B -m journal.deadline.dense
+journal-paper:
+	$(REPORT_PY) -B -m journal.paper
+	python3 -B -m journal.supplement.make
+	python3 -B -m journal.verify
+
 .PHONY: successor successor-paper
 successor:
 	python3 -B -m flagship.evidence

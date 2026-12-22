@@ -1,0 +1,4 @@
+• Each of three circuit upgrades saved 2.67 ms on the next simulated search.
+• Building those circuits took seconds on a laptop.
+• Equal queues and equal total work can still require opposite upgrades.
+• A temporary return to a programmable circuit removed that conflict in the model.
