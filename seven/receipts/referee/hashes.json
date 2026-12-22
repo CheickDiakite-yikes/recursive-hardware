@@ -1,0 +1,7 @@
+{
+  "output/pdf/seven.pdf": "164f76937452ebd7331d6fdd0315293308cc6914fe059bbaeb544bd33b2f2b93",
+  "seven/paper.py": "07cbc30b342afee7d333c582f25a87ec6cea467ba8a488176c6d71e5b99c4269",
+  "seven/transfer.json": "3b5477de4d40d18d7177b0e8b76e4fecd74bb32578e78666b61cdbc52b5f467a",
+  "seven/transfer.py": "1cea1ffa8d3a4d471cf7f9a1f6713b7ba94784eb6764ee999b2eeb43aa9c019f",
+  "tests/test_seven_transfer.py": "f71c9300c337a2fbfaafb5c8e22f0cdf1fca60544c56c12f37c7e8f15ae9cf01"
+}

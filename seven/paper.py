@@ -8,6 +8,7 @@ from reportlab.pdfgen.canvas import Canvas
 from .check import verify, base
 from .upper import verify as verify_upper
 from .coverage import main as verify_coverage
+from .transfer import study, encode
 
 doc = json.loads((base/"instance.json").read_bytes())
 cases = json.loads((base/"cert.json").read_bytes())
@@ -17,6 +18,11 @@ with lzma.open(base/"layer.jsonl.xz") as f:
 other = verify_coverage()
 if other != json.loads((base/"coverage.json").read_bytes()):
     raise ValueError("coverage numbers")
+transfer = study()
+if encode(transfer) != (base/"transfer.json").read_text():
+    raise ValueError("transfer evidence")
+results = transfer["summary"]
+third = 2082 + results["three_cheapest_levels_at_seven"][2][0]
 hand = (base/"PROOF.md").read_text().split("| S | P | F | M |")[1].split("\n\n")[0]
 table = [[x.strip() for x in line.split("|")[1:-1]] for line in hand.splitlines()[2:]]
 if len(table) != 16:
@@ -89,7 +95,7 @@ def page(section, title, deck, cover=False):
     text(49, 114 if cover else 100, title, T, 48 if cover else 31)
     line(49, 744, 563, 744)
     text(49, 762, "THE SEVENTH STAMP     /     22 DECEMBER 2026     /     TECHNICAL REPORT", B, 8, muted)
-    text(563, 762, f"{num}   /   8", B, 9, muted, "right")
+    text(563, 762, f"{num}   /   9", B, 9, muted, "right")
     return para(146 if cover else 128, deck, 17.5 if cover else 16.2, 21, I, green)
 
 
@@ -114,7 +120,7 @@ stamps(y+26, list(doc["old"]), warm)
 text(49, y+85, "AFTER     /     2,081 PRESSES", B, 10, green)
 stamps(y+94, doc["destination"], tint)
 y = para(y+157, "A press prints one letter or one stamp. The word AABB takes one press with its own stamp, two with AA and BB, four with letters alone. We print each word as cheaply as we can after every change. The job must never cost more than it did at the start.")
-y = para(y+7, "The box starts with distinct whole words, each four letters long. Stamps can be any part of a word, including a whole word. The replacement box has the same size and costs the same or less to use. One move can add a stamp, remove one, or exchange one for another. A borrowed place is usable at once and must be given back.")
+y = para(y+7, "The box starts with distinct whole words, each four letters long. A stamp holds two to four consecutive letters from a word in the job. The replacement box has the same size and costs the same or less to use. One move can add a stamp, remove one, or exchange one for another. A borrowed place is usable at once and must be given back.")
 y = head(y+15, "The exact worst case")
 for j, (r, q) in enumerate([("0 or 1", "0"), ("2 through 6", "1"), ("7", "2")]):
     x = 49+174*j
@@ -213,18 +219,19 @@ link(229, 722, "Older hand proof through four", root+"/blob/main/bridge/STAGING.
 
 y = page("06   /   The second spare", "The last stamp can wait",
          "Seven changes can be made safely with two empty places. A small choice at the beginning leaves six changes we already know how to make.")
-y = para(y+8, "Install the stamp with the smallest outside credit first. Keep the old word with the largest final loss to the very end. The six remaining credits total at least six sevenths of B. The six remaining losses total at most six sevenths of D. The credits still cover the losses.")
-y = para(y+6, "Ignore the first credit. Its stamp is already there. If one mark pointed there, double the mark at its other end. If both pointed there, put both on any one remaining stamp. This can only raise the estimate of what is missing. It creates no new pair of different ends.")
-y = para(y+6, "The six-change guarantee applies with its one spare. Together with the place borrowed at the start that makes two. Release the last old stamp and the box is back to its original size.")
+y = para(y+6, "Install the stamp with the smallest outside credit first. Keep the old word with the largest final loss until the end. The six other credits total at least six sevenths of B. The six other losses total at most six sevenths of D. The credits still cover the losses.", 13.8, 17.4)
+y = para(y+5, "Ignore the first credit. If one mark pointed to that stamp, double the other mark. If both did, put both on any remaining stamp. This can only raise the estimate of what is missing. It creates no new pair of different ends. The six-change proof uses one more spare. That makes two in all. Drop the last old word.", 13.8, 17.4)
 y = head(y+12, "If the machine cannot swap in a single step")
-y = para(y, "Insert first and delete second. The in-between box contains everything it had before, so the bill cannot go up. This costs one more place. Conversely, erase every visit to the largest allowed size on a path of separate writes. Either side of that visit differs by at most one exchange. This recovers a swap path with one fewer place.")
+y = para(y, "For any number q of spares, starting at zero, we can match the best swap peak using q + 1 spares and separate writes. Insert first, then delete. The extra box contains its predecessor and costs no more. Conversely, every visit to full size with q + 1 spares lies between an insertion and a deletion. Skip that visit. Its two neighbors differ by at most one swap.", 13.8, 17.4)
 y += 6
 box(49, y-8, 514, 77, tint)
-for i, (s, a, b) in enumerate([("WORST SPARE REQUIREMENT","2 TO 6 CHANGES","7 CHANGES"),("Atomic exchange","1","2"),("Separate insertion and deletion","2","3")]):
-    for x, t in zip([61, 371, 496], [s, a, b]):
+for i, row in enumerate([("WORST CASE","1 CHANGE","2 TO 6 CHANGES","7 CHANGES"),("Atomic exchange","0","1","2"),("Separate insertion and deletion","1","2","3")]):
+    for x, t in zip([61, 302, 407, 512], row):
         text(x, y+10+22*i, t, B if i==0 else T, 9 if i==0 else 14, green if i==0 else ink, "left" if x==61 else "center")
-y = head(y+98, "What made the difference?")
-y = para(y, "Without spelling, let old and new sets cover weighted items. Give each old set private weight d and two overlaps of weight at most d each, or one worth at most twice d. No item belongs to two old sets or to two new ones. If two new sets may overlap the same two old sets, but no more, one spare first fails at seven. Allow three or four such old sets and it first fails at six. Allow five or more and it first fails at five.", 13.7, 17.8, before=694)
+y = para(y+87, "For one change, try trading ABCD for EFGH at equal counts in a one-stamp box. Deleting first leaves both words to be spelled out.", 12.8, 15.8, I, muted)
+y = head(y+8, "What made the difference?")
+y = para(y, "Replace r old sets by r different new ones covering at least as much weight. Count each item once. It may belong to at most one set on each side. Each old set i has private weight d[i] and at most two positive overlaps. Each weighs at most d[i], or twice d[i] for a lone overlap.", 13.3, 16.3)
+y = para(y+5, "Limit how many old sets the same pair of new sets can both touch. At a limit of two, one spare first fails at seven changes. At three or four it fails at six. At five or more it fails at five. The examples offer only the two sides. A limit of one remains open.", 13.3, 16.3, before=699)
 link(49, 722, "All three coverage proofs and item weights", url+"COVERAGE.md")
 
 from collections import Counter
@@ -236,7 +243,7 @@ counts = Counter(x["outcome"] for x in jobs[1:])
 if len(jobs) != 47 or counts != {"no improvement": 23, "one spare works": 23}:
     raise ValueError("sensitivity table")
 y = page("07   /   Sensitivity", "One more copy of abcd",
-         "We expected some small changes to leave the printer stuck. Every change we tried let it go, or took away the reason to move.")
+         "We expected some single-copy edits to leave the printer stuck. All 46 either let it go or took away the reason to move.")
 y = para(y+8, "Keep the seven old stamps. Take each of the 23 words in turn. Add one copy, put the count back, then take one away. For each new job ask whether any cheaper box exists. If it does, ask whether one spare can get us there without exceeding the new starting bill.")
 y += 9
 for j, (v, lab) in enumerate([(counts["no improvement"],"No cheaper box"),(counts["one spare works"],"One spare works"),(counts["blocked"],"Still blocked")]):
@@ -244,18 +251,38 @@ for j, (v, lab) in enumerate([(counts["no improvement"],"No cheaper box"),(count
     box(x, y-6, 166, 66, warm if j==2 else tint)
     text(x+11, y+23, v, T, 27, clay if j==2 else green)
     text(x+11, y+45, lab, B, 11)
-y = para(y+84, "Add one copy of any old word or remove one copy of any outside word and every strict improvement vanishes. In the opposite direction a cheaper box always survives. In every one of those 23 jobs there is now a safe route with one spare.")
+y = para(y+84, "Adding an old word or removing an outside word erases every strict gain. In each of the 23 opposite edits, one spare gets the printer to a cheaper box.", 13.9, 17.6)
 y = head(y+11, "Why a single copy can matter")
-y = para(y, "Look back at the one-spare route on page two. In the only box over budget, abcd is already present. The old box needs four presses to print another abcd. This one needs just one. Add a copy and the one-press deficit becomes two presses to spare.")
-y = para(y+7, "Remove a copy instead. The winning box loses three presses of its advantage. No other box can benefit from that deletion relative to the old box, which was paying the highest possible price.")
+y = para(y, "Look back at the one-spare route on page two. The only box over budget already holds abcd. It can print one more copy in one press. The old box needs four. Add a copy and a one-press deficit becomes two presses to spare. No other step can get worse relative to the start.", 13.8, 17.3)
 y = head(y+10, "The exact distance")
-y = para(y, "Repeat the whole job c times. The smallest number of individual copies to add or remove to erase the win, or to make one spare sufficient for a win, is c divided by three, rounded up. Each edit can change a relative bill by at most three. The gain, the barrier and the gap to every other finished box are all at least c. Editing abcd attains the bound either way.", 13.6, 17.5)
-para(y+6, "This is a statement about the 23 words here. The example establishes what can happen. Its neighbors tell us how carefully balanced it is.", 13.6, 17.5, I, green, before=698)
+y = para(y, f"Only one seven-stamp box costs 2,081, and only one costs 2,082. The next price is {third:,}. We counted boxes for each of the 16 choices of shared stamps on page three. Each remaining stamp serves just one word. For each word, list all choices of its private stamps. Combine the lists one word at a time, adding up slots and presses.", 13.6, 17.1)
+y = para(y+5, "Repeat the job c times for any positive integer c. The win is c presses. Every one-spare route to it goes at least c over budget. Each edit shifts a bill relative to the start by at most three. With fewer than c/3 edits the winner still wins, every route still runs over, and no other box can close a gap of 28c.", 13.6, 17.1)
+para(y+5, "Round c/3 up. Adding that many copies of abcd opens the route above. Removing that many erases the strict win, with a tie when c is divisible by three. No rival can benefit from the deletion relative to the old box, which already pays four presses per copy.", 13.6, 17.1, before=698)
 link(49, 722, "Census and proof of the distance", url+"SENSITIVITY.md")
 link(236, 722, "All 46 changes", url+"sensitivity.json")
 link(341, 722, "Plan recorded before the census", root+"/commit/d6c3496")
 
-y = page("08   /   Evidence and limits", "How to challenge the result",
+y = page("08   /   Fixed job size", "Move one copy",
+         "Trade one BBDD for one AADD. The printer still gets stuck. Try the reverse trade on the original job. This time it gets through.")
+y = para(y+8, "The starting bill stays at 2,082 in both jobs. The winning bill stays at 2,081. Only the cost along the way tells the two jobs apart. We checked every way to change one word into another and keep the job at 1,005 copies. We asked this question after the first census.")
+y += 10
+for j, (key, lab) in enumerate([("no gain","No cheaper box"), ("safe","One spare works"), ("blocked","Still blocked")]):
+    x = 49+174*j
+    box(x, y-6, 166, 66, warm if j==2 else tint)
+    text(x+11, y+23, results["transfers"][key], T, 27, clay if j==2 else green)
+    text(x+11, y+45, lab, B, 11)
+y = head(y+89, "Where the routes have to cross")
+y = para(y, f"Moving a copy changes any bill relative to the start by at most six. Keep every box with up to eight stamps that costs at most six extra presses on the original job. That leaves {results['nearby']:,} boxes. Join two whenever a single move connects them.", 13.8, 17.4)
+y = para(y+6, "Walk from each end through boxes at least six under budget. Those steps stay safe, even in a tie. Exactly 58 boxes touch both regions. Remove them and no route connects the ends. Any affordable one lets the printer cross if the finish still wins.", 13.8, 17.4)
+y = para(y+6, "Of the 52 blocked transfers, 30 move a copy between words with the same doubled prefix and leave all 58 prices unchanged. In the other 22, at least one of those prices changes.", 13.4, 16.8, I, green)
+y = head(y+10, "How soon can the answer change?")
+y = para(y, "Repeat the job c times. The same test covers up to c transfers. Dividing the counts by c brings the maximum swing back to six. Every crossing starts at least c too high. Comparing the cost per word with the start, we found a transfer can save at most five at any crossing and change the final lead by at most four.", 13.6, 17.1)
+y = para(y+6, "At the costly step on page two, BBCC takes three presses and abcd takes one. At the start they take one and four. Trade a BBCC for an abcd and the deficit falls by five. Every other step stays safe. Round c/5 up to get the fewest transfers that open a winning route. Reversing the trade erases the win in c/4 transfers rounded up. An exact tie counts.", 13.6, 17.1, before=697)
+link(49, 722, "Proof and assumptions", url+"TRANSFERS.md")
+link(203, 722, "All 506 transfers and 58 boxes", url+"transfer.json")
+link(392, 722, "Independent checker", url+"transfer.py")
+
+y = page("09   /   Evidence and limits", "How to challenge the result",
          "The most tempting shortcut is to try only the seven intended purchases. A cheaper route might use a stamp nobody meant to keep.")
 y = para(y+10, "We checked every legal exit from each dictionary reachable below the claimed peak. For one spare and a ceiling of 2,082, there are 244 reachable dictionaries. Every move out costs at least 2,083. With no spare and a ceiling of 2,226, there are 39. Every exit costs at least 2,227. The test includes private pieces, early deletions and detours.")
 y = para(y+6, "In the earlier study the host planned updates on circuit data. On all 37 updates that remained after allowing raw storage, one spare fit within the initial bit limit. Sending every change took 192,054 simulated ticks. Sending just the final answers took 61,527. We constructed the seven-stamp job to answer a mathematical question. We have no estimate of how often it occurs in practice.")
@@ -266,10 +293,10 @@ x = link(49, y+2, "Lim et al., §2 and App. A", "https://arxiv.org/pdf/2501.0624
 x = link(x, y+2, "Ohsaka and Matsuoka, §3", "https://arxiv.org/pdf/2111.14030")
 link(x, y+2, "Circuit study and receipts", root+"/tree/main/bridge")
 y = head(y+37, "Reproduce it")
-y = para(y, "In the repository run make seven with Python 3.10 or later. Run make seven-test for deliberate errors and make seven-coverage for the variant. The two main checks took about two seconds on an M4 Pro. A fresh export of ea8c783 regenerated the same certificates. Z3 suggested schedules. The checkers use only integer arithmetic and the Python standard library.", 13.5, 17.2)
-para(y+5, "Codex developed the construction, code and report. Gemini Neon Extra High challenged the dictionary proof and highlighted the separate-write rule. Both are automated systems. This technical report has had no independent human peer review.", 12.8, 16.2, I, muted, before=698)
+y = para(y, "Use Python 3.10 or later. Run make seven-audit for the proof, coverage variant and fault tests. Run make seven-sensitivity and make seven-transfer for both censuses. The checkers use integer arithmetic and the standard library. Z3 helped find schedules. The rerun below includes the fixed-size study.", 13.5, 17.2)
+para(y+5, "Codex developed the construction, code and report. Gemini Neon Extra High challenged the proofs and checked calculations. Both are automated systems. This technical report has had no independent human peer review.", 12.8, 16.2, I, muted, before=698)
 link(49, 722, "Repository", root)
-link(132, 722, "Clean rerun", url+"receipts/events.jsonl")
+link(132, 722, "Clean rerun", url+"receipts/referee/events.jsonl")
 link(220, 722, "Methods and review", url+"REVIEW.md")
 c.save()
 print(out)

@@ -2,7 +2,7 @@
 
 22 December 2026 UTC · Computer-assisted result in the four-letter model
 
-[Read the eight-page report](../output/pdf/seven.pdf) · [Download the offline demonstration](https://github.com/CheickDiakite-yikes/recursive-hardware/raw/refs/heads/main/seven/seven.html) · [Read the review](REVIEW.md)
+[Read the nine-page report](../output/pdf/seven.pdf) · [Download the offline demonstration](https://github.com/CheickDiakite-yikes/recursive-hardware/raw/refs/heads/main/seven/seven.html) · [Read the review](REVIEW.md)
 
 Start with distinct whole four-letter words in a full dictionary. Choose a destination of the same size whose weighted printing cost is no higher. Change one entry at a time. One extra usable slot suffices for **every destination changing up to six entries**. At **seven**, it can be impossible even to reach *any* improvement with one spare, however many detours are allowed.
 
@@ -46,6 +46,8 @@ This example is a mathematical construction. It uses the exact same rules as the
 ## What changes the answer?
 
 Try **Add one copy of abcd** in the one-spare demonstration. The same move goes from one over the limit to two under. Across [all 46 single-copy edits](SENSITIVITY.md), exactly half eliminated all wins and half let one spare work. None preserved both the gain and the obstruction. The edit distance for c repetitions is exactly ceil(c/3). Run `make seven-sensitivity` to check the full table.
+
+When the print run stays at 1,005 copies, [52 of 506 one-copy transfers](TRANSFERS.md) preserve both the gain and the obstruction. Of those, 22 change a price in the decisive set of 58 boxes. For c repetitions it takes at least ceil(c/5) transfers to open a winning route and ceil(c/4) to erase every win. Both bounds are attained. Run `make seven-transfer` to regenerate the table.
 
 The [coverage version](COVERAGE.md) isolates the effect of the two possible orders of a pair of pieces. It gives sharp first failures at seven, six and five as more repeated overlaps are allowed. It comes with [30 more cases](extra.jsonl.xz) and a separate exhaustive test of three weighted set systems. If operations must be separate insertions and deletions, [one more slot](PROOF.md#what-if-a-write-and-a-deletion-must-be-separate) exactly reproduces each of the atomic-swap peaks.
 

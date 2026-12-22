@@ -20,6 +20,13 @@ def read(file):
 def audit():
     root = base.parent
     for p, expected in read("receipts/final/hashes.json").items():
+        # Preserve the reviewed PDF against its original clean-export digest.
+        archived = base/"receipts/referee/f2de93f.pdf" if p == "output/pdf/seven.pdf" else root/p
+        need(digest(archived) == expected, p)
+    revised = read("receipts/referee/hashes.json")
+    need(set(revised) == {"output/pdf/seven.pdf", "seven/transfer.json", "seven/transfer.py",
+                          "seven/paper.py", "tests/test_seven_transfer.py"}, "review inventory")
+    for p, expected in revised.items():
         need(digest(root/p) == expected, p)
     for folder, count in [("receipts", 105), ("receipts/final", 108)]:
         directory = base/folder
@@ -53,18 +60,25 @@ def audit():
         gone = (r["word"] in job["old"]) == (r["delta"] > 0)
         need(r["outcome"] == ("no improvement" if gone else "one spare works"), r["word"])
     need(len(trials) == 47 and trials[0]["outcome"] == "blocked", "census")
+    moved = read("transfer.json")
+    need(len(moved["transfers"]) == 506 and len(moved["crossings"]) == 58, "transfer census")
+    need(Counter(row[-1] for row in moved["transfers"]) ==
+         {"blocked": 52, "safe": 303, "no gain": 151}, "transfer outcomes")
+    need(moved["summary"]["blocked_with_a_changed_crossing"] == 22, "transfer symmetry")
+    need(moved["summary"]["three_cheapest_levels_at_seven"] ==
+         [[-1, 1], [0, 1], [28, 3]], "third price")
     screen = (base/"receipts/screen.log").read_text().splitlines()
     need(Counter(s.split()[-1] for s in screen) == {"timeout": 3, "unsat": 21}, "screen")
     with (root/"paper/claims.csv").open(newline="") as f:
         claims = [c for c in csv.DictReader(f) if c["evidence"].startswith("seven/")]
-    need(len(claims)==7 and all((root/c["evidence"]).exists() for c in claims), "claims")
+    need(len(claims)==10 and all((root/c["evidence"]).exists() for c in claims), "claims")
     for file in [*base.glob("*.md"), root/"README.md", root/"STATUS.md", root/"MANIFEST.md"]:
         for path in re.findall(r"\]\(([^)]+)\)", file.read_text()):
             if "://" in path or path.startswith("#"):
                 continue
             if file.parent == base or "seven" in path:
                 need((file.parent/path.split("#")[0]).exists(), path)
-    print("Verified both reruns, file digests, paper totals, replay, census, screen, claims and links.")
+    print("Verified archived checks, both paper versions, replay, both censuses, screen, claims and links.")
 
 
 if __name__ == "__main__":

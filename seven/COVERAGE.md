@@ -35,6 +35,8 @@ Two always suffice at each stated first failure. The m = 1 subclass inherits the
 
 At five, any path must first lose two old sets. At most three new ones can be present with one spare. If a of A and B are present, the two lost rows cost 8(3 - a) and the bonuses supply at most 7(3 - a). This is strictly short.
 
+For a finished selection missing x old sets, at most x new ones fit. Thus the gain is at most 7(x - a) - 4x(3 - a). For x = 1, 2, 3, 4 the respective upper bounds after maximizing over a are -5, -8, -5, -2. For x = 5 a gain requires both A and B and all three bonuses. Keeping all the old sets can only tie. This proves uniqueness at five.
+
 At six, watch the first of the five weight-15 sets to leave. Write S for the installed members of A, B and C. Give each vacated slot a credit of 22, and charge 15 per member of S for taking a slot worth 22 and giving only 7. For each lost row of weight d add d(3 - ends present) - 22. Minimize this sum with exactly one weight-15 row gone, allowing the BC row to be kept or dropped. In order empty, A, B, C, AB, AC, BC, ABC the minima are 23, 23, 23, 23, 23, 23, 27, 27. Even the extra credit of 22 from one spare falls short.
 
 At seven the rows and bonuses reproduce exactly the bill differences in the [16-row proof](PROOF.md) when the only available stamps are the seven old and seven new ones. The actual dictionary problem offers 101 additional stamps. The projection and boundary arguments there show why those do not help.

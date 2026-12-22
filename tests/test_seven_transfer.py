@@ -66,18 +66,36 @@ class Transfer(unittest.TestCase):
             seen.update(adj[x])
         self.assertEqual(len(seen), 474)
         self.assertEqual({s for s in seen if len(s) <= 7}, {start, target})
-        for i, j, delta, _, _, status in self.data["transfers"]:
+
+        def walk(source, allowed):
+            reached = {source}
+            while new := (set().union(*(adj[s] for s in reached)) & allowed) - reached:
+                reached.update(new)
+            return reached
+
+        low = {s for s in seen if price(s)[0] <= -6}
+        a, b = walk(start, low), walk(target, low)
+        cut = {s for s in seen if a & adj[s] and b & adj[s]}
+        self.assertEqual(sorted([price(s)[0], " ".join(sorted(s))] for s in cut),
+                         self.data["crossings"])
+        self.assertNotIn(target, walk(start, seen - cut))
+        self.assertEqual(max(max(price(s)[1])-min(price(s)[1]) for s in cut), 5)
+        for i, j, delta, least, _, status in self.data["transfers"]:
             p, q = names.index(i), names.index(j)
             def bill(s):
                 v, diff = price(s)
                 return v + diff[q] - diff[p]
-            allowed = {s for s in seen if bill(s) <= 0}
-            reached = {start}
-            while new := (set().union(*(adj[s] for s in reached)) & allowed) - reached:
-                reached.update(new)
+            reached = walk(start, {s for s in seen if bill(s) <= 0})
             self.assertEqual(bill(target), delta)
+            self.assertEqual(min(map(bill, cut)), least)
             self.assertEqual(status, "no gain" if delta >= 0 else
                              "safe" if target in reached else "blocked", (i, j))
+            if status == "blocked":
+                unchanged = all(price(s)[1][p] == price(s)[1][q] for s in cut)
+                self.assertEqual(unchanged, i[:2] == j[:2])
+                if not unchanged:
+                    self.assertTrue((i, j) == ("BBDD", "AADD") or
+                                    (i[:2], j[:2]) in {("AA", "CC"), ("BB", "DD")})
 
     def test_detour_avoiding_cut(self):
         # Two endpoints, one direct crossing and an additional two-step detour.

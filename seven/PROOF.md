@@ -4,7 +4,9 @@
 
 ## What is exact
 
-Print distinct four-letter words with positive weights. A press prints a single letter or a dictionary entry. Entries can be any substring of length two, three or four. Print each word independently at minimum cost. Start with k different whole words and choose any dictionary of size k whose weighted cost is no larger. Let r count the old entries absent from the destination. In a move at most one stamp leaves and at most one enters. Every stamp present can be used immediately. Each intermediate bill must stay at or below the starting bill. Return the extra slots at the end.
+Print distinct four-letter words with positive weights. A press prints a single letter or a dictionary entry. Entries can be any substring of length two, three or four of a word in the job. Print each word independently at minimum cost. Start with k different whole words and choose any dictionary of size k whose weighted cost is no larger. Let r count the old entries absent from the destination. In a move at most one stamp leaves and at most one enters. Every stamp present can be used immediately. Each intermediate bill must stay at or below the starting bill. Return the extra slots at the end.
+
+The lower bound would also survive permission to carry unrelated stamps. Delete those stamps throughout the path. Costs stay the same, sizes can only decrease, and adjacent boxes still differ by at most one addition and one deletion. The only cheaper endpoint in the seven-word start example needs all seven places.
 
 The worst-case number of extra slots over updates changing **at most r** entries is zero for r up to one, one for r from two through six, and two for r equal to seven. The seven-change example requires two even if the updater can choose **any** strictly cheaper destination and use any detours. We prove sufficiency first.
 
@@ -103,6 +105,6 @@ Every successful path therefore reaches at least 2,082 + 145 - 144q for q = 0 or
 
 ## What if a write and a deletion must be separate?
 
-For these same rules, the best peak with q spare slots and atomic swaps equals the best peak with q + 1 spare slots and **only** individual insertions and deletions. Replace each swap by insertion first and deletion second. The extra intermediate dictionary contains its predecessor, so its bill cannot rise. Conversely, erase each state of size k + q + 1 from a path using separate operations. These states are isolated peaks of size, and the dictionaries on either side differ by at most one exchange. Drop repetitions. All remaining bills already occurred in the path.
+For every integer q >= 0, the best peak with q spare slots and atomic swaps equals the best peak with q + 1 spare slots and **only** individual insertions and deletions. Replace each swap by insertion first and deletion second. The extra intermediate dictionary contains its predecessor, so its bill cannot rise. Conversely, erase each state of size k + q + 1 from a path using separate operations. These states are isolated peaks of size strictly above both endpoints, and the dictionaries on either side differ by at most one exchange. Drop repetitions. All remaining bills already occurred in the path.
 
 Thus the worst-case extra space at two through six replacements becomes two, and at seven it becomes three. For a single change one extra slot can be necessary if a deletion must come first in a full box. Two equally frequent words ABCD and EFGH in a one-entry box give such a tie. No space is needed to do nothing. This conversion assumes insertions immediately become usable and only the bill and capacity matter.

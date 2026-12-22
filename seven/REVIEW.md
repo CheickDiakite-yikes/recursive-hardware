@@ -2,6 +2,19 @@
 
 22 December 2026 UTC · Internal review. No external peer-review decision.
 
+## Second automated review and response
+
+Gemini Neon Extra High reviewed the [eight-page version at f2de93f](receipts/referee/f2de93f.pdf) in a fresh Antigravity conversation. We asked it to disprove the four main claims, look for detours and new winners, and calculate independently without importing the project checkers. Its assessment was minor revisions for a combinatorial note. It would reject a claim to practical hardware impact. That is an automated opinion. There has been no venue decision and no independent human review.
+
+Gemini reported independently recovering the 16-row table, both closed regions and their exit prices, the inequality and graph counts in both archives, all three coverage examples and the 23/23/0 census. It checked selected scales of the edit bound. It did not regenerate the solver search or repeat the circuit simulations. Its scratch calculations were read-only and are not archived as a replication. The executable checks here provide the public evidence.
+
+* **Could a third box win first?** The old page seven stated the gap without proving uniqueness on the page. Gemini and a separate local [inventory](transfer.py) both found the third price was 2,110. The revised page explains the count and why a tie erases the strict gain. With the four shared stamps installed, the next best outside whole word saves 36 presses. The [sensitivity proof](SENSITIVITY.md) now uses the exact loss of 108 in that exchange.
+* **Which moves and sets count?** Page six now includes the one-change case, the range of spare counts, the separate-write argument and the coverage restrictions. The [five-set proof](COVERAGE.md) also gives a short uniqueness check. The legal stamps were already restricted to job substrings. We made this explicit and explained why unrelated stamps cannot rescue the example.
+* **Does every small change destroy the phenomenon?** The 46 original edits changed the total. The [fixed-size follow-up](TRANSFERS.md) asks a different question. We sent its checker and proposed distances back to Gemini for a second challenge. It found no counterexample and raised the strongest counting objection. Thirty of the 52 blocked transfers leave all 58 crossing prices unchanged. The revised page eight separates those from the 22 that change a crossing price. A step six below budget can end exactly on budget. The proof uses weak inequalities there.
+* **Can another implementation check the cut?** The [alternate test](../tests/test_seven_transfer.py) works outward in the smaller projected graph. It reaches 474 boxes within the relaxed ceiling, recovers the same 58 crossings, and confirms all 506 outcomes. A deliberately introduced bypass invalidates a test cut. The audit also checks the original and revised PDF digests separately.
+
+The review supplied no priority evidence. We retain the distinction between a proof in a particular model and a measured advantage for a physical updater.
+
 ## What a referee should try to break
 
 **Does one piece ever earn twice?** A destination printing is fixed per word before credits are assigned. Use its disjoint occurrences, counting a repeated pair twice. Two different purchased pieces must be the two end pairs. The count of two possible orders applies to rows **using both**. It would be wrong as a restriction on words merely containing both. With only one distinct piece the loop charges twice even for a triple. An unused destination entry can have zero credit.
@@ -26,4 +39,4 @@
 
 ## Recheck
 
-Run `make seven seven-coverage seven-sensitivity seven-test`. The two stand-alone dictionary checkers need only the Python standard library, their JSON files and the compressed integer proof. To rebuild the search outputs with Z3 4.15.5 run `make seven-rebuild seven-extra TAG=check1` in a fresh checkout. Run `make seven-demo seven-paper REPORT_PY=python3` with ReportLab 4.4.10. See [the manifest](../MANIFEST.md) for the specific clean runs. No hardware needs to be built for the new mathematical result.
+Run `make seven-audit seven-sensitivity seven-transfer`. The stand-alone dictionary checkers need only the Python standard library, their JSON files and the compressed integer proof. To rebuild the search outputs with Z3 4.15.5 run `make seven-rebuild seven-extra TAG=check1` in a fresh checkout. Run `make seven-demo seven-paper REPORT_PY=python3` with ReportLab 4.4.10. See [the manifest](../MANIFEST.md) for the specific clean runs. No hardware needs to be built for the new mathematical result.
