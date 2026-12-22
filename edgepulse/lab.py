@@ -10,6 +10,8 @@ from .run import key_for
 def render():
     base = json.loads(RESULTS.read_bytes())
     rivals = json.loads(REPORT.read_bytes())
+    service = json.loads((ROOT/'horizon.json').read_bytes())['data']
+    final = json.loads((ROOT/'terminal.json').read_bytes())['data']
     a = Archive(BUNDLE)
     data = {}
     for k,d in base['data'].items():
@@ -26,7 +28,9 @@ def render():
                 prior=d['marginals'][g-1]['previous'] if g else None,
                 cells=board['routes'][0]['TRELLIS_COMB'],setup=board['cost_s'][0],
                 correct=d['quality']['stages'][g+1]['test']['correct'] if k!='zero' else None))
+        require(final[k]['history']==d['history'],'different terminal history')
         data[k]=dict(steps=steps,static=rival['wired_live_s'],live=rival['serial_live_s'],
+                     horizon=service[k],lead=final[k]['schedules'][0]['lead_s'],
                      control=rival['full_score']['3']['0']['search'])
     evidence = dict(data=data,words=[f'{x:016x}' for x in WORDS],table=signature())
     return (ROOT/'lab.html.in').read_text().replace('@@EVIDENCE@@',json.dumps(evidence,separators=(',',':')))

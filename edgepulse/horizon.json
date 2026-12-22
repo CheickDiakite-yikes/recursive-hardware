@@ -1,0 +1,121 @@
+{
+  "data": {
+    "optical": {
+      "best_methods": [
+        "direct",
+        "pack24"
+      ],
+      "cycles": {
+        "direct": {
+          "serial": 76365,
+          "wired": 69961
+        },
+        "pack24": {
+          "serial": 74603,
+          "wired": 80999
+        },
+        "pack4": {
+          "serial": 86123,
+          "wired": 74599
+        }
+      },
+      "extra_service_setup_cycles": -159,
+      "saving_per_batch_cycles": 4642,
+      "savings_s": 0.00018568,
+      "vs_fixed": {
+        "once": {
+          "batches": 273700,
+          "drawings": 35033600,
+          "extra_setup_s": 50.82060781990523,
+          "resident_endpoint_batches": 273700
+        },
+        "repeated": {
+          "batches": 469412,
+          "drawings": 60084736,
+          "extra_setup_s": 87.1604096374257,
+          "resident_endpoint_batches": 469412
+        }
+      }
+    },
+    "semeion": {
+      "best_methods": [
+        "direct",
+        "pack24"
+      ],
+      "cycles": {
+        "direct": {
+          "serial": 76266,
+          "wired": 69862
+        },
+        "pack24": {
+          "serial": 74640,
+          "wired": 81036
+        },
+        "pack4": {
+          "serial": 86160,
+          "wired": 74636
+        }
+      },
+      "extra_service_setup_cycles": -159,
+      "saving_per_batch_cycles": 4778,
+      "savings_s": 0.00019112,
+      "vs_fixed": {
+        "once": {
+          "batches": 53942,
+          "drawings": 6904576,
+          "extra_setup_s": 10.30921273298633,
+          "resident_endpoint_batches": 53942
+        },
+        "repeated": {
+          "batches": 270967,
+          "drawings": 34683776,
+          "extra_setup_s": 51.78706320866606,
+          "resident_endpoint_batches": 270967
+        }
+      }
+    },
+    "zero": {
+      "best_methods": [
+        "direct",
+        "pack24"
+      ],
+      "cycles": {
+        "direct": {
+          "serial": 76446,
+          "wired": 70042
+        },
+        "pack24": {
+          "serial": 74910,
+          "wired": 81306
+        },
+        "pack4": {
+          "serial": 86430,
+          "wired": 74906
+        }
+      },
+      "extra_service_setup_cycles": -159,
+      "saving_per_batch_cycles": 4868,
+      "savings_s": 0.00019472,
+      "vs_fixed": {
+        "once": {
+          "batches": 48634,
+          "drawings": 6225152,
+          "extra_setup_s": 9.469874610065046,
+          "resident_endpoint_batches": 48634
+        },
+        "repeated": {
+          "batches": 212793,
+          "drawings": 27237504,
+          "extra_setup_s": 41.43488423735077,
+          "resident_endpoint_batches": 212793
+        }
+      }
+    }
+  },
+  "inputs": {
+    "comparison.json": "8b69a00ad0bc7a5f2d0be6945d0a07dee96d03e8a6c8a35db8986a6c8daa56b6",
+    "service.zip": "c34f8e04b58ee3ef2ec9cc2cadc02b84a253bfd8f9514f6fc63c003e7c6db8ee",
+    "terminal.json": "823e84f179327aed1791ac26d06a20f5333728ba2629d5946889d46d12347c7f"
+  },
+  "shared_service_firmware_s": 0.45090129296295345
+}

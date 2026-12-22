@@ -16,6 +16,15 @@ each choice, the rejected scores, the cost and the saved processor state
 identifier. Try corrupting a reply to the four-question decoder. The
 search figures are recorded. The decoder runs in your browser.
 
+**The strongest comparison came later.** We let a programmable processor
+do the entire search, then built only its final choice. Its chip files,
+memory, checkpoint and final service trace matched those reached after
+four builds. It arrived 36.34 seconds earlier on Optical and 41.48
+earlier on Semeion under the same prices. Identical future service leaves
+that lead intact. The final dedicated circuit did serve drawings faster
+with the best of three programs on each side. Changing the score layout
+reversed the winner. Try the volume slider and [inspect the follow-up](TERMINAL.md).
+
 ## Scope
 
 This is an exploratory, fixed-work study of a simulated processor on
@@ -204,6 +213,7 @@ can require a fresh tag. Exact byte matches depend on tool versions.
 make env
 make edgepulse-test
 make edgepulse-rebuild TAG=mine
+make edgepulse-terminal TAG=mine
 make edgepulse-paper REPORT_PY=python3
 ```
 

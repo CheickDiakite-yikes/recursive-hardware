@@ -8,7 +8,7 @@ from . import fault, probes, repeat
 
 def check(raw):
     pages = [p for p in raw.split('\f') if p.strip()]
-    require(len(pages) == 8, 'report page count')
+    require(len(pages) == 10, 'report page count')
     primary = json.loads(Path('edgepulse/results.json').read_bytes())
     comparison = json.loads(Path('edgepulse/comparison.json').read_bytes())
     a, b = primary['data'], comparison['data']
@@ -73,16 +73,30 @@ def check(raw):
     data = fault.review(Path('edgepulse/fault.zip'))
     contains(8, f"{data['single_fault_trials']:,} single-error")
     contains(8, f"{y['scalar']['keep_g0']['saved']['search']:,} search cycles")
+    service = json.loads(Path('edgepulse/horizon.json').read_bytes())['data']['optical']
+    for typ, label in [('pack4','Leave four bits for the digit'),
+                       ('pack24','Leave twenty-four bits'),
+                       ('direct','Remember the digit separately')]:
+        trial = service['cycles'][typ]
+        row(9, label, f"{trial['wired']:,}", f"{trial['serial']:,}",
+            'Wired' if trial['wired'] < trial['serial'] else 'Programmable')
+    contains(9, f"{service['vs_fixed']['repeated']['batches']:,} such batches")
+    contains(9, f"{service['saving_per_batch_cycles']:,} cycles")
+    final = json.loads(Path('edgepulse/terminal.json').read_bytes())['data']
+    for case, label in zip(cases[:2],labels[:2],strict=True):
+        p = final[case]['schedules'][0]
+        row(10,label,f"{p['repeated_s']:.2f}",f"{p['once_s']:.2f}",
+            f"{p['repeated_s']-p['once_s']:.2f}")
 
 
 if __name__ == '__main__':
     raw = subprocess.check_output(['pdftotext', '-layout', 'output/pdf/pulse-ii.pdf', '-'],
                                   text=True, timeout=15)
     check(raw)
-    for token in ['87.20', '1,397', '2,303', '1,536']:
+    for token in ['87.20', '1,397', '2,303', '1,536', '69,961', '36.34']:
         try:
             check(raw.replace(token, '0.00'))
         except ValueError:
             continue
         raise ValueError('modified report accepted '+token)
-    print('Eight pages, all rendered data rows and four deliberate corruptions checked.')
+    print('Ten pages, all rendered data rows and six deliberate corruptions checked.')

@@ -4,14 +4,25 @@ from pathlib import Path
 import re
 import subprocess
 import sys
+from zipfile import ZipFile
 from tools.record import require,sha
-from . import audit, fault, race, serial_run
+from . import audit, fault, race, serial_run, service
 
 
 def module(name,*args):
     # Child simulations and tool commands have their own per-command limits.
     subprocess.run([sys.executable,'-B','-m','edgepulse.'+name,*map(str,args)],
                    check=True,timeout=3600)
+
+
+def match(path):
+    with ZipFile(path) as new, ZipFile(audit.ROOT/path.name) as reference:
+        require(new.namelist()==reference.namelist(), 'different archive members')
+        # Wall times, paths and executable hashes vary across local builds.
+        names = [k for k in reference.namelist() if k not in ('result.json','events.jsonl')]
+        for k in names:
+            require(new.read(k)==reference.read(k), 'different '+path.name+'/'+k)
+        print(path.name, len(names), 'matching source, binary, RAM or trace files')
 
 
 def rebuild(tag):
@@ -50,6 +61,13 @@ def rebuild(tag):
     if not (out/'fault/fault.zip').exists():
         module('fault','--run',out/'fault','--board',serial,'--exe',exe)
     fault.review(out/'fault/fault.zip',serial)
+    match(out/'fault/fault.zip')
+    trial = out/'service/service.zip'
+    if not trial.exists():
+        module('service','--run',trial.parent,'--wired-root',board,'--serial-root',serial.parent,
+               '--primary',primary/'evidence.zip','--serial',serial)
+    service.review(trial,primary/'evidence.zip',serial)
+    match(trial)
     module('repeat',out,out,out/'repeat.json')
     print('Reproduction:',out,sha(out/'repeat.json'))
 

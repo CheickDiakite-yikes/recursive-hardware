@@ -68,7 +68,7 @@ def page(number,section,title):
     text(48,99,title,R,34)
     box(48,746,516,.6,rule)
     text(48,765,'EXPLORATORY TECHNICAL REPORT     /     22 DEC 2026',F,8.5,muted)
-    text(564,765,str(n).zfill(2)+'    /    08',F,9,muted,True)
+    text(564,765,str(n).zfill(2)+'    /    10',F,9,muted,True)
 
 def grid(y,xs,labels,rows,h=26,hot=None):
     for i,(x,v) in enumerate(zip(xs,labels,strict=True)):
@@ -227,5 +227,47 @@ para(633,'We also made the guest change a reply after the instruction returned. 
 x=link(48,727,'Software fault test','fault.py')
 x=link(x,727,'Routed processor','serial.py')
 link(x,727,'Data and assistance','README.md#scope')
+
+terminal, horizon = read('terminal'), read('horizon')
+require(sha(root/'terminal.zip') == terminal['archive']
+        and all(sha(root/k) == v for k,v in horizon['inputs'].items()),'follow-up evidence')
+page(9,'Follow-up    /    Service','What if the orders keep coming?')
+para(135,'Suppose the last design stays in use for years. Can the time it saves on each new drawing repay all the time we spent building it?',195,z=16)
+para(206,'We gave both processors the same 128 Optical drawings again, this time with all four layers in place. We tried three ways of keeping track of the winning digit. All gave the same answers. A tiny change in how we wrote down the score switched the winner.',281)
+text(48,300,'SIMULATED CYCLES FOR 128 DRAWINGS    /    LOWER IS BETTER',F,9.3,sea)
+def terminal_rows(case):
+    result=[]
+    for key,name in [('pack4','Leave four bits for the digit'), ('pack24','Leave twenty-four bits'),
+                     ('direct','Remember the digit separately')]:
+        p=horizon['data'][case]['cycles'][key]
+        result.append([name,fmt(p['wired']),fmt(p['serial']),
+                       'Wired' if p['wired'] < p['serial'] else 'Programmable'])
+    return result
+grid(326,[48,320,442,561],['How we stored the answer','Wired','Programmable','Winner'],terminal_rows(A),27)
+para(448,'The wired processor returns the score at the bottom of a register. The programmable one puts it at the top. Moving a number across the register can cost more than waiting one extra clock tick for the circuit.',517)
+sub(550,'A small lead adds up slowly')
+v=horizon['data'][A]
+para(578,f"Picking the fastest program on each side after testing gives the wired processor a lead of {fmt(v['saving_per_batch_cycles'])} cycles per batch. At 25 MHz it would take {fmt(v['vs_fixed']['repeated']['batches'])} such batches to pay for four rebuilds against staying programmable. Use the second row on both, and the rebuilds never pay.",658)
+para(673,'We measured one batch per method. This projection repeats its cost with data in memory and no new work between batches. It tells us nothing about accuracy on new handwriting.',714,z=12,f=I,color=muted)
+x=link(48,727,'Service program','service.c')
+x=link(x,727,'All three comparisons','horizon.json')
+link(x,727,'Cost assumptions','TERMINAL.md')
+
+page(10,'Follow-up    /    When to build','Build only the last one')
+para(135,'There is a third way. Let the programmable processor make all four choices. As soon as it knows the last one, give that order to the builder.',195,z=16)
+para(211,'We did this from scratch. We checked the two routes to the same machine. Every prediction, every candidate score and every choice along the way agreed. The files that program the final chip were identical, down to the last byte.',282)
+text(48,308,'AFTER STARTUP    /    SECONDS TO THE FINAL MEMORY LOAD',F,9.3,sea)
+prices=[terminal['data'][key]['schedules'][0] for key in (A,B)]
+grid(336,[48,315,441,561],['Input','Build four times','Build once','Time saved'],
+     [[label,*[f'{r[k]:.2f}' for k in ['repeated_s','once_s','lead_s']]]
+      for label,r in zip(['Optical Digits','Semeion'],prices,strict=True)],30,0)
+para(435,'We charged identical jobs the same recorded prices. The one-build route also paid to compile the wired program. Both paid to build and load the last circuit. With startup included, building once still won on both collections.',508,z=13,f=I,color=muted)
+box(48,531,516,75,light)
+text(64,561,'Now give both machines another million drawings.',T,17,sea)
+text(64,585,'The same work costs the same on each. The lead stays where it was.',R,14)
+para(624,'The programmable core must fit. Both paths start service on the same fully initialized final machine. We give physical transfers and downtime zero cost. The argument can fail if orders arrive between changes or a future job reuses a circuit only one side kept.',707)
+x=link(48,727,'Build and verify','terminal.py')
+x=link(x,727,'Every output and price','terminal.json')
+link(x,727,'Boundary cases','TERMINAL.md')
 c.save()
 print(path)

@@ -50,6 +50,10 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;font-s
 #answers small{display:block;font-size:10px;letter-spacing:.02em}
 #verdict{font-size:22px;font-family:Georgia,serif;line-height:1.25;margin:20px 0 6px}
 hr{border:0;border-top:1px solid #496765;width:100%;margin:16px 0}
+#batches{width:100%;min-height:35px;accent-color:var(--sea);cursor:pointer;margin:6px 0}
+#batches:focus-visible{outline:3px solid var(--ember)}
+#outcome{margin-top:16px;line-height:1.2;color:var(--sea)}
+#volume{font-variant-numeric:tabular-nums}
 [hidden]{display:none!important}
 @media(max-width:810px){.grid{grid-template-columns:1fr;gap:14px}.cost{grid-template-columns:1fr;gap:15px}.big{font-size:37px}.wiring{max-height:260px}.cost article{border-bottom:1px solid var(--line);padding-bottom:14px}}
 @media(max-width:530px){.panel{padding:18px 14px}header{padding:16px 0 10px}h1{margin-top:22px}nav button,.tabs button{font-size:14px;padding:7px 11px}.tabs{gap:4px}.tabs button{min-width:42px}.bar select{width:100%}.switches{gap:4px}h2{font-size:26px}.key{font-size:14px}.deck{font-size:16px}.score{grid-template-columns:57px 1fr 38px}#answers{gap:4px}}
@@ -87,10 +91,27 @@ hr{border:0;border-top:1px solid #496765;width:100%;margin:16px 0}
 <div class="key">With the original population count <b id="base"></b></div>
 <div class="key">Custom calls in the inherited search <b id="calls"></b></div>
 <p class="details">SHA-256 of the recorded processor state</p><code id="hash"></code></details></div>
+<div class="panel">
+<small>Follow-up / after the last choice</small>
+<h2 style="margin:10px 0">How long will the machine keep working?</h2>
+<p class="details">Let the programmable processor make every choice. Then give it the option to build just the final circuit. Both ways of reaching that circuit produced identical chip files. Once there, they work at the same speed.</p>
+<div class="line"><label for="batches">Extra batches of 128 drawings</label><b id="volume"></b></div>
+<input id="batches" type="range" min="1" max="700000" value="100000" step="1">
+<div class="tabs"><button id="short">One batch</button><button id="middle">Between payoffs</button><button id="long">Long run</button></div>
+<div aria-live="polite">
+<h3 id="outcome"></h3>
+<p class="details">Time saved or lost compared with staying programmable</p>
+<div class="key">Build after every choice<b id="many"></b></div>
+<div class="key">Build only after the last choice<b id="once"></b></div>
+<p class="details" id="gap"></p>
+</div>
+<details><summary>Where the payoffs come from</summary><p class="details" id="threshold"></p>
+<p class="details">We repeated the recorded cost of a batch already in memory, using the fastest of three programs on each processor. We charge the start of the service test once. Both sides pay the same service program compilation cost. No time is charged for moving data between batches. This is a projection at 25 MHz.</p></details>
+</div>
 </section>
 <section id="diagnose" hidden>
 <h1>One bad read. Which wires are on?</h1>
-<p class="deck">Choose a setting. Change the switches behind its back. Pulse can check how many are wrong in one read, or recover an unknown setting from four replies even if one reply lies.</p>
+<p class="deck">Start with the last design from the replay. Change its switches. Pulse can check how many are wrong in one read, or recover an unknown setting from four replies even if one reply lies.</p>
 <div class="grid">
 <div class="panel board"><div><small>Requested layers / G4 from replay</small><h2 id="target" style="margin-top:9px"></h2></div>
 <div><hr><small>Actual switches / tap to change</small><div class="switches" id="switches"></div><p id="actual"></p></div>
@@ -142,8 +163,26 @@ function show(){
  put('bill',fmt(st.setup)+' s');put('size',num(st.cells)+' logic cells after routing. Timing uses one placement seed.');
  put('end',fmt(current.static)+' s rebuilt · '+fmt(current.live*1000)+' ms programmable');
  put('soft',num(st.software.search));put('base',num(st.generic.search));put('calls',num(st.hardware.search_ops));put('hash',st.state);
- requested=current.steps[3].choice; reset();
+ requested=current.steps[3].choice; reset();project();
 }
+function project(){
+ const n=Number(el('batches').value),h=current.horizon,v=h.vs_fixed;
+ const saved=key=>n*h.savings_s-v[key].extra_setup_s;
+ const delta=key=>{
+   const d=saved(key),t=Math.abs(d);
+   return !t?'Tie':(t<.01?fmt(t*1000000)+' µs':fmt(t)+' s')+(d>0?' saved':' lost');
+ };
+ put('volume',num(n)+' batches · '+num(n*128)+' drawings');
+ put('many',delta('repeated'));put('once',delta('once'));
+ put('outcome',n<v.once.batches?'Staying programmable wins.':'Building just the final circuit wins.');
+ put('gap','Building once keeps a '+fmt(current.lead)+' s lead over building four times at every volume shown.');
+ put('threshold','The final wiring saves '+num(h.saving_per_batch_cycles)+' cycles per batch. Building it once pays back after '+num(v.once.batches)+' batches. Building all four takes '+num(v.repeated.batches)+'.');
+}
+function batches(n){el('batches').value=n;project()}
+el('short').onclick=()=>batches(1);
+el('middle').onclick=()=>{const v=current.horizon.vs_fixed;batches(Math.floor((v.once.batches+v.repeated.batches)/2))};
+el('long').onclick=()=>batches(700000);
+el('batches').oninput=project;
 function reset(){installed=requested;err=0;diagnose()}
 function diagnose(){
  put('target','Layers '+layers(requested).join(', '));
