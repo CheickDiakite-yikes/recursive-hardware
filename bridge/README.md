@@ -4,6 +4,8 @@
 
 On a block from EPFL’s barrel shifter, a dictionary that costs 62 presses can be replaced by one that costs 60. Every one-entry route must reach at least 65. Temporarily fitting one extra stamp gives **62 → 50 → 55 → 60**. We can store those four complete states in **695, 623, 668 and 677 bits**, including the fifth stamp. An external host planned the updates. A simulated reader decoded them.
 
+The later [seven-entry result](../seven/PROOF.md) settles the first failure left open here. The paper and the counts below describe the earlier experiment.
+
 ## What follows from the rules
 
 Each press writes a single letter or a purchased substring. No joining across words. Price every word by its shortest printing after each move. For the usual starting dictionary, fill the box with the most frequent whole words. The *radius* counts how many of these must be replaced for any strict gain. The *barrier* is the smallest possible peak cost above the start on a one-swap path to any gain. A faraway answer may be reachable by ties. A nearby one may require loss.

@@ -378,3 +378,7 @@ seven-demo:
 .PHONY: seven-sensitivity
 seven-sensitivity:
 	python3 -B -m seven.sensitivity
+
+.PHONY: seven-audit
+seven-audit: seven seven-test seven-coverage
+	python3 -B -m seven.audit

@@ -1,5 +1,7 @@
 # Skeptical internal review
 
+**Update, 22 December.** The [subsequent result](../seven/REVIEW.md) replaces the need to trust the two solver answers with an integer-checkable proof. It also supplies a strict seven-entry obstruction. The review below concerns the earlier paper.
+
 **Recommendation.** Develop the mathematical result as a short submission on bounded dictionary updates, after independent review. Hold the processor and compounding claims. The best new evidence concerns temporary storage. Its practical value depends on a device that must keep a usable intermediate state and cannot install the chosen final state directly.
 
 ## The strongest objections

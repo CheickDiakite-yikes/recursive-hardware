@@ -1,5 +1,17 @@
 # Can a processor help design its own successor?
 
+## The seventh stamp
+
+[Read the eight-page paper](output/pdf/seven.pdf) · [Download the interactive proof](https://github.com/CheickDiakite-yikes/recursive-hardware/raw/refs/heads/main/seven/seven.html) · [Check the mathematics](seven/PROOF.md) · [See the failed prediction](seven/SENSITIVITY.md) · [Read the review](seven/REVIEW.md)
+
+A printer has seven stamps. It can save a press by trading them all away. The old job takes 2,082 presses. The better box takes 2,081. Even with an extra place to keep a stamp during the exchange, every route costs at least 2,083 somewhere along the way.
+
+**Seven is the first such failure.** For four-letter words, begin with a full dictionary of distinct whole words. Choose any same-size destination that prints for the same price or less. With one atomic replacement per move, one spare slot suffices for every update changing at most six entries. At seven, two can be necessary and always suffice. The proof covers arbitrary positive weights. [A weighted coverage version](seven/COVERAGE.md) explains why the order of the letters matters.
+
+Try **Add one copy of abcd** in the demo. The same step that was one press over budget comes in two under. In all 46 single-copy variations the win either vanished or became reachable with one spare. This is an exact result about a model. The hardware studies below still show no net compounding advantage.
+
+Run `make seven` to check both sides in about two seconds with Python 3.10+ and its standard library. [All commands and clean reruns](MANIFEST.md).
+
 ## One empty slot
 
 [Read the nine-page paper](output/pdf/one-slot.pdf) · [Try the barrel shifter](bridge/one-slot.html) · [Inspect the proof](bridge/STAGING.md) · [Check the evidence](bridge/README.md) · [Read the skeptical review](bridge/REVIEW.md)

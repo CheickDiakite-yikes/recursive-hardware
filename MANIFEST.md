@@ -1,5 +1,22 @@
 # Reproduction manifest
 
+## The seventh stamp
+
+[Model and evidence](seven/README.md) · [Paper](output/pdf/seven.pdf) · [Demo](seven/seven.html) · [Claims](paper/claims.csv) · [Review](seven/REVIEW.md)
+
+| Command from the repository root | What it reproduces |
+|---|---|
+| `make seven` | No solver. [Upper checker](seven/upper.py) and [899 records](seven/layer.jsonl.xz), [seven-change checker](seven/check.py), [input](seven/instance.json), [paths and cuts](seven/cert.json). [Proof and conversion to separate writes](seven/PROOF.md). |
+| `make seven-audit` | Run the two dictionary checkers, regression suite, coverage check and [receipt, file and claim checks](seven/audit.py). [Local run](seven/receipts/audit-check/events.jsonl). |
+| `make seven-test` | [Regression and fault controls](tests/test_seven.py), including an independently calculated printed table, prices, boundaries, illegal graphs, multipliers, the 46 edits and six scale factors. |
+| `make seven-coverage` | [All three set systems](seven/coverage.json) from [weighted unions](seven/coverage.py) and [30 additional classes](seven/extra.jsonl.xz). [Statement and proof](seven/COVERAGE.md). |
+| `make seven-sensitivity` | [Census](seven/sensitivity.json) from [two evaluators](seven/sensitivity.py). [Plan, failed prediction and exact radius](seven/SENSITIVITY.md). Plan committed at d6c3496 before testing the variations. |
+| `make seven-rebuild seven-extra TAG=fresh` | Requires Z3 4.15.5. [Generate candidate schedules](seven/hints.py), [integer certificates](seven/generate.py), [full seven-entry boundary](seven/search.py) and [additional classes](seven/extra.py). Compares both compressed archives and the uncompressed witness byte for byte. For an interrupted build reuse the tag on identical code and inputs. Otherwise use a fresh one. |
+| `make seven-demo seven-paper REPORT_PY=python3` | [HTML](seven/demo.py) with [template](seven/template.html) and [paper source](seven/paper.py). ReportLab 4.4.10 for the paper only. |
+| `. tools/env.sh && python3 -B -m seven.screen` | Ancillary [24-pattern screen](seven/receipts/screen.log) with three timeouts. An exploratory negative query rules out an obstruction in its relaxation. A timeout rules out nothing. |
+
+Same Apple M4 Pro, 24 GiB, arm64 macOS 26.7.4 as the previous study. Python 3.14.6 for the checks, bundled Python 3.12 for ReportLab, Z3 4.15.5 from the local OSS CAD Suite. The [first archive of ea8c783](seven/receipts/events.jsonl) reproduced the original fixtures, 105 tests, the bridge audit and the two dictionary certificates. Regeneration took 148.7 seconds. The [archive of a9d12cc](seven/receipts/final/events.jsonl) adds the coverage extension, single-copy census, all 108 tests, negative controls and [output digests](seven/receipts/final/hashes.json). These are separate Git exports with only the tool suite linked, on the same machine. The final HTML command prints an absolute local path, so its stdout is represented publicly by its digest alone. Reruns on a different solver or compression library can produce different encodings. The stand-alone integer checkers do not require byte-identical search output.
+
 ## One empty slot
 
 [Methods](bridge/README.md) · [Claim register](paper/claims.csv) · [Failures and review](bridge/REVIEW.md) · [Evidence directory](bridge/receipts) · [Paper](output/pdf/one-slot.pdf) · [Interactive replay](bridge/one-slot.html)

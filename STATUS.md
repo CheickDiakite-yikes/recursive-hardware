@@ -1,11 +1,13 @@
-# Status · 21 December 2026 UTC
+# Status · 22 December 2026 UTC
 
-[One empty slot](output/pdf/one-slot.pdf) · [Offline replay](bridge/one-slot.html) · [Evidence](bridge/README.md) · [Skeptical review](bridge/REVIEW.md) · [Manifest](MANIFEST.md)
+[The seventh stamp](output/pdf/seven.pdf) · [Interactive replay](seven/seven.html) · [Proof](seven/PROOF.md) · [Critical review](seven/REVIEW.md) · [Manifest](MANIFEST.md)
 
-[Hand proof](bridge/STAGING.md). With four-letter words, one spare suffices to install any specified no-worse destination changing up to four whole entries from an all-whole start. Two solvers support the extension to five and six. [Large cases can require linear resources](bridge/HARD.md). The first size at which one spare fails is open.
+**Seven is the first failure of one spare.** Start with whole four-letter words. One extra live slot suffices for any no-worse destination changing at most six entries. With seven changes, two can be necessary and always suffice. Moves allow an atomic swap. The seven-entry job goes from 2,082 to 2,081. Its minimum peaks with zero, one and two spares are 2,227, 2,083 and 2,082. [Coverage thresholds](seven/COVERAGE.md) depend on repeated overlaps.
 
-The initial external test found zero barriers in 8,425 blocks. Larger windows produced 39. Raw storage removed two. The 37 remaining updates all fit their original bit ceilings with the spare. Replaying all updates cost 192,054 simulated ticks against 61,527 for direct installation. Host-planned reader tests. No recursive speedup. [Previous processor study](rewire/README.md) lost 26.52 seconds per complete history under its modeled bill.
+[The sensitivity prediction failed](seven/SENSITIVITY.md). Of 46 single-copy changes, 23 eliminated any improvement. One spare worked in all 23 remaining jobs. The proof establishes a worst case. Its frequency on deployed workloads is unknown.
 
-Ran the starter checks and `make bridge-full`, `bridge-map`, `bridge-rtl`, `bridge-cec`, `bridge-readers`, `bridge-solvers` in a [fresh export](bridge/receipts/replay/events.jsonl). The [final check](bridge/receipts/book/events.jsonl) repeated the full analysis, passed 97 tests and ran `make bridge-lemma`, `bridge-audit`, `bridge-demo` and `bridge-paper` with identical [deliverable hashes](bridge/receipts/book/outputs.json). The three-entry proof correction has a regression test.
+The [earlier circuit study](bridge/README.md) had 37 updates after raw storage was allowed. All fit with a spare. Sending the steps took 192,054 simulated ticks against 61,527 for direct installation. The [processor study](rewire/README.md) lost 26.52 seconds per full history under the modeled bill. No net compounding or physical-board result.
 
-**Resume with `make bridge-full TAG=next1`** using a fresh tag. The next engineering test needs an actual live-update constraint and a writer with a matched memory budget. No physical execution, independent peer review, all-cost advantage or journal submission.
+Ran both starter checks, `python3 -B -m unittest discover -s tests -v`, `make seven seven-coverage seven-sensitivity bridge-audit`, `make seven-test`, `make seven-rebuild seven-extra TAG=final`, `make seven-demo` and `make seven-paper REPORT_PY=python3`. [Dictionary rebuild](seven/receipts/events.jsonl) and [expanded clean export](seven/receipts/final/events.jsonl). The latter passed 108 tests, matched the PDF and HTML byte for byte, and regenerated the dictionary proof in 147.6 s. The final `make seven-audit` took 8.1 s. This is same-host verification. No human peer review or venue submission.
+
+**Resume with `make seven-audit`** for the complete offline checks. The single-occurrence coverage subclass has no settled first failure here. Three exploratory solver queries timed out. The next engineering comparison still needs a live writer under a matching bit budget.

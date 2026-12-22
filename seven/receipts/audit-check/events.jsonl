@@ -1,0 +1,1 @@
+{"command": ["make", "seven-audit"], "stage": "audit", "timeout_s": 120, "utc": "2026-12-22T01:11:20Z", "exit": 0, "wall_s": 8.137416874989867, "peak_rss_bytes": 110592000, "stdout_sha": "769127bda3514ac71ce8010e8a782d4379e786bdd4ad91ea8c991e58ac9f59b0"}

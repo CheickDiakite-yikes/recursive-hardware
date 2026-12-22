@@ -1,0 +1,49 @@
+python3 -B -m unittest discover -s tests -p test_seven.py -v
+original 0 2082 2081 blocked
+AABB -1 2081 2079 one spare works
+AABB 1 2083 2083 no improvement
+BBAA -1 2081 2079 one spare works
+BBAA 1 2083 2083 no improvement
+AACC -1 2081 2079 one spare works
+AACC 1 2083 2083 no improvement
+CCAA -1 2081 2079 one spare works
+CCAA 1 2083 2083 no improvement
+AADD -1 2081 2079 one spare works
+AADD 1 2083 2083 no improvement
+BBCC -1 2081 2079 one spare works
+BBCC 1 2083 2083 no improvement
+BBDD -1 2081 2079 one spare works
+BBDD 1 2083 2083 no improvement
+abcd -1 2078 2078 no improvement
+abcd 1 2086 2082 one spare works
+efgh -1 2078 2078 no improvement
+efgh 1 2086 2082 one spare works
+ijkl -1 2078 2078 no improvement
+ijkl 1 2086 2082 one spare works
+AAmn -1 2078 2078 no improvement
+AAmn 1 2086 2084 one spare works
+AAop -1 2078 2078 no improvement
+AAop 1 2086 2084 one spare works
+AAqr -1 2078 2078 no improvement
+AAqr 1 2086 2084 one spare works
+BBst -1 2078 2078 no improvement
+BBst 1 2086 2084 one spare works
+BBuv -1 2078 2078 no improvement
+BBuv 1 2086 2084 one spare works
+BBwx -1 2078 2078 no improvement
+BBwx 1 2086 2084 one spare works
+CCyz -1 2078 2078 no improvement
+CCyz 1 2086 2084 one spare works
+CC01 -1 2078 2078 no improvement
+CC01 1 2086 2084 one spare works
+CC23 -1 2078 2078 no improvement
+CC23 1 2086 2084 one spare works
+DD45 -1 2078 2078 no improvement
+DD45 1 2086 2084 one spare works
+DD67 -1 2078 2078 no improvement
+DD67 1 2086 2084 one spare works
+DD89 -1 2078 2078 no improvement
+DD89 1 2086 2084 one spare works
+DDEF -1 2078 2078 no improvement
+DDEF 1 2086 2084 one spare works
+Counter({'one spare works': 23, 'no improvement': 23})

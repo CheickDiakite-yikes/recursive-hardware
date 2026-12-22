@@ -1,0 +1,16 @@
+test_complete (test_seven.Seven.test_complete) ... ok
+test_distance (test_seven.Seven.test_distance) ... ok
+test_false_bill (test_seven.Seven.test_false_bill) ... ok
+test_faulty_path (test_seven.Seven.test_faulty_path) ... ok
+test_hand_table (test_seven.Seven.test_hand_table) ... ok
+test_illegal_edge_and_capacity (test_seven.Seven.test_illegal_edge_and_capacity) ... ok
+test_missing_or_repeated_class (test_seven.Seven.test_missing_or_repeated_class) ... ok
+test_more_parallel_pairs (test_seven.Seven.test_more_parallel_pairs) ... ok
+test_multipliers (test_seven.Seven.test_multipliers) ... ok
+test_single_edits (test_seven.Seven.test_single_edits) ... ok
+test_unsealed (test_seven.Seven.test_unsealed) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 4.000s
+
+OK

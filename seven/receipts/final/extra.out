@@ -1,0 +1,103 @@
+. tools/env.sh && python3 -B -m seven.extra runs/seven-final/extra
+3 0 3 1
+4 0 6 4
+4 1 5 4
+4 2 6 4
+4 3 6 4
+4 4 7 4
+5 0 13 12
+5 1 11 13
+5 2 13 11
+5 3 12 13
+5 4 13 10
+5 5 12 11
+5 6 13 11
+5 7 11 15
+5 8 10 11
+5 9 12 13
+5 10 12 13
+5 11 13 10
+5 12 11 12
+5 13 12 11
+5 14 11 15
+5 15 11 11
+5 16 14 12
+5 17 10 9
+5 18 11 13
+5 19 10 14
+5 20 10 9
+5 21 14 23
+5 22 14 15
+5 23 10 9
+cmp seven/extra.jsonl.xz runs/seven-final/extra/extra.jsonl.xz
+/Applications/Xcode.app/Contents/Developer/usr/bin/make seven-coverage
+python3 -B -m seven.coverage
+{
+  "examples": [
+    {
+      "items": 18,
+      "sets": 10,
+      "subsets": 1024,
+      "start": 60,
+      "end": 61,
+      "better": 1,
+      "floors": [
+        52,
+        59,
+        60
+      ]
+    },
+    {
+      "items": 24,
+      "sets": 12,
+      "subsets": 4096,
+      "start": 258,
+      "end": 259,
+      "better": 1,
+      "floors": [
+        235,
+        257,
+        258
+      ]
+    },
+    {
+      "items": 28,
+      "sets": 14,
+      "subsets": 16384,
+      "start": 1938,
+      "end": 1939,
+      "better": 1,
+      "floors": [
+        1793,
+        1937,
+        1938
+      ]
+    }
+  ],
+  "combined": {
+    "3": {
+      "classes": 14,
+      "labeled": 56,
+      "schedules": 30,
+      "inequalities": 14
+    },
+    "4": {
+      "classes": 53,
+      "labeled": 715,
+      "schedules": 186,
+      "inequalities": 225
+    },
+    "5": {
+      "classes": 197,
+      "labeled": 11618,
+      "schedules": 1269,
+      "inequalities": 2482
+    },
+    "6": {
+      "classes": 665,
+      "labeled": 203770,
+      "schedules": 8602,
+      "inequalities": 20482
+    }
+  }
+}
