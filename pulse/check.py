@@ -14,19 +14,25 @@ def segments(text):
     for line in text.splitlines():
         kind, *fields = line.split()
         xs = tuple(map(int,fields))
+        require(all(0 <= n < 1 << 32 for n in xs), 'unsigned field width')
         if kind == 'M':
             require(mode is None and len(xs)==1 and xs[0] not in logs,'fork boundary')
             mode, = xs
             ops, events = [], []
+            last = -1
         elif kind == 'Z':
             require(mode is not None and len(xs)==7,'terminal stats')
             logs[mode] = events, ops, xs
             mode = None
         elif kind == 'R':
             require(mode is not None and len(xs)==8,'retirement record')
+            require(last < xs[0] and xs[1] == xs[0]+3, 'issue order or latency')
+            last = xs[1]
             ops.append(xs)
         elif kind == 'E':
             require(mode is not None and len(xs)==5,'event record')
+            require(last < xs[2] and xs[4] == len(ops), 'interleaved event')
+            last = xs[2]
             events.append(xs)
         else:
             raise ValueError('bad trace tag')
@@ -35,12 +41,19 @@ def segments(text):
 
 
 def verify(text, fw, physical, start, windows, services, centers, arms, limit):
+    require(arms and set(arms)<=set('012345') and len(set(arms))==len(arms)
+            and ('4' not in arms or '1' in arms), 'arm declaration')
+    require(type(start) is int and 0<=start<=FULL and
+            (physical is None or (type(physical) is int and physical==start)), 'parent circuit')
+    require(windows and services, 'empty workload')
     logs = segments(text)
     require(set(logs)=={7,*map(int, arms)},'arm coverage')
     if 4 in logs:
         require(logs[1]==logs[4], 'sham mismatch')
-    boot, idle, (prefix, retired, custom, *_) = logs[7]
-    require(boot==[(1,1,prefix-1,retired,0)] and not idle and not custom, 'checkpoint')
+    boot, idle, (prefix, retired, custom, loads, stores, fetch, waits) = logs[7]
+    require(boot==[(1,1,prefix-1,retired,0)] and not idle and not custom and not waits
+            and prefix>retired>0 and stores>=1 and fetch>=retired
+            and loads+stores+fetch<=prefix, 'checkpoint')
     checks, stages = [], []
     mask = start
     for g,(w,s) in enumerate(zip(windows,services,strict=True)):
@@ -63,15 +76,20 @@ def verify(text, fw, physical, start, windows, services, centers, arms, limit):
         require([(tag,v) for tag,v,*_ in events]==checks,'prediction, choice or score')
         require(n==len(ops) and not waits and cycles+prefix==events[-1][2]+1
                 and 8193+cycles+prefix<=limit and retired==events[-1][3]
+                and cycles>retired>len(events) and loads>0 and stores>=len(events)
+                and fetch>=retired and loads+stores+fetch<=cycles
                 and n==events[-1][4], 'clocks or counters')
         previous = prefix-1
-        last_retired = -1
+        last_retired = 0
         cum = 0
         for tag,v,t,r,num in events:
-            require(previous<t and last_retired<r, 'event sequence')
+            require(0 < r-last_retired <= t-previous and r-last_retired >= num-cum+1,
+                    'event sequence')
             while cum<len(ops) and ops[cum][1]<t:
                 cum+=1
             require(num==cum, 'event operation count')
+            if cum<len(ops):
+                require(t<ops[cum][0], 'early issue')
             previous, last_retired = t,r
         # Predict operands from every public feature and centroid independently.
         calls = []
@@ -84,6 +102,9 @@ def verify(text, fw, physical, start, windows, services, centers, arms, limit):
             mask, after = entry['parent'], entry['next']
             service = events[idx]
             require(service[4]==len(calls), 'old state')
+            step = len(centers) if arm in (0,2,5) else 0
+            for i in range(1,len(s)+1):
+                require(events[idx+i][4]==len(calls)+step*i,'prediction before work')
             for part, rows in enumerate([s,w]):
                 if arm in (0,2,5):
                     for x,_ in rows:
@@ -97,6 +118,8 @@ def verify(text, fw, physical, start, windows, services, centers, arms, limit):
                     require(search[4]==len(calls),'inference calls')
             metrics = dict(service=search[2]-service[2], search=0, install=0)
             if w:
+                require(all(e[4]==len(calls) for e in events[idx+1:idx+3+len(entry['scores'])]),
+                        'score or mask before work')
                 idx += len(entry['scores'])+2
                 emission = events[idx]
                 require(emission[4]==len(calls),'discovery calls')
