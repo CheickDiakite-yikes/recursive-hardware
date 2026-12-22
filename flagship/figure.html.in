@@ -2,7 +2,7 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>When should we build? · Figure for page 15</title>
+<title>When should we build? · Two Pulse II experiments</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#132b40;background:#fffdf7;font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 main{max-width:1010px;padding:28px 5% 52px;margin:auto}h1,h2,.value{font-family:Georgia,serif;font-weight:500;line-height:1.1}
@@ -34,20 +34,38 @@ details{border-top:1px solid #b8cbd3;padding:12px 0}
 summary{cursor:pointer;color:#204fb1;font-weight:600;padding:6px 0}
 table{border-collapse:collapse;width:100%;font-size:.9rem;font-variant-numeric:tabular-nums}
 th,td{padding:9px 2px;text-align:right;border-bottom:1px solid #c7d4d6}
-th:first-child,td:first-child{text-align:left}tbody tr:first-child{background:#e0f2e9;color:#005548;font-weight:600}
+th:first-child,td:first-child{text-align:left}#rows tr:first-child,#methods tr.active{background:#e0f2e9;color:#005548;font-weight:600}
 footer{margin-top:20px;font-size:.87rem;color:#455f71}
+.views{display:flex;margin-top:20px}.views button{flex:1;border-radius:0;font-weight:600}
+.views button:first-child{border-radius:5px 0 0 5px}.views button:last-child{border-radius:0 5px 5px 0}
+.views button[aria-pressed=true]{color:#fff;background:#204fb1}
+.single{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.single label{min-width:0}.single select{font-size:1rem}
+#wiredBatch .fill{background:#ffcf73}#progBatch .fill{background:#98e7dd}
+#methods th{padding:0}#methods button{background:transparent;border:0;text-decoration:underline;font:inherit;color:#204fb1;padding:7px;text-align:left;width:100%}
+#methods button:hover{background:#e7eefb}#methods button[aria-pressed=true]{color:#005548;text-decoration:none;border-left:4px solid #006a58}
+#methods td{padding-right:5px}#methods td.fast{font-weight:700}
+.batchTable{margin:0 0 20px}.batchTable caption{text-align:left;margin-bottom:5px}
+#diagnostic .panel p{margin-top:12px}.panel .unit{font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#98e7dd;font-size:.74rem;margin-bottom:9px}
 @media(max-width:700px){
 main{padding:19px 4.5% 30px}.controls{grid-template-columns:1.7fr 1fr;gap:10px}
 .controls label:last-child{grid-column:1/-1}select{padding:8px 4px}
 .gaps{grid-template-columns:1fr;gap:8px;margin-top:12px}.gaps>div{display:grid;grid-template-columns:1fr 1fr;gap:13px}
 .gaps label{font-size:.82rem}input[type=number]{width:62px}.panel{padding:18px 13px}
 th,td{font-size:.79rem}header{letter-spacing:.05em;font-size:.68rem}.bar{font-size:.83rem}.value{font-size:1.05rem}}
-@media(max-width:395px){.gaps>div{grid-template-columns:1fr;gap:0}.gaps{gap:4px}input[type=number]{width:86px}.controls{grid-template-columns:1fr}.panel{margin-top:14px}}
+@media(max-width:395px){.gaps>div{grid-template-columns:1fr;gap:0}.gaps{gap:4px}input[type=number]{width:86px}.controls{grid-template-columns:1fr}.panel{margin-top:14px}
+.views button{font-size:.86rem;padding:8px 3px}.single{grid-template-columns:1.35fr 1fr;gap:6px}.single select{font-size:.88rem}}
 </style>
 <main>
-<header>Recursive hardware <span>Page 15 &nbsp; / &nbsp; Interactive figure</span></header>
-<h1>When should we build?</h1>
+<header>Recursive hardware <span>Pulse II &nbsp; / &nbsp; Interactive figure</span></header>
+<div class="views" role="group" aria-label="Choose an experiment">
+<button id="scheduleView" aria-pressed="true" aria-controls="schedule">Full schedule</button>
+<button id="batchView" aria-pressed="false" aria-controls="diagnostic">One batch of 32</button>
+</div>
+<section id="schedule" aria-labelledby="scheduleTitle">
+<h1 id="scheduleTitle">When should we build?</h1>
 <p>Four rounds of practice lead to the same final circuit. A processor can build a new circuit along the way or keep working with the one it has. Give each machine the same extra drawings between rounds and see who finishes first.</p>
+<p class="small">This model uses the original programs and build prices. It repeats recorded batches already in memory at a simulated 25 MHz, with no overlapping jobs or transfer delay. The one-batch experiment has no effect on these totals.</p>
 <div class="controls">
 <label>Collection<select id="case"><option value="optical">Optical Digits</option><option value="semeion">Semeion</option><option value="zero">Empty grids</option></select></label>
 <label>Layout seed<select id="seed"><option>7</option><option>19</option><option>41</option></select></label>
@@ -74,10 +92,35 @@ th,td{font-size:.79rem}header{letter-spacing:.05em;font-size:.68rem}.bar{font-si
 <details><summary>Check the calculation and its limits</summary>
 <p id="example"></p>
 <p>Each plan builds the final circuit. Earlier builds install all the rules chosen so far. “Wait with restarts” also restarts the program after each round. “Keep running” avoids those pauses on the original processor. The programmable processor changes a setting instead of rebuilding. Each uses the same sequence of decisions and drawings.</p>
-<p>The three layouts are different arrangements of the same logic on the chip. Times use the original measured preparation costs from page 15, with one job at a time and a simulated 25 MHz processor. Page 25 examines what changed when we repeated the timing.</p>
+<p>The three layout seeds give different arrangements of the same logic on the chip. Startup includes the first circuit and its program. When machines start ready, the programmable processor still needs to prepare the final circuit’s program.</p>
 <p>These estimates repeat the recorded work with the drawings already in memory. They assume no additional transfer or reprogramming delay. New drawings might change the timing, and new training examples might change the choices.</p>
 </details>
-<footer>From <i>Can a processor help design its own successor?</i> &nbsp; · &nbsp; Offline figure built from the recorded runs. Moving the sliders recalculates the model.</footer>
+</section>
+<section id="diagnostic" aria-labelledby="batchTitle" hidden>
+<h1 id="batchTitle">Same answers, different winner</h1>
+<p>One processor has the chosen rules wired into its circuit. The other uses a setting to run the same rules. Change how the program stores a digit and its score. Which processor reads 32 drawings first?</p>
+<p class="small">All 32 predictions match. We timed reading alone. Search, startup, switching programs and building circuits are outside this measurement.</p>
+<div class="single">
+<label>Collection<select id="batchCase"><option value="optical">Optical Digits</option><option value="semeion">Semeion</option><option value="zero">Empty grids</option></select></label>
+<label>Read after<select id="batchGap"><option value="1">Choice 1</option><option value="2" selected>Choice 2</option><option value="3">Choice 3</option></select></label>
+</div>
+<div class="panel" aria-live="polite" aria-atomic="true">
+<div id="batchMethod" class="unit"></div>
+<h2 id="batchWinner"></h2>
+<div id="wiredBatch"></div><div id="progBatch"></div>
+<p id="batchWhy"></p>
+</div>
+<table class="batchTable">
+<caption>Select a method. The lower count of simulated clock ticks wins.</caption>
+<thead><tr><th scope="col">Method</th><th scope="col">Wired</th><th scope="col">Programmable</th></tr></thead>
+<tbody id="methods"></tbody>
+</table>
+<h2>Why does the lead change?</h2>
+<p>A smaller score means a closer match. The program can put the digit in the bottom four bits of a number and the score above it. Or it can leave 24 bits below the score. The smaller digit still wins a tie.</p>
+<p>The wired processor returns its score at the bottom. The programmable processor returns it at the top. Moving the score takes extra clock ticks. Switch from <b>4 bits</b> to <b>24 bits</b>. Wired takes 1,600 more ticks. Programmable saves 2,880.</p>
+<p class="small">Each bar runs from 0 to 40,000 ticks. Each batch has 320 comparisons, ten per drawing. The nine batches come from two handwriting collections and a blank control. These timings cannot replace the rates in the full schedule without measuring the rest of the new program.</p>
+</section>
+<footer>From <i>Can a processor help design its own successor?</i> &nbsp; · &nbsp; Offline figure built from the recorded runs.</footer>
 </main>
 <script>
 'use strict';
@@ -133,5 +176,56 @@ el('before').onclick=()=>setAll(Math.max(0,boundary-1));
 el('switch').onclick=()=>setAll(boundary);
 el('clear').onclick=()=>setAll(0);
 draw();
+</script>
+<script>
+'use strict';
+// Only service ticks enter this experiment. No route prices or schedule controls.
+const batches=BATCH_HERE;
+const methods=[
+ ['original','Original programs','The two original programs use different loops. The wired program also lists missing rules, even when none are missing.'],
+ ['pack4','4 bits','The new program reserves four bits for the digit. The programmable processor must shift its score down.'],
+ ['pack24','24 bits','The programmable score is already in position. The wired processor must move its score 20 bits farther than in the four-bit version.'],
+ ['direct','Digit separate','The program keeps the digit apart from the score and compares scores directly.'],
+ ['best','Fastest tested','We picked each processor’s quickest method after measuring all three. Wired keeps the digit separate. Programmable uses 24 bits.']
+];
+let method='pack4';
+for(const [id,name] of methods){
+ const row=el('methods').insertRow();
+ row.dataset.id=id;
+ row.innerHTML='<th scope="row"><button type="button">'+name+'</button></th><td></td><td></td>';
+ row.querySelector('button').onclick=()=>{method=id;drawBatch()};
+}
+function drawBatch(){
+ const sample=batches[el('batchCase').value+'-'+el('batchGap').value];
+ for(const row of el('methods').rows){
+  const id=row.dataset.id, active=id===method, pair=sample[id];
+  row.classList.toggle('active',active);
+  row.querySelector('button').setAttribute('aria-pressed',String(active));
+  pair.forEach((n,i)=>{
+   row.cells[i+1].textContent=digits(n);
+   row.cells[i+1].classList.toggle('fast',n<pair[1-i]);
+  });
+ }
+ const [a,b]=sample[method], [,name,why]=methods.find(([id])=>method===id);
+ el('batchMethod').textContent=name+' · 32 drawings';
+ el('batchWinner').textContent=(a<b?'Wired':'Programmable')+' wins by '+digits(Math.abs(a-b))+' ticks.';
+ for(const [id,label,n] of [['wiredBatch','Wired',a],['progBatch','Programmable',b]]){
+  el(id).innerHTML='<div class="bar"><span>'+label+'</span><span class="value">'+digits(n)+' ticks</span></div><div class="track"><div class="fill" style="width:'+n/400+'%"></div></div>';
+ }
+ el('batchWhy').textContent=why;
+}
+for(const id of ['batchCase','batchGap'])el(id).onchange=drawBatch;
+function showView(){
+ const single=location.hash==='#batch';
+ el('diagnostic').hidden=!single;
+ el('schedule').hidden=single;
+ el('batchView').setAttribute('aria-pressed',String(single));
+ el('scheduleView').setAttribute('aria-pressed',String(!single));
+}
+el('batchView').onclick=()=>{location.hash='batch'};
+el('scheduleView').onclick=()=>{location.hash='schedule'};
+window.addEventListener('hashchange',showView);
+drawBatch();
+showView();
 </script>
 </html>
