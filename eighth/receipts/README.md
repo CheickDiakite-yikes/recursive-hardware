@@ -34,3 +34,5 @@ rebuilt. [Test log](release/tests.err) · [Audit output](release/audit.out).
 The [first PDF](manuscript/0d7fab5.pdf) is the edition reviewed in a fresh
 Gemini conversation. The [current inventory](hashes.json) includes the
 original inventory and PDF, as well as the shortest move check.
+The [manuscript review records](manuscript/README.md) include a timeout,
+the revised checks and an isolated replay of the proof tables from the PDF.

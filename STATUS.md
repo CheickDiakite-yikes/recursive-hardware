@@ -8,4 +8,6 @@ On 12,616 block-and-capacity cases from 20 EPFL circuits, one spare suffices fro
 
 The [clean rebuild](eighth/receipts/rebuild/events.jsonl) regenerated nine outputs. Review added a six-letter counterexample at six entries, an exact minimum payload of 36 bytes for the 852 job and the 9/70 adverse order count at mem_ctrl block 75. Run `make eighth-audit` to include all checks. Page 14 carries a standalone verification route using the PDF attachments.
 
+The [fresh export of 933d863](eighth/receipts/manuscript/README.md) passed `python3 -B -m unittest discover -s tests -v` (131 tests), `make eighth-audit`, `make seven-audit`, `make eighth-demo` and `make eighth-paper REPORT_PY=python3`. Both outputs matched byte for byte. Running `pdfdetach -saveall eighth.pdf` then `python3 -B referee.txt` reproduced page 10 from the PDF alone.
+
 The claim concerns presses. The [processor history](rewire/README.md) still loses 26.52 seconds after modeled routing. No net recursive compounding, physical-board result, human peer review or venue submission. The true margin beyond the stated uniform family remains open. The next hardware comparison needs a live writer with identical storage, bandwidth and installation budgets.

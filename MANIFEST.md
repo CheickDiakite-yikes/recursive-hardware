@@ -17,6 +17,8 @@
 
 The first circuit endpoint was [frozen](eighth/PROTOCOL.md) at 29e5e15. The [global optimum](eighth/OPTIMUM.md) and [tie analysis](eighth/TIES.md) followed at 0918bda and c38388f. The latter two are exploratory. The new certificate generator uses Z3 hints and exact arithmetic. Z3 is outside the proof checker. See the [review procedure](research/gemini_review.md).
 
+The [manuscript review](eighth/REFEREE.md) led to exploratory move, order, byte and word-length tests. The [clean run at 933d863](eighth/receipts/manuscript/README.md) also includes an isolated replay of the proof table from the revised PDF. The three embedded files match their [source digests](eighth/receipts/manuscript/933d863/digests.out).
+
 ## The seventh stamp
 
 [Model and evidence](seven/README.md) · [Paper](output/pdf/seven.pdf) · [Demo](seven/seven.html) · [Claims](paper/claims.csv) · [Review](seven/REVIEW.md)
