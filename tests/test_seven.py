@@ -103,3 +103,35 @@ class Seven(unittest.TestCase):
         self.assertEqual([r["start"]-r["floors"][1] for r in actual["examples"]], [1, 1, 1])
         self.assertEqual([expected(k, 4)-expected(k) for k in (3, 4, 5)], [3, 60, 1190])
         self.assertEqual(expected(5, 5)-expected(5, 4), 10)
+
+    def test_single_edits(self):
+        from collections import Counter
+        from seven.sensitivity import run
+        rows = run()
+        self.assertEqual(rows, json.loads((base/"sensitivity.json").read_bytes()))
+        self.assertEqual(Counter(row["outcome"] for row in rows[1:]),
+                         {"no improvement": 23, "one spare works": 23})
+
+    def test_distance(self):
+        old = self.instance["old"]
+        counts = old | self.instance["other"]
+        def price(box, c, edit):
+            result = 0
+            for w, count in counts.items():
+                shortest = [0]
+                for i in range(1, 5):
+                    shortest.append(1+min(shortest[j] for j in range(i)
+                                          if i == j+1 or w[j:i] in box))
+                result += (count*c + edit*(w == "abcd")) * shortest[-1]
+            return result
+        for c in [1, 2, 3, 4, 17, 10**20]:
+            h = (c + 2)//3
+            self.assertLess(3*(h-1), c)
+            self.assertLessEqual(c, 3*h)
+            for delta in [h-1, h]:
+                with self.subTest(c=c, delta=delta):
+                    gone = price(self.instance["destination"], c, -delta) >= price(old, c, -delta)
+                    self.assertEqual(gone, h == delta)
+                    path = [price(s.split(), c, delta) for _, s in self.cert[1]["path"]]
+                    self.assertLess(path[-1], path[0])
+                    self.assertEqual(max(path) == path[0], h == delta)

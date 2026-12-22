@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>The seventh stamp · Replay the proof</title>
+<style>
+:root{--ink:#192f32;--muted:#44605e;--leaf:#105e4c;--rust:#9f381b;--mint:#e3eee6;--line:#b9cbc3;--sand:#f6e2d4;--paper:#fcfaf3}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:17px/1.5 Georgia,serif;margin:0}
+main{max-width:980px;margin:auto;padding:26px 44px 60px}
+header,footer,.row,nav,.steps,.balance{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+header,footer,.label{font:bold 11px/1.45 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.12em;color:var(--leaf)}
+header{border-bottom:1px solid var(--line);padding-bottom:14px}
+h1{font-size:clamp(39px,6vw,58px);line-height:1.1;margin:26px 0 9px;letter-spacing:-.035em}
+h2{font-size:24px;line-height:1.15;margin:0 0 9px}
+p{max-width:735px;margin:6px 0 16px}
+.lede{color:var(--leaf);font-size:19px;line-height:1.45}
+button,summary{font:bold 14px system-ui,sans-serif;cursor:pointer;color:var(--leaf);padding:11px 15px}
+button{background:transparent;border:1px solid var(--line);border-radius:4px;min-height:44px;touch-action:manipulation}
+button:hover,summary:hover{background:var(--mint)}
+button[aria-pressed=true],.go{color:white;background:var(--leaf);border-color:var(--leaf)}
+button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #b05e23;outline-offset:3px}
+button:disabled{opacity:.46;cursor:default}
+nav{margin:20px 0 10px;justify-content:flex-start}
+nav button{min-width:100px}
+nav .label{margin-right:9px}
+.balance{margin:13px 0;padding:14px 20px;background:var(--mint);color:var(--leaf)}
+.balance.over{background:var(--sand);color:var(--rust)}
+#price{font-size:39px;line-height:1;font-weight:bold;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+#delta{font-weight:bold;font-size:19px}
+#peak{font:600 13px/1.4 system-ui,sans-serif}
+#tray{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:7px;margin:8px 0}
+.stamp{display:flex;justify-content:center;align-items:center;background:#f3e9de;border:1px solid #d4b8a7;min-height:48px;font:bold clamp(13px,2.2vw,20px) ui-monospace,monospace;letter-spacing:.03em}
+.stamp.new{color:var(--leaf);background:var(--mint);border-color:#85b29b}
+.stamp.in{box-shadow:inset 0 0 0 2px var(--leaf)}
+.stamp.empty{border:1px dashed #7c968f;color:var(--muted);background:none}
+#action{margin:6px 0;font-size:18px;min-height:27px}
+svg{display:block;width:100%;overflow:visible}
+input{display:block;width:100%;height:27px;margin:0;accent-color:var(--leaf)}
+.steps{margin:7px 0 18px}
+#place{font:bold 13px system-ui,sans-serif}
+#why{border-left:3px solid var(--leaf);padding-left:17px;min-height:52px}
+#why.loss{border-color:var(--rust)}
+details{border-top:1px solid var(--line);padding:6px 0}
+summary{font-size:16px;padding:12px 1px}
+details p{margin-top:10px}
+table{border-collapse:collapse;width:100%;max-width:646px;font:14px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--line);padding:5px;text-align:right}
+th:first-child,td:first-child{text-align:left}
+td:first-child{font-family:monospace}
+a{color:var(--leaf);text-underline-offset:3px}
+footer{margin-top:20px;padding-top:17px;border-top:1px solid var(--line)}
+#more{margin:0 0 17px}#more[hidden]{display:none}
+#report{font:15px/1.55 system-ui,sans-serif;color:var(--leaf)}
+@media(max-width:640px){
+main{padding:18px 17px 40px}body{font-size:16px}.lede{font-size:17px}header,footer{font-size:9px}header span:last-child{display:none}
+nav{gap:6px}nav .label{display:none}nav button{min-width:0;flex:1;padding:9px 5px}
+.balance{padding:12px 13px;gap:5px}#price{font-size:33px}#delta{font-size:16px}#peak{display:block;width:100%;font-size:12px}
+#tray{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}.stamp{min-height:39px;font-size:16px}
+.steps{gap:6px}.steps button{padding:8px 13px}#place{font-size:12px}
+#action{font-size:16px}table{font-size:12px}th,td{padding:4px 2px}
+}
+</style>
+<main>
+<header><span>Recursive hardware &nbsp; / &nbsp; Mathematical note</span><span>Interactive proof &nbsp; 01</span></header>
+<h1>The seventh stamp</h1>
+<p class="lede" id="intro">You can save one press on a job that takes 2,082. Can you change the stamps one at a time without ever going over 2,082?</p>
+<nav aria-label="Choose temporary capacity"><span class="label">Borrow</span><button data-q="0">No spare</button><button data-q="1">One spare</button><button data-q="2">Two spares</button></nav>
+<div class="balance" id="bill" role="status"><span id="price"></span><span id="delta"></span><span id="peak"></span></div>
+<div class="row"><span id="capacity" class="label"></span><span class="label">Old in tan &nbsp; / &nbsp; New in green</span></div>
+<div id="tray"></div>
+<p id="action" aria-live="polite"></p>
+<svg id="graph" role="img" aria-label="Press count after each change"></svg>
+<input id="slider" type="range" min="0" aria-label="Move through this route">
+<div class="steps"><button id="prev">Back</button><span id="place"></span><button id="next" class="go">Next</button><button id="restart">Restart</button></div>
+<p id="why"></p>
+<button id="more">Add one copy of abcd</button>
+<details><summary>Check every way out of the original job</summary>
+<p>A route shows what is possible. To rule out a cheaper route, lower the allowed peak by one and start again. The file lists every box reachable under that tighter limit. Check every insertion, deletion and swap, including all 115 possible pieces. The check runs here on your device.</p>
+<button id="audit">Verify the boundaries</button><p id="report" role="status"></p>
+</details>
+<details><summary>See the price of each word</summary>
+<p>A press prints one letter or a piece in the box. Each word gets the cheapest available spelling. AABB needs one press with its own stamp, two with AA and BB, or four with letters alone.</p>
+<table><thead><tr><th>Word</th><th>Copies</th><th>Presses each</th><th>Bill</th></tr></thead><tbody id="words"></tbody><tfoot><tr><th colspan="3">Total presses</th><th id="sum"></th></tr></tfoot></table>
+</details>
+<details><summary>What does seven mean?</summary>
+<p>Start with a full box of whole four-letter words. Fix a new box of the same size with an equal or lower bill. One spare always suffices if at most six entries change. At seven, two always suffice, and this example needs both. Return any borrowed places at the end. Your bill can rise from one move to the next as long as it stays below or at the starting price.</p>
+<p>A move can add, remove or exchange one stamp. If an exchange needs a separate insertion and deletion, add one spare to reproduce the same peak. This example measures the cost of printing after each change. It does not count the work of planning or writing a change.</p>
+</details>
+<footer><a href="https://github.com/CheickDiakite-yikes/recursive-hardware/blob/main/output/pdf/seven.pdf">Read the paper</a><a href="https://github.com/CheickDiakite-yikes/recursive-hardware/tree/main/seven">Proof and source</a></footer>
+</main>
+<script id="data" type="application/json">[{"old":{"AABB":97,"BBAA":97,"AACC":97,"CCAA":97,"AADD":78,"BBCC":72,"BBDD":108},"other":{"abcd":48,"efgh":48,"ijkl":48,"AAmn":16,"AAop":16,"AAqr":16,"BBst":16,"BBuv":16,"BBwx":16,"CCyz":16,"CC01":16,"CC23":16,"DD45":17,"DD67":18,"DD89":18,"DDEF":18},"destination":["AA","BB","CC","DD","abcd","efgh","ijkl"]},[{"closed":{"boundary":2227,"ceiling":2226,"component":["AA AABB AACC BBAA BBCC BBDD CCAA","AAB AACC AADD BBAA BBCC BBDD CCAA","AABB AAC AADD BBAA BBCC BBDD CCAA","AABB AACC AAD BBAA BBCC BBDD CCAA","AABB AACC AADD BAA BBCC BBDD CCAA","AABB AACC AADD BB BBAA BBDD CCAA","AABB AACC AADD BB BBAA CCAA DD","AABB AACC AADD BBA BBCC BBDD CCAA","AABB AACC AADD BBAA BBC BBDD CCAA","AABB AACC AADD BBAA BBCC BBD CCAA","AABB AACC AADD BBAA BBCC BBDD CAA","AABB AACC AADD BBAA BBCC BBDD CCA","AABB AACC AADD BBAA BBCC BBDD CCAA","AABB AACC AADD BBAA BBCC BDD CCAA","AABB AACC AADD BBAA BBDD BC CCAA","AABB AACC AADD BBAA BBDD BCC CCAA","AABB AACC AADD BBAA BBDD CC CCAA","AABB AACC AADD BBAA BBDD CCAA abc","AABB AACC AADD BBAA BBDD CCAA abcd","AABB AACC AADD BBAA BBDD CCAA bcd","AABB AACC AADD BBAA BBDD CCAA efg","AABB AACC AADD BBAA BBDD CCAA efgh","AABB AACC AADD BBAA BBDD CCAA fgh","AABB AACC AADD BBAA BBDD CCAA ijk","AABB AACC AADD BBAA BBDD CCAA ijkl","AABB AACC AADD BBAA BBDD CCAA jkl","AABB AACC ADD BBAA BBCC BBDD CCAA","AABB AACC BBAA BBCC BBDD CCAA DD","AABB AACC BBAA BBCC BBDD CCAA abc","AABB AACC BBAA BBCC BBDD CCAA abcd","AABB AACC BBAA BBCC BBDD CCAA bcd","AABB AACC BBAA BBCC BBDD CCAA efg","AABB AACC BBAA BBCC BBDD CCAA efgh","AABB AACC BBAA BBCC BBDD CCAA fgh","AABB AACC BBAA BBCC BBDD CCAA ijk","AABB AACC BBAA BBCC BBDD CCAA ijkl","AABB AACC BBAA BBCC BBDD CCAA jkl","AABB AADD ACC BBAA BBCC BBDD CCAA","AACC AADD ABB BBAA BBCC BBDD CCAA"],"size_histogram":{"7":39},"tested":23061},"extra":0,"path":[[2082,"AABB AACC AADD BBAA BBCC BBDD CCAA"],[2178,"AABB AACC AADD BB BBAA BBDD CCAA"],[2227,"AA AABB AACC AADD BB BBDD CCAA"],[2204,"AA AABB AACC AADD BB BBDD CC"],[2211,"AA AABB AACC BB BBDD CC DD"],[2175,"AA AABB AACC BB CC DD abcd"],[2128,"AA AABB BB CC DD abcd efgh"],[2081,"AA BB CC DD abcd efgh ijkl"]],"peak":2227},{"closed":{"boundary":2083,"ceiling":2082,"component":["01 AABB AACC AADD BBAA BBCC BBDD CCAA","23 AABB AACC AADD BBAA BBCC BBDD CCAA","45 AABB AACC AADD BBAA BBCC BBDD CCAA","67 AABB AACC AADD BBAA BBCC BBDD CCAA","89 AABB AACC AADD BBAA BBCC BBDD CCAA","AA AABB AACC AADD BBAA BBCC BBDD CCAA","AA AABB AACC BBAA BBCC BBDD CCAA DD","AA AABB AACC BBAA BBCC BBDD CCAA abcd","AA AABB AACC BBAA BBCC BBDD CCAA efgh","AA AABB AACC BBAA BBCC BBDD CCAA ijkl","AAB AABB AACC AADD BBAA BBCC BBDD CCAA","AAB AACC AADD BBAA BBCC BBDD CCAA abcd","AAB AACC AADD BBAA BBCC BBDD CCAA efgh","AAB AACC AADD BBAA BBCC BBDD CCAA ijkl","AABB AAC AACC AADD BBAA BBCC BBDD CCAA","AABB AAC AADD BBAA BBCC BBDD CCAA abcd","AABB AAC AADD BBAA BBCC BBDD CCAA efgh","AABB AAC AADD BBAA BBCC BBDD CCAA ijkl","AABB AACC AAD AADD BBAA BBCC BBDD CCAA","AABB AACC AAD BBAA BBCC BBDD CCAA abc","AABB AACC AAD BBAA BBCC BBDD CCAA abcd","AABB AACC AAD BBAA BBCC BBDD CCAA bcd","AABB AACC AAD BBAA BBCC BBDD CCAA efg","AABB AACC AAD BBAA BBCC BBDD CCAA efgh","AABB AACC AAD BBAA BBCC BBDD CCAA fgh","AABB AACC AAD BBAA BBCC BBDD CCAA ijk","AABB AACC AAD BBAA BBCC BBDD CCAA ijkl","AABB AACC AAD BBAA BBCC BBDD CCAA jkl","AABB AACC AADD AAm BBAA BBCC BBDD CCAA","AABB AACC AADD AAmn BBAA BBCC BBDD CCAA","AABB AACC AADD AAo BBAA BBCC BBDD CCAA","AABB AACC AADD AAop BBAA BBCC BBDD CCAA","AABB AACC AADD AAq BBAA BBCC BBDD CCAA","AABB AACC AADD AAqr BBAA BBCC BBDD CCAA","AABB AACC AADD AB BBAA BBCC BBDD CCAA","AABB AACC AADD ABB BBAA BBCC BBDD CCAA","AABB AACC AADD AC BBAA BBCC BBDD CCAA","AABB AACC AADD ACC BBAA BBCC BBDD CCAA","AABB AACC AADD AD BBAA BBCC BBDD CCAA","AABB AACC AADD ADD BBAA BBCC BBDD CCAA","AABB AACC AADD Am BBAA BBCC BBDD CCAA","AABB AACC AADD Amn BBAA BBCC BBDD CCAA","AABB AACC AADD Ao BBAA BBCC BBDD CCAA","AABB AACC AADD Aop BBAA BBCC BBDD CCAA","AABB AACC AADD Aq BBAA BBCC BBDD CCAA","AABB AACC AADD Aqr BBAA BBCC BBDD CCAA","AABB AACC AADD BA BBAA BBCC BBDD CCAA","AABB AACC AADD BAA BBAA BBCC BBDD CCAA","AABB AACC AADD BAA BBCC BBDD CCAA abcd","AABB AACC AADD BAA BBCC BBDD CCAA efgh","AABB AACC AADD BAA BBCC BBDD CCAA ijkl","AABB AACC AADD BB BBAA BBCC BBDD CCAA","AABB AACC AADD BB BBAA BBCC CCAA DD","AABB AACC AADD BB BBAA BBDD CC CCAA","AABB AACC AADD BB BBAA BBDD CCAA abc","AABB AACC AADD BB BBAA BBDD CCAA abcd","AABB AACC AADD BB BBAA BBDD CCAA bcd","AABB AACC AADD BB BBAA BBDD CCAA efg","AABB AACC AADD BB BBAA BBDD CCAA efgh","AABB AACC AADD BB BBAA BBDD CCAA fgh","AABB AACC AADD BB BBAA BBDD CCAA ijk","AABB AACC AADD BB BBAA BBDD CCAA ijkl","AABB AACC AADD BB BBAA BBDD CCAA jkl","AABB AACC AADD BB BBAA CCAA DD abcd","AABB AACC AADD BB BBAA CCAA DD efgh","AABB AACC AADD BB BBAA CCAA DD ijkl","AABB AACC AADD BBA BBAA BBCC BBDD CCAA","AABB AACC AADD BBA BBCC BBDD CCAA abcd","AABB AACC AADD BBA BBCC BBDD CCAA efgh","AABB AACC AADD BBA BBCC BBDD CCAA ijkl","AABB AACC AADD BBAA BBC BBCC BBDD CCAA","AABB AACC AADD BBAA BBC BBDD CCAA abc","AABB AACC AADD BBAA BBC BBDD CCAA abcd","AABB AACC AADD BBAA BBC BBDD CCAA bcd","AABB AACC AADD BBAA BBC BBDD CCAA efg","AABB AACC AADD BBAA BBC BBDD CCAA efgh","AABB AACC AADD BBAA BBC BBDD CCAA fgh","AABB AACC AADD BBAA BBC BBDD CCAA ijk","AABB AACC AADD BBAA BBC BBDD CCAA ijkl","AABB AACC AADD BBAA BBC BBDD CCAA jkl","AABB AACC AADD BBAA BBCC BBD BBDD CCAA","AABB AACC AADD BBAA BBCC BBD CCAA abcd","AABB AACC AADD BBAA BBCC BBD CCAA efgh","AABB AACC AADD BBAA BBCC BBD CCAA ijkl","AABB AACC AADD BBAA BBCC BBDD BBs CCAA","AABB AACC AADD BBAA BBCC BBDD BBst CCAA","AABB AACC AADD BBAA BBCC BBDD BBu CCAA","AABB AACC AADD BBAA BBCC BBDD BBuv CCAA","AABB AACC AADD BBAA BBCC BBDD BBw CCAA","AABB AACC AADD BBAA BBCC BBDD BBwx CCAA","AABB AACC AADD BBAA BBCC BBDD BC CCAA","AABB AACC AADD BBAA BBCC BBDD BCC CCAA","AABB AACC AADD BBAA BBCC BBDD BD CCAA","AABB AACC AADD BBAA BBCC BBDD BDD CCAA","AABB AACC AADD BBAA BBCC BBDD Bs CCAA","AABB AACC AADD BBAA BBCC BBDD Bst CCAA","AABB AACC AADD BBAA BBCC BBDD Bu CCAA","AABB AACC AADD BBAA BBCC BBDD Buv CCAA","AABB AACC AADD BBAA BBCC BBDD Bw CCAA","AABB AACC AADD BBAA BBCC BBDD Bwx CCAA","AABB AACC AADD BBAA BBCC BBDD C0 CCAA","AABB AACC AADD BBAA BBCC BBDD C01 CCAA","AABB AACC AADD BBAA BBCC BBDD C2 CCAA","AABB AACC AADD BBAA BBCC BBDD C23 CCAA","AABB AACC AADD BBAA BBCC BBDD CA CCAA","AABB AACC AADD BBAA BBCC BBDD CAA CCAA","AABB AACC AADD BBAA BBCC BBDD CAA abcd","AABB AACC AADD BBAA BBCC BBDD CAA efgh","AABB AACC AADD BBAA BBCC BBDD CAA ijkl","AABB AACC AADD BBAA BBCC BBDD CC CCAA","AABB AACC AADD BBAA BBCC BBDD CC0 CCAA","AABB AACC AADD BBAA BBCC BBDD CC01 CCAA","AABB AACC AADD BBAA BBCC BBDD CC2 CCAA","AABB AACC AADD BBAA BBCC BBDD CC23 CCAA","AABB AACC AADD BBAA BBCC BBDD CCA CCAA","AABB AACC AADD BBAA BBCC BBDD CCA abcd","AABB AACC AADD BBAA BBCC BBDD CCA efgh","AABB AACC AADD BBAA BBCC BBDD CCA ijkl","AABB AACC AADD BBAA BBCC BBDD CCAA","AABB AACC AADD BBAA BBCC BBDD CCAA CCy","AABB AACC AADD BBAA BBCC BBDD CCAA CCyz","AABB AACC AADD BBAA BBCC BBDD CCAA Cy","AABB AACC AADD BBAA BBCC BBDD CCAA Cyz","AABB AACC AADD BBAA BBCC BBDD CCAA D4","AABB AACC AADD BBAA BBCC BBDD CCAA D45","AABB AACC AADD BBAA BBCC BBDD CCAA D6","AABB AACC AADD BBAA BBCC BBDD CCAA D67","AABB AACC AADD BBAA BBCC BBDD CCAA D8","AABB AACC AADD BBAA BBCC BBDD CCAA D89","AABB AACC AADD BBAA BBCC BBDD CCAA DD","AABB AACC AADD BBAA BBCC BBDD CCAA DD4","AABB AACC AADD BBAA BBCC BBDD CCAA DD45","AABB AACC AADD BBAA BBCC BBDD CCAA DD6","AABB AACC AADD BBAA BBCC BBDD CCAA DD67","AABB AACC AADD BBAA BBCC BBDD CCAA DD8","AABB AACC AADD BBAA BBCC BBDD CCAA DD89","AABB AACC AADD BBAA BBCC BBDD CCAA DDE","AABB AACC AADD BBAA BBCC BBDD CCAA DDEF","AABB AACC AADD BBAA BBCC BBDD CCAA DE","AABB AACC AADD BBAA BBCC BBDD CCAA DEF","AABB AACC AADD BBAA BBCC BBDD CCAA EF","AABB AACC AADD BBAA BBCC BBDD CCAA ab","AABB AACC AADD BBAA BBCC BBDD CCAA abc","AABB AACC AADD BBAA BBCC BBDD CCAA abcd","AABB AACC AADD BBAA BBCC BBDD CCAA bc","AABB AACC AADD BBAA BBCC BBDD CCAA bcd","AABB AACC AADD BBAA BBCC BBDD CCAA cd","AABB AACC AADD BBAA BBCC BBDD CCAA ef","AABB AACC AADD BBAA BBCC BBDD CCAA efg","AABB AACC AADD BBAA BBCC BBDD CCAA efgh","AABB AACC AADD BBAA BBCC BBDD CCAA fg","AABB AACC AADD BBAA BBCC BBDD CCAA fgh","AABB AACC AADD BBAA BBCC BBDD CCAA gh","AABB AACC AADD BBAA BBCC BBDD CCAA ij","AABB AACC AADD BBAA BBCC BBDD CCAA ijk","AABB AACC AADD BBAA BBCC BBDD CCAA ijkl","AABB AACC AADD BBAA BBCC BBDD CCAA jk","AABB AACC AADD BBAA BBCC BBDD CCAA jkl","AABB AACC AADD BBAA BBCC BBDD CCAA kl","AABB AACC AADD BBAA BBCC BBDD CCAA mn","AABB AACC AADD BBAA BBCC BBDD CCAA op","AABB AACC AADD BBAA BBCC BBDD CCAA qr","AABB AACC AADD BBAA BBCC BBDD CCAA st","AABB AACC AADD BBAA BBCC BBDD CCAA uv","AABB AACC AADD BBAA BBCC BBDD CCAA wx","AABB AACC AADD BBAA BBCC BBDD CCAA yz","AABB AACC AADD BBAA BBCC BDD CCAA abcd","AABB AACC AADD BBAA BBCC BDD CCAA efgh","AABB AACC AADD BBAA BBCC BDD CCAA ijkl","AABB AACC AADD BBAA BBDD BC CCAA abcd","AABB AACC AADD BBAA BBDD BC CCAA efgh","AABB AACC AADD BBAA BBDD BC CCAA ijkl","AABB AACC AADD BBAA BBDD BCC CCAA abc","AABB AACC AADD BBAA BBDD BCC CCAA abcd","AABB AACC AADD BBAA BBDD BCC CCAA bcd","AABB AACC AADD BBAA BBDD BCC CCAA efg","AABB AACC AADD BBAA BBDD BCC CCAA efgh","AABB AACC AADD BBAA BBDD BCC CCAA fgh","AABB AACC AADD BBAA BBDD BCC CCAA ijk","AABB AACC AADD BBAA BBDD BCC CCAA ijkl","AABB AACC AADD BBAA BBDD BCC CCAA jkl","AABB AACC AADD BBAA BBDD CC CCAA abc","AABB AACC AADD BBAA BBDD CC CCAA abcd","AABB AACC AADD BBAA BBDD CC CCAA bcd","AABB AACC AADD BBAA BBDD CC CCAA efg","AABB AACC AADD BBAA BBDD CC CCAA efgh","AABB AACC AADD BBAA BBDD CC CCAA fgh","AABB AACC AADD BBAA BBDD CC CCAA ijk","AABB AACC AADD BBAA BBDD CC CCAA ijkl","AABB AACC AADD BBAA BBDD CC CCAA jkl","AABB AACC AADD BBAA BBDD CCAA abc efgh","AABB AACC AADD BBAA BBDD CCAA abc ijkl","AABB AACC AADD BBAA BBDD CCAA abcd efg","AABB AACC AADD BBAA BBDD CCAA abcd efgh","AABB AACC AADD BBAA BBDD CCAA abcd fgh","AABB AACC AADD BBAA BBDD CCAA abcd ijk","AABB AACC AADD BBAA BBDD CCAA abcd ijkl","AABB AACC AADD BBAA BBDD CCAA abcd jkl","AABB AACC AADD BBAA BBDD CCAA bcd efgh","AABB AACC AADD BBAA BBDD CCAA bcd ijkl","AABB AACC AADD BBAA BBDD CCAA efg ijkl","AABB AACC AADD BBAA BBDD CCAA efgh ijk","AABB AACC AADD BBAA BBDD CCAA efgh ijkl","AABB AACC AADD BBAA BBDD CCAA efgh jkl","AABB AACC AADD BBAA BBDD CCAA fgh ijkl","AABB AACC ADD BBAA BBCC BBDD CCAA abc","AABB AACC ADD BBAA BBCC BBDD CCAA abcd","AABB AACC ADD BBAA BBCC BBDD CCAA bcd","AABB AACC ADD BBAA BBCC BBDD CCAA efg","AABB AACC ADD BBAA BBCC BBDD CCAA efgh","AABB AACC ADD BBAA BBCC BBDD CCAA fgh","AABB AACC ADD BBAA BBCC BBDD CCAA ijk","AABB AACC ADD BBAA BBCC BBDD CCAA ijkl","AABB AACC ADD BBAA BBCC BBDD CCAA jkl","AABB AACC BBAA BBCC BBDD CCAA DD abc","AABB AACC BBAA BBCC BBDD CCAA DD abcd","AABB AACC BBAA BBCC BBDD CCAA DD bcd","AABB AACC BBAA BBCC BBDD CCAA DD efg","AABB AACC BBAA BBCC BBDD CCAA DD efgh","AABB AACC BBAA BBCC BBDD CCAA DD fgh","AABB AACC BBAA BBCC BBDD CCAA DD ijk","AABB AACC BBAA BBCC BBDD CCAA DD ijkl","AABB AACC BBAA BBCC BBDD CCAA DD jkl","AABB AACC BBAA BBCC BBDD CCAA abc efgh","AABB AACC BBAA BBCC BBDD CCAA abc ijkl","AABB AACC BBAA BBCC BBDD CCAA abcd efg","AABB AACC BBAA BBCC BBDD CCAA abcd efgh","AABB AACC BBAA BBCC BBDD CCAA abcd fgh","AABB AACC BBAA BBCC BBDD CCAA abcd ijk","AABB AACC BBAA BBCC BBDD CCAA abcd ijkl","AABB AACC BBAA BBCC BBDD CCAA abcd jkl","AABB AACC BBAA BBCC BBDD CCAA bcd efgh","AABB AACC BBAA BBCC BBDD CCAA bcd ijkl","AABB AACC BBAA BBCC BBDD CCAA efg ijkl","AABB AACC BBAA BBCC BBDD CCAA efgh ijk","AABB AACC BBAA BBCC BBDD CCAA efgh ijkl","AABB AACC BBAA BBCC BBDD CCAA efgh jkl","AABB AACC BBAA BBCC BBDD CCAA fgh ijkl","AABB AADD ACC BBAA BBCC BBDD CCAA abcd","AABB AADD ACC BBAA BBCC BBDD CCAA efgh","AABB AADD ACC BBAA BBCC BBDD CCAA ijkl","AACC AADD ABB BBAA BBCC BBDD CCAA abcd","AACC AADD ABB BBAA BBCC BBDD CCAA efgh","AACC AADD ABB BBAA BBCC BBDD CCAA ijkl"],"size_histogram":{"7":1,"8":243},"tested":121640},"extra":1,"path":[[2082,"AABB AACC AADD BBAA BBCC BBDD CCAA"],[2034,"AABB AACC AADD BB BBAA BBCC BBDD CCAA"],[2034,"AABB AACC AADD BB BBAA BBDD CCAA abcd"],[2083,"AA AABB AACC AADD BB BBDD CCAA abcd"],[2060,"AA AABB AACC AADD BB BBDD CC abcd"],[2067,"AA AABB AACC BB BBDD CC DD abcd"],[2031,"AA AABB AACC BB CC DD abcd efgh"],[1984,"AA AABB BB CC DD abcd efgh ijkl"],[2081,"AA BB CC DD abcd efgh ijkl"]],"peak":2083},{"extra":2,"path":[[2082,"AABB AACC AADD BBAA BBCC BBDD CCAA"],[2034,"AA AABB AACC AADD BBAA BBCC BBDD CCAA"],[1986,"AA AABB AACC AADD BB BBAA BBCC BBDD CCAA"],[2035,"AA AABB AACC AADD BB BBAA BBCC BBDD CC"],[2072,"AA AABB AACC AADD BB BBAA BBCC CC DD"],[2000,"AA AABB AACC AADD BB BBAA CC DD abcd"],[1953,"AA AABB AACC AADD BB CC DD abcd efgh"],[1887,"AA AABB AACC BB CC DD abcd efgh ijkl"],[1984,"AA AABB BB CC DD abcd efgh ijkl"],[2081,"AA BB CC DD abcd efgh ijkl"]],"peak":2082}]]</script>
+<script>
+"use strict";
+const [job,paths]=JSON.parse(document.getElementById('data').textContent);
+const entries=Object.entries({...job.old,...job.other}), start=paths[0].path[0][0];
+const get=id=>document.getElementById(id), fmt=v=>v.toLocaleString('en-US');
+function need(ok){if(!ok)throw new Error('Certificate check failed')}
+function presses(w,box){
+  const best=[0];
+  for(let i=1;i<=4;i++){
+    let v=best[i-1]+1;
+    for(let j=0;j<i-1;j++)if(box.has(w.slice(j,i)))v=Math.min(v,best[j]+1);
+    best.push(v);
+  }
+  return best[4];
+}
+function total(box){return entries.reduce((a,[w,n])=>a+n*presses(w,box),0)}
+function read(s){return new Set(s.split(' '))}
+function only(a,b){return [...a].filter(x=>!b.has(x))}
+function drawGraph(path,step){
+  const limit=path[0][0];
+  const w=get('graph').clientWidth||580, h=117, width=w-22;
+  const x=i=>11+width*i/(path.length-1), y=v=>24+(2230-v)*.231;
+  const coords=path.map(([v],i)=>x(i)+','+y(v)).join(' ');
+  const svg=get('graph');
+  svg.setAttribute('viewBox','0 0 '+w+' '+h);
+  svg.setAttribute('aria-label','Successive bills '+path.map(r=>r[0]).join(', '));
+  svg.innerHTML='<line x1="0" x2="'+w+'" y1="'+y(limit)+'" y2="'+y(limit)+'" stroke="#9f381b" stroke-dasharray="4 5"/>'+
+    '<text x="1" y="11" font-size="11" font-family="system-ui" fill="#9f381b">Dashed line at '+fmt(limit)+'</text>'+
+    '<polyline points="'+coords+'" stroke="#105e4c" stroke-width="2" fill="none"/>'+
+    path.map(([v],i)=>'<circle cx="'+x(i)+'" cy="'+y(v)+'" r="'+(i===step?7:3.8)+'" fill="'+(v>limit?'#9f381b':'#105e4c')+'" stroke="#fcfaf3" stroke-width="1.6"/>').join('');
+}
+const original=get('intro').textContent;
+let q=1, step=3, extra=false;
+const changed=entries.map(([w,n])=>[w,n+Number(w==='abcd')]);
+const revised=paths[1].path.map(([v,s])=>[v+presses('abcd',read(s)),s]);
+need(revised[0][0]===2086 && revised.at(-1)[0]===2082 && Math.max(...revised.map(x=>x[0]))===2086);
+function route(){return extra?revised:paths[q].path}
+function render(){
+  const path=route(), [bill,raw]=path[step], box=read(raw);
+  const limit=path[0][0], peak=extra?limit:paths[q].peak;
+  get('more').hidden=q!==1;
+  get('more').textContent=extra?'Return to the original job':'Add one copy of abcd';
+  get('intro').textContent=extra?'One more copy of abcd changes the starting bill to 2,086. Replay the same one-spare route and watch step 3.':original;
+  const last=read(path[Math.max(0,step-1)][1]), incoming=only(box,last), outgoing=only(last,box);
+  const over=bill>limit, end=step===path.length-1;
+  need(total(box)+(extra?presses('abcd',box):0)===bill && box.size<=7+q && incoming.length<=1 && outgoing.length<=1);
+  document.querySelectorAll('[data-q]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.q===q)));
+  get('bill').classList.toggle('over',over);
+  get('price').textContent=fmt(bill)+' presses';
+  get('delta').textContent=bill===limit?'At the limit':fmt(Math.abs(bill-limit))+(over?' over':' under')+' the limit';
+  get('peak').textContent='Lowest possible peak  '+fmt(peak);
+  get('capacity').textContent=box.size+' of '+(7+q)+' places used';
+  const tray=[...Object.keys(job.old),...job.destination].filter(s=>box.has(s));
+  get('tray').innerHTML=Array.from({length:7+q},(_,i)=>{
+    const s=tray[i];
+    return '<div class="stamp '+(!s?'empty':s in job.old?'old':'new')+(incoming.includes(s)?' in':'')+'">'+(s||'–')+'</div>'
+  }).join('');
+  get('action').textContent=!step?'Begin with the seven most frequent words.':incoming.length&&outgoing.length?'Trade '+outgoing[0]+' for '+incoming[0]+'.':incoming.length?'Add '+incoming[0]+'.':'Remove '+outgoing[0]+'.';
+  get('slider').max=path.length-1;
+  get('slider').value=step;
+  get('slider').setAttribute('aria-valuetext','Step '+step+' of '+(path.length-1)+', '+bill+' presses');
+  get('place').textContent='Step '+step+' of '+(path.length-1);
+  get('prev').disabled=step===0;
+  get('next').disabled=end;
+  get('restart').disabled=step===0;
+  get('why').classList.toggle('loss',q<2&&!extra);
+  get('why').textContent=extra?'That extra copy costs the old box four presses. The box at step 3 needs just one. The bill that was one press over the limit now comes in two under. No move changed.':[
+    'With seven places, the cheapest way to save one press first costs 145 extra. Borrow one place and replay the same job.',
+    'One spare gets us within a single press. At step 3 the bill reaches 2,083. No detour can keep it below that. Try two spares.',
+    'The second spare gives AA and BB room to work together. This route stays within the limit and gives both places back. The final saving is one press.'
+  ][q];
+  get('words').innerHTML=(extra?changed:entries).map(([w,n])=>{
+    const len=presses(w,box);
+    return '<tr><td>'+w+'</td><td>'+n+'</td><td>'+len+'</td><td>'+n*len+'</td></tr>'
+  }).join('');
+  get('sum').textContent=fmt(bill);
+  drawGraph(path,step);
+}
+function checkBoundary(row){
+  const cap=7+row.extra, c=row.closed, pool=new Set();
+  for(const [w] of entries)for(let i=0;i<3;i++)for(let j=i+2;j<=4;j++)pool.add(w.slice(i,j));
+  const key=a=>[...a].sort().join(' ');
+  const inside=new Set(c.component), seen=new Set([key(Object.keys(job.old))]);
+  const outside=new Set();
+  let min=Infinity;
+  need(pool.size===115 && c.ceiling===row.peak-1);
+  for(const s of seen){
+    const box=read(s), cost=total(box);
+    need(inside.has(s) && box.size<=cap && cost<=c.ceiling && (box.size>7||cost>=start));
+    for(const a of [null,...box])for(const b of [null,...pool]){
+      if(box.has(b))continue;
+      const next=new Set(box);
+      if(a)next.delete(a);
+      if(b)next.add(b);
+      if(next.size>cap)continue;
+      const k=key(next);
+      if(inside.has(k))seen.add(k);
+      else if(!outside.has(k)){outside.add(k);min=Math.min(min,total(next))}
+    }
+  }
+  need(seen.size===inside.size && seen.size+outside.size===c.tested && min===row.peak);
+  return fmt(seen.size)+' reachable boxes. Cheapest exit costs '+fmt(min)+' presses.';
+}
+get('audit').onclick=async()=>{
+  get('audit').disabled=true;
+  try{
+    const reports=[];
+    for(const row of paths.slice(0,2)){
+      get('report').textContent='Checking '+(row.extra?'one spare':'the full box')+'…';
+      await new Promise(resolve=>setTimeout(resolve,40));
+      reports.push((row.extra?'One spare. ':'No spare. ')+checkBoundary(row));
+    }
+    get('report').textContent=reports.join(' ')+' Two spares. The route never exceeds its first bill.';
+  }catch(e){get('report').textContent='Verification failed. Do not rely on this file.';throw e}
+  finally{get('audit').disabled=false}
+};
+document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{q=+b.dataset.q;extra=false;step=[2,3,3][q];render()});
+get('more').onclick=()=>{extra=!extra;step=3;render()};
+get('slider').oninput=e=>{step=+e.target.value;render()};
+get('prev').onclick=()=>{step--;render()};
+get('next').onclick=()=>{step++;render()};
+get('restart').onclick=()=>{step=0;render()};
+window.addEventListener('resize',()=>drawGraph(route(),step));
+render();
+</script>
+</html>

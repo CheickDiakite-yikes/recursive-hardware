@@ -1,0 +1,1252 @@
+[
+  {
+    "best": 2081,
+    "closed": [
+      "AA AABB AACC AADD BBAA BBCC BBDD CCAA",
+      "AA AABB AACC BBAA BBCC BBDD CCAA DD",
+      "AA AABB AACC BBAA BBCC BBDD CCAA abcd",
+      "AA AABB AACC BBAA BBCC BBDD CCAA efgh",
+      "AA AABB AACC BBAA BBCC BBDD CCAA ijkl",
+      "AABB AACC AADD AAmn BBAA BBCC BBDD CCAA",
+      "AABB AACC AADD AAop BBAA BBCC BBDD CCAA",
+      "AABB AACC AADD AAqr BBAA BBCC BBDD CCAA",
+      "AABB AACC AADD BB BBAA BBCC BBDD CCAA",
+      "AABB AACC AADD BB BBAA BBCC CCAA DD",
+      "AABB AACC AADD BB BBAA BBDD CC CCAA",
+      "AABB AACC AADD BB BBAA BBDD CCAA abcd",
+      "AABB AACC AADD BB BBAA BBDD CCAA efgh",
+      "AABB AACC AADD BB BBAA BBDD CCAA ijkl",
+      "AABB AACC AADD BB BBAA CCAA DD abcd",
+      "AABB AACC AADD BB BBAA CCAA DD efgh",
+      "AABB AACC AADD BB BBAA CCAA DD ijkl",
+      "AABB AACC AADD BBAA BBCC BBDD BBst CCAA",
+      "AABB AACC AADD BBAA BBCC BBDD BBuv CCAA",
+      "AABB AACC AADD BBAA BBCC BBDD BBwx CCAA",
+      "AABB AACC AADD BBAA BBCC BBDD CC CCAA",
+      "AABB AACC AADD BBAA BBCC BBDD CC01 CCAA",
+      "AABB AACC AADD BBAA BBCC BBDD CC23 CCAA",
+      "AABB AACC AADD BBAA BBCC BBDD CCAA",
+      "AABB AACC AADD BBAA BBCC BBDD CCAA CCyz",
+      "AABB AACC AADD BBAA BBCC BBDD CCAA DD",
+      "AABB AACC AADD BBAA BBCC BBDD CCAA DD45",
+      "AABB AACC AADD BBAA BBCC BBDD CCAA DD67",
+      "AABB AACC AADD BBAA BBCC BBDD CCAA DD89",
+      "AABB AACC AADD BBAA BBCC BBDD CCAA DDEF",
+      "AABB AACC AADD BBAA BBCC BBDD CCAA abcd",
+      "AABB AACC AADD BBAA BBCC BBDD CCAA efgh",
+      "AABB AACC AADD BBAA BBCC BBDD CCAA ijkl",
+      "AABB AACC AADD BBAA BBDD CC CCAA abcd",
+      "AABB AACC AADD BBAA BBDD CC CCAA efgh",
+      "AABB AACC AADD BBAA BBDD CC CCAA ijkl",
+      "AABB AACC AADD BBAA BBDD CCAA abcd efgh",
+      "AABB AACC AADD BBAA BBDD CCAA abcd ijkl",
+      "AABB AACC AADD BBAA BBDD CCAA efgh ijkl",
+      "AABB AACC BBAA BBCC BBDD CCAA DD abcd",
+      "AABB AACC BBAA BBCC BBDD CCAA DD efgh",
+      "AABB AACC BBAA BBCC BBDD CCAA DD ijkl",
+      "AABB AACC BBAA BBCC BBDD CCAA abcd efgh",
+      "AABB AACC BBAA BBCC BBDD CCAA abcd ijkl",
+      "AABB AACC BBAA BBCC BBDD CCAA efgh ijkl"
+    ],
+    "delta": 0,
+    "outcome": "blocked",
+    "start": 2082,
+    "word": ""
+  },
+  {
+    "best": 2079,
+    "delta": -1,
+    "outcome": "one spare works",
+    "path": [
+      [
+        2081,
+        "AABB AACC AADD BBAA BBCC BBDD CCAA"
+      ],
+      [
+        2033,
+        "AA AABB AACC AADD BBAA BBCC BBDD CCAA"
+      ],
+      [
+        2081,
+        "AA AACC AADD BB BBAA BBCC BBDD CCAA"
+      ],
+      [
+        2034,
+        "AA AACC AADD BB BBCC BBDD CCAA abcd"
+      ],
+      [
+        2041,
+        "AA AACC BB BBCC BBDD CCAA DD abcd"
+      ],
+      [
+        2065,
+        "AA AACC BB BBDD CC CCAA DD abcd"
+      ],
+      [
+        2018,
+        "AA BB BBDD CC CCAA DD abcd efgh"
+      ],
+      [
+        1982,
+        "AA BB CC CCAA DD abcd efgh ijkl"
+      ],
+      [
+        2079,
+        "AA BB CC DD abcd efgh ijkl"
+      ]
+    ],
+    "start": 2081,
+    "word": "AABB"
+  },
+  {
+    "best": 2083,
+    "delta": 1,
+    "outcome": "no improvement",
+    "start": 2083,
+    "word": "AABB"
+  },
+  {
+    "best": 2079,
+    "delta": -1,
+    "outcome": "one spare works",
+    "path": [
+      [
+        2081,
+        "AABB AACC AADD BBAA BBCC BBDD CCAA"
+      ],
+      [
+        2033,
+        "AA AABB AACC AADD BBAA BBCC BBDD CCAA"
+      ],
+      [
+        2081,
+        "AA AABB AACC AADD BB BBCC BBDD CCAA"
+      ],
+      [
+        2034,
+        "AA AACC AADD BB BBCC BBDD CCAA abcd"
+      ],
+      [
+        2041,
+        "AA AACC BB BBCC BBDD CCAA DD abcd"
+      ],
+      [
+        2065,
+        "AA AACC BB BBDD CC CCAA DD abcd"
+      ],
+      [
+        2018,
+        "AA BB BBDD CC CCAA DD abcd efgh"
+      ],
+      [
+        1982,
+        "AA BB CC CCAA DD abcd efgh ijkl"
+      ],
+      [
+        2079,
+        "AA BB CC DD abcd efgh ijkl"
+      ]
+    ],
+    "start": 2081,
+    "word": "BBAA"
+  },
+  {
+    "best": 2083,
+    "delta": 1,
+    "outcome": "no improvement",
+    "start": 2083,
+    "word": "BBAA"
+  },
+  {
+    "best": 2079,
+    "delta": -1,
+    "outcome": "one spare works",
+    "path": [
+      [
+        2081,
+        "AABB AACC AADD BBAA BBCC BBDD CCAA"
+      ],
+      [
+        2033,
+        "AA AABB AACC AADD BBAA BBCC BBDD CCAA"
+      ],
+      [
+        2081,
+        "AA AABB AADD BBAA BBCC BBDD CC CCAA"
+      ],
+      [
+        2081,
+        "AA AABB AADD BBAA BBDD CC CCAA abcd"
+      ],
+      [
+        2058,
+        "AA AADD BB BBAA BBDD CC CCAA abcd"
+      ],
+      [
+        2065,
+        "AA BB BBAA BBDD CC CCAA DD abcd"
+      ],
+      [
+        2018,
+        "AA BB BBDD CC CCAA DD abcd efgh"
+      ],
+      [
+        1982,
+        "AA BB CC CCAA DD abcd efgh ijkl"
+      ],
+      [
+        2079,
+        "AA BB CC DD abcd efgh ijkl"
+      ]
+    ],
+    "start": 2081,
+    "word": "AACC"
+  },
+  {
+    "best": 2083,
+    "delta": 1,
+    "outcome": "no improvement",
+    "start": 2083,
+    "word": "AACC"
+  },
+  {
+    "best": 2079,
+    "delta": -1,
+    "outcome": "one spare works",
+    "path": [
+      [
+        2081,
+        "AABB AACC AADD BBAA BBCC BBDD CCAA"
+      ],
+      [
+        2033,
+        "AA AABB AACC AADD BBAA BBCC BBDD CCAA"
+      ],
+      [
+        2081,
+        "AA AABB AACC AADD BBAA BBCC BBDD CC"
+      ],
+      [
+        2034,
+        "AA AABB AADD BBAA BBCC BBDD CC abcd"
+      ],
+      [
+        2041,
+        "AA AABB BBAA BBCC BBDD CC DD abcd"
+      ],
+      [
+        2065,
+        "AA AABB BB BBAA BBDD CC DD abcd"
+      ],
+      [
+        2018,
+        "AA BB BBAA BBDD CC DD abcd efgh"
+      ],
+      [
+        1971,
+        "AA BB BBDD CC DD abcd efgh ijkl"
+      ],
+      [
+        2079,
+        "AA BB CC DD abcd efgh ijkl"
+      ]
+    ],
+    "start": 2081,
+    "word": "CCAA"
+  },
+  {
+    "best": 2083,
+    "delta": 1,
+    "outcome": "no improvement",
+    "start": 2083,
+    "word": "CCAA"
+  },
+  {
+    "best": 2079,
+    "delta": -1,
+    "outcome": "one spare works",
+    "path": [
+      [
+        2081,
+        "AABB AACC AADD BBAA BBCC BBDD CCAA"
+      ],
+      [
+        2033,
+        "AABB AACC AADD BB BBAA BBCC BBDD CCAA"
+      ],
+      [
+        2033,
+        "AABB AACC AADD BB BBAA BBDD CCAA abcd"
+      ],
+      [
+        2070,
+        "AABB AACC AADD BB BBAA CCAA DD abcd"
+      ],
+      [
+        2080,
+        "AABB AACC BB BBAA CCAA DD abcd efgh"
+      ],
+      [
+        2052,
+        "AA AACC BB BBAA CCAA DD abcd efgh"
+      ],
+      [
+        2029,
+        "AA BB BBAA CC CCAA DD abcd efgh"
+      ],
+      [
+        1982,
+        "AA BB CC CCAA DD abcd efgh ijkl"
+      ],
+      [
+        2079,
+        "AA BB CC DD abcd efgh ijkl"
+      ]
+    ],
+    "start": 2081,
+    "word": "AADD"
+  },
+  {
+    "best": 2083,
+    "delta": 1,
+    "outcome": "no improvement",
+    "start": 2083,
+    "word": "AADD"
+  },
+  {
+    "best": 2079,
+    "delta": -1,
+    "outcome": "one spare works",
+    "path": [
+      [
+        2081,
+        "AABB AACC AADD BBAA BBCC BBDD CCAA"
+      ],
+      [
+        2033,
+        "AABB AACC AADD BB BBAA BBCC BBDD CCAA"
+      ],
+      [
+        2031,
+        "AABB AACC AADD BB BBAA BBDD CCAA abcd"
+      ],
+      [
+        2080,
+        "AA AACC AADD BB BBAA BBDD CCAA abcd"
+      ],
+      [
+        2058,
+        "AA AADD BB BBAA BBDD CC CCAA abcd"
+      ],
+      [
+        2065,
+        "AA BB BBAA BBDD CC CCAA DD abcd"
+      ],
+      [
+        2018,
+        "AA BB BBDD CC CCAA DD abcd efgh"
+      ],
+      [
+        1982,
+        "AA BB CC CCAA DD abcd efgh ijkl"
+      ],
+      [
+        2079,
+        "AA BB CC DD abcd efgh ijkl"
+      ]
+    ],
+    "start": 2081,
+    "word": "BBCC"
+  },
+  {
+    "best": 2083,
+    "delta": 1,
+    "outcome": "no improvement",
+    "start": 2083,
+    "word": "BBCC"
+  },
+  {
+    "best": 2079,
+    "delta": -1,
+    "outcome": "one spare works",
+    "path": [
+      [
+        2081,
+        "AABB AACC AADD BBAA BBCC BBDD CCAA"
+      ],
+      [
+        2033,
+        "AABB AACC AADD BB BBAA BBCC BBDD CCAA"
+      ],
+      [
+        2033,
+        "AABB AACC AADD BB BBAA BBDD CCAA abcd"
+      ],
+      [
+        2069,
+        "AABB AACC AADD BB BBAA CCAA DD abcd"
+      ],
+      [
+        2081,
+        "AABB AACC BB BBAA CCAA DD abcd efgh"
+      ],
+      [
+        2052,
+        "AA AACC BB BBAA CCAA DD abcd efgh"
+      ],
+      [
+        2029,
+        "AA BB BBAA CC CCAA DD abcd efgh"
+      ],
+      [
+        1982,
+        "AA BB CC CCAA DD abcd efgh ijkl"
+      ],
+      [
+        2079,
+        "AA BB CC DD abcd efgh ijkl"
+      ]
+    ],
+    "start": 2081,
+    "word": "BBDD"
+  },
+  {
+    "best": 2083,
+    "delta": 1,
+    "outcome": "no improvement",
+    "start": 2083,
+    "word": "BBDD"
+  },
+  {
+    "best": 2078,
+    "delta": -1,
+    "outcome": "no improvement",
+    "start": 2078,
+    "word": "abcd"
+  },
+  {
+    "best": 2082,
+    "delta": 1,
+    "outcome": "one spare works",
+    "path": [
+      [
+        2086,
+        "AABB AACC AADD BBAA BBCC BBDD CCAA"
+      ],
+      [
+        2038,
+        "AA AABB AACC AADD BBAA BBCC BBDD CCAA"
+      ],
+      [
+        2085,
+        "AA AACC AADD BBAA BBCC BBDD CCAA abcd"
+      ],
+      [
+        2037,
+        "AA AACC AADD BB BBCC BBDD CCAA abcd"
+      ],
+      [
+        2086,
+        "AA AADD BB BBCC BBDD CC CCAA abcd"
+      ],
+      [
+        2014,
+        "AA AADD BB BBDD CC CCAA abcd efgh"
+      ],
+      [
+        2021,
+        "AA BB BBDD CC CCAA DD abcd efgh"
+      ],
+      [
+        1985,
+        "AA BB CC CCAA DD abcd efgh ijkl"
+      ],
+      [
+        2082,
+        "AA BB CC DD abcd efgh ijkl"
+      ]
+    ],
+    "start": 2086,
+    "word": "abcd"
+  },
+  {
+    "best": 2078,
+    "delta": -1,
+    "outcome": "no improvement",
+    "start": 2078,
+    "word": "efgh"
+  },
+  {
+    "best": 2082,
+    "delta": 1,
+    "outcome": "one spare works",
+    "path": [
+      [
+        2086,
+        "AABB AACC AADD BBAA BBCC BBDD CCAA"
+      ],
+      [
+        2038,
+        "AA AABB AACC AADD BBAA BBCC BBDD CCAA"
+      ],
+      [
+        2085,
+        "AA AACC AADD BBAA BBCC BBDD CCAA efgh"
+      ],
+      [
+        2037,
+        "AA AACC AADD BB BBCC BBDD CCAA efgh"
+      ],
+      [
+        2086,
+        "AA AADD BB BBCC BBDD CC CCAA efgh"
+      ],
+      [
+        2014,
+        "AA AADD BB BBDD CC CCAA abcd efgh"
+      ],
+      [
+        2021,
+        "AA BB BBDD CC CCAA DD abcd efgh"
+      ],
+      [
+        1985,
+        "AA BB CC CCAA DD abcd efgh ijkl"
+      ],
+      [
+        2082,
+        "AA BB CC DD abcd efgh ijkl"
+      ]
+    ],
+    "start": 2086,
+    "word": "efgh"
+  },
+  {
+    "best": 2078,
+    "delta": -1,
+    "outcome": "no improvement",
+    "start": 2078,
+    "word": "ijkl"
+  },
+  {
+    "best": 2082,
+    "delta": 1,
+    "outcome": "one spare works",
+    "path": [
+      [
+        2086,
+        "AABB AACC AADD BBAA BBCC BBDD CCAA"
+      ],
+      [
+        2038,
+        "AA AABB AACC AADD BBAA BBCC BBDD CCAA"
+      ],
+      [
+        2085,
+        "AA AACC AADD BBAA BBCC BBDD CCAA ijkl"
+      ],
+      [
+        2037,
+        "AA AACC AADD BB BBCC BBDD CCAA ijkl"
+      ],
+      [
+        2086,
+        "AA AADD BB BBCC BBDD CC CCAA ijkl"
+      ],
+      [
+        2014,
+        "AA AADD BB BBDD CC CCAA abcd ijkl"
+      ],
+      [
+        2021,
+        "AA BB BBDD CC CCAA DD abcd ijkl"
+      ],
+      [
+        1985,
+        "AA BB CC CCAA DD abcd efgh ijkl"
+      ],
+      [
+        2082,
+        "AA BB CC DD abcd efgh ijkl"
+      ]
+    ],
+    "start": 2086,
+    "word": "ijkl"
+  },
+  {
+    "best": 2078,
+    "delta": -1,
+    "outcome": "no improvement",
+    "start": 2078,
+    "word": "AAmn"
+  },
+  {
+    "best": 2084,
+    "delta": 1,
+    "outcome": "one spare works",
+    "path": [
+      [
+        2086,
+        "AABB AACC AADD BBAA BBCC BBDD CCAA"
+      ],
+      [
+        2037,
+        "AA AABB AACC AADD BBAA BBCC BBDD CCAA"
+      ],
+      [
+        2086,
+        "AA AACC AADD BB BBAA BBCC BBDD CCAA"
+      ],
+      [
+        2039,
+        "AA AACC AADD BB BBCC BBDD CCAA abcd"
+      ],
+      [
+        2046,
+        "AA AACC BB BBCC BBDD CCAA DD abcd"
+      ],
+      [
+        2070,
+        "AA AACC BB BBDD CC CCAA DD abcd"
+      ],
+      [
+        2023,
+        "AA BB BBDD CC CCAA DD abcd efgh"
+      ],
+      [
+        1987,
+        "AA BB CC CCAA DD abcd efgh ijkl"
+      ],
+      [
+        2084,
+        "AA BB CC DD abcd efgh ijkl"
+      ]
+    ],
+    "start": 2086,
+    "word": "AAmn"
+  },
+  {
+    "best": 2078,
+    "delta": -1,
+    "outcome": "no improvement",
+    "start": 2078,
+    "word": "AAop"
+  },
+  {
+    "best": 2084,
+    "delta": 1,
+    "outcome": "one spare works",
+    "path": [
+      [
+        2086,
+        "AABB AACC AADD BBAA BBCC BBDD CCAA"
+      ],
+      [
+        2037,
+        "AA AABB AACC AADD BBAA BBCC BBDD CCAA"
+      ],
+      [
+        2086,
+        "AA AACC AADD BB BBAA BBCC BBDD CCAA"
+      ],
+      [
+        2039,
+        "AA AACC AADD BB BBCC BBDD CCAA abcd"
+      ],
+      [
+        2046,
+        "AA AACC BB BBCC BBDD CCAA DD abcd"
+      ],
+      [
+        2070,
+        "AA AACC BB BBDD CC CCAA DD abcd"
+      ],
+      [
+        2023,
+        "AA BB BBDD CC CCAA DD abcd efgh"
+      ],
+      [
+        1987,
+        "AA BB CC CCAA DD abcd efgh ijkl"
+      ],
+      [
+        2084,
+        "AA BB CC DD abcd efgh ijkl"
+      ]
+    ],
+    "start": 2086,
+    "word": "AAop"
+  },
+  {
+    "best": 2078,
+    "delta": -1,
+    "outcome": "no improvement",
+    "start": 2078,
+    "word": "AAqr"
+  },
+  {
+    "best": 2084,
+    "delta": 1,
+    "outcome": "one spare works",
+    "path": [
+      [
+        2086,
+        "AABB AACC AADD BBAA BBCC BBDD CCAA"
+      ],
+      [
+        2037,
+        "AA AABB AACC AADD BBAA BBCC BBDD CCAA"
+      ],
+      [
+        2086,
+        "AA AACC AADD BB BBAA BBCC BBDD CCAA"
+      ],
+      [
+        2039,
+        "AA AACC AADD BB BBCC BBDD CCAA abcd"
+      ],
+      [
+        2046,
+        "AA AACC BB BBCC BBDD CCAA DD abcd"
+      ],
+      [
+        2070,
+        "AA AACC BB BBDD CC CCAA DD abcd"
+      ],
+      [
+        2023,
+        "AA BB BBDD CC CCAA DD abcd efgh"
+      ],
+      [
+        1987,
+        "AA BB CC CCAA DD abcd efgh ijkl"
+      ],
+      [
+        2084,
+        "AA BB CC DD abcd efgh ijkl"
+      ]
+    ],
+    "start": 2086,
+    "word": "AAqr"
+  },
+  {
+    "best": 2078,
+    "delta": -1,
+    "outcome": "no improvement",
+    "start": 2078,
+    "word": "BBst"
+  },
+  {
+    "best": 2084,
+    "delta": 1,
+    "outcome": "one spare works",
+    "path": [
+      [
+        2086,
+        "AABB AACC AADD BBAA BBCC BBDD CCAA"
+      ],
+      [
+        2038,
+        "AA AABB AACC AADD BBAA BBCC BBDD CCAA"
+      ],
+      [
+        2086,
+        "AA AACC AADD BB BBAA BBCC BBDD CCAA"
+      ],
+      [
+        2039,
+        "AA AACC AADD BB BBCC BBDD CCAA abcd"
+      ],
+      [
+        2046,
+        "AA AACC BB BBCC BBDD CCAA DD abcd"
+      ],
+      [
+        2070,
+        "AA AACC BB BBDD CC CCAA DD abcd"
+      ],
+      [
+        2023,
+        "AA BB BBDD CC CCAA DD abcd efgh"
+      ],
+      [
+        1987,
+        "AA BB CC CCAA DD abcd efgh ijkl"
+      ],
+      [
+        2084,
+        "AA BB CC DD abcd efgh ijkl"
+      ]
+    ],
+    "start": 2086,
+    "word": "BBst"
+  },
+  {
+    "best": 2078,
+    "delta": -1,
+    "outcome": "no improvement",
+    "start": 2078,
+    "word": "BBuv"
+  },
+  {
+    "best": 2084,
+    "delta": 1,
+    "outcome": "one spare works",
+    "path": [
+      [
+        2086,
+        "AABB AACC AADD BBAA BBCC BBDD CCAA"
+      ],
+      [
+        2038,
+        "AA AABB AACC AADD BBAA BBCC BBDD CCAA"
+      ],
+      [
+        2086,
+        "AA AACC AADD BB BBAA BBCC BBDD CCAA"
+      ],
+      [
+        2039,
+        "AA AACC AADD BB BBCC BBDD CCAA abcd"
+      ],
+      [
+        2046,
+        "AA AACC BB BBCC BBDD CCAA DD abcd"
+      ],
+      [
+        2070,
+        "AA AACC BB BBDD CC CCAA DD abcd"
+      ],
+      [
+        2023,
+        "AA BB BBDD CC CCAA DD abcd efgh"
+      ],
+      [
+        1987,
+        "AA BB CC CCAA DD abcd efgh ijkl"
+      ],
+      [
+        2084,
+        "AA BB CC DD abcd efgh ijkl"
+      ]
+    ],
+    "start": 2086,
+    "word": "BBuv"
+  },
+  {
+    "best": 2078,
+    "delta": -1,
+    "outcome": "no improvement",
+    "start": 2078,
+    "word": "BBwx"
+  },
+  {
+    "best": 2084,
+    "delta": 1,
+    "outcome": "one spare works",
+    "path": [
+      [
+        2086,
+        "AABB AACC AADD BBAA BBCC BBDD CCAA"
+      ],
+      [
+        2038,
+        "AA AABB AACC AADD BBAA BBCC BBDD CCAA"
+      ],
+      [
+        2086,
+        "AA AACC AADD BB BBAA BBCC BBDD CCAA"
+      ],
+      [
+        2039,
+        "AA AACC AADD BB BBCC BBDD CCAA abcd"
+      ],
+      [
+        2046,
+        "AA AACC BB BBCC BBDD CCAA DD abcd"
+      ],
+      [
+        2070,
+        "AA AACC BB BBDD CC CCAA DD abcd"
+      ],
+      [
+        2023,
+        "AA BB BBDD CC CCAA DD abcd efgh"
+      ],
+      [
+        1987,
+        "AA BB CC CCAA DD abcd efgh ijkl"
+      ],
+      [
+        2084,
+        "AA BB CC DD abcd efgh ijkl"
+      ]
+    ],
+    "start": 2086,
+    "word": "BBwx"
+  },
+  {
+    "best": 2078,
+    "delta": -1,
+    "outcome": "no improvement",
+    "start": 2078,
+    "word": "CCyz"
+  },
+  {
+    "best": 2084,
+    "delta": 1,
+    "outcome": "one spare works",
+    "path": [
+      [
+        2086,
+        "AABB AACC AADD BBAA BBCC BBDD CCAA"
+      ],
+      [
+        2038,
+        "AA AABB AACC AADD BBAA BBCC BBDD CCAA"
+      ],
+      [
+        2086,
+        "AA AABB AADD BBAA BBCC BBDD CC CCAA"
+      ],
+      [
+        2086,
+        "AA AABB AADD BBAA BBDD CC CCAA abcd"
+      ],
+      [
+        2063,
+        "AA AADD BB BBAA BBDD CC CCAA abcd"
+      ],
+      [
+        2070,
+        "AA BB BBAA BBDD CC CCAA DD abcd"
+      ],
+      [
+        2023,
+        "AA BB BBDD CC CCAA DD abcd efgh"
+      ],
+      [
+        1987,
+        "AA BB CC CCAA DD abcd efgh ijkl"
+      ],
+      [
+        2084,
+        "AA BB CC DD abcd efgh ijkl"
+      ]
+    ],
+    "start": 2086,
+    "word": "CCyz"
+  },
+  {
+    "best": 2078,
+    "delta": -1,
+    "outcome": "no improvement",
+    "start": 2078,
+    "word": "CC01"
+  },
+  {
+    "best": 2084,
+    "delta": 1,
+    "outcome": "one spare works",
+    "path": [
+      [
+        2086,
+        "AABB AACC AADD BBAA BBCC BBDD CCAA"
+      ],
+      [
+        2038,
+        "AA AABB AACC AADD BBAA BBCC BBDD CCAA"
+      ],
+      [
+        2086,
+        "AA AABB AADD BBAA BBCC BBDD CC CCAA"
+      ],
+      [
+        2086,
+        "AA AABB AADD BBAA BBDD CC CCAA abcd"
+      ],
+      [
+        2063,
+        "AA AADD BB BBAA BBDD CC CCAA abcd"
+      ],
+      [
+        2070,
+        "AA BB BBAA BBDD CC CCAA DD abcd"
+      ],
+      [
+        2023,
+        "AA BB BBDD CC CCAA DD abcd efgh"
+      ],
+      [
+        1987,
+        "AA BB CC CCAA DD abcd efgh ijkl"
+      ],
+      [
+        2084,
+        "AA BB CC DD abcd efgh ijkl"
+      ]
+    ],
+    "start": 2086,
+    "word": "CC01"
+  },
+  {
+    "best": 2078,
+    "delta": -1,
+    "outcome": "no improvement",
+    "start": 2078,
+    "word": "CC23"
+  },
+  {
+    "best": 2084,
+    "delta": 1,
+    "outcome": "one spare works",
+    "path": [
+      [
+        2086,
+        "AABB AACC AADD BBAA BBCC BBDD CCAA"
+      ],
+      [
+        2038,
+        "AA AABB AACC AADD BBAA BBCC BBDD CCAA"
+      ],
+      [
+        2086,
+        "AA AABB AADD BBAA BBCC BBDD CC CCAA"
+      ],
+      [
+        2086,
+        "AA AABB AADD BBAA BBDD CC CCAA abcd"
+      ],
+      [
+        2063,
+        "AA AADD BB BBAA BBDD CC CCAA abcd"
+      ],
+      [
+        2070,
+        "AA BB BBAA BBDD CC CCAA DD abcd"
+      ],
+      [
+        2023,
+        "AA BB BBDD CC CCAA DD abcd efgh"
+      ],
+      [
+        1987,
+        "AA BB CC CCAA DD abcd efgh ijkl"
+      ],
+      [
+        2084,
+        "AA BB CC DD abcd efgh ijkl"
+      ]
+    ],
+    "start": 2086,
+    "word": "CC23"
+  },
+  {
+    "best": 2078,
+    "delta": -1,
+    "outcome": "no improvement",
+    "start": 2078,
+    "word": "DD45"
+  },
+  {
+    "best": 2084,
+    "delta": 1,
+    "outcome": "one spare works",
+    "path": [
+      [
+        2086,
+        "AABB AACC AADD BBAA BBCC BBDD CCAA"
+      ],
+      [
+        2038,
+        "AABB AACC AADD BB BBAA BBCC BBDD CCAA"
+      ],
+      [
+        2038,
+        "AABB AACC AADD BB BBAA BBDD CCAA abcd"
+      ],
+      [
+        2074,
+        "AABB AACC AADD BB BBAA CCAA DD abcd"
+      ],
+      [
+        2086,
+        "AABB AACC BB BBAA CCAA DD abcd efgh"
+      ],
+      [
+        2057,
+        "AA AACC BB BBAA CCAA DD abcd efgh"
+      ],
+      [
+        2034,
+        "AA BB BBAA CC CCAA DD abcd efgh"
+      ],
+      [
+        1987,
+        "AA BB CC CCAA DD abcd efgh ijkl"
+      ],
+      [
+        2084,
+        "AA BB CC DD abcd efgh ijkl"
+      ]
+    ],
+    "start": 2086,
+    "word": "DD45"
+  },
+  {
+    "best": 2078,
+    "delta": -1,
+    "outcome": "no improvement",
+    "start": 2078,
+    "word": "DD67"
+  },
+  {
+    "best": 2084,
+    "delta": 1,
+    "outcome": "one spare works",
+    "path": [
+      [
+        2086,
+        "AABB AACC AADD BBAA BBCC BBDD CCAA"
+      ],
+      [
+        2038,
+        "AABB AACC AADD BB BBAA BBCC BBDD CCAA"
+      ],
+      [
+        2038,
+        "AABB AACC AADD BB BBAA BBDD CCAA abcd"
+      ],
+      [
+        2074,
+        "AABB AACC AADD BB BBAA CCAA DD abcd"
+      ],
+      [
+        2086,
+        "AABB AACC BB BBAA CCAA DD abcd efgh"
+      ],
+      [
+        2057,
+        "AA AACC BB BBAA CCAA DD abcd efgh"
+      ],
+      [
+        2034,
+        "AA BB BBAA CC CCAA DD abcd efgh"
+      ],
+      [
+        1987,
+        "AA BB CC CCAA DD abcd efgh ijkl"
+      ],
+      [
+        2084,
+        "AA BB CC DD abcd efgh ijkl"
+      ]
+    ],
+    "start": 2086,
+    "word": "DD67"
+  },
+  {
+    "best": 2078,
+    "delta": -1,
+    "outcome": "no improvement",
+    "start": 2078,
+    "word": "DD89"
+  },
+  {
+    "best": 2084,
+    "delta": 1,
+    "outcome": "one spare works",
+    "path": [
+      [
+        2086,
+        "AABB AACC AADD BBAA BBCC BBDD CCAA"
+      ],
+      [
+        2038,
+        "AABB AACC AADD BB BBAA BBCC BBDD CCAA"
+      ],
+      [
+        2038,
+        "AABB AACC AADD BB BBAA BBDD CCAA abcd"
+      ],
+      [
+        2074,
+        "AABB AACC AADD BB BBAA CCAA DD abcd"
+      ],
+      [
+        2086,
+        "AABB AACC BB BBAA CCAA DD abcd efgh"
+      ],
+      [
+        2057,
+        "AA AACC BB BBAA CCAA DD abcd efgh"
+      ],
+      [
+        2034,
+        "AA BB BBAA CC CCAA DD abcd efgh"
+      ],
+      [
+        1987,
+        "AA BB CC CCAA DD abcd efgh ijkl"
+      ],
+      [
+        2084,
+        "AA BB CC DD abcd efgh ijkl"
+      ]
+    ],
+    "start": 2086,
+    "word": "DD89"
+  },
+  {
+    "best": 2078,
+    "delta": -1,
+    "outcome": "no improvement",
+    "start": 2078,
+    "word": "DDEF"
+  },
+  {
+    "best": 2084,
+    "delta": 1,
+    "outcome": "one spare works",
+    "path": [
+      [
+        2086,
+        "AABB AACC AADD BBAA BBCC BBDD CCAA"
+      ],
+      [
+        2038,
+        "AABB AACC AADD BB BBAA BBCC BBDD CCAA"
+      ],
+      [
+        2038,
+        "AABB AACC AADD BB BBAA BBDD CCAA abcd"
+      ],
+      [
+        2074,
+        "AABB AACC AADD BB BBAA CCAA DD abcd"
+      ],
+      [
+        2086,
+        "AABB AACC BB BBAA CCAA DD abcd efgh"
+      ],
+      [
+        2057,
+        "AA AACC BB BBAA CCAA DD abcd efgh"
+      ],
+      [
+        2034,
+        "AA BB BBAA CC CCAA DD abcd efgh"
+      ],
+      [
+        1987,
+        "AA BB CC CCAA DD abcd efgh ijkl"
+      ],
+      [
+        2084,
+        "AA BB CC DD abcd efgh ijkl"
+      ]
+    ],
+    "start": 2086,
+    "word": "DDEF"
+  }
+]

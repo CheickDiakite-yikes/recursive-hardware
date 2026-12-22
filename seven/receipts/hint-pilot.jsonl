@@ -1,0 +1,1 @@
+{"command": ["python3", "-B", "-m", "seven.hints", "runs/bound/small", "--sample"], "stage": "hints", "timeout_s": 90, "utc": "2026-12-22T00:42:10Z", "exit": 0, "wall_s": 2.042216500034556, "peak_rss_bytes": 139558912, "stdout_sha": "cb52b6e3e30642dd8f2a1c67a2100105b66e7d5c7627fe3f7357c8844726e631"}

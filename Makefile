@@ -366,3 +366,15 @@ seven-extra:
 	. tools/env.sh && python3 -B -m seven.extra runs/seven-$(TAG)/extra
 	cmp seven/extra.jsonl.xz runs/seven-$(TAG)/extra/extra.jsonl.xz
 	$(MAKE) seven-coverage
+
+.PHONY: seven-paper
+seven-paper:
+	$(REPORT_PY) -B -m seven.paper
+
+.PHONY: seven-demo
+seven-demo:
+	python3 -B -m seven.demo
+
+.PHONY: seven-sensitivity
+seven-sensitivity:
+	python3 -B -m seven.sensitivity
