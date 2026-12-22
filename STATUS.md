@@ -4,22 +4,27 @@
 
 [Paper](output/pdf/pulse-ii.pdf) · [Offline lab](edgepulse/lab.html) · [Methods](edgepulse/README.md) · [Terminal comparison](edgepulse/TERMINAL.md) · [Proof](edgepulse/PROBES.md)
 
-**Building only the final design reached the same circuit sooner.**
-Four builds lost 36.34 s on Optical and 41.48 s on Semeion to searching
-on the programmable processor and building once, using matched prices
-after startup. The gap persists for identical subsequent G4 service.
-Each added layer saved 76,800 search cycles even on blank input.
-The paid compounding and accuracy gates failed. Two previously studied
-histories, simulated at 25 MHz with free transfer. No board or human review.
+**Building only the final circuit saved time.** The programmable
+processor chose the same four patterns and reached the same chip files
+36.34 s sooner on Optical and 41.48 s sooner on Semeion, with matched
+build times after startup. We simulated at 25 MHz and assumed free
+transfer. On each comparison a new pattern saved 60 ticks in the original
+program and 39 in the rewrite, even when all patterns tied on empty
+grids. Accuracy fell on two checks. The savings did not compound.
 
-Ran `make test` (270 passed), `make edgepulse-test` (66 passed),
-`make edgepulse-rebuild TAG=integrated`, `python3 -B -m edgepulse.terminal runs/edge-terminal`
-and `make edgepulse-paper` with ReportLab 4.4.10. A clean export of
-`c8f844b` replayed the archives and reproduced the PDF byte for byte.
-Start with `make edgepulse` or rebuild the last-choice experiment with
-`make edgepulse-terminal TAG=mine`. No known blocker to local replay.
-We have yet to test costly service between generations or a family too
-large for the fixed core under the same cap.
+Ran `make test` (274 passed), `make edgepulse-test` (70 passed) and
+`make edgepulse-paper` with ReportLab 4.4.10. A clean export of
+`421e6d7` ran `make edgepulse` and reproduced the 15-page PDF byte
+for byte. The checker rejected an altered value on each page. Ran
+`python3 -B -m edgepulse.lab --write` and tested all three cases
+and both tabs offline in Chrome at 320, 375 and 1280 px.
+
+Start with `make edgepulse`. Earlier builds used `make edgepulse-rebuild
+TAG=integrated` and `python3 -B -m edgepulse.terminal runs/edge-terminal`.
+Run `make edgepulse-terminal TAG=mine` for a fresh final build. No
+known replay blocker. No physical board, independent replication or
+human reader study. We have yet to test heavy use between changes or
+a task with more choices than one programmable processor can hold.
 
 ## Pulse
 

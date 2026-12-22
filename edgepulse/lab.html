@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Pulse II · The cost of a change</title>
+<title>Pulse II · Building only the final circuit saved time</title>
 <style>
 :root{color-scheme:light;--ink:#142f33;--dark:#113337;--faint:#516565;--sea:#046457;--ember:#9e421f;--line:#cdd6d0;--paper:#f7f5ee}
 *{box-sizing:border-box}
@@ -33,7 +33,7 @@ svg{display:block;max-width:100%}.wiring{width:100%;margin:8px 0}
 .cost{display:grid;grid-template-columns:repeat(3,1fr);gap:25px;padding:22px 0 10px;margin-top:24px;border-top:1px solid var(--ink)}
 .big{display:block;font-size:clamp(32px,3.3vw,48px);color:var(--sea);margin:6px 0 8px;font-variant-numeric:lining-nums tabular-nums}
 .hot,.fault{color:var(--ember)}
-.score{display:grid;grid-template-columns:64px 1fr 50px;align-items:center;gap:10px;margin-top:7px;font-size:14px;font-variant-numeric:tabular-nums}
+.score{display:grid;grid-template-columns:74px 1fr 50px;align-items:center;gap:10px;margin-top:7px;font-size:14px;font-variant-numeric:tabular-nums}
 .track{background:#eff2ef;height:9px}.fill{background:#83aba0;height:100%}.win{color:var(--ember);font-weight:bold}.win .fill{background:#b84c1f}
 .key{padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}.key b{font-variant-numeric:tabular-nums}
 .box{margin-top:20px;padding:16px 0;border-top:1px solid var(--line)}
@@ -56,7 +56,7 @@ hr{border:0;border-top:1px solid #496765;width:100%;margin:16px 0}
 #volume{font-variant-numeric:tabular-nums}
 [hidden]{display:none!important}
 @media(max-width:810px){.grid{grid-template-columns:1fr;gap:14px}.cost{grid-template-columns:1fr;gap:15px}.big{font-size:37px}.wiring{max-height:260px}.cost article{border-bottom:1px solid var(--line);padding-bottom:14px}}
-@media(max-width:530px){.panel{padding:18px 14px}header{padding:16px 0 10px}h1{margin-top:22px}nav button,.tabs button{font-size:14px;padding:7px 11px}.tabs{gap:4px}.tabs button{min-width:42px}.bar select{width:100%}.switches{gap:4px}h2{font-size:26px}.key{font-size:14px}.deck{font-size:16px}.score{grid-template-columns:57px 1fr 38px}#answers{gap:4px}}
+@media(max-width:530px){.panel{padding:18px 14px}header{padding:16px 0 10px}h1{margin-top:22px}nav button,.tabs button{font-size:14px;padding:7px 11px}.tabs{gap:4px}.tabs button{min-width:42px}#tabs{display:grid;grid-template-columns:repeat(4,1fr);width:100%}#tabs button{padding:6px 1px;font-size:13px}select{min-width:0;max-width:100%}.bar select{width:100%}.switches{gap:4px}h2{font-size:26px}.key{font-size:14px}.deck{font-size:16px}.score{grid-template-columns:68px 1fr 38px}#answers{gap:4px}}
 </style>
 </head>
 <body>
@@ -64,10 +64,10 @@ hr{border:0;border-top:1px solid #496765;width:100%;margin:16px 0}
 <header><div class="brand"><svg viewBox="0 0 42 24" width="42" aria-hidden="true"><path d="M0 12h8l5-10 9 20 5-10h15" fill="none" stroke="#076754" stroke-width="3"/></svg> Pulse II</div>
 <nav aria-label="Experiment"><button id="replay" aria-pressed="true">Replay the search</button><button id="inspect" aria-pressed="false">Test a fault</button></nav></header>
 <section id="history">
-<h1>What did the next wire buy?</h1>
-<p class="deck">A processor chose which pixels to pair when reading handwritten digits. Each choice changed the circuit that judged the next one. Follow the four changes, then try the same search on a page with nothing on it.</p>
+<h1>Did each new circuit save time?</h1>
+<p class="deck">Pulse tried eight ways to pair squares in a picture of a handwritten digit. Each round it kept one more pattern. Follow the four choices, then switch to empty grids. Does the next search still get faster when every pattern ties?</p>
 <div class="line bar">
-<select aria-label="Dataset" id="dataset"><option value="optical">Optical Digits</option><option value="semeion">Semeion</option><option value="zero">Blank inputs and labels</option></select>
+<select aria-label="Dataset" id="dataset"><option value="optical">Optical Digits</option><option value="semeion">Semeion</option><option value="zero">Empty grids, all answers set to zero</option></select>
 <div class="tabs" id="tabs" role="group" aria-label="Search generation"></div>
 </div>
 <div class="grid">
@@ -75,29 +75,29 @@ hr{border:0;border-top:1px solid #496765;width:100%;margin:16px 0}
 <div><small id="round"></small><h2 id="choice" style="margin-top:8px"></h2></div>
 <svg class="wiring" viewBox="0 0 480 212" role="img" aria-label="One group of eight pairs in the new circuit. Previous wires in green and new wires in orange."></svg>
 <p id="caption"></p></div>
-<div class="panel"><small>Guest choices / 128 drawings</small><h2 style="margin:7px 0 15px">Which layer read the most?</h2>
+<div class="panel"><small>Correct answers out of 128</small><h2 style="margin:7px 0 15px">Which pattern got the most right?</h2>
 <div id="scores"></div>
 <p id="quality" class="details"></p>
 </div></div>
 <div class="cost" aria-live="polite">
-<article><small>Next search / inherited circuit</small><span id="cycles" class="big"></span><p id="saving" class="mini"></p></article>
-<article><small>Cost of building the winner</small><span id="bill" class="big hot"></span><p id="size" class="mini"></p></article>
-<article><small>Same search / fixed processor</small><span id="fixed" class="big"></span><p class="mini">Cycles in the later, optimized program. It packs four comparisons together.</p></article>
+<article><small>Search with the current circuit</small><span id="cycles" class="big"></span><p id="saving" class="mini"></p></article>
+<article><small>Time to build the next circuit</small><span id="bill" class="big hot"></span><p id="size" class="mini"></p></article>
+<article><small>Same search on programmable hardware</small><span id="fixed" class="big"></span><p class="mini">Clock ticks in the later program. It compares four patterns at a time.</p></article>
 </div>
 <div class="box"><small>All four rounds / modeled at 25 MHz</small><h2 id="end" style="margin:8px 0"></h2>
-<p class="details">Both programs chose the same layers. The second program can change one register between rounds. The comparison includes measured Mac build costs for the rewires and gives physical transfer zero time. Both processors ran in simulation.</p>
-<details><summary>Inspect the shared checkpoint</summary><p class="details">The original branches restored the same saved state. The optimized fixed processor ran separately. Every restored branch returned the same candidate scores and winner.</p>
+<p class="details">We tried building a new circuit after every choice. We also tried keeping the programmable processor and changing its settings. Both made the same choices. These estimates combine Mac build times with simulated processor time after startup. We assumed no time to transfer files to a board.</p>
+<details><summary>Inspect the shared checkpoint</summary><p class="details">We repeated this search from the same saved state with three ways to calculate the scores. All three gave the same scores and chose the same pattern. We ran the programmable processor separately.</p>
 <div class="key">Without custom operations <b id="soft"></b></div>
 <div class="key">With the original population count <b id="base"></b></div>
-<div class="key">Custom calls in the inherited search <b id="calls"></b></div>
+<div class="key">Special instructions used in this search <b id="calls"></b></div>
 <p class="details">SHA-256 of the recorded processor state</p><code id="hash"></code></details></div>
 <div class="panel">
 <small>Follow-up / after the last choice</small>
-<h2 style="margin:10px 0">How long will the machine keep working?</h2>
-<p class="details">Let the programmable processor make every choice. Then give it the option to build just the final circuit. Both ways of reaching that circuit produced identical chip files. Once there, they work at the same speed.</p>
+<h2 style="margin:10px 0">What if we build only the final circuit?</h2>
+<p class="details">We let the programmable processor make all four choices, then built its final design. The chip files matched those from the four builds. Move the slider to see when either approach would save time over keeping the programmable processor.</p>
 <div class="line"><label for="batches">Extra batches of 128 drawings</label><b id="volume"></b></div>
 <input id="batches" type="range" min="1" max="700000" value="100000" step="1">
-<div class="tabs"><button id="short">One batch</button><button id="middle">Between payoffs</button><button id="long">Long run</button></div>
+<div class="tabs"><button id="short">One batch</button><button id="middle">After one build pays off</button><button id="long">Long run</button></div>
 <div aria-live="polite">
 <h3 id="outcome"></h3>
 <p class="details">Time saved or lost compared with staying programmable</p>
@@ -110,22 +110,23 @@ hr{border:0;border-top:1px solid #496765;width:100%;margin:16px 0}
 </div>
 </section>
 <section id="diagnose" hidden>
-<h1>One bad read. Which wires are on?</h1>
-<p class="deck">Start with the last design from the replay. Change its switches. Pulse can check how many are wrong in one read, or recover an unknown setting from four replies even if one reply lies.</p>
+<h1>Which switches are on?</h1>
+<p class="deck">Start with the last design from the replay. Change a switch. One reliable reply tells us how many switches differ. Four replies tell us exactly which switches are on, even if one reply is wrong.</p>
 <div class="grid">
-<div class="panel board"><div><small>Requested layers / G4 from replay</small><h2 id="target" style="margin-top:9px"></h2></div>
+<div class="panel board"><div><small>Requested patterns after round four</small><h2 id="target" style="margin-top:9px"></h2></div>
 <div><hr><small>Actual switches / tap to change</small><div class="switches" id="switches"></div><p id="actual"></p></div>
 <div><hr><small>One read / reliable reply</small><h2 id="distance" style="margin:10px 0"></h2><p id="formula"></p></div></div>
 <div class="panel"><div class="line"><small>Unknown setting</small><button id="reset">Reset</button></div>
-<h2 style="margin:13px 0 6px">Make a reply lie</h2><p class="details">Tap one number to corrupt it. Tap again to restore it. The reader looks for a setting that agrees at least three times.</p>
+<h2 style="margin:13px 0 6px">Change one reply</h2><p class="details">Tap a number to change it. Tap again to restore it. The decoder looks for a switch setting that matches at least three replies.</p>
 <div id="answers"></div>
 <div aria-live="polite"><p id="verdict"></p><p id="reason" class="mini"></p></div>
 </div></div>
-<div class="box"><h2>Why four?</h2><p class="details">Any two honest answers in this set identify all eight switches. A single bad reply still leaves three honest ones. No other setting can agree three times. Try changing two replies. The guarantee ends there.</p>
+<div class="box"><h2>Why four?</h2><p class="details">Any two correct replies identify the setting. A single error leaves three correct replies. No other setting can match three of the four. Try changing two replies to see what can go wrong.</p>
 <details><summary>See the inputs to the circuit</summary><div id="words"></div>
 <p class="details">The switches stay fixed during the four reads. The demo calculates replies locally from the checked circuit equations. A stuck circuit or two faulty replies can defeat this test.</p></details></div>
 </section>
-<footer><span>Pulse II &nbsp; / &nbsp; Local replay and mathematical model</span>
+<footer><span>Pulse II &nbsp; / &nbsp; Recorded searches and a live switch test</span>
+<a href="https://github.com/CheickDiakite-yikes/recursive-hardware/blob/main/output/pdf/pulse-ii.pdf">Read the illustrated paper</a>
 <a href="https://github.com/CheickDiakite-yikes/recursive-hardware/tree/main/edgepulse">Evidence and source</a></footer>
 </main>
 <script>
@@ -135,7 +136,7 @@ const el=id=>document.getElementById(id), put=(id,value)=>el(id).textContent=val
 const num=v=>v.toLocaleString('en-US'), fmt=v=>v.toFixed(2), indices=[0,1,2,3,4,5,6,7];
 const active=(m,k)=>Boolean(m&(1<<k)), layers=m=>indices.filter(k=>active(m,k)), pop=m=>layers(m).length;
 const hex=m=>'0x'+m.toString(16).padStart(2,'0');
-let stage=1,current,requested,installed,err=0;
+let stage=0,current,requested,installed,err=0;
 function wire(m,k){
  let svg='';
  const x=i=>30+60*i;
@@ -152,16 +153,16 @@ function show(){
  current=evidence.data[el('dataset').value];
  let st=current.steps[stage],k=Math.log2(st.mask^st.choice);
  Array.from(el('tabs').children).forEach((b,i)=>b.setAttribute('aria-pressed',i===stage));
- put('round','G'+stage+' to G'+(stage+1)+' / one of four groups');
- put('choice','Add layer '+k);
+ put('round','Round '+(stage+1)+' of 4');
+ put('choice','Add pattern '+k);
  wire(st.mask,k);
  el('caption').innerHTML='<strong>Orange</strong> shows eight of the 32 new pairs. Each line compares a pixel in the upper half with one in the lower half. '+(stage?'Green shows earlier choices.':'');
- el('scores').innerHTML=st.scores.map(([i,n])=>'<div class="score '+(i===k?'win':'')+'"><span>Layer '+i+'</span><div class="track"><div class="fill" style="width:'+n*100/128+'%"></div></div><b>'+n+'</b></div>').join('');
- put('quality',st.correct===null?'All choices tie on blank drawings. The lower layer number wins.':('On the separate evaluation set, the new model read '+num(st.correct)+' of '+(el('dataset').value==='optical'?'1,797':'312')+' correctly.'));
+ el('scores').innerHTML=st.scores.map(([i,n])=>'<div class="score '+(i===k?'win':'')+'"><span>Pattern '+i+'</span><div class="track"><div class="fill" style="width:'+n*100/128+'%"></div></div><b>'+n+'</b></div>').join('');
+ put('quality',st.correct===null?'All ten reference pictures are empty. Pulse guesses zero every time and always gets it right. It picks the lowest unused pattern number to break the tie.':('On the separate evaluation set, the new model read '+num(st.correct)+' of '+(el('dataset').value==='optical'?'1,797':'312')+' correctly.'));
  put('cycles',num(st.hardware.search));put('fixed',num(current.control[stage]));
- put('saving',st.prior===null?'This is the starting design. No earlier layer to remove.':num(st.prior-st.hardware.search)+' fewer cycles than keeping the previous circuit for this search.');
+ put('saving',st.prior===null?'Clock ticks for the first search. Select round 2 to see how much the first circuit saves.':num(st.prior-st.hardware.search)+' fewer clock ticks than the previous circuit took for the same search.');
  put('bill',fmt(st.setup)+' s');put('size',num(st.cells)+' logic cells after routing. Timing uses one placement seed.');
- put('end',fmt(current.static)+' s rebuilt · '+fmt(current.live*1000)+' ms programmable');
+ put('end',fmt(current.static)+' s for four builds · '+fmt(current.live*1000)+' ms to stay programmable');
  put('soft',num(st.software.search));put('base',num(st.generic.search));put('calls',num(st.hardware.search_ops));put('hash',st.state);
  requested=current.steps[3].choice; reset();project();
 }
@@ -185,7 +186,7 @@ el('long').onclick=()=>batches(700000);
 el('batches').oninput=project;
 function reset(){installed=requested;err=0;diagnose()}
 function diagnose(){
- put('target','Layers '+layers(requested).join(', '));
+ put('target','Patterns '+layers(requested).join(', '));
  Array.from(el('switches').children).forEach((b,i)=>b.setAttribute('aria-pressed',active(installed,i)));
  put('actual','Installed '+hex(installed)+' / '+(layers(installed).join(', ')||'all off'));
  const score=9+layers(installed).reduce((n,k)=>n+(active(requested,k)?7:9),0);
@@ -196,15 +197,15 @@ function diagnose(){
  Array.from(el('answers').children).forEach((b,i)=>{b.setAttribute('aria-pressed',active(err,i));b.innerHTML='<small>Read '+(i+1)+'</small>'+replies[i]});
  const found=evidence.table.findIndex(row=>row.filter((v,i)=>v===replies[i]).length>=3);
  put('verdict',found<0?'No setting agrees three times.':(found===installed?'Recovered ':'Incorrectly decoded ')+hex(found));
- put('reason',pop(err)>1?'Two or more replies changed. The reader may fail or return the wrong setting.':(pop(err)?'Three answers agree. One wrong answer is correctable.':'All four replies agree. Try one false answer.'));
+ put('reason',pop(err)>1?'Two or more replies changed. The reader may fail or return the wrong setting.':(pop(err)?'Three replies match the setting. The decoder can correct one error.':'All four replies match the setting. Try changing one reply.'));
  el('words').innerHTML=evidence.words.map((w,i)=>'<div class="key"><code>'+w+'</code><b>'+replies[i]+'</b></div>').join('');
 }
 function make(id,label,fn){const b=document.createElement('button');b.textContent=label;b.onclick=fn;el(id).append(b);return b}
 for(let i=0;i<4;i++){
- make('tabs','G'+i,()=>{stage=i;show()});
+ make('tabs','Round '+(i+1),()=>{stage=i;show()});
  make('answers','',()=>{err^=1<<i;diagnose()});
 }
-for(let i of indices) make('switches',i,()=>{installed^=1<<i;diagnose()}).setAttribute('aria-label','Layer '+i);
+for(let i of indices) make('switches',i,()=>{installed^=1<<i;diagnose()}).setAttribute('aria-label','Pattern '+i);
 function view(test){el('history').hidden=test;el('diagnose').hidden=!test;el('replay').setAttribute('aria-pressed',!test);el('inspect').setAttribute('aria-pressed',test)}
 el('dataset').onchange=show;el('replay').onclick=()=>view(false);el('inspect').onclick=()=>view(true);el('reset').onclick=reset;show();
 </script>
