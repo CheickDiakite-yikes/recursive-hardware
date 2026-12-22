@@ -223,6 +223,7 @@ class Service(unittest.TestCase):
     def service_history(self, case, study, wired, serial, fresh):
         p, c = 'programmable', 'continuous'
         rival = trace(serial, '3-'+case)
+        self.assertEqual(rival, trace(fresh, '3-'+case))
         one = trace(wired, f'fork-{case}-0-4-wired-00-00')
         chips = ['wired-00'] + [f'wired-{v:02x}' for t, v, _ in rival if t == 5]
         spans = {p: self.intervals(rival)[1:], c: self.intervals(one)[1:]}
@@ -286,7 +287,14 @@ class Service(unittest.TestCase):
 
             # Reprice the serial startup. A common new wired compiler charge
             # cancels because all ten policies consume the same binary once.
-            revised[p] += charges(fresh, 'serial', seed) + charges(fresh, '3-fw') - startup
+            report = row['repeat']
+            change = charges(fresh, 'serial', seed) + charges(fresh, '3-fw') - startup
+            compiler = charges(fresh, 'fw-wired') - fw
+            self.assertAlmostEqual(float(change/HZ), report['start_change_s'], places=10)
+            self.assertAlmostEqual(float(compiler/HZ), report['compile_change_s'], places=10)
+            revised[p] += change
+            self.assertEqual(set(report['proofs']), early)
+            self.assertEqual(sum(revised[k] < revised[p] for k in early), report['flips'])
             for k in early:
                 advantage = revised[p] - revised[k]
                 if advantage > 0:
@@ -298,12 +306,22 @@ class Service(unittest.TestCase):
                 best = max(Fraction(x-y, y-z) for x, y, z in
                            zip(spans[c], spans[k], spans[p], strict=True))
                 self.assertGreater(revised[k]-revised[c], max(0, advantage)*best)
+                proof = report['proofs'][k]
+                self.assertIs(proof['early_beats_rival'], advantage > 0)
+                self.assertEqual(Fraction(proof['weight']), best/(1+best))
+                margin = (revised[k]-revised[c]-advantage*best)/(1+best)
+                self.assertAlmostEqual(float(margin/HZ), proof['margin_s'], places=10)
 
             # Counterexample to extending this guarantee to unequal prices
             # for identical firmware. Only the programmable arm now pays
             # the fresh compiler receipt. Add 4,050 batches in gap two.
+            self.assertEqual(report['batches'], [0, 4050, 0])
+            matched = {k: v+compiler+4050*spans[k][1] for k, v in revised.items()}
+            adverse = {k: v if k == p else v-compiler for k, v in matched.items()}
+            for k in revised:
+                self.assertAlmostEqual(float(matched[k]/HZ), report['matched_s'][k], places=10)
+                self.assertAlmostEqual(float(adverse[k]/HZ), report['asymmetric_s'][k], places=10)
             if seed == 41 and case in ('semeion', 'zero'):
-                revised[p] += charges(fresh, 'fw-wired') - fw
-                adverse = {k: v + 4050*spans[k][1] for k, v in revised.items()}
                 self.assertLess(adverse['2'], min(v for k, v in adverse.items() if k != '2'))
+                self.assertLess(matched[p], min(v for k, v in matched.items() if k != p))
         return flips

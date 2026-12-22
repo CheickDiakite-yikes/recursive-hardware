@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When should we build? · Figure for page 15</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#132b40;background:#fffdf7;font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:1010px;padding:28px 5% 52px;margin:auto}h1,h2,.value{font-family:Georgia,serif;font-weight:500;line-height:1.1}
+header,.row{display:flex;gap:.7rem;align-items:baseline;justify-content:space-between;flex-wrap:wrap}
+header{font-size:.75rem;font-weight:650;letter-spacing:.1em;text-transform:uppercase;padding:0 0 14px;border-bottom:1px solid #b8cbd3}
+header span{color:#204fb1}h1{font-size:clamp(2.25rem,5vw,3.5rem);letter-spacing:-.025em;margin:25px 0 6px}
+h2{font-size:1.5rem;margin:0 0 10px}p{margin:.6em 0 .9em;max-width:76ch}
+.controls{display:grid;grid-template-columns:2fr 1fr 2fr;gap:18px;margin:24px 0}
+label,th{font-size:.87rem;font-weight:600}
+select,button{font:inherit;color:inherit;background:white;border:1px solid #90a6b3;border-radius:5px;padding:10px 11px;min-height:44px;cursor:pointer}
+select{display:block;width:100%;margin-top:5px}
+button{font-size:.91rem;color:#204fb1;border-color:#204fb1}
+button:hover,button:active{background:#e7eefb}
+:focus-visible{outline:3px solid #db6809;outline-offset:3px}
+.gaps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin-top:22px}
+.gaps label{display:flex;align-items:center;justify-content:space-between;gap:8px}
+input[type=range]{display:block;width:100%;height:32px;margin:8px 0;accent-color:#006a58;cursor:pointer}
+input[type=number]{border:1px solid #90a6b3;max-width:87px;border-radius:5px;font:inherit;padding:8px 6px;color:#132b40;background:white;text-align:right}
+input[type=checkbox]{width:18px;height:18px;accent-color:#006a58;vertical-align:middle}
+input:invalid{outline:2px solid #ad3a1d}.err{color:#ad3a1d;font-size:.9rem}
+.small,summary{font-size:.92rem}.small{color:#455f71}
+.panel{margin:19px 0 16px;padding:24px;background:#132b40;color:#fffdf7;border-radius:6px}
+.panel h2{font-size:clamp(1.45rem,3vw,1.9rem);color:#ffda7f}
+.bar{display:flex;align-items:baseline;justify-content:space-between;font-size:.95rem;gap:.8em;margin:15px 0 6px}
+.value{font-size:1.2rem;white-space:nowrap;font-variant-numeric:tabular-nums}
+.track{height:11px;background:#30506b}.fill{height:100%;background:#e3eaf2}
+#rival .fill{background:#98e7dd}#early .fill{background:#ffcf73}.panel p{font-size:.88rem;color:#d9e4f3;margin-bottom:0}
+details{border-top:1px solid #b8cbd3;padding:12px 0}
+summary{cursor:pointer;color:#204fb1;font-weight:600;padding:6px 0}
+table{border-collapse:collapse;width:100%;font-size:.9rem;font-variant-numeric:tabular-nums}
+th,td{padding:9px 2px;text-align:right;border-bottom:1px solid #c7d4d6}
+th:first-child,td:first-child{text-align:left}tbody tr:first-child{background:#e0f2e9;color:#005548;font-weight:600}
+footer{margin-top:20px;font-size:.87rem;color:#455f71}
+@media(max-width:700px){
+main{padding:19px 4.5% 30px}.controls{grid-template-columns:1.7fr 1fr;gap:10px}
+.controls label:last-child{grid-column:1/-1}select{padding:8px 4px}
+.gaps{grid-template-columns:1fr;gap:8px;margin-top:12px}.gaps>div{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.gaps label{font-size:.82rem}input[type=number]{width:62px}.panel{padding:18px 13px}
+th,td{font-size:.79rem}header{letter-spacing:.05em;font-size:.68rem}.bar{font-size:.83rem}.value{font-size:1.05rem}}
+@media(max-width:395px){.gaps>div{grid-template-columns:1fr;gap:0}.gaps{gap:4px}input[type=number]{width:86px}.controls{grid-template-columns:1fr}.panel{margin-top:14px}}
+</style>
+<main>
+<header>Recursive hardware <span>Page 15 &nbsp; / &nbsp; Interactive figure</span></header>
+<h1>When should we build?</h1>
+<p>Four rounds of practice lead to the same final circuit. A processor can build a new circuit along the way or keep working with the one it has. Give each machine the same extra drawings between rounds and see who finishes first.</p>
+<div class="controls">
+<label>Collection<select id="case"><option value="optical">Optical Digits</option><option value="semeion">Semeion</option><option value="zero">Empty grids</option></select></label>
+<label>Layout seed<select id="seed"><option>7</option><option>19</option><option>41</option></select></label>
+<label>Starting point<select id="start"><option value="cold">Include startup</option><option value="warm">Machines ready</option></select></label>
+</div>
+<div class="row"><h2>Extra batches of 32 drawings</h2><label><input type="checkbox" id="sync" checked> Equal work in all three gaps</label></div>
+<div class="gaps" id="gaps"></div>
+<div id="error" class="err" role="alert"></div>
+<div class="row">
+<button id="before">Just before the lead changes</button>
+<button id="switch">At the change</button>
+<button id="clear">No extra work</button>
+</div>
+<div class="panel">
+<h2 aria-live="polite" id="headline"></h2>
+<div id="original"></div><div id="rival"></div><div id="early"></div>
+<p>Total seconds to the same final circuit. Shorter bars finish sooner. Each bar starts at zero.</p>
+</div>
+<p id="explain"></p>
+<details><summary>Compare all ten plans</summary>
+<p class="small">The first column of numbers covers the original four rounds, all required builds and the final memory load. “Extra” counts just the batches you added. Values are rounded separately.</p>
+<table><thead><tr><th scope="col">Plan</th><th scope="col">Base s</th><th scope="col">Extra s</th><th scope="col">Total s</th></tr></thead><tbody id="rows"></tbody></table>
+</details>
+<details><summary>Check the calculation and its limits</summary>
+<p id="example"></p>
+<p>Each plan builds the final circuit. Earlier builds install all the rules chosen so far. “Wait with restarts” also restarts the program after each round. “Keep running” avoids those pauses on the original processor. The programmable processor changes a setting instead of rebuilding. Each uses the same sequence of decisions and drawings.</p>
+<p>The three layouts are different arrangements of the same logic on the chip. Times use the original measured preparation costs from page 15, with one job at a time and a simulated 25 MHz processor. Page 25 examines what changed when we repeated the timing.</p>
+<p>These estimates repeat the recorded work with the drawings already in memory. They assume no additional transfer or reprogramming delay. New drawings might change the timing, and new training examples might change the choices.</p>
+</details>
+<footer>From <i>Can a processor help design its own successor?</i> &nbsp; · &nbsp; Offline figure built from the recorded runs. Moving the sliders recalculates the model.</footer>
+</main>
+<script>
+'use strict';
+const data=DATA_HERE;
+const el=id=>document.getElementById(id), gaps=[0,0,0], digits=x=>x.toLocaleString('en-US');
+let boundary=0;
+function setAll(n){gaps.fill(n);el('sync').checked=true;draw()}
+function change(i,n){
+ if(!Number.isInteger(n)||n<0||n>10000){
+  el('error').textContent='Enter a whole number from 0 to 10,000. The chart still shows the last valid values.';
+  return;
+ }
+ if(el('sync').checked)gaps.fill(n); else gaps[i]=n;
+ draw();
+}
+for(let i=0;i<3;i++){
+ const div=document.createElement('div'),name='After round '+(i+1);
+ div.innerHTML='<label>'+name+' <input type="number" min="0" max="10000" step="1" id="n'+i+'" aria-label="Batches after round '+(i+1)+'"></label><input type="range" id="r'+i+'" min="0" max="10000" step="1" aria-label="Adjust batches after round '+(i+1)+'">';
+ el('gaps').appendChild(div);
+ for(const key of ['r','n'])el(key+i).oninput=e=>change(i,e.target.valueAsNumber);
+}
+function plan(k){
+ if(k==='continuous')return 'Keep running';
+ if(k==='programmable')return 'Programmable';
+ if(k==='none')return 'Wait with restarts';
+ return 'Build after '+k.split('').join(', ');
+}
+function draw(){
+ el('error').textContent='';
+ for(let i=0;i<3;i++)for(const key of ['r','n'])el(key+i).value=gaps[i];
+ const source=data[el('case').value], prices=source.prices[el('seed').value][el('start').value];
+ boundary=prices.switch;
+ el('before').hidden=el('switch').hidden=!boundary;
+ el('clear').textContent='No extra work';
+ const plans=Object.entries(prices.time).map(([key,base])=>{
+  const extra=gaps.reduce((sum,v,i)=>sum+v*source.batches[key][i],0)/25000000;
+  return {key,base,extra,total:base+extra};
+ }).sort((a,b)=>a.total-b.total);
+ const first=plans[0],original=plans.find(p=>p.key==='continuous'),
+       rival=plans.find(p=>p.key==='programmable'),early=plans.find(p=>/^[123]/.test(p.key));
+ const max=Math.max(early.total,rival.total,original.total);
+ el('headline').textContent=first.key==='continuous'?'The original processor finishes first.':'The programmable processor finishes first.';
+ for(const [id,v,name] of [['original',original,'Original, kept running'],['rival',rival,'Programmable, then one build'],['early',early,'Best early plan · '+plan(early.key)]]){
+  el(id).innerHTML='<div class="bar"><span>'+name+'</span><span class="value">'+v.total.toFixed(4)+' s</span></div><div class="track"><div class="fill" style="width:'+100*v.total/max+'%"></div></div>';
+ }
+ el('rows').innerHTML=plans.map(v=>'<tr data-id="'+v.key+'"><td>'+plan(v.key)+'</td>'+[v.base,v.extra,v.total].map(x=>'<td>'+x.toFixed(4)+'</td>').join('')+'</tr>').join('');
+ el('explain').textContent=(boundary?'With startup included, the programmable processor takes the lead at '+digits(boundary)+' extra batches in each gap when the gaps are equal.':'With both machines ready, the programmable processor already wins without extra batches.')+' At these prices, every early plan takes longer to start with and needs more ticks per extra batch than the programmable processor.';
+ el('example').textContent='For the programmable processor, add '+gaps.map((v,i)=>digits(v)+' × '+digits(source.batches.programmable[i])).join(' + ')+' ticks. Divide by 25 million and add the original '+rival.base.toFixed(6)+' seconds. The result is '+rival.total.toFixed(6)+' seconds.';
+}
+for(const id of ['seed','start','case'])el(id).onchange=draw;
+el('sync').onchange=()=>{if(el('sync').checked)setAll(gaps[0])};
+el('before').onclick=()=>setAll(Math.max(0,boundary-1));
+el('switch').onclick=()=>setAll(boundary);
+el('clear').onclick=()=>setAll(0);
+draw();
+</script>
+</html>

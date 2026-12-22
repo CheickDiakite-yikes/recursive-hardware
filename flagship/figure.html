@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When should we build? · Figure for page 15</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#132b40;background:#fffdf7;font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:1010px;padding:28px 5% 52px;margin:auto}h1,h2,.value{font-family:Georgia,serif;font-weight:500;line-height:1.1}
+header,.row{display:flex;gap:.7rem;align-items:baseline;justify-content:space-between;flex-wrap:wrap}
+header{font-size:.75rem;font-weight:650;letter-spacing:.1em;text-transform:uppercase;padding:0 0 14px;border-bottom:1px solid #b8cbd3}
+header span{color:#204fb1}h1{font-size:clamp(2.25rem,5vw,3.5rem);letter-spacing:-.025em;margin:25px 0 6px}
+h2{font-size:1.5rem;margin:0 0 10px}p{margin:.6em 0 .9em;max-width:76ch}
+.controls{display:grid;grid-template-columns:2fr 1fr 2fr;gap:18px;margin:24px 0}
+label,th{font-size:.87rem;font-weight:600}
+select,button{font:inherit;color:inherit;background:white;border:1px solid #90a6b3;border-radius:5px;padding:10px 11px;min-height:44px;cursor:pointer}
+select{display:block;width:100%;margin-top:5px}
+button{font-size:.91rem;color:#204fb1;border-color:#204fb1}
+button:hover,button:active{background:#e7eefb}
+:focus-visible{outline:3px solid #db6809;outline-offset:3px}
+.gaps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin-top:22px}
+.gaps label{display:flex;align-items:center;justify-content:space-between;gap:8px}
+input[type=range]{display:block;width:100%;height:32px;margin:8px 0;accent-color:#006a58;cursor:pointer}
+input[type=number]{border:1px solid #90a6b3;max-width:87px;border-radius:5px;font:inherit;padding:8px 6px;color:#132b40;background:white;text-align:right}
+input[type=checkbox]{width:18px;height:18px;accent-color:#006a58;vertical-align:middle}
+input:invalid{outline:2px solid #ad3a1d}.err{color:#ad3a1d;font-size:.9rem}
+.small,summary{font-size:.92rem}.small{color:#455f71}
+.panel{margin:19px 0 16px;padding:24px;background:#132b40;color:#fffdf7;border-radius:6px}
+.panel h2{font-size:clamp(1.45rem,3vw,1.9rem);color:#ffda7f}
+.bar{display:flex;align-items:baseline;justify-content:space-between;font-size:.95rem;gap:.8em;margin:15px 0 6px}
+.value{font-size:1.2rem;white-space:nowrap;font-variant-numeric:tabular-nums}
+.track{height:11px;background:#30506b}.fill{height:100%;background:#e3eaf2}
+#rival .fill{background:#98e7dd}#early .fill{background:#ffcf73}.panel p{font-size:.88rem;color:#d9e4f3;margin-bottom:0}
+details{border-top:1px solid #b8cbd3;padding:12px 0}
+summary{cursor:pointer;color:#204fb1;font-weight:600;padding:6px 0}
+table{border-collapse:collapse;width:100%;font-size:.9rem;font-variant-numeric:tabular-nums}
+th,td{padding:9px 2px;text-align:right;border-bottom:1px solid #c7d4d6}
+th:first-child,td:first-child{text-align:left}tbody tr:first-child{background:#e0f2e9;color:#005548;font-weight:600}
+footer{margin-top:20px;font-size:.87rem;color:#455f71}
+@media(max-width:700px){
+main{padding:19px 4.5% 30px}.controls{grid-template-columns:1.7fr 1fr;gap:10px}
+.controls label:last-child{grid-column:1/-1}select{padding:8px 4px}
+.gaps{grid-template-columns:1fr;gap:8px;margin-top:12px}.gaps>div{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.gaps label{font-size:.82rem}input[type=number]{width:62px}.panel{padding:18px 13px}
+th,td{font-size:.79rem}header{letter-spacing:.05em;font-size:.68rem}.bar{font-size:.83rem}.value{font-size:1.05rem}}
+@media(max-width:395px){.gaps>div{grid-template-columns:1fr;gap:0}.gaps{gap:4px}input[type=number]{width:86px}.controls{grid-template-columns:1fr}.panel{margin-top:14px}}
+</style>
+<main>
+<header>Recursive hardware <span>Page 15 &nbsp; / &nbsp; Interactive figure</span></header>
+<h1>When should we build?</h1>
+<p>Four rounds of practice lead to the same final circuit. A processor can build a new circuit along the way or keep working with the one it has. Give each machine the same extra drawings between rounds and see who finishes first.</p>
+<div class="controls">
+<label>Collection<select id="case"><option value="optical">Optical Digits</option><option value="semeion">Semeion</option><option value="zero">Empty grids</option></select></label>
+<label>Layout seed<select id="seed"><option>7</option><option>19</option><option>41</option></select></label>
+<label>Starting point<select id="start"><option value="cold">Include startup</option><option value="warm">Machines ready</option></select></label>
+</div>
+<div class="row"><h2>Extra batches of 32 drawings</h2><label><input type="checkbox" id="sync" checked> Equal work in all three gaps</label></div>
+<div class="gaps" id="gaps"></div>
+<div id="error" class="err" role="alert"></div>
+<div class="row">
+<button id="before">Just before the lead changes</button>
+<button id="switch">At the change</button>
+<button id="clear">No extra work</button>
+</div>
+<div class="panel">
+<h2 aria-live="polite" id="headline"></h2>
+<div id="original"></div><div id="rival"></div><div id="early"></div>
+<p>Total seconds to the same final circuit. Shorter bars finish sooner. Each bar starts at zero.</p>
+</div>
+<p id="explain"></p>
+<details><summary>Compare all ten plans</summary>
+<p class="small">The first column of numbers covers the original four rounds, all required builds and the final memory load. “Extra” counts just the batches you added. Values are rounded separately.</p>
+<table><thead><tr><th scope="col">Plan</th><th scope="col">Base s</th><th scope="col">Extra s</th><th scope="col">Total s</th></tr></thead><tbody id="rows"></tbody></table>
+</details>
+<details><summary>Check the calculation and its limits</summary>
+<p id="example"></p>
+<p>Each plan builds the final circuit. Earlier builds install all the rules chosen so far. “Wait with restarts” also restarts the program after each round. “Keep running” avoids those pauses on the original processor. The programmable processor changes a setting instead of rebuilding. Each uses the same sequence of decisions and drawings.</p>
+<p>The three layouts are different arrangements of the same logic on the chip. Times use the original measured preparation costs from page 15, with one job at a time and a simulated 25 MHz processor. Page 25 examines what changed when we repeated the timing.</p>
+<p>These estimates repeat the recorded work with the drawings already in memory. They assume no additional transfer or reprogramming delay. New drawings might change the timing, and new training examples might change the choices.</p>
+</details>
+<footer>From <i>Can a processor help design its own successor?</i> &nbsp; · &nbsp; Offline figure built from the recorded runs. Moving the sliders recalculates the model.</footer>
+</main>
+<script>
+'use strict';
+const data={"optical":{"batches":{"1":[38028,66135,85980],"12":[38028,38023,66124],"123":[38028,38023,38027],"13":[38028,66135,38027],"2":[66146,38023,66124],"23":[66146,38023,38027],"3":[66146,85997,38027],"continuous":[66146,85997,105842],"none":[66146,85997,105842],"programmable":[21794,21799,21801]},"prices":{"7":{"cold":{"switch":864,"time":{"1":67.06589599704441,"12":75.69072666823978,"123":92.2091521214545,"13":83.58035281025911,"2":64.53568505514127,"23":81.05411050835599,"3":72.42928007716061,"continuous":55.9174255839459,"none":55.9187921439459,"programmable":62.56980051388061}},"warm":{"switch":0,"time":{"1":62.061490873015615,"12":70.686321544211,"123":87.2047469974257,"13":78.57594768623034,"2":59.531279931112486,"23":76.04970538432721,"3":67.42487495313183,"continuous":50.913020459917114,"none":50.914387019917115,"programmable":50.86494517990523}}},"19":{"cold":{"switch":823,"time":{"1":65.3305055379735,"12":74.45085475118013,"123":90.61285499623885,"13":81.4885371430322,"2":63.996817055225314,"23":80.15881730028403,"3":71.03846832707738,"continuous":54.883039042018666,"none":54.88440560201867,"programmable":61.22070155487424}},"warm":{"switch":0,"time":{"1":60.27021953885084,"12":69.39056875205749,"123":85.5525689971162,"13":76.42825114390956,"2":58.936531056102666,"23":75.09853130116139,"3":65.97818232795474,"continuous":49.82275304289602,"none":49.82411960289602,"programmable":49.77467776288413}}},"41":{"cold":{"switch":863,"time":{"1":65.52581620606199,"12":74.05909016823044,"123":90.18969191343898,"13":81.65244931127052,"2":63.379421346189396,"23":79.51002309139793,"3":70.97674936922947,"continuous":54.852718584020934,"none":54.854085144020935,"programmable":61.50014051279547}},"warm":{"switch":0,"time":{"1":60.56666003996612,"12":69.09993400213459,"123":85.23053574734311,"13":76.69329314517466,"2":58.42026518009354,"23":74.55086692530207,"3":66.01759320313361,"continuous":49.893562417925075,"none":49.894928977925076,"programmable":49.84548713791319}}}}},"semeion":{"batches":{"1":[38048,66146,85997],"12":[38048,38028,66135],"123":[38048,38028,38017],"13":[38048,66146,38017],"2":[66151,38028,66135],"23":[66151,38028,38017],"3":[66151,85993,38017],"continuous":[66151,85993,105844],"none":[66151,85993,105844],"programmable":[21808,21808,21805]},"prices":{"7":{"cold":{"switch":864,"time":{"1":23.417854920050026,"12":30.729973986730645,"123":56.83518793269486,"13":49.51909998601424,"2":22.711550483707622,"23":48.816764429671835,"3":41.50464476299121,"continuous":15.406001417027003,"none":15.407367977027004,"programmable":22.05778766696171}},"warm":{"switch":0,"time":{"1":18.413449796021236,"12":25.725568862701856,"123":51.830782808666065,"13":44.51469486198545,"2":17.707145359678833,"23":43.81235930564305,"3":36.50023963896243,"continuous":10.401596292998216,"none":10.402962852998215,"programmable":10.352932332986331}}},"19":{"cold":{"switch":823,"time":{"1":23.057999545263023,"12":30.927163403001348,"123":56.90231089094613,"13":49.02917815320781,"2":23.365010024974406,"23":49.34015751291919,"3":41.47099305518087,"continuous":15.502416167236081,"none":15.503782727236082,"programmable":21.83949000009165}},"warm":{"switch":0,"time":{"1":17.99771354614037,"12":25.866877403878696,"123":51.84202489182348,"13":43.968892154085154,"2":18.304724025851755,"23":44.27987151379654,"3":36.410707056058214,"continuous":10.442130168113431,"none":10.44349672811343,"programmable":10.393466208101547}}},"41":{"cold":{"switch":863,"time":{"1":22.612744337201015,"12":30.31531432094957,"123":56.23767905878794,"13":48.531140195039384,"2":22.862982859829724,"23":48.78534759766809,"3":41.08277701391954,"continuous":15.166982876081168,"none":15.168349436081169,"programmable":21.8138161248557}},"warm":{"switch":0,"time":{"1":17.653588171105152,"12":25.35615815485371,"123":51.278522892692074,"13":43.57198402894352,"2":17.903826693733862,"23":43.826191431572234,"3":36.12362084782367,"continuous":10.207826709985307,"none":10.209193269985306,"programmable":10.159162749973422}}}}},"zero":{"batches":{"1":[38107,66217,86063],"12":[38107,38105,66207],"123":[38107,38105,38089],"13":[38107,66217,38089],"2":[66210,38105,66207],"23":[66210,38105,38089],"3":[66210,86058,38089],"continuous":[66210,86058,105904],"none":[66210,86058,105904],"programmable":[21871,21871,21871]},"prices":{"7":{"cold":{"switch":865,"time":{"1":22.57974975712874,"12":29.96900938816485,"123":46.48743400137957,"13":39.094205730343454,"2":21.95058588514183,"23":38.469010498356546,"3":31.079750267320435,"continuous":14.567895774105718,"none":14.56926233410572,"programmable":21.222874584040426}},"warm":{"switch":0,"time":{"1":17.575344633099952,"12":24.964604264136064,"123":41.483028877350776,"13":34.08980060631467,"2":16.94618076111304,"23":33.46460537432775,"3":26.075345143291646,"continuous":9.56349065007693,"none":9.56485721007693,"programmable":9.518019250065047}}},"19":{"cold":{"switch":824,"time":{"1":21.83575692417377,"12":29.34627476315596,"123":45.50827416821468,"13":37.993787689232484,"2":21.784121385129023,"23":37.94612079018774,"3":30.435602351205546,"continuous":14.280173066146826,"none":14.281539626146827,"programmable":20.620439459002398}},"warm":{"switch":0,"time":{"1":16.775470925051117,"12":24.285988764033313,"123":40.44798816909203,"13":32.933501690109836,"2":16.72383538600637,"23":32.885834791065086,"3":25.375316352082894,"continuous":9.219887067024176,"none":9.221253627024176,"programmable":9.174415667012292}}},"41":{"cold":{"switch":864,"time":{"1":21.87255459028107,"12":28.78370380324428,"123":44.91430470845282,"13":37.999186855489604,"2":21.331372342124435,"23":37.46197324733297,"3":30.55082343436976,"continuous":14.426792649161225,"none":14.428159209161224,"programmable":21.076818457935758}},"warm":{"switch":0,"time":{"1":16.91339842418521,"12":23.82454763714842,"123":39.95514854235695,"13":33.040030689393745,"2":16.372216176028573,"23":32.502817081237104,"3":25.5916672682739,"continuous":9.467636483065364,"none":9.469003043065364,"programmable":9.42216508305348}}}}}};
+const el=id=>document.getElementById(id), gaps=[0,0,0], digits=x=>x.toLocaleString('en-US');
+let boundary=0;
+function setAll(n){gaps.fill(n);el('sync').checked=true;draw()}
+function change(i,n){
+ if(!Number.isInteger(n)||n<0||n>10000){
+  el('error').textContent='Enter a whole number from 0 to 10,000. The chart still shows the last valid values.';
+  return;
+ }
+ if(el('sync').checked)gaps.fill(n); else gaps[i]=n;
+ draw();
+}
+for(let i=0;i<3;i++){
+ const div=document.createElement('div'),name='After round '+(i+1);
+ div.innerHTML='<label>'+name+' <input type="number" min="0" max="10000" step="1" id="n'+i+'" aria-label="Batches after round '+(i+1)+'"></label><input type="range" id="r'+i+'" min="0" max="10000" step="1" aria-label="Adjust batches after round '+(i+1)+'">';
+ el('gaps').appendChild(div);
+ for(const key of ['r','n'])el(key+i).oninput=e=>change(i,e.target.valueAsNumber);
+}
+function plan(k){
+ if(k==='continuous')return 'Keep running';
+ if(k==='programmable')return 'Programmable';
+ if(k==='none')return 'Wait with restarts';
+ return 'Build after '+k.split('').join(', ');
+}
+function draw(){
+ el('error').textContent='';
+ for(let i=0;i<3;i++)for(const key of ['r','n'])el(key+i).value=gaps[i];
+ const source=data[el('case').value], prices=source.prices[el('seed').value][el('start').value];
+ boundary=prices.switch;
+ el('before').hidden=el('switch').hidden=!boundary;
+ el('clear').textContent='No extra work';
+ const plans=Object.entries(prices.time).map(([key,base])=>{
+  const extra=gaps.reduce((sum,v,i)=>sum+v*source.batches[key][i],0)/25000000;
+  return {key,base,extra,total:base+extra};
+ }).sort((a,b)=>a.total-b.total);
+ const first=plans[0],original=plans.find(p=>p.key==='continuous'),
+       rival=plans.find(p=>p.key==='programmable'),early=plans.find(p=>/^[123]/.test(p.key));
+ const max=Math.max(early.total,rival.total,original.total);
+ el('headline').textContent=first.key==='continuous'?'The original processor finishes first.':'The programmable processor finishes first.';
+ for(const [id,v,name] of [['original',original,'Original, kept running'],['rival',rival,'Programmable, then one build'],['early',early,'Best early plan · '+plan(early.key)]]){
+  el(id).innerHTML='<div class="bar"><span>'+name+'</span><span class="value">'+v.total.toFixed(4)+' s</span></div><div class="track"><div class="fill" style="width:'+100*v.total/max+'%"></div></div>';
+ }
+ el('rows').innerHTML=plans.map(v=>'<tr data-id="'+v.key+'"><td>'+plan(v.key)+'</td>'+[v.base,v.extra,v.total].map(x=>'<td>'+x.toFixed(4)+'</td>').join('')+'</tr>').join('');
+ el('explain').textContent=(boundary?'With startup included, the programmable processor takes the lead at '+digits(boundary)+' extra batches in each gap when the gaps are equal.':'With both machines ready, the programmable processor already wins without extra batches.')+' At these prices, every early plan takes longer to start with and needs more ticks per extra batch than the programmable processor.';
+ el('example').textContent='For the programmable processor, add '+gaps.map((v,i)=>digits(v)+' × '+digits(source.batches.programmable[i])).join(' + ')+' ticks. Divide by 25 million and add the original '+rival.base.toFixed(6)+' seconds. The result is '+rival.total.toFixed(6)+' seconds.';
+}
+for(const id of ['seed','start','case'])el(id).onchange=draw;
+el('sync').onchange=()=>{if(el('sync').checked)setAll(gaps[0])};
+el('before').onclick=()=>setAll(Math.max(0,boundary-1));
+el('switch').onclick=()=>setAll(boundary);
+el('clear').onclick=()=>setAll(0);
+draw();
+</script>
+</html>
