@@ -1,7 +1,9 @@
 {
   "bridge/cells.zlib": "57a075ecbc78cf75eeb1c1df02ff7264c363aa71826d46bae37dc56c21bfb89e",
-  "eighth/audit.py": "85e14e0c7b817ae62369210af43ebf1a9554cc7a91608650d485bf49ed20fb85",
+  "eighth/audit.py": "d3a8707dec12940a3c62cbffcc5d4df183735a021eb6f0f348f00a5ef14f9bf9",
   "eighth/blocks.zlib": "746e705d745c3f534dc31ff9eeccd3017f955f49852c78d6c68e31b882df1903",
+  "eighth/bytespace.json": "72d9a0e5f16037520cc26f9a2b7786a8ed748754076a8dbf831ebbdec6b8ded2",
+  "eighth/bytespace.py": "72d686b1c42b0dd9d73fdc048e297a332ab46b47104444233828b95595f67c9f",
   "eighth/census.py": "7abb8190ab46a6fe76b5c67db8bd5978e7292d32977fbe35571e016700eecb06",
   "eighth/check.py": "8e525223baa0f011ededc2d808b2f81d041781a5f378e41747416cecabc1dd34",
   "eighth/demo.py": "f89fa33ef4fdaceac13c79cc7ad39d960abd63304c4cc41fea5ba353cdc15bc2",
@@ -17,14 +19,19 @@
   "eighth/optima.json": "ed84000e3ba5fb0b9027de6454453bfb47655edd82422cd02e7e118dc6945f20",
   "eighth/optima.zlib": "25b0eae0069ca667111f4bb4c6aeb5fe1e3ef48b1e24ea5cfa08c9be69c04b96",
   "eighth/optimum.py": "ad5fd0a64f7856a6bb6166dca1defb9178e5a3310e2ec3e15098f6cd40334064",
+  "eighth/orders.json": "e8b7360294380ab75e2e563b8fc07e418dce10a94e811a30dd489c0ae712bca0",
+  "eighth/orders.py": "6bfb101933bc4e69628f6cc968931502c4ec6e44ae19309a06d1513f52293249",
   "eighth/paper.py": "7654548444f23eec1a83a65c2d8a6550a43082bc51df3082988ef27979f83479",
   "eighth/proof.jsonl.xz": "e034ff0868643f20a9b942953522b69a32753981f1edf0285068f2ae858a6f7a",
   "eighth/protocol.json": "2585f42eb618353cefccebc4e0afc4475d87f91c5caa8c717efe61fdc0369680",
   "eighth/rebuild.py": "5df63a82aa03b1cade6f370429d09005366dccc9b479dd7c97b4fb12d9f599dd",
   "eighth/receipts/manuscript/0d7fab5.pdf": "4b0b90afa6d3fdc3b53491d51e97cbb31234fdf6841323c26cf1726e6ab7d20b",
   "eighth/receipts/manuscript/original.json": "c61731c692d55f34f8239b3ef26cd854dcd13dffb2f9496a2a6c145b78354bc9",
+  "eighth/referee.py": "d7352599a45aabca840541e7db0d8a187872e1e2b3437d7516d5971a11c99449",
   "eighth/reprice.py": "c63a1cb3f6f0a3742f4e689908dda4ef6b767f3994501e08705ba0e5885a2b1e",
   "eighth/search.py": "59b1bc06ec66eed937386bf6e6d674eea0dd12dae59e0a9029d3aff46fc716a4",
+  "eighth/six_letters.json": "49b0ce6114eb564d9cf6536b7ce9e6e0cce417128a8df3a3396eed0b940b6668",
+  "eighth/six_letters.py": "f481de91299bbde59e1bce08ffbf27c1c4aecfc05f50a81bef6ed80059897b86",
   "eighth/summary.json": "34edbf62553c08b86a3ededb6e1646a67114a917b2c92ab030d471bd06f5ff58",
   "eighth/template.html": "ef19fec6a1f93c2b9ead4d6d998598a437b503f47f442528b45318f76baad0bd",
   "eighth/ties.json": "662b1845b2b5a816b172535f55b227152f1644d4d50e109a9f46f86bc80be2dd",
@@ -35,5 +42,5 @@
   "output/pdf/eighth.pdf": "4b0b90afa6d3fdc3b53491d51e97cbb31234fdf6841323c26cf1726e6ab7d20b",
   "seven/layer.jsonl.xz": "28cc5168d333f1a9cea5843e0eff18bc31b8bc5e36769a8b630a80c7f4c06ddb",
   "seven/upper.py": "641cb45e632ee49f5c6b68866f940bb8894394b4e86804c151df7422caf00c56",
-  "tests/test_eighth.py": "456b69c758d628abb370b8be0dc08fbbdbf3652516150dacfccdc26dbc6be396"
+  "tests/test_eighth.py": "97aa37fdc29fa7c23dc277c9bda586e78ac9b5701a2fdb22d01e08886b9e57c7"
 }

@@ -45,6 +45,14 @@ An optimum is cheaper in those cases, so the one-spare guarantee below
 is sharp. [Case data](blocks.zlib) · [Per design](summary.json) ·
 [Repricing code](reprice.py)
 
+These sixteen failures hold for **every** tied best whole-word start in
+each case. If a different tied start admitted a route, equal-bill swaps
+from the recorded start to that one would give the recorded start a route
+too. There are 16 separate components with 43 states in total.
+At 64 cells the seven-place counts are log2 3 and multiplier 4. At eight
+places the counts are log2 5, multiplier 3 and sin 1. The primary 32-cell
+analysis found no such case.
+
 ### How many moves until a saving?
 
 The first manuscript could be read as claiming a safe three-move route
@@ -114,6 +122,61 @@ agree on every best bill and nearest distance. The latter visits 192,786,831
 shared subsets including empty subsets, with no pruning. It enumerates all
 eight cut patterns of each word, charging a repeated piece only one slot.
 [Saved endpoints and paths](optima.zlib) · [Per design](optima.json)
+
+### Could the order alone spoil the result?
+
+We tested this **after** reading the 30 saved paths. Hold each saved
+target fixed. A direct route of length r chooses the order of r departures
+and independently the order of r arrivals. It has no spare and no detour.
+There are (r!)² orders. [Count them](orders.py) without listing them all.
+At a box reached after t swaps, undo one of the t arrivals and restore
+one of the t absent old entries. Sum predecessor counts, filtering each
+edge separately for the desired price condition. Each order has one last
+swap. The unrestricted count must equal (r!)².
+
+| Cases | Distance | Never above start | Never rises | Strictly falls each step |
+|---:|---:|---:|---:|---:|
+| 24 | 7 | 1 | 1 | 1/7 |
+| 3 | 7 | 1 | 1 | 1/5 |
+| 2 | 8 | 1 | 1 | 1/8 |
+| 1 | 7 | 61/70 | 6/7 | 23/210 |
+
+These are exact fractions within a case, counting orders equally. They
+describe no deployed scheduler. [Per-case counts](orders.json)
+
+**Check the exception.** At mem_ctrl block 75, 32 cells, eight places, the
+common stamp is 44444444. The seven outgoing words each occur once. Three
+start with three zero bytes. Four start with just two. The arriving stamps
+are five whole words containing no double zero, a double zero and a triple
+zero. Outside the start four words contain just the double and one word
+contains a triple. The whole-word swaps before the first short stamp tie.
+Installing the double first saves at least five against three lost. Even
+the later triple costs at most one net press, since it improves the outside
+triple by one and the removed stamp was already covered by the double.
+
+If the triple arrives first and a of the three triple-prefix old words have
+left by then, the excess is 3 − 2(1 + a). Subsequent whole-word swaps cannot
+raise it. The double will save at least four on outside words against at
+most three lost. Thus the route exceeds the ceiling exactly when the triple
+precedes the double and none of those three old words has yet left, including
+the simultaneous departure. At position t the first event has fraction
+(7 − t)/42. The second has fraction C(4,t)/C(7,t), independently.
+Sum the products for t = 1 through 4 to obtain **9/70**. For example,
+exchanging 0000111f for 000000 immediately raises 101 to 102.
+
+**Check block 129.** The two-zero stamp 0000 occurs once in fourteen words,
+always at one end. Ignore private proper fragments by the dominance argument
+below. The other shared pieces are 0000f0, 00f0, ef00, f000, fe00, ff00
+and ff0000. Starting from letters, their upper savings are 4, 2, 3, 2,
+3, 3, 4 by counting all occurrences. Without 0000, eight stamps save at
+most 4 + 4 + 6 × 3 = 26. With it, charge one back for each used occurrence
+overlapping the zero pair. Two disjoint pieces cannot both touch an end
+pair. The seven bounds become 2, 0, 2, 2, 2, 1, 2. Only the eighteen whole
+words without a zero pair can still earn three. Thus precisely C(18,7)
+boxes achieve 128 − 14 − 21 = 93. All eight starting words contain 0000.
+Every optimum is disjoint from the byte-order start. The first swap must
+bring in 0000 for strict descent. In that event every later swap loses
+two and saves three. This explains the 1/8 for this block.
 
 ### Every optimal box, including ties
 

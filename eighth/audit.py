@@ -40,7 +40,7 @@ def audit():
     need((HERE/'eighth.html').read_text()==render(),'stale replay')
     with (HERE.parent/'paper/claims.csv').open(newline='') as f:
         rows=[r for r in csv.DictReader(f) if r['evidence'].startswith('eighth/')]
-    need(len(rows)==8 and all((HERE.parent/c['evidence']).is_file() for c in rows),'claims')
+    need(len(rows)==11 and all((HERE.parent/c['evidence']).is_file() for c in rows),'claims')
     for p in HERE.glob('*.md'):
         for url in re.findall(r'\]\(([^)]+)\)',p.read_text()):
             if '://' not in url:

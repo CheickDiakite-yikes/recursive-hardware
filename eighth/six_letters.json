@@ -1,0 +1,85 @@
+{
+  "entries": 132,
+  "goal": [
+    "ABC",
+    "DEF",
+    "GHI",
+    "JKL",
+    "mnopqr",
+    "stuvwx"
+  ],
+  "old": [
+    "ABCDEF",
+    "ABCGHI",
+    "ABCJKL",
+    "DEFGHI",
+    "DEFJKL",
+    "GHIJKL"
+  ],
+  "paths": [
+    {
+      "below_peak": {
+        "boundary": 287355,
+        "least_exit": 360,
+        "reachable": 739
+      },
+      "bills": [
+        288,
+        344,
+        360,
+        360,
+        336,
+        312,
+        272
+      ],
+      "extra": 0
+    },
+    {
+      "below_peak": {
+        "boundary": 1127737,
+        "least_exit": 300,
+        "reachable": 2409
+      },
+      "bills": [
+        288,
+        284,
+        300,
+        300,
+        300,
+        276,
+        252,
+        272
+      ],
+      "extra": 1
+    },
+    {
+      "below_peak": null,
+      "bills": [
+        288,
+        284,
+        284,
+        284,
+        240,
+        256,
+        232,
+        252,
+        272
+      ],
+      "extra": 2
+    }
+  ],
+  "words": {
+    "ABCABC": 1,
+    "ABCDEF": 20,
+    "ABCGHI": 20,
+    "ABCJKL": 20,
+    "DEFDEF": 1,
+    "DEFGHI": 20,
+    "DEFJKL": 20,
+    "GHIGHI": 1,
+    "GHIJKL": 20,
+    "JKLJKL": 1,
+    "mnopqr": 12,
+    "stuvwx": 12
+  }
+}

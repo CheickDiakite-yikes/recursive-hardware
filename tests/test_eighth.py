@@ -1,5 +1,7 @@
 """Independent adversarial checks on the certificate logic and examples."""
-from itertools import combinations, product
+from itertools import combinations, product, permutations
+from fractions import Fraction
+from math import comb
 from collections import Counter
 import json
 import lzma
@@ -13,6 +15,9 @@ from eighth.ties import overlap
 from eighth.optimum import optimum
 from eighth.reprice import verify as reprice
 from eighth.moves import rule_out_shorter, shortcut
+from eighth.orders import count
+from eighth.referee import verify as second_check, inconsistent
+from eighth.six_letters import catalog, check_path, ROUTES
 from bridge.check import initial
 from eighth.witness import E, V, EXAMPLES, instance, evaluate
 from seven.coverage import solve as cover
@@ -149,3 +154,44 @@ class Eighth(unittest.TestCase):
         self.assertEqual(len(bills), 4)
         self.assertLess(bills[-1], bills[0])
         self.assertEqual(rule_out_shorter(x, start, 3), [1,0,0])
+
+    def test_referee_verifier_rejects_bad_proofs(self):
+        self.assertEqual(second_check(self.edges,self.states,self.rules), 1)
+        with self.assertRaises(ValueError):
+            second_check(self.edges,self.states,self.rules[1:])
+        with self.assertRaises(ValueError):
+            second_check(self.edges,[259]+self.states[1:],self.rules)
+        self.assertTrue(inconsistent([{1,2},{-1},{-2}]))
+        self.assertFalse(inconsistent([{1,2},{-1}]))
+
+    def test_six_letter_capacity_matters(self):
+        ids,_ = catalog()
+        with self.assertRaisesRegex(ValueError,'too many entries'):
+            check_path(ids, lambda _: 0, 1, ROUTES[2])
+
+    def test_count_every_swap_order(self):
+        block = [b'ABCD']*7+[b'ABCE']*7+[b'FGHI']*5+[b'FGHJ']*5+[b'ABAB']*4
+        start = initial(block,3)
+        dest = frozenset([b'ABC',b'FGH',b'AB'])
+        price = cost_fn(block)
+        observed = Counter()
+        for left,right in product(permutations(start),permutations(dest)):
+            live = start
+            bills = [price(start)]
+            for a,b in zip(left,right):
+                live = live-{a}|{b}
+                bills.append(price(live))
+            observed['total']+=1
+            observed['safe']+=max(bills)==bills[0]
+            observed['nonincreasing']+=all(x>=y for x,y in zip(bills,bills[1:]))
+            observed['strict']+=all(x>y for x,y in zip(bills,bills[1:]))
+        data = count(block,start,dest)
+        self.assertEqual(observed, {k:data[k] for k in observed})
+
+    def test_order_obstruction_by_hand(self):
+        cases = json.loads((HERE/'orders.json').read_text())['paths']
+        adverse = [r for r in cases if r['total']!=r['safe']]
+        self.assertEqual([r['case'] for r in adverse], [['mem_ctrl',32,8,75]])
+        bad = sum(Fraction(7-t,42)*Fraction(comb(4,t),comb(7,t)) for t in range(1,5))
+        self.assertEqual(bad, Fraction(9,70))
+        self.assertEqual(bad, 1-Fraction(adverse[0]['safe'], adverse[0]['total']))

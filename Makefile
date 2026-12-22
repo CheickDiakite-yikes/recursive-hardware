@@ -417,5 +417,12 @@ eighth-paper:
 eighth-demo:
 	python3 -B -m eighth.demo
 
-eighth-audit: eighth eighth-test eighth-optimum
+.PHONY: eighth-review
+eighth-review:
+	python3 -B eighth/referee.py seven/layer.jsonl.xz eighth/proof.jsonl.xz
+	python3 -B -m eighth.six_letters
+	python3 -B -m eighth.bytespace
+	python3 -B -m eighth.orders
+
+eighth-audit: eighth eighth-test eighth-optimum eighth-review
 	python3 -B -m eighth.audit

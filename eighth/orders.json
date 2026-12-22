@@ -1,0 +1,492 @@
+{
+  "example": {
+    "best": 93,
+    "shared": {
+      "0000": [
+        14,
+        0
+      ],
+      "0000f0": [
+        4,
+        2
+      ],
+      "00f0": [
+        2,
+        0
+      ],
+      "ef00": [
+        3,
+        2
+      ],
+      "f000": [
+        2,
+        2
+      ],
+      "fe00": [
+        3,
+        2
+      ],
+      "ff00": [
+        3,
+        1
+      ],
+      "ff0000": [
+        4,
+        2
+      ]
+    },
+    "targets": 31824
+  },
+  "paths": [
+    {
+      "case": [
+        "cavlc",
+        32,
+        7,
+        1
+      ],
+      "distance": 7,
+      "end": 97,
+      "nonincreasing": 25401600,
+      "safe": 25401600,
+      "start": 107,
+      "strict": 3628800,
+      "total": 25401600
+    },
+    {
+      "case": [
+        "cavlc",
+        32,
+        8,
+        1
+      ],
+      "distance": 7,
+      "end": 94,
+      "nonincreasing": 25401600,
+      "safe": 25401600,
+      "start": 104,
+      "strict": 3628800,
+      "total": 25401600
+    },
+    {
+      "case": [
+        "mem_ctrl",
+        32,
+        7,
+        129
+      ],
+      "distance": 7,
+      "end": 96,
+      "nonincreasing": 25401600,
+      "safe": 25401600,
+      "start": 107,
+      "strict": 3628800,
+      "total": 25401600
+    },
+    {
+      "case": [
+        "mem_ctrl",
+        32,
+        7,
+        138
+      ],
+      "distance": 7,
+      "end": 95,
+      "nonincreasing": 25401600,
+      "safe": 25401600,
+      "start": 107,
+      "strict": 3628800,
+      "total": 25401600
+    },
+    {
+      "case": [
+        "mem_ctrl",
+        32,
+        8,
+        75
+      ],
+      "distance": 7,
+      "end": 91,
+      "nonincreasing": 21772800,
+      "safe": 22135680,
+      "start": 101,
+      "strict": 2782080,
+      "total": 25401600
+    },
+    {
+      "case": [
+        "mem_ctrl",
+        32,
+        8,
+        129
+      ],
+      "distance": 8,
+      "end": 93,
+      "nonincreasing": 1625702400,
+      "safe": 1625702400,
+      "start": 104,
+      "strict": 203212800,
+      "total": 1625702400
+    },
+    {
+      "case": [
+        "mem_ctrl",
+        32,
+        8,
+        131
+      ],
+      "distance": 7,
+      "end": 81,
+      "nonincreasing": 25401600,
+      "safe": 25401600,
+      "start": 101,
+      "strict": 3628800,
+      "total": 25401600
+    },
+    {
+      "case": [
+        "mem_ctrl",
+        32,
+        8,
+        135
+      ],
+      "distance": 7,
+      "end": 90,
+      "nonincreasing": 25401600,
+      "safe": 25401600,
+      "start": 101,
+      "strict": 3628800,
+      "total": 25401600
+    },
+    {
+      "case": [
+        "mem_ctrl",
+        32,
+        8,
+        136
+      ],
+      "distance": 7,
+      "end": 85,
+      "nonincreasing": 25401600,
+      "safe": 25401600,
+      "start": 98,
+      "strict": 5080320,
+      "total": 25401600
+    },
+    {
+      "case": [
+        "mem_ctrl",
+        32,
+        8,
+        138
+      ],
+      "distance": 8,
+      "end": 92,
+      "nonincreasing": 1625702400,
+      "safe": 1625702400,
+      "start": 104,
+      "strict": 203212800,
+      "total": 1625702400
+    },
+    {
+      "case": [
+        "mem_ctrl",
+        32,
+        8,
+        167
+      ],
+      "distance": 7,
+      "end": 91,
+      "nonincreasing": 25401600,
+      "safe": 25401600,
+      "start": 101,
+      "strict": 3628800,
+      "total": 25401600
+    },
+    {
+      "case": [
+        "mem_ctrl",
+        32,
+        8,
+        177
+      ],
+      "distance": 7,
+      "end": 93,
+      "nonincreasing": 25401600,
+      "safe": 25401600,
+      "start": 101,
+      "strict": 3628800,
+      "total": 25401600
+    },
+    {
+      "case": [
+        "mem_ctrl",
+        32,
+        8,
+        186
+      ],
+      "distance": 7,
+      "end": 87,
+      "nonincreasing": 25401600,
+      "safe": 25401600,
+      "start": 101,
+      "strict": 3628800,
+      "total": 25401600
+    },
+    {
+      "case": [
+        "mem_ctrl",
+        32,
+        8,
+        198
+      ],
+      "distance": 7,
+      "end": 91,
+      "nonincreasing": 25401600,
+      "safe": 25401600,
+      "start": 101,
+      "strict": 3628800,
+      "total": 25401600
+    },
+    {
+      "case": [
+        "mem_ctrl",
+        32,
+        8,
+        211
+      ],
+      "distance": 7,
+      "end": 93,
+      "nonincreasing": 25401600,
+      "safe": 25401600,
+      "start": 101,
+      "strict": 3628800,
+      "total": 25401600
+    },
+    {
+      "case": [
+        "mem_ctrl",
+        32,
+        8,
+        225
+      ],
+      "distance": 7,
+      "end": 91,
+      "nonincreasing": 25401600,
+      "safe": 25401600,
+      "start": 101,
+      "strict": 3628800,
+      "total": 25401600
+    },
+    {
+      "case": [
+        "mem_ctrl",
+        32,
+        8,
+        229
+      ],
+      "distance": 7,
+      "end": 90,
+      "nonincreasing": 25401600,
+      "safe": 25401600,
+      "start": 101,
+      "strict": 3628800,
+      "total": 25401600
+    },
+    {
+      "case": [
+        "mem_ctrl",
+        32,
+        8,
+        238
+      ],
+      "distance": 7,
+      "end": 93,
+      "nonincreasing": 25401600,
+      "safe": 25401600,
+      "start": 101,
+      "strict": 3628800,
+      "total": 25401600
+    },
+    {
+      "case": [
+        "mem_ctrl",
+        32,
+        8,
+        244
+      ],
+      "distance": 7,
+      "end": 90,
+      "nonincreasing": 25401600,
+      "safe": 25401600,
+      "start": 101,
+      "strict": 3628800,
+      "total": 25401600
+    },
+    {
+      "case": [
+        "mem_ctrl",
+        32,
+        8,
+        269
+      ],
+      "distance": 7,
+      "end": 92,
+      "nonincreasing": 25401600,
+      "safe": 25401600,
+      "start": 101,
+      "strict": 3628800,
+      "total": 25401600
+    },
+    {
+      "case": [
+        "mem_ctrl",
+        32,
+        8,
+        308
+      ],
+      "distance": 7,
+      "end": 92,
+      "nonincreasing": 25401600,
+      "safe": 25401600,
+      "start": 101,
+      "strict": 3628800,
+      "total": 25401600
+    },
+    {
+      "case": [
+        "mem_ctrl",
+        32,
+        8,
+        309
+      ],
+      "distance": 7,
+      "end": 94,
+      "nonincreasing": 25401600,
+      "safe": 25401600,
+      "start": 101,
+      "strict": 3628800,
+      "total": 25401600
+    },
+    {
+      "case": [
+        "mem_ctrl",
+        32,
+        8,
+        315
+      ],
+      "distance": 7,
+      "end": 93,
+      "nonincreasing": 25401600,
+      "safe": 25401600,
+      "start": 101,
+      "strict": 3628800,
+      "total": 25401600
+    },
+    {
+      "case": [
+        "mem_ctrl",
+        32,
+        8,
+        316
+      ],
+      "distance": 7,
+      "end": 92,
+      "nonincreasing": 25401600,
+      "safe": 25401600,
+      "start": 101,
+      "strict": 3628800,
+      "total": 25401600
+    },
+    {
+      "case": [
+        "mem_ctrl",
+        32,
+        8,
+        351
+      ],
+      "distance": 7,
+      "end": 93,
+      "nonincreasing": 25401600,
+      "safe": 25401600,
+      "start": 101,
+      "strict": 3628800,
+      "total": 25401600
+    },
+    {
+      "case": [
+        "mem_ctrl",
+        32,
+        8,
+        365
+      ],
+      "distance": 7,
+      "end": 87,
+      "nonincreasing": 25401600,
+      "safe": 25401600,
+      "start": 101,
+      "strict": 5080320,
+      "total": 25401600
+    },
+    {
+      "case": [
+        "mem_ctrl",
+        32,
+        8,
+        370
+      ],
+      "distance": 7,
+      "end": 90,
+      "nonincreasing": 25401600,
+      "safe": 25401600,
+      "start": 101,
+      "strict": 3628800,
+      "total": 25401600
+    },
+    {
+      "case": [
+        "mem_ctrl",
+        32,
+        8,
+        371
+      ],
+      "distance": 7,
+      "end": 87,
+      "nonincreasing": 25401600,
+      "safe": 25401600,
+      "start": 101,
+      "strict": 5080320,
+      "total": 25401600
+    },
+    {
+      "case": [
+        "mem_ctrl",
+        32,
+        8,
+        372
+      ],
+      "distance": 7,
+      "end": 92,
+      "nonincreasing": 25401600,
+      "safe": 25401600,
+      "start": 101,
+      "strict": 3628800,
+      "total": 25401600
+    },
+    {
+      "case": [
+        "mem_ctrl",
+        32,
+        8,
+        383
+      ],
+      "distance": 7,
+      "end": 91,
+      "nonincreasing": 25401600,
+      "safe": 25401600,
+      "start": 101,
+      "strict": 3628800,
+      "total": 25401600
+    }
+  ]
+}
