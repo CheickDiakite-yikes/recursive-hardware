@@ -40,12 +40,16 @@ def segments(text):
     return logs
 
 
-def verify(text, fw, physical, start, windows, services, centers, arms, limit):
+def verify(text, fw, physical, start, windows, services, centers, arms, limit, *, shared_service=False):
     require(arms and set(arms)<=set('012345') and len(set(arms))==len(arms)
             and ('4' not in arms or '1' in arms), 'arm declaration')
     require(type(start) is int and 0<=start<=FULL and
             (physical is None or (type(physical) is int and physical==start)), 'parent circuit')
     require(windows and services, 'empty workload')
+    if shared_service:
+        require(arms=='01234' and physical is None and start==FULL and len(windows)==4
+                and all(len(x)==128 for x in windows) and all(len(x)==32 for x in services),
+                'shared service workload')
     logs = segments(text)
     require(set(logs)=={7,*map(int, arms)},'arm coverage')
     if 4 in logs:
@@ -93,7 +97,7 @@ def verify(text, fw, physical, start, windows, services, centers, arms, limit):
             previous, last_retired = t,r
         # Predict operands from every public feature and centroid independently.
         calls = []
-        live = arm==0 and physical is None
+        live = (arm==0 or shared_service) and physical is None
         if live and start!=FULL:
             calls.append((1,start,0))
         times = []
@@ -102,16 +106,22 @@ def verify(text, fw, physical, start, windows, services, centers, arms, limit):
             mask, after = entry['parent'], entry['next']
             service = events[idx]
             require(service[4]==len(calls), 'old state')
-            step = len(centers) if arm in (0,2,5) else 0
+            step = len(centers) if shared_service or arm in (0,2,5) else 0
             for i in range(1,len(s)+1):
                 require(events[idx+i][4]==len(calls)+step*i,'prediction before work')
             for part, rows in enumerate([s,w]):
-                if arm in (0,2,5):
+                method = arm
+                if shared_service:
+                    if not part:
+                        method = 0
+                    elif arm==3:
+                        method = 0 if mask.bit_count()>48 else 1
+                if method in (0,2,5):
                     for x,_ in rows:
                         for c in centers:
                             raw = x^c
-                            operand = raw if arm==0 else raw&mask
-                            calls.append((2 if arm==2 else 0,operand,(raw&mask).bit_count()))
+                            operand = raw if method==0 else raw&mask
+                            calls.append((2 if method==2 else 0,operand,(raw&mask).bit_count()))
                 if not part:
                     idx += len(s)+1
                     search = events[idx]
