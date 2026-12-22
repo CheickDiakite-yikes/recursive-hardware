@@ -1,0 +1,82 @@
+{
+  "32/7": {
+    "cases": 4208,
+    "extended": 2118071,
+    "extended_bytes": 266572,
+    "larger": 0,
+    "simple": 2126955,
+    "simple_bytes": 267764,
+    "smaller": 923,
+    "tie": 3285
+  },
+  "32/8": {
+    "cases": 4208,
+    "extended": 2078007,
+    "extended_bytes": 261577,
+    "larger": 0,
+    "simple": 2092234,
+    "simple_bytes": 263422,
+    "smaller": 1305,
+    "tie": 2903
+  },
+  "64/7": {
+    "cases": 2100,
+    "extended": 1950807,
+    "extended_bytes": 244748,
+    "larger": 0,
+    "simple": 1953372,
+    "simple_bytes": 245082,
+    "smaller": 169,
+    "tie": 1931
+  },
+  "64/8": {
+    "cases": 2100,
+    "extended": 1884579,
+    "extended_bytes": 236518,
+    "larger": 0,
+    "simple": 1888476,
+    "simple_bytes": 237015,
+    "smaller": 267,
+    "tie": 1833
+  },
+  "all": {
+    "cases": 12616,
+    "extended": 8031464,
+    "extended_bytes": 1009415,
+    "larger": 0,
+    "simple": 8061037,
+    "simple_bytes": 1013283,
+    "smaller": 2664,
+    "tie": 9952
+  },
+  "one": {
+    "cases": 16,
+    "extended": 18881,
+    "extended_bytes": 2367,
+    "larger": 0,
+    "simple": 18919,
+    "simple_bytes": 2373,
+    "smaller": 4,
+    "tie": 12
+  },
+  "optimal": {
+    "cases": 9668,
+    "extended": 5367917,
+    "extended_bytes": 675213,
+    "larger": 0,
+    "simple": 5387391,
+    "simple_bytes": 677767,
+    "smaller": 2083,
+    "tie": 7585
+  },
+  "zero": {
+    "cases": 2932,
+    "extended": 2644666,
+    "extended_bytes": 331835,
+    "larger": 0,
+    "simple": 2654727,
+    "simple_bytes": 333143,
+    "smaller": 577,
+    "tie": 2355
+  }
+}

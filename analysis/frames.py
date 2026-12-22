@@ -200,14 +200,14 @@ def compare(key, block, start, goal):
     return result
 
 
-def run(rows=False):
+def load(name):
     hashes = json.loads((ROOT/'eighth/receipts/hashes.json').read_bytes())
+    data = (ROOT/name).read_bytes()
+    require(sha256(data).hexdigest() == hashes[name], name)
+    return json.loads(zlib.decompress(data))
 
-    def load(name):
-        data = (ROOT/name).read_bytes()
-        require(sha256(data).hexdigest() == hashes[name], name)
-        return json.loads(zlib.decompress(data))
 
+def run(rows=False):
     groups = {}
     rare = []
     starts, goals = load('eighth/blocks.zlib'), load('eighth/optima.zlib')

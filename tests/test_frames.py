@@ -3,10 +3,38 @@ from itertools import combinations
 import unittest
 
 from analysis.frames import MENUS, decode, encode, optimize, unpack
+from analysis import compact
 from bridge.check import candidates
 
 
 class Frames(unittest.TestCase):
+    def test_compact_against_all_tables(self):
+        for block in ([b'abab'], [b'abab', b'cdcd', b'abcd', b'efab'],
+                      [b'abcd', b'abcd', b'cdef', b'efgh', b'efef'],
+                      [b'aaaa', b'aaab', b'aabb', b'abbb', b'bbbb'] * 2):
+            pool = candidates(block)
+            best = 32*len(block)
+            for k in (1, 2, 3, 4):
+                for table in combinations(pool, k):
+                    best = min(best, len(compact.pack(block, 'tagged', table)))
+                value, table = compact.select(block, k)
+                self.assertEqual(best, value)
+                if table:
+                    packed = compact.pack(block, 'tagged', table)
+                    self.assertEqual(value, len(packed))
+                    self.assertEqual(compact.unpack('001'+packed, len(block), k, True), block)
+
+    def test_single_private_pair_and_capacity(self):
+        # With a single slot there are no index bits. A private pair
+        # is cheaper than its four-byte word once table size is charged.
+        self.assertEqual(compact.select([b'abab'], 1), (23, (b'ab',)))
+        raw = '000' + '0'*32
+        self.assertEqual(compact.unpack(raw, 1, 1, True), [bytes(4)])
+        frame = '001' + compact.pack([b'abcd'], 'tagged', [b'ab', b'cd'])
+        for data, k in ((frame, 1), (frame[:-1], 2), (frame+'1', 2)):
+            with self.assertRaises(ValueError):
+                compact.unpack(data, 1, k, True)
+
     def test_all_substrings_including_private_and_repeated(self):
         for block in ([b'abab', b'abab', b'abcd', b'cdcd', b'xabc'],
                       [b'abcd', b'abcc', b'bcdd', b'abxy', b'abcd'],
