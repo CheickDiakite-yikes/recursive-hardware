@@ -1,0 +1,7 @@
+{
+  "old": {"AABB":97, "BBAA":97, "AACC":97, "CCAA":97, "AADD":78, "BBCC":72, "BBDD":108},
+  "other": {"abcd":48, "efgh":48, "ijkl":48, "AAmn":16, "AAop":16, "AAqr":16,
+            "BBst":16, "BBuv":16, "BBwx":16, "CCyz":16, "CC01":16, "CC23":16,
+            "DD45":17, "DD67":18, "DD89":18, "DDEF":18},
+  "destination": ["AA","BB","CC","DD","abcd","efgh","ijkl"]
+}
