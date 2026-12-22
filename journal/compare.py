@@ -129,7 +129,7 @@ def charge(job,firmware,prices,boards,rate,ready):
     return firmware+build+transfer+work,extra,build,volume,work,transfer,startup
 
 
-def tariff(costs,terminal,full):
+def tariff(costs,terminal):
     # Evaluate a large set of scenarios without rounding during comparisons.
     minimum = min(v[0] for v in costs.values())
     best = sorted(p for p,v in costs.items() if v[0]==minimum)
@@ -141,7 +141,7 @@ def tariff(costs,terminal,full):
         env = envelope(lines)
         curves[label] = env
         thresholds[label] = next((r['first'] for r in env if early(r['path'])),None)
-    keys = costs if full else sorted({'PPPP','0123','0000',*best,*first})
+    keys = sorted(costs)
     ledger = {}
     for p in keys:
         total,marg,build,count,run,xfer,start = costs[p]
@@ -162,7 +162,7 @@ def calculate(name,row,firmware,passes,wired,programmable):
         return report
     keys = {str(i):f'wired-{x:02x}' for i,x in enumerate(row['history'])}
     keys['P'] = 'serial'
-    def price(block,seed=7,clock=False,rate=10,ready=False,full=False,elapsed=False):
+    def price(block,seed=7,clock=False,rate=10,ready=False,elapsed=False):
         boards = {}
         costs = {}
         for i,key in keys.items():
@@ -187,8 +187,8 @@ def calculate(name,row,firmware,passes,wired,programmable):
         terminal = (costs['4']+Fraction(LOAD*NANO,boards['4']['hz'])+
                     (0 if rate is None else Fraction(boards['4']['bytes']*1000,rate)))
         bills = {p:charge(job,firmware,costs,boards,rate,ready) for p,job in plans.items()}
-        return tariff(bills,terminal,full)
-    scenarios = {'cold':{'full':True},'ready':{'ready':'both'}, 'initial':{'ready':True},
+        return tariff(bills,terminal)
+    scenarios = {'cold':{},'ready':{'ready':'both'}, 'initial':{'ready':True},
                  'elapsed':{'elapsed':True}, 'slow':{'rate':1},'fast':{'rate':100},'instant':{'rate':None}}
     for seed in (7,19,41):
         scenarios[f'clock{seed}'] = dict(seed=seed,clock=True)

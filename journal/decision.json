@@ -1,0 +1,2761 @@
+{
+  "cases": {
+    "pen_optical": {
+      "matched": [
+        [
+          {
+            "p0": "1239346042/3485001043",
+            "regret_ns": "8349430911560568126/3485001043",
+            "second": {
+              "cost_ns": 85244244272,
+              "gap_ns": 3718038126,
+              "path": "0022",
+              "regret_ns": 3718038126,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 88990282398,
+              "gap_ns": 6736965003,
+              "path": "PPPP",
+              "regret_ns": 6736965003,
+              "runner": "0PPP",
+              "wrong_start": "0PPP"
+            }
+          },
+          {
+            "p0": "3558959711/8034928435",
+            "regret_ns": "15929792356412078764/8034928435",
+            "second": {
+              "cost_ns": 85165931396,
+              "gap_ns": 3558959711,
+              "path": "0022",
+              "regret_ns": 3558959711,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 88752891107,
+              "gap_ns": 4475968724,
+              "path": "PPPP",
+              "regret_ns": 4475968724,
+              "runner": "0003",
+              "wrong_start": "0003"
+            }
+          },
+          {
+            "p0": "1514756419/7979371382",
+            "regret_ns": "9792317011567697497/7979371382",
+            "second": {
+              "cost_ns": 85874931854,
+              "gap_ns": 1514756419,
+              "path": "0022",
+              "regret_ns": 1514756419,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 87417688273,
+              "gap_ns": 6464614963,
+              "path": "PPPP",
+              "regret_ns": 6464614963,
+              "runner": "0PPP",
+              "wrong_start": "0PPP"
+            }
+          },
+          {
+            "p0": "2515509461/6991660562",
+            "regret_ns": "11259800443431066561/6991660562",
+            "second": {
+              "cost_ns": 83550198521,
+              "gap_ns": 2515509461,
+              "path": "0022",
+              "regret_ns": 2515509461,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 86093707982,
+              "gap_ns": 4476151101,
+              "path": "PPPP",
+              "regret_ns": 4476151101,
+              "runner": "0003",
+              "wrong_start": "0003"
+            }
+          },
+          {
+            "p0": "160910534/1279436743",
+            "regret_ns": "899913247915928030/1279436743",
+            "second": {
+              "cost_ns": 84531573270,
+              "gap_ns": 804552670,
+              "path": "0022",
+              "regret_ns": 804552670,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 85364125940,
+              "gap_ns": 5592631045,
+              "path": "PPPP",
+              "regret_ns": 5592631045,
+              "runner": "0PPP",
+              "wrong_start": "0PPP"
+            }
+          }
+        ],
+        [
+          {
+            "p0": "419782014/1168333681",
+            "regret_ns": "2828056737206856042/1168333681",
+            "second": {
+              "cost_ns": 85232244272,
+              "gap_ns": 3778038126,
+              "path": "0022",
+              "regret_ns": 3778038126,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 89014282398,
+              "gap_ns": 6736965003,
+              "path": "PPPP",
+              "regret_ns": 6736965003,
+              "runner": "0PPP",
+              "wrong_start": "0PPP"
+            }
+          },
+          {
+            "p0": "3618959711/7998928435",
+            "regret_ns": "15850930347596078764/7998928435",
+            "second": {
+              "cost_ns": 85153931396,
+              "gap_ns": 3618959711,
+              "path": "0022",
+              "regret_ns": 3618959711,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 88776891107,
+              "gap_ns": 4379968724,
+              "path": "PPPP",
+              "regret_ns": 4379968724,
+              "runner": "0003",
+              "wrong_start": "0003"
+            }
+          },
+          {
+            "p0": "25815679/131239986",
+            "regret_ns": "166017604166876633/131239986",
+            "second": {
+              "cost_ns": 85862931854,
+              "gap_ns": 1574756419,
+              "path": "0022",
+              "regret_ns": 1574756419,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 87441688273,
+              "gap_ns": 6430882727,
+              "path": "PPPP",
+              "regret_ns": 6430882727,
+              "runner": "0003",
+              "wrong_start": "0003"
+            }
+          },
+          {
+            "p0": "2575509461/6955660562",
+            "regret_ns": "11281120601235066561/6955660562",
+            "second": {
+              "cost_ns": 83538198521,
+              "gap_ns": 2575509461,
+              "path": "0022",
+              "regret_ns": 2575509461,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 86117707982,
+              "gap_ns": 4380151101,
+              "path": "PPPP",
+              "regret_ns": 4380151101,
+              "runner": "0003",
+              "wrong_start": "0003"
+            }
+          },
+          {
+            "p0": "172910534/1291436743",
+            "regret_ns": "967024820455928030/1291436743",
+            "second": {
+              "cost_ns": 84519573270,
+              "gap_ns": 864552670,
+              "path": "0022",
+              "regret_ns": 864552670,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 85388125940,
+              "gap_ns": 5592631045,
+              "path": "PPPP",
+              "regret_ns": 5592631045,
+              "runner": "0PPP",
+              "wrong_start": "0PPP"
+            }
+          }
+        ],
+        [
+          {
+            "p0": "3578038126/10315003129",
+            "regret_ns": "24105117634261704378/10315003129",
+            "second": {
+              "cost_ns": 85368244272,
+              "gap_ns": 3578038126,
+              "path": "0022",
+              "regret_ns": 3578038126,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 88998282398,
+              "gap_ns": 6736965003,
+              "path": "PPPP",
+              "regret_ns": 6736965003,
+              "runner": "0PPP",
+              "wrong_start": "0PPP"
+            }
+          },
+          {
+            "p0": "3418959711/7902928435",
+            "regret_ns": "15330508412740078764/7902928435",
+            "second": {
+              "cost_ns": 85289931396,
+              "gap_ns": 3418959711,
+              "path": "0022",
+              "regret_ns": 3418959711,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 88760891107,
+              "gap_ns": 4483968724,
+              "path": "PPPP",
+              "regret_ns": 4483968724,
+              "runner": "0003",
+              "wrong_start": "0003"
+            }
+          },
+          {
+            "p0": "1374756419/7839371382",
+            "regret_ns": "8887270916747697497/7839371382",
+            "second": {
+              "cost_ns": 85998931854,
+              "gap_ns": 1374756419,
+              "path": "0022",
+              "regret_ns": 1374756419,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 87425688273,
+              "gap_ns": 6464614963,
+              "path": "PPPP",
+              "regret_ns": 6464614963,
+              "runner": "0PPP",
+              "wrong_start": "0PPP"
+            }
+          },
+          {
+            "p0": "2375509461/6859660562",
+            "regret_ns": "10652143364979066561/6859660562",
+            "second": {
+              "cost_ns": 83674198521,
+              "gap_ns": 2375509461,
+              "path": "0022",
+              "regret_ns": 2375509461,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 86101707982,
+              "gap_ns": 4484151101,
+              "path": "PPPP",
+              "regret_ns": 4484151101,
+              "runner": "0003",
+              "wrong_start": "0003"
+            }
+          },
+          {
+            "p0": "132910534/1251436743",
+            "regret_ns": "743319578655928030/1251436743",
+            "second": {
+              "cost_ns": 84655573270,
+              "gap_ns": 664552670,
+              "path": "0022",
+              "regret_ns": 664552670,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 85372125940,
+              "gap_ns": 5592631045,
+              "path": "PPPP",
+              "regret_ns": 5592631045,
+              "runner": "0PPP",
+              "wrong_start": "0PPP"
+            }
+          }
+        ],
+        [
+          {
+            "p0": "1243346042/3489001043",
+            "regret_ns": "8376378771572568126/3489001043",
+            "second": {
+              "cost_ns": 85272244272,
+              "gap_ns": 3730038126,
+              "path": "0022",
+              "regret_ns": 3730038126,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 88986282398,
+              "gap_ns": 6736965003,
+              "path": "PPPP",
+              "regret_ns": 6736965003,
+              "runner": "0PPP",
+              "wrong_start": "0PPP"
+            }
+          },
+          {
+            "p0": "3570959711/8086928435",
+            "regret_ns": "16126342369540078764/8086928435",
+            "second": {
+              "cost_ns": 85193931396,
+              "gap_ns": 3570959711,
+              "path": "0022",
+              "regret_ns": 3570959711,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 88748891107,
+              "gap_ns": 4515968724,
+              "path": "PPPP",
+              "regret_ns": 4515968724,
+              "runner": "0003",
+              "wrong_start": "0003"
+            }
+          },
+          {
+            "p0": "1526756419/7991371382",
+            "regret_ns": "9869892391123697497/7991371382",
+            "second": {
+              "cost_ns": 85902931854,
+              "gap_ns": 1526756419,
+              "path": "0022",
+              "regret_ns": 1526756419,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 87413688273,
+              "gap_ns": 6464614963,
+              "path": "PPPP",
+              "regret_ns": 6464614963,
+              "runner": "0PPP",
+              "wrong_start": "0PPP"
+            }
+          },
+          {
+            "p0": "2527509461/7043660562",
+            "regret_ns": "11414614635083066561/7043660562",
+            "second": {
+              "cost_ns": 83578198521,
+              "gap_ns": 2527509461,
+              "path": "0022",
+              "regret_ns": 2527509461,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 86089707982,
+              "gap_ns": 4516151101,
+              "path": "PPPP",
+              "regret_ns": 4516151101,
+              "runner": "0003",
+              "wrong_start": "0003"
+            }
+          },
+          {
+            "p0": "163310534/1281836743",
+            "regret_ns": "913335562423928030/1281836743",
+            "second": {
+              "cost_ns": 84559573270,
+              "gap_ns": 816552670,
+              "path": "0022",
+              "regret_ns": 816552670,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 85360125940,
+              "gap_ns": 5592631045,
+              "path": "PPPP",
+              "regret_ns": 5592631045,
+              "runner": "0PPP",
+              "wrong_start": "0PPP"
+            }
+          }
+        ],
+        [
+          {
+            "p0": "3822038126/10559003129",
+            "regret_ns": "25748937094993704378/10559003129",
+            "second": {
+              "cost_ns": 85208244272,
+              "gap_ns": 3822038126,
+              "path": "0022",
+              "regret_ns": 3822038126,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 89030282398,
+              "gap_ns": 6736965003,
+              "path": "PPPP",
+              "regret_ns": 6736965003,
+              "runner": "0PPP",
+              "wrong_start": "0PPP"
+            }
+          },
+          {
+            "p0": "3662959711/7990928435",
+            "regret_ns": "15853175066480078764/7990928435",
+            "second": {
+              "cost_ns": 85129931396,
+              "gap_ns": 3662959711,
+              "path": "0022",
+              "regret_ns": 3662959711,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 88792891107,
+              "gap_ns": 4327968724,
+              "path": "PPPP",
+              "regret_ns": 4327968724,
+              "runner": "0003",
+              "wrong_start": "0003"
+            }
+          },
+          {
+            "p0": "231250917/1142519878",
+            "regret_ns": "1475122480054210659/1142519878",
+            "second": {
+              "cost_ns": 85838931854,
+              "gap_ns": 1618756419,
+              "path": "0022",
+              "regret_ns": 1618756419,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 87457688273,
+              "gap_ns": 6378882727,
+              "path": "PPPP",
+              "regret_ns": 6378882727,
+              "runner": "0003",
+              "wrong_start": "0003"
+            }
+          },
+          {
+            "p0": "2619509461/6947660562",
+            "regret_ns": "11337632757707066561/6947660562",
+            "second": {
+              "cost_ns": 83514198521,
+              "gap_ns": 2619509461,
+              "path": "0022",
+              "regret_ns": 2619509461,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 86133707982,
+              "gap_ns": 4328151101,
+              "path": "PPPP",
+              "regret_ns": 4328151101,
+              "runner": "0003",
+              "wrong_start": "0003"
+            }
+          },
+          {
+            "p0": "181710534/1300236743",
+            "regret_ns": "1016239973651928030/1300236743",
+            "second": {
+              "cost_ns": 84495573270,
+              "gap_ns": 908552670,
+              "path": "0022",
+              "regret_ns": 908552670,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 85404125940,
+              "gap_ns": 5592631045,
+              "path": "PPPP",
+              "regret_ns": 5592631045,
+              "runner": "0PPP",
+              "wrong_start": "0PPP"
+            }
+          }
+        ],
+        [
+          {
+            "p0": "3558038126/10295003129",
+            "regret_ns": "23970378334201704378/10295003129",
+            "second": {
+              "cost_ns": 85372244272,
+              "gap_ns": 3558038126,
+              "path": "0022",
+              "regret_ns": 3558038126,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 88982282398,
+              "gap_ns": 6736965003,
+              "path": "PPPP",
+              "regret_ns": 6736965003,
+              "runner": "0PPP",
+              "wrong_start": "0PPP"
+            }
+          },
+          {
+            "p0": "3398959711/7910928435",
+            "regret_ns": "15335999910168078764/7910928435",
+            "second": {
+              "cost_ns": 85293931396,
+              "gap_ns": 3398959711,
+              "path": "0022",
+              "regret_ns": 3398959711,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 88744891107,
+              "gap_ns": 4511968724,
+              "path": "PPPP",
+              "regret_ns": 4511968724,
+              "runner": "0003",
+              "wrong_start": "0003"
+            }
+          },
+          {
+            "p0": "1354756419/7819371382",
+            "regret_ns": "8757978617487697497/7819371382",
+            "second": {
+              "cost_ns": 86002931854,
+              "gap_ns": 1354756419,
+              "path": "0022",
+              "regret_ns": 1354756419,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 87409688273,
+              "gap_ns": 6464614963,
+              "path": "PPPP",
+              "regret_ns": 6464614963,
+              "runner": "0PPP",
+              "wrong_start": "0PPP"
+            }
+          },
+          {
+            "p0": "2355509461/6867660562",
+            "regret_ns": "10628414607867066561/6867660562",
+            "second": {
+              "cost_ns": 83678198521,
+              "gap_ns": 2355509461,
+              "path": "0022",
+              "regret_ns": 2355509461,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 86085707982,
+              "gap_ns": 4512151101,
+              "path": "PPPP",
+              "regret_ns": 4512151101,
+              "runner": "0003",
+              "wrong_start": "0003"
+            }
+          },
+          {
+            "p0": "128910534/1247436743",
+            "regret_ns": "720949054475928030/1247436743",
+            "second": {
+              "cost_ns": 84659573270,
+              "gap_ns": 644552670,
+              "path": "0022",
+              "regret_ns": 644552670,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 85356125940,
+              "gap_ns": 5592631045,
+              "path": "PPPP",
+              "regret_ns": 5592631045,
+              "runner": "0PPP",
+              "wrong_start": "0PPP"
+            }
+          }
+        ],
+        [
+          {
+            "p0": "3674038126/10411003129",
+            "regret_ns": "24751866274549704378/10411003129",
+            "second": {
+              "cost_ns": 85296244272,
+              "gap_ns": 3674038126,
+              "path": "0022",
+              "regret_ns": 3674038126,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 88962282398,
+              "gap_ns": 6736965003,
+              "path": "PPPP",
+              "regret_ns": 6736965003,
+              "runner": "0PPP",
+              "wrong_start": "0PPP"
+            }
+          },
+          {
+            "p0": "1171653237/2664976145",
+            "regret_ns": "5248969857133359588/2664976145",
+            "second": {
+              "cost_ns": 85217931396,
+              "gap_ns": 3514959711,
+              "path": "0022",
+              "regret_ns": 3514959711,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 88724891107,
+              "gap_ns": 4479968724,
+              "path": "PPPP",
+              "regret_ns": 4479968724,
+              "runner": "0003",
+              "wrong_start": "0003"
+            }
+          },
+          {
+            "p0": "1470756419/7935371382",
+            "regret_ns": "9507873953195697497/7935371382",
+            "second": {
+              "cost_ns": 85926931854,
+              "gap_ns": 1470756419,
+              "path": "0022",
+              "regret_ns": 1470756419,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 87389688273,
+              "gap_ns": 6464614963,
+              "path": "PPPP",
+              "regret_ns": 6464614963,
+              "runner": "0PPP",
+              "wrong_start": "0PPP"
+            }
+          },
+          {
+            "p0": "2471509461/6951660562",
+            "regret_ns": "11072735832831066561/6951660562",
+            "second": {
+              "cost_ns": 83602198521,
+              "gap_ns": 2471509461,
+              "path": "0022",
+              "regret_ns": 2471509461,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 86065707982,
+              "gap_ns": 4480151101,
+              "path": "PPPP",
+              "regret_ns": 4480151101,
+              "runner": "0003",
+              "wrong_start": "0003"
+            }
+          },
+          {
+            "p0": "152110534/1270636743",
+            "regret_ns": "850698094719928030/1270636743",
+            "second": {
+              "cost_ns": 84583573270,
+              "gap_ns": 760552670,
+              "path": "0022",
+              "regret_ns": 760552670,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 85336125940,
+              "gap_ns": 5592631045,
+              "path": "PPPP",
+              "regret_ns": 5592631045,
+              "runner": "0PPP",
+              "wrong_start": "0PPP"
+            }
+          }
+        ],
+        [
+          {
+            "p0": "3650038126/10387003129",
+            "regret_ns": "24590179114477704378/10387003129",
+            "second": {
+              "cost_ns": 85336244272,
+              "gap_ns": 3650038126,
+              "path": "0022",
+              "regret_ns": 3650038126,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 89014282398,
+              "gap_ns": 6736965003,
+              "path": "PPPP",
+              "regret_ns": 6736965003,
+              "runner": "0PPP",
+              "wrong_start": "0PPP"
+            }
+          },
+          {
+            "p0": "1163653237/2652976145",
+            "regret_ns": "5199166268497359588/2652976145",
+            "second": {
+              "cost_ns": 85257931396,
+              "gap_ns": 3490959711,
+              "path": "0022",
+              "regret_ns": 3490959711,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 88776891107,
+              "gap_ns": 4467968724,
+              "path": "PPPP",
+              "regret_ns": 4467968724,
+              "runner": "0003",
+              "wrong_start": "0003"
+            }
+          },
+          {
+            "p0": "1446756419/7911371382",
+            "regret_ns": "9352723194083697497/7911371382",
+            "second": {
+              "cost_ns": 85966931854,
+              "gap_ns": 1446756419,
+              "path": "0022",
+              "regret_ns": 1446756419,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 87441688273,
+              "gap_ns": 6464614963,
+              "path": "PPPP",
+              "regret_ns": 6464614963,
+              "runner": "0PPP",
+              "wrong_start": "0PPP"
+            }
+          },
+          {
+            "p0": "2447509461/6915660562",
+            "regret_ns": "10935842092875066561/6915660562",
+            "second": {
+              "cost_ns": 83642198521,
+              "gap_ns": 2447509461,
+              "path": "0022",
+              "regret_ns": 2447509461,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 86117707982,
+              "gap_ns": 4468151101,
+              "path": "PPPP",
+              "regret_ns": 4468151101,
+              "runner": "0003",
+              "wrong_start": "0003"
+            }
+          },
+          {
+            "p0": "147310534/1265836743",
+            "regret_ns": "823853465703928030/1265836743",
+            "second": {
+              "cost_ns": 84623573270,
+              "gap_ns": 736552670,
+              "path": "0022",
+              "regret_ns": 736552670,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 85388125940,
+              "gap_ns": 5592631045,
+              "path": "PPPP",
+              "regret_ns": 5592631045,
+              "runner": "0PPP",
+              "wrong_start": "0PPP"
+            }
+          }
+        ],
+        [
+          {
+            "p0": "72196826/204294179",
+            "regret_ns": "486387490089680478/204294179",
+            "second": {
+              "cost_ns": 85272244272,
+              "gap_ns": 3682038126,
+              "path": "0022",
+              "regret_ns": 3682038126,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 89014282398,
+              "gap_ns": 6736965003,
+              "path": "PPPP",
+              "regret_ns": 6736965003,
+              "runner": "0PPP",
+              "wrong_start": "0PPP"
+            }
+          },
+          {
+            "p0": "3522959711/8006928435",
+            "regret_ns": "15796841160036078764/8006928435",
+            "second": {
+              "cost_ns": 85193931396,
+              "gap_ns": 3522959711,
+              "path": "0022",
+              "regret_ns": 3522959711,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 88776891107,
+              "gap_ns": 4483968724,
+              "path": "PPPP",
+              "regret_ns": 4483968724,
+              "runner": "0003",
+              "wrong_start": "0003"
+            }
+          },
+          {
+            "p0": "1478756419/7943371382",
+            "regret_ns": "9559590872899697497/7943371382",
+            "second": {
+              "cost_ns": 85902931854,
+              "gap_ns": 1478756419,
+              "path": "0022",
+              "regret_ns": 1478756419,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 87441688273,
+              "gap_ns": 6464614963,
+              "path": "PPPP",
+              "regret_ns": 6464614963,
+              "runner": "0PPP",
+              "wrong_start": "0PPP"
+            }
+          },
+          {
+            "p0": "2479509461/6963660562",
+            "regret_ns": "11118495079483066561/6963660562",
+            "second": {
+              "cost_ns": 83578198521,
+              "gap_ns": 2479509461,
+              "path": "0022",
+              "regret_ns": 2479509461,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 86117707982,
+              "gap_ns": 4484151101,
+              "path": "PPPP",
+              "regret_ns": 4484151101,
+              "runner": "0003",
+              "wrong_start": "0003"
+            }
+          },
+          {
+            "p0": "153710534/1272236743",
+            "regret_ns": "859646304391928030/1272236743",
+            "second": {
+              "cost_ns": 84559573270,
+              "gap_ns": 768552670,
+              "path": "0022",
+              "regret_ns": 768552670,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 85388125940,
+              "gap_ns": 5592631045,
+              "path": "PPPP",
+              "regret_ns": 5592631045,
+              "runner": "0PPP",
+              "wrong_start": "0PPP"
+            }
+          }
+        ],
+        [
+          {
+            "p0": "3618038126/10355003129",
+            "regret_ns": "24374596234381704378/10355003129",
+            "second": {
+              "cost_ns": 85304244272,
+              "gap_ns": 3618038126,
+              "path": "0022",
+              "regret_ns": 3618038126,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 88898282398,
+              "gap_ns": 6736965003,
+              "path": "PPPP",
+              "regret_ns": 6736965003,
+              "runner": "0PPP",
+              "wrong_start": "0PPP"
+            }
+          },
+          {
+            "p0": "3458959711/8070928435",
+            "regret_ns": "15952614004708078764/8070928435",
+            "second": {
+              "cost_ns": 85225931396,
+              "gap_ns": 3458959711,
+              "path": "0022",
+              "regret_ns": 3458959711,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 88660891107,
+              "gap_ns": 4611968724,
+              "path": "PPPP",
+              "regret_ns": 4611968724,
+              "runner": "0003",
+              "wrong_start": "0003"
+            }
+          },
+          {
+            "p0": "1414756419/7879371382",
+            "regret_ns": "9145855515267697497/7879371382",
+            "second": {
+              "cost_ns": 85934931854,
+              "gap_ns": 1414756419,
+              "path": "0022",
+              "regret_ns": 1414756419,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 87325688273,
+              "gap_ns": 6464614963,
+              "path": "PPPP",
+              "regret_ns": 6464614963,
+              "runner": "0PPP",
+              "wrong_start": "0PPP"
+            }
+          },
+          {
+            "p0": "2415509461/7027660562",
+            "regret_ns": "11140694620027066561/7027660562",
+            "second": {
+              "cost_ns": 83610198521,
+              "gap_ns": 2415509461,
+              "path": "0022",
+              "regret_ns": 2415509461,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 86001707982,
+              "gap_ns": 4612151101,
+              "path": "PPPP",
+              "regret_ns": 4612151101,
+              "runner": "0003",
+              "wrong_start": "0003"
+            }
+          },
+          {
+            "p0": "140910534/1259436743",
+            "regret_ns": "788060627015928030/1259436743",
+            "second": {
+              "cost_ns": 84591573270,
+              "gap_ns": 704552670,
+              "path": "0022",
+              "regret_ns": 704552670,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 85272125940,
+              "gap_ns": 5592631045,
+              "path": "PPPP",
+              "regret_ns": 5592631045,
+              "runner": "0PPP",
+              "wrong_start": "0PPP"
+            }
+          }
+        ],
+        [
+          {
+            "p0": "403782014/1152333681",
+            "regret_ns": "906755099052952014/384111227",
+            "second": {
+              "cost_ns": 85344244272,
+              "gap_ns": 3634038126,
+              "path": "0022",
+              "regret_ns": 3634038126,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 89062282398,
+              "gap_ns": 6736965003,
+              "path": "PPPP",
+              "regret_ns": 6736965003,
+              "runner": "0PPP",
+              "wrong_start": "0PPP"
+            }
+          },
+          {
+            "p0": "3474959711/7914928435",
+            "regret_ns": "15428712434000078764/7914928435",
+            "second": {
+              "cost_ns": 85265931396,
+              "gap_ns": 3474959711,
+              "path": "0022",
+              "regret_ns": 3474959711,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 88824891107,
+              "gap_ns": 4439968724,
+              "path": "PPPP",
+              "regret_ns": 4439968724,
+              "runner": "0003",
+              "wrong_start": "0003"
+            }
+          },
+          {
+            "p0": "1430756419/7895371382",
+            "regret_ns": "9249289354675697497/7895371382",
+            "second": {
+              "cost_ns": 85974931854,
+              "gap_ns": 1430756419,
+              "path": "0022",
+              "regret_ns": 1430756419,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 87489688273,
+              "gap_ns": 6464614963,
+              "path": "PPPP",
+              "regret_ns": 6464614963,
+              "runner": "0PPP",
+              "wrong_start": "0PPP"
+            }
+          },
+          {
+            "p0": "2431509461/6871660562",
+            "regret_ns": "10796269410351066561/6871660562",
+            "second": {
+              "cost_ns": 83650198521,
+              "gap_ns": 2431509461,
+              "path": "0022",
+              "regret_ns": 2431509461,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 86165707982,
+              "gap_ns": 4440151101,
+              "path": "PPPP",
+              "regret_ns": 4440151101,
+              "runner": "0003",
+              "wrong_start": "0003"
+            }
+          },
+          {
+            "p0": "144110534/1262636743",
+            "regret_ns": "805957046359928030/1262636743",
+            "second": {
+              "cost_ns": 84631573270,
+              "gap_ns": 720552670,
+              "path": "0022",
+              "regret_ns": 720552670,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 85436125940,
+              "gap_ns": 5592631045,
+              "path": "PPPP",
+              "regret_ns": 5592631045,
+              "runner": "0PPP",
+              "wrong_start": "0PPP"
+            }
+          }
+        ],
+        [
+          {
+            "p0": "3590038126/10327003129",
+            "regret_ns": "24185961214297704378/10327003129",
+            "second": {
+              "cost_ns": 85368244272,
+              "gap_ns": 3590038126,
+              "path": "0022",
+              "regret_ns": 3590038126,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 88962282398,
+              "gap_ns": 6736965003,
+              "path": "PPPP",
+              "regret_ns": 6736965003,
+              "runner": "0PPP",
+              "wrong_start": "0PPP"
+            }
+          },
+          {
+            "p0": "3430959711/7950928435",
+            "regret_ns": "15507830587024078764/7950928435",
+            "second": {
+              "cost_ns": 85289931396,
+              "gap_ns": 3430959711,
+              "path": "0022",
+              "regret_ns": 3430959711,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 88724891107,
+              "gap_ns": 4519968724,
+              "path": "PPPP",
+              "regret_ns": 4519968724,
+              "runner": "0003",
+              "wrong_start": "0003"
+            }
+          },
+          {
+            "p0": "1386756419/7851371382",
+            "regret_ns": "8964846296303697497/7851371382",
+            "second": {
+              "cost_ns": 85998931854,
+              "gap_ns": 1386756419,
+              "path": "0022",
+              "regret_ns": 1386756419,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 87389688273,
+              "gap_ns": 6464614963,
+              "path": "PPPP",
+              "regret_ns": 6464614963,
+              "runner": "0PPP",
+              "wrong_start": "0PPP"
+            }
+          },
+          {
+            "p0": "2387509461/6907660562",
+            "regret_ns": "10791903518787066561/6907660562",
+            "second": {
+              "cost_ns": 83674198521,
+              "gap_ns": 2387509461,
+              "path": "0022",
+              "regret_ns": 2387509461,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 86065707982,
+              "gap_ns": 4520151101,
+              "path": "PPPP",
+              "regret_ns": 4520151101,
+              "runner": "0003",
+              "wrong_start": "0003"
+            }
+          },
+          {
+            "p0": "135310534/1253836743",
+            "regret_ns": "756741893163928030/1253836743",
+            "second": {
+              "cost_ns": 84655573270,
+              "gap_ns": 676552670,
+              "path": "0022",
+              "regret_ns": 676552670,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 85336125940,
+              "gap_ns": 5592631045,
+              "path": "PPPP",
+              "regret_ns": 5592631045,
+              "runner": "0PPP",
+              "wrong_start": "0PPP"
+            }
+          }
+        ]
+      ],
+      "original": [
+        {
+          "p0": "3630038126/10367003129",
+          "regret_ns": "24455439814417704378/10367003129",
+          "second": {
+            "cost_ns": 85280244272,
+            "gap_ns": 3630038126,
+            "path": "0022",
+            "regret_ns": 3630038126,
+            "runner": "PPPP",
+            "wrong_start": "PPPP"
+          },
+          "third": {
+            "cost_ns": 89026282398,
+            "gap_ns": 6736965003,
+            "path": "PPPP",
+            "regret_ns": 6736965003,
+            "runner": "0PPP",
+            "wrong_start": "0PPP"
+          }
+        },
+        {
+          "p0": "3470959711/7930928435",
+          "regret_ns": "15480371753324078764/7930928435",
+          "second": {
+            "cost_ns": 85201931396,
+            "gap_ns": 3470959711,
+            "path": "0022",
+            "regret_ns": 3470959711,
+            "runner": "PPPP",
+            "wrong_start": "PPPP"
+          },
+          "third": {
+            "cost_ns": 88788891107,
+            "gap_ns": 4459968724,
+            "path": "PPPP",
+            "regret_ns": 4459968724,
+            "runner": "0003",
+            "wrong_start": "0003"
+          }
+        },
+        {
+          "p0": "1426756419/7891371382",
+          "regret_ns": "9223430894823697497/7891371382",
+          "second": {
+            "cost_ns": 85910931854,
+            "gap_ns": 1426756419,
+            "path": "0022",
+            "regret_ns": 1426756419,
+            "runner": "PPPP",
+            "wrong_start": "PPPP"
+          },
+          "third": {
+            "cost_ns": 87453688273,
+            "gap_ns": 6464614963,
+            "path": "PPPP",
+            "regret_ns": 6464614963,
+            "runner": "0PPP",
+            "wrong_start": "0PPP"
+          }
+        },
+        {
+          "p0": "2427509461/6887660562",
+          "regret_ns": "10827058995167066561/6887660562",
+          "second": {
+            "cost_ns": 83586198521,
+            "gap_ns": 2427509461,
+            "path": "0022",
+            "regret_ns": 2427509461,
+            "runner": "PPPP",
+            "wrong_start": "PPPP"
+          },
+          "third": {
+            "cost_ns": 86129707982,
+            "gap_ns": 4460151101,
+            "path": "PPPP",
+            "regret_ns": 4460151101,
+            "runner": "0003",
+            "wrong_start": "0003"
+          }
+        },
+        {
+          "p0": "143310534/1261836743",
+          "regret_ns": "801482941523928030/1261836743",
+          "second": {
+            "cost_ns": 84567573270,
+            "gap_ns": 716552670,
+            "path": "0022",
+            "regret_ns": 716552670,
+            "runner": "PPPP",
+            "wrong_start": "PPPP"
+          },
+          "third": {
+            "cost_ns": 85400125940,
+            "gap_ns": 5592631045,
+            "path": "PPPP",
+            "regret_ns": 5592631045,
+            "runner": "0PPP",
+            "wrong_start": "0PPP"
+          }
+        }
+      ],
+      "sensitivity": {
+        "clock19": {
+          "0022 PPPP": 5
+        },
+        "clock41": {
+          "0022 PPPP": 5
+        },
+        "clock7": {
+          "0022 PPPP": 5
+        },
+        "cold": {
+          "0022 PPPP": 5
+        },
+        "elapsed": {
+          "0022 PPPP": 5
+        },
+        "fast": {
+          "0022 PPPP": 5
+        },
+        "initial": {
+          "PPPP PPPP": 5
+        },
+        "instant": {
+          "0022 PPPP": 5
+        },
+        "ready": {
+          "PPPP PPPP": 5
+        },
+        "slow": {
+          "0022 PPPP": 5
+        }
+      }
+    },
+    "pen_semeion": {
+      "matched": [
+        [
+          {
+            "p0": "4633023989/11369603272",
+            "regret_ns": "31210733421939419887/11369603272",
+            "second": {
+              "cost_ns": 84380641969,
+              "gap_ns": 4633023989,
+              "path": "0022",
+              "regret_ns": 4633023989,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 89005665958,
+              "gap_ns": 6736579283,
+              "path": "PPPP",
+              "regret_ns": 6736579283,
+              "runner": "0PPP",
+              "wrong_start": "0PPP"
+            }
+          },
+          {
+            "p0": "5396074905/10855403771",
+            "regret_ns": "29458947491964707730/10855403771",
+            "second": {
+              "cost_ns": 83380199762,
+              "gap_ns": 5396074905,
+              "path": "0022",
+              "regret_ns": 5396074905,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 88768274667,
+              "gap_ns": 5459328866,
+              "path": "PPPP",
+              "regret_ns": 5459328866,
+              "runner": "0PPP",
+              "wrong_start": "0PPP"
+            }
+          },
+          {
+            "p0": "671666495/2826409576",
+            "regret_ns": "4341806198522313285/2826409576",
+            "second": {
+              "cost_ns": 85426072348,
+              "gap_ns": 2014999485,
+              "path": "0022",
+              "regret_ns": 2014999485,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 87433071833,
+              "gap_ns": 6464229243,
+              "path": "PPPP",
+              "regret_ns": 6464229243,
+              "runner": "0PPP",
+              "wrong_start": "0PPP"
+            }
+          },
+          {
+            "p0": "4045389613/8972934898",
+            "regret_ns": "19933840513526124705/8972934898",
+            "second": {
+              "cost_ns": 82071701929,
+              "gap_ns": 4045389613,
+              "path": "0022",
+              "regret_ns": 4045389613,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 86109091542,
+              "gap_ns": 4927545285,
+              "path": "PPPP",
+              "regret_ns": 4927545285,
+              "runner": "0PPP",
+              "wrong_start": "0PPP"
+            }
+          },
+          {
+            "p0": "2306304488/7898549813",
+            "regret_ns": "12897420491044518600/7898549813",
+            "second": {
+              "cost_ns": 83081205012,
+              "gap_ns": 2306304488,
+              "path": "0022",
+              "regret_ns": 2306304488,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 85379509500,
+              "gap_ns": 5592245325,
+              "path": "PPPP",
+              "regret_ns": 5592245325,
+              "runner": "0PPP",
+              "wrong_start": "0PPP"
+            }
+          }
+        ],
+        [
+          {
+            "p0": "4733023989/11469603272",
+            "regret_ns": "31884391350239419887/11469603272",
+            "second": {
+              "cost_ns": 84372641969,
+              "gap_ns": 4733023989,
+              "path": "0022",
+              "regret_ns": 4733023989,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 89097665958,
+              "gap_ns": 6736579283,
+              "path": "PPPP",
+              "regret_ns": 6736579283,
+              "runner": "0PPP",
+              "wrong_start": "0PPP"
+            }
+          },
+          {
+            "p0": "5496074905/10955403771",
+            "regret_ns": "30004880378564707730/10955403771",
+            "second": {
+              "cost_ns": 83372199762,
+              "gap_ns": 5496074905,
+              "path": "0022",
+              "regret_ns": 5496074905,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 88860274667,
+              "gap_ns": 5459328866,
+              "path": "PPPP",
+              "regret_ns": 5459328866,
+              "runner": "0PPP",
+              "wrong_start": "0PPP"
+            }
+          },
+          {
+            "p0": "2114999485/8579228728",
+            "regret_ns": "13671841519866939855/8579228728",
+            "second": {
+              "cost_ns": 85418072348,
+              "gap_ns": 2114999485,
+              "path": "0022",
+              "regret_ns": 2114999485,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 87525071833,
+              "gap_ns": 6464229243,
+              "path": "PPPP",
+              "regret_ns": 6464229243,
+              "runner": "0PPP",
+              "wrong_start": "0PPP"
+            }
+          },
+          {
+            "p0": "4145389613/9072934898",
+            "regret_ns": "20426595042026124705/9072934898",
+            "second": {
+              "cost_ns": 82063701929,
+              "gap_ns": 4145389613,
+              "path": "0022",
+              "regret_ns": 4145389613,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 86201091542,
+              "gap_ns": 4927545285,
+              "path": "PPPP",
+              "regret_ns": 4927545285,
+              "runner": "0PPP",
+              "wrong_start": "0PPP"
+            }
+          },
+          {
+            "p0": "802101496/2666183271",
+            "regret_ns": "1495182780393835400/888727757",
+            "second": {
+              "cost_ns": 83073205012,
+              "gap_ns": 2406304488,
+              "path": "0022",
+              "regret_ns": 2406304488,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 85471509500,
+              "gap_ns": 5592245325,
+              "path": "PPPP",
+              "regret_ns": 5592245325,
+              "runner": "0PPP",
+              "wrong_start": "0PPP"
+            }
+          }
+        ],
+        [
+          {
+            "p0": "4713023989/11449603272",
+            "regret_ns": "31749659764579419887/11449603272",
+            "second": {
+              "cost_ns": 84320641969,
+              "gap_ns": 4713023989,
+              "path": "0022",
+              "regret_ns": 4713023989,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 89041665958,
+              "gap_ns": 6736579283,
+              "path": "PPPP",
+              "regret_ns": 6736579283,
+              "runner": "0PPP",
+              "wrong_start": "0PPP"
+            }
+          },
+          {
+            "p0": "5476074905/10935403771",
+            "regret_ns": "29895693801244707730/10935403771",
+            "second": {
+              "cost_ns": 83320199762,
+              "gap_ns": 5476074905,
+              "path": "0022",
+              "regret_ns": 5476074905,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 88804274667,
+              "gap_ns": 5459328866,
+              "path": "PPPP",
+              "regret_ns": 5459328866,
+              "runner": "0PPP",
+              "wrong_start": "0PPP"
+            }
+          },
+          {
+            "p0": "2094999485/8559228728",
+            "regret_ns": "13542556935006939855/8559228728",
+            "second": {
+              "cost_ns": 85366072348,
+              "gap_ns": 2094999485,
+              "path": "0022",
+              "regret_ns": 2094999485,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 87469071833,
+              "gap_ns": 6464229243,
+              "path": "PPPP",
+              "regret_ns": 6464229243,
+              "runner": "0PPP",
+              "wrong_start": "0PPP"
+            }
+          },
+          {
+            "p0": "1375129871/3017644966",
+            "regret_ns": "6776014712108708235/3017644966",
+            "second": {
+              "cost_ns": 82011701929,
+              "gap_ns": 4125389613,
+              "path": "0022",
+              "regret_ns": 4125389613,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 86145091542,
+              "gap_ns": 4927545285,
+              "path": "PPPP",
+              "regret_ns": 4927545285,
+              "runner": "0PPP",
+              "wrong_start": "0PPP"
+            }
+          },
+          {
+            "p0": "2386304488/7978549813",
+            "regret_ns": "13344800117044518600/7978549813",
+            "second": {
+              "cost_ns": 83021205012,
+              "gap_ns": 2386304488,
+              "path": "0022",
+              "regret_ns": 2386304488,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 85415509500,
+              "gap_ns": 5592245325,
+              "path": "PPPP",
+              "regret_ns": 5592245325,
+              "runner": "0PPP",
+              "wrong_start": "0PPP"
+            }
+          }
+        ],
+        [
+          {
+            "p0": "4717023989/11453603272",
+            "regret_ns": "31776606081711419887/11453603272",
+            "second": {
+              "cost_ns": 84300641969,
+              "gap_ns": 4717023989,
+              "path": "0022",
+              "regret_ns": 4717023989,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 89009665958,
+              "gap_ns": 6736579283,
+              "path": "PPPP",
+              "regret_ns": 6736579283,
+              "runner": "0PPP",
+              "wrong_start": "0PPP"
+            }
+          },
+          {
+            "p0": "5480074905/10939403771",
+            "regret_ns": "29917531116708707730/10939403771",
+            "second": {
+              "cost_ns": 83300199762,
+              "gap_ns": 5480074905,
+              "path": "0022",
+              "regret_ns": 5480074905,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 88772274667,
+              "gap_ns": 5459328866,
+              "path": "PPPP",
+              "regret_ns": 5459328866,
+              "runner": "0PPP",
+              "wrong_start": "0PPP"
+            }
+          },
+          {
+            "p0": "699666495/2854409576",
+            "regret_ns": "4522804617326313285/2854409576",
+            "second": {
+              "cost_ns": 85346072348,
+              "gap_ns": 2098999485,
+              "path": "0022",
+              "regret_ns": 2098999485,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 87437071833,
+              "gap_ns": 6464229243,
+              "path": "PPPP",
+              "regret_ns": 6464229243,
+              "runner": "0PPP",
+              "wrong_start": "0PPP"
+            }
+          },
+          {
+            "p0": "4129389613/9056934898",
+            "regret_ns": "20347754317466124705/9056934898",
+            "second": {
+              "cost_ns": 81991701929,
+              "gap_ns": 4129389613,
+              "path": "0022",
+              "regret_ns": 4129389613,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 86113091542,
+              "gap_ns": 4927545285,
+              "path": "PPPP",
+              "regret_ns": 4927545285,
+              "runner": "0PPP",
+              "wrong_start": "0PPP"
+            }
+          },
+          {
+            "p0": "2390304488/7982549813",
+            "regret_ns": "13367169098344518600/7982549813",
+            "second": {
+              "cost_ns": 83001205012,
+              "gap_ns": 2390304488,
+              "path": "0022",
+              "regret_ns": 2390304488,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 85383509500,
+              "gap_ns": 5592245325,
+              "path": "PPPP",
+              "regret_ns": 5592245325,
+              "runner": "0PPP",
+              "wrong_start": "0PPP"
+            }
+          }
+        ],
+        [
+          {
+            "p0": "4705023989/11441603272",
+            "regret_ns": "31695767130315419887/11441603272",
+            "second": {
+              "cost_ns": 84364641969,
+              "gap_ns": 4705023989,
+              "path": "0022",
+              "regret_ns": 4705023989,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 89081665958,
+              "gap_ns": 6736579283,
+              "path": "PPPP",
+              "regret_ns": 6736579283,
+              "runner": "0PPP",
+              "wrong_start": "0PPP"
+            }
+          },
+          {
+            "p0": "5468074905/10927403771",
+            "regret_ns": "29852019170316707730/10927403771",
+            "second": {
+              "cost_ns": 83364199762,
+              "gap_ns": 5468074905,
+              "path": "0022",
+              "regret_ns": 5468074905,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 88844274667,
+              "gap_ns": 5459328866,
+              "path": "PPPP",
+              "regret_ns": 5459328866,
+              "runner": "0PPP",
+              "wrong_start": "0PPP"
+            }
+          },
+          {
+            "p0": "695666495/2850409576",
+            "regret_ns": "4496947700354313285/2850409576",
+            "second": {
+              "cost_ns": 85410072348,
+              "gap_ns": 2086999485,
+              "path": "0022",
+              "regret_ns": 2086999485,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 87509071833,
+              "gap_ns": 6464229243,
+              "path": "PPPP",
+              "regret_ns": 6464229243,
+              "runner": "0PPP",
+              "wrong_start": "0PPP"
+            }
+          },
+          {
+            "p0": "242199389/532054994",
+            "regret_ns": "1193448457296830865/532054994",
+            "second": {
+              "cost_ns": 82055701929,
+              "gap_ns": 4117389613,
+              "path": "0022",
+              "regret_ns": 4117389613,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 86185091542,
+              "gap_ns": 4927545285,
+              "path": "PPPP",
+              "regret_ns": 4927545285,
+              "runner": "0PPP",
+              "wrong_start": "0PPP"
+            }
+          },
+          {
+            "p0": "2378304488/7970549813",
+            "regret_ns": "13300062154444518600/7970549813",
+            "second": {
+              "cost_ns": 83065205012,
+              "gap_ns": 2378304488,
+              "path": "0022",
+              "regret_ns": 2378304488,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 85455509500,
+              "gap_ns": 5592245325,
+              "path": "PPPP",
+              "regret_ns": 5592245325,
+              "runner": "0PPP",
+              "wrong_start": "0PPP"
+            }
+          }
+        ],
+        [
+          {
+            "p0": "4681023989/11417603272",
+            "regret_ns": "31534089227523419887/11417603272",
+            "second": {
+              "cost_ns": 84332641969,
+              "gap_ns": 4681023989,
+              "path": "0022",
+              "regret_ns": 4681023989,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 89001665958,
+              "gap_ns": 6736579283,
+              "path": "PPPP",
+              "regret_ns": 6736579283,
+              "runner": "0PPP",
+              "wrong_start": "0PPP"
+            }
+          },
+          {
+            "p0": "5444074905/10903403771",
+            "regret_ns": "29720995277532707730/10903403771",
+            "second": {
+              "cost_ns": 83332199762,
+              "gap_ns": 5444074905,
+              "path": "0022",
+              "regret_ns": 5444074905,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 88764274667,
+              "gap_ns": 5459328866,
+              "path": "PPPP",
+              "regret_ns": 5459328866,
+              "runner": "0PPP",
+              "wrong_start": "0PPP"
+            }
+          },
+          {
+            "p0": "687666495/2842409576",
+            "regret_ns": "4445233866410313285/2842409576",
+            "second": {
+              "cost_ns": 85378072348,
+              "gap_ns": 2062999485,
+              "path": "0022",
+              "regret_ns": 2062999485,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 87429071833,
+              "gap_ns": 6464229243,
+              "path": "PPPP",
+              "regret_ns": 6464229243,
+              "runner": "0PPP",
+              "wrong_start": "0PPP"
+            }
+          },
+          {
+            "p0": "4093389613/9020934898",
+            "regret_ns": "20170362687206124705/9020934898",
+            "second": {
+              "cost_ns": 82023701929,
+              "gap_ns": 4093389613,
+              "path": "0022",
+              "regret_ns": 4093389613,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 86105091542,
+              "gap_ns": 4927545285,
+              "path": "PPPP",
+              "regret_ns": 4927545285,
+              "runner": "0PPP",
+              "wrong_start": "0PPP"
+            }
+          },
+          {
+            "p0": "2354304488/7946549813",
+            "regret_ns": "13165848266644518600/7946549813",
+            "second": {
+              "cost_ns": 83033205012,
+              "gap_ns": 2354304488,
+              "path": "0022",
+              "regret_ns": 2354304488,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 85375509500,
+              "gap_ns": 5592245325,
+              "path": "PPPP",
+              "regret_ns": 5592245325,
+              "runner": "0PPP",
+              "wrong_start": "0PPP"
+            }
+          }
+        ],
+        [
+          {
+            "p0": "4629023989/11365603272",
+            "regret_ns": "31183787104807419887/11365603272",
+            "second": {
+              "cost_ns": 84420641969,
+              "gap_ns": 4629023989,
+              "path": "0022",
+              "regret_ns": 4629023989,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 89037665958,
+              "gap_ns": 6736579283,
+              "path": "PPPP",
+              "regret_ns": 6736579283,
+              "runner": "0PPP",
+              "wrong_start": "0PPP"
+            }
+          },
+          {
+            "p0": "5392074905/10851403771",
+            "regret_ns": "29437110176500707730/10851403771",
+            "second": {
+              "cost_ns": 83420199762,
+              "gap_ns": 5392074905,
+              "path": "0022",
+              "regret_ns": 5392074905,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 88800274667,
+              "gap_ns": 5459328866,
+              "path": "PPPP",
+              "regret_ns": 5459328866,
+              "runner": "0PPP",
+              "wrong_start": "0PPP"
+            }
+          },
+          {
+            "p0": "2010999485/8475228728",
+            "regret_ns": "12999561678594939855/8475228728",
+            "second": {
+              "cost_ns": 85466072348,
+              "gap_ns": 2010999485,
+              "path": "0022",
+              "regret_ns": 2010999485,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 87465071833,
+              "gap_ns": 6464229243,
+              "path": "PPPP",
+              "regret_ns": 6464229243,
+              "runner": "0PPP",
+              "wrong_start": "0PPP"
+            }
+          },
+          {
+            "p0": "1347129871/2989644966",
+            "regret_ns": "2212681148042902745/996548322",
+            "second": {
+              "cost_ns": 82111701929,
+              "gap_ns": 4041389613,
+              "path": "0022",
+              "regret_ns": 4041389613,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 86141091542,
+              "gap_ns": 4927545285,
+              "path": "PPPP",
+              "regret_ns": 4927545285,
+              "runner": "0PPP",
+              "wrong_start": "0PPP"
+            }
+          },
+          {
+            "p0": "2302304488/7894549813",
+            "regret_ns": "12875051509744518600/7894549813",
+            "second": {
+              "cost_ns": 83121205012,
+              "gap_ns": 2302304488,
+              "path": "0022",
+              "regret_ns": 2302304488,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 85411509500,
+              "gap_ns": 5592245325,
+              "path": "PPPP",
+              "regret_ns": 5592245325,
+              "runner": "0PPP",
+              "wrong_start": "0PPP"
+            }
+          }
+        ],
+        [
+          {
+            "p0": "4741023989/11477603272",
+            "regret_ns": "31938283984503419887/11477603272",
+            "second": {
+              "cost_ns": 84316641969,
+              "gap_ns": 4741023989,
+              "path": "0022",
+              "regret_ns": 4741023989,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 89053665958,
+              "gap_ns": 6736579283,
+              "path": "PPPP",
+              "regret_ns": 6736579283,
+              "runner": "0PPP",
+              "wrong_start": "0PPP"
+            }
+          },
+          {
+            "p0": "5504074905/10963403771",
+            "regret_ns": "30048555009492707730/10963403771",
+            "second": {
+              "cost_ns": 83316199762,
+              "gap_ns": 5504074905,
+              "path": "0022",
+              "regret_ns": 5504074905,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 88816274667,
+              "gap_ns": 5459328866,
+              "path": "PPPP",
+              "regret_ns": 5459328866,
+              "runner": "0PPP",
+              "wrong_start": "0PPP"
+            }
+          },
+          {
+            "p0": "707666495/2862409576",
+            "regret_ns": "4574518451270313285/2862409576",
+            "second": {
+              "cost_ns": 85362072348,
+              "gap_ns": 2122999485,
+              "path": "0022",
+              "regret_ns": 2122999485,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 87481071833,
+              "gap_ns": 6464229243,
+              "path": "PPPP",
+              "regret_ns": 6464229243,
+              "runner": "0PPP",
+              "wrong_start": "0PPP"
+            }
+          },
+          {
+            "p0": "4153389613/9080934898",
+            "regret_ns": "20466015404306124705/9080934898",
+            "second": {
+              "cost_ns": 82007701929,
+              "gap_ns": 4153389613,
+              "path": "0022",
+              "regret_ns": 4153389613,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 86157091542,
+              "gap_ns": 4927545285,
+              "path": "PPPP",
+              "regret_ns": 4927545285,
+              "runner": "0PPP",
+              "wrong_start": "0PPP"
+            }
+          },
+          {
+            "p0": "2414304488/8006549813",
+            "regret_ns": "13501382986144518600/8006549813",
+            "second": {
+              "cost_ns": 83017205012,
+              "gap_ns": 2414304488,
+              "path": "0022",
+              "regret_ns": 2414304488,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 85427509500,
+              "gap_ns": 5592245325,
+              "path": "PPPP",
+              "regret_ns": 5592245325,
+              "runner": "0PPP",
+              "wrong_start": "0PPP"
+            }
+          }
+        ],
+        [
+          {
+            "p0": "4653023989/11389603272",
+            "regret_ns": "31345465007599419887/11389603272",
+            "second": {
+              "cost_ns": 84420641969,
+              "gap_ns": 4653023989,
+              "path": "0022",
+              "regret_ns": 4653023989,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 89065665958,
+              "gap_ns": 6736579283,
+              "path": "PPPP",
+              "regret_ns": 6736579283,
+              "runner": "0PPP",
+              "wrong_start": "0PPP"
+            }
+          },
+          {
+            "p0": "5416074905/10875403771",
+            "regret_ns": "29568134069284707730/10875403771",
+            "second": {
+              "cost_ns": 83420199762,
+              "gap_ns": 5416074905,
+              "path": "0022",
+              "regret_ns": 5416074905,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 88828274667,
+              "gap_ns": 5459328866,
+              "path": "PPPP",
+              "regret_ns": 5459328866,
+              "runner": "0PPP",
+              "wrong_start": "0PPP"
+            }
+          },
+          {
+            "p0": "2034999485/8499228728",
+            "regret_ns": "13154703180426939855/8499228728",
+            "second": {
+              "cost_ns": 85466072348,
+              "gap_ns": 2034999485,
+              "path": "0022",
+              "regret_ns": 2034999485,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 87493071833,
+              "gap_ns": 6464229243,
+              "path": "PPPP",
+              "regret_ns": 6464229243,
+              "runner": "0PPP",
+              "wrong_start": "0PPP"
+            }
+          },
+          {
+            "p0": "1355129871/2997644966",
+            "regret_ns": "6677463806408708235/2997644966",
+            "second": {
+              "cost_ns": 82111701929,
+              "gap_ns": 4065389613,
+              "path": "0022",
+              "regret_ns": 4065389613,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 86169091542,
+              "gap_ns": 4927545285,
+              "path": "PPPP",
+              "regret_ns": 4927545285,
+              "runner": "0PPP",
+              "wrong_start": "0PPP"
+            }
+          },
+          {
+            "p0": "2326304488/7918549813",
+            "regret_ns": "13009265397544518600/7918549813",
+            "second": {
+              "cost_ns": 83121205012,
+              "gap_ns": 2326304488,
+              "path": "0022",
+              "regret_ns": 2326304488,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 85439509500,
+              "gap_ns": 5592245325,
+              "path": "PPPP",
+              "regret_ns": 5592245325,
+              "runner": "0PPP",
+              "wrong_start": "0PPP"
+            }
+          }
+        ],
+        [
+          {
+            "p0": "4617023989/11353603272",
+            "regret_ns": "31102948153411419887/11353603272",
+            "second": {
+              "cost_ns": 84392641969,
+              "gap_ns": 4617023989,
+              "path": "0022",
+              "regret_ns": 4617023989,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 89065665958,
+              "gap_ns": 6736579283,
+              "path": "PPPP",
+              "regret_ns": 6736579283,
+              "runner": "0PPP",
+              "wrong_start": "0PPP"
+            }
+          },
+          {
+            "p0": "5380074905/10839403771",
+            "regret_ns": "29371598230108707730/10839403771",
+            "second": {
+              "cost_ns": 83392199762,
+              "gap_ns": 5380074905,
+              "path": "0022",
+              "regret_ns": 5380074905,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 88828274667,
+              "gap_ns": 5459328866,
+              "path": "PPPP",
+              "regret_ns": 5459328866,
+              "runner": "0PPP",
+              "wrong_start": "0PPP"
+            }
+          },
+          {
+            "p0": "117588205/497836984",
+            "regret_ns": "760117113392878815/497836984",
+            "second": {
+              "cost_ns": 85438072348,
+              "gap_ns": 1998999485,
+              "path": "0022",
+              "regret_ns": 1998999485,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 87493071833,
+              "gap_ns": 6464229243,
+              "path": "PPPP",
+              "regret_ns": 6464229243,
+              "runner": "0PPP",
+              "wrong_start": "0PPP"
+            }
+          },
+          {
+            "p0": "1343129871/2985644966",
+            "regret_ns": "6618333262988708235/2985644966",
+            "second": {
+              "cost_ns": 82083701929,
+              "gap_ns": 4029389613,
+              "path": "0022",
+              "regret_ns": 4029389613,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 86169091542,
+              "gap_ns": 4927545285,
+              "path": "PPPP",
+              "regret_ns": 4927545285,
+              "runner": "0PPP",
+              "wrong_start": "0PPP"
+            }
+          },
+          {
+            "p0": "2290304488/7882549813",
+            "regret_ns": "12807944565844518600/7882549813",
+            "second": {
+              "cost_ns": 83093205012,
+              "gap_ns": 2290304488,
+              "path": "0022",
+              "regret_ns": 2290304488,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 85439509500,
+              "gap_ns": 5592245325,
+              "path": "PPPP",
+              "regret_ns": 5592245325,
+              "runner": "0PPP",
+              "wrong_start": "0PPP"
+            }
+          }
+        ],
+        [
+          {
+            "p0": "4717023989/11453603272",
+            "regret_ns": "31776606081711419887/11453603272",
+            "second": {
+              "cost_ns": 84340641969,
+              "gap_ns": 4717023989,
+              "path": "0022",
+              "regret_ns": 4717023989,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 89045665958,
+              "gap_ns": 6736579283,
+              "path": "PPPP",
+              "regret_ns": 6736579283,
+              "runner": "0PPP",
+              "wrong_start": "0PPP"
+            }
+          },
+          {
+            "p0": "5480074905/10939403771",
+            "regret_ns": "29917531116708707730/10939403771",
+            "second": {
+              "cost_ns": 83340199762,
+              "gap_ns": 5480074905,
+              "path": "0022",
+              "regret_ns": 5480074905,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 88808274667,
+              "gap_ns": 5459328866,
+              "path": "PPPP",
+              "regret_ns": 5459328866,
+              "runner": "0PPP",
+              "wrong_start": "0PPP"
+            }
+          },
+          {
+            "p0": "699666495/2854409576",
+            "regret_ns": "4522804617326313285/2854409576",
+            "second": {
+              "cost_ns": 85386072348,
+              "gap_ns": 2098999485,
+              "path": "0022",
+              "regret_ns": 2098999485,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 87473071833,
+              "gap_ns": 6464229243,
+              "path": "PPPP",
+              "regret_ns": 6464229243,
+              "runner": "0PPP",
+              "wrong_start": "0PPP"
+            }
+          },
+          {
+            "p0": "4129389613/9056934898",
+            "regret_ns": "20347754317466124705/9056934898",
+            "second": {
+              "cost_ns": 82031701929,
+              "gap_ns": 4129389613,
+              "path": "0022",
+              "regret_ns": 4129389613,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 86149091542,
+              "gap_ns": 4927545285,
+              "path": "PPPP",
+              "regret_ns": 4927545285,
+              "runner": "0PPP",
+              "wrong_start": "0PPP"
+            }
+          },
+          {
+            "p0": "2390304488/7982549813",
+            "regret_ns": "13367169098344518600/7982549813",
+            "second": {
+              "cost_ns": 83041205012,
+              "gap_ns": 2390304488,
+              "path": "0022",
+              "regret_ns": 2390304488,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 85419509500,
+              "gap_ns": 5592245325,
+              "path": "PPPP",
+              "regret_ns": 5592245325,
+              "runner": "0PPP",
+              "wrong_start": "0PPP"
+            }
+          }
+        ],
+        [
+          {
+            "p0": "4733023989/11469603272",
+            "regret_ns": "31884391350239419887/11469603272",
+            "second": {
+              "cost_ns": 84340641969,
+              "gap_ns": 4733023989,
+              "path": "0022",
+              "regret_ns": 4733023989,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 89081665958,
+              "gap_ns": 6736579283,
+              "path": "PPPP",
+              "regret_ns": 6736579283,
+              "runner": "0PPP",
+              "wrong_start": "0PPP"
+            }
+          },
+          {
+            "p0": "5496074905/10955403771",
+            "regret_ns": "30004880378564707730/10955403771",
+            "second": {
+              "cost_ns": 83340199762,
+              "gap_ns": 5496074905,
+              "path": "0022",
+              "regret_ns": 5496074905,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 88844274667,
+              "gap_ns": 5459328866,
+              "path": "PPPP",
+              "regret_ns": 5459328866,
+              "runner": "0PPP",
+              "wrong_start": "0PPP"
+            }
+          },
+          {
+            "p0": "2114999485/8579228728",
+            "regret_ns": "13671841519866939855/8579228728",
+            "second": {
+              "cost_ns": 85386072348,
+              "gap_ns": 2114999485,
+              "path": "0022",
+              "regret_ns": 2114999485,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 87509071833,
+              "gap_ns": 6464229243,
+              "path": "PPPP",
+              "regret_ns": 6464229243,
+              "runner": "0PPP",
+              "wrong_start": "0PPP"
+            }
+          },
+          {
+            "p0": "4145389613/9072934898",
+            "regret_ns": "20426595042026124705/9072934898",
+            "second": {
+              "cost_ns": 82031701929,
+              "gap_ns": 4145389613,
+              "path": "0022",
+              "regret_ns": 4145389613,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 86185091542,
+              "gap_ns": 4927545285,
+              "path": "PPPP",
+              "regret_ns": 4927545285,
+              "runner": "0PPP",
+              "wrong_start": "0PPP"
+            }
+          },
+          {
+            "p0": "802101496/2666183271",
+            "regret_ns": "1495182780393835400/888727757",
+            "second": {
+              "cost_ns": 83041205012,
+              "gap_ns": 2406304488,
+              "path": "0022",
+              "regret_ns": 2406304488,
+              "runner": "PPPP",
+              "wrong_start": "PPPP"
+            },
+            "third": {
+              "cost_ns": 85455509500,
+              "gap_ns": 5592245325,
+              "path": "PPPP",
+              "regret_ns": 5592245325,
+              "runner": "0PPP",
+              "wrong_start": "0PPP"
+            }
+          }
+        ]
+      ],
+      "original": [
+        {
+          "p0": "4681023989/11417603272",
+          "regret_ns": "31534089227523419887/11417603272",
+          "second": {
+            "cost_ns": 84368641969,
+            "gap_ns": 4681023989,
+            "path": "0022",
+            "regret_ns": 4681023989,
+            "runner": "PPPP",
+            "wrong_start": "PPPP"
+          },
+          "third": {
+            "cost_ns": 89017665958,
+            "gap_ns": 6736579283,
+            "path": "PPPP",
+            "regret_ns": 6736579283,
+            "runner": "0PPP",
+            "wrong_start": "0PPP"
+          }
+        },
+        {
+          "p0": "5444074905/10903403771",
+          "regret_ns": "29720995277532707730/10903403771",
+          "second": {
+            "cost_ns": 83368199762,
+            "gap_ns": 5444074905,
+            "path": "0022",
+            "regret_ns": 5444074905,
+            "runner": "PPPP",
+            "wrong_start": "PPPP"
+          },
+          "third": {
+            "cost_ns": 88780274667,
+            "gap_ns": 5459328866,
+            "path": "PPPP",
+            "regret_ns": 5459328866,
+            "runner": "0PPP",
+            "wrong_start": "0PPP"
+          }
+        },
+        {
+          "p0": "687666495/2842409576",
+          "regret_ns": "4445233866410313285/2842409576",
+          "second": {
+            "cost_ns": 85414072348,
+            "gap_ns": 2062999485,
+            "path": "0022",
+            "regret_ns": 2062999485,
+            "runner": "PPPP",
+            "wrong_start": "PPPP"
+          },
+          "third": {
+            "cost_ns": 87445071833,
+            "gap_ns": 6464229243,
+            "path": "PPPP",
+            "regret_ns": 6464229243,
+            "runner": "0PPP",
+            "wrong_start": "0PPP"
+          }
+        },
+        {
+          "p0": "4093389613/9020934898",
+          "regret_ns": "20170362687206124705/9020934898",
+          "second": {
+            "cost_ns": 82059701929,
+            "gap_ns": 4093389613,
+            "path": "0022",
+            "regret_ns": 4093389613,
+            "runner": "PPPP",
+            "wrong_start": "PPPP"
+          },
+          "third": {
+            "cost_ns": 86121091542,
+            "gap_ns": 4927545285,
+            "path": "PPPP",
+            "regret_ns": 4927545285,
+            "runner": "0PPP",
+            "wrong_start": "0PPP"
+          }
+        },
+        {
+          "p0": "2354304488/7946549813",
+          "regret_ns": "13165848266644518600/7946549813",
+          "second": {
+            "cost_ns": 83069205012,
+            "gap_ns": 2354304488,
+            "path": "0022",
+            "regret_ns": 2354304488,
+            "runner": "PPPP",
+            "wrong_start": "PPPP"
+          },
+          "third": {
+            "cost_ns": 85391509500,
+            "gap_ns": 5592245325,
+            "path": "PPPP",
+            "regret_ns": 5592245325,
+            "runner": "0PPP",
+            "wrong_start": "0PPP"
+          }
+        }
+      ],
+      "sensitivity": {
+        "clock19": {
+          "0022 PPPP": 5
+        },
+        "clock41": {
+          "0022 PPPP": 5
+        },
+        "clock7": {
+          "0022 PPPP": 5
+        },
+        "cold": {
+          "0022 PPPP": 5
+        },
+        "elapsed": {
+          "0022 PPPP": 5
+        },
+        "fast": {
+          "0022 PPPP": 5
+        },
+        "initial": {
+          "PPPP PPPP": 5
+        },
+        "instant": {
+          "0022 PPPP": 5
+        },
+        "ready": {
+          "PPPP PPPP": 5
+        },
+        "slow": {
+          "0022 PPPP": 5
+        }
+      }
+    }
+  },
+  "savings": {
+    "optical": [
+      66662,
+      66662,
+      66662
+    ],
+    "pen_optical": [
+      66662,
+      66662,
+      66662
+    ],
+    "pen_semeion": [
+      66662,
+      66662,
+      66662
+    ],
+    "semeion": [
+      66662,
+      66662,
+      66662
+    ],
+    "zero": [
+      66662,
+      66662,
+      66662
+    ]
+  },
+  "sources": {
+    "journal/comparison.json": "a8637bf8e31b43e8ea031c629d9e1c90b43fc2046c9064bd1f46b3731fb08f19",
+    "journal/device/results.json": "5492de1573876046e5aee604a5e67feb0ccff231ba40938b101fea3600c7c426",
+    "journal/diverse/results.json": "1225231c937be7646ff9ff6763ca343e9648d50cc9a699cf8cc83e60015ecc08",
+    "journal/stale/results.json": "617130dc9e857182f652f8e670deb5ced87eb54191eef90edd272e4ef2d7fe5f"
+  }
+}

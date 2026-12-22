@@ -1,0 +1,3561 @@
+{
+  "cases": {
+    "pen_optical": {
+      "2": [
+        {
+          "margin_ns": 2312816005,
+          "paths": {
+            "0000": {
+              "before": 0,
+              "cost_ns": 219810144153,
+              "saving_ns": 0
+            },
+            "0003": {
+              "before": 0,
+              "cost_ns": 239459321330,
+              "saving_ns": 0
+            },
+            "000P": {
+              "before": 0,
+              "cost_ns": 234095037841,
+              "saving_ns": 0
+            },
+            "0022": {
+              "before": 4030,
+              "cost_ns": 82482495853,
+              "saving_ns": 2797748419
+            },
+            "0023": {
+              "before": 4030,
+              "cost_ns": 102137337670,
+              "saving_ns": 2797748419
+            },
+            "002P": {
+              "before": 4030,
+              "cost_ns": 96773054181,
+              "saving_ns": 2797748419
+            },
+            "00P3": {
+              "before": 6728,
+              "cost_ns": 110377089018,
+              "saving_ns": 4989215680
+            },
+            "00PP": {
+              "before": 6728,
+              "cost_ns": 90695071681,
+              "saving_ns": 4989215680
+            },
+            "0111": {
+              "before": 0,
+              "cost_ns": 181872322751,
+              "saving_ns": 0
+            },
+            "0113": {
+              "before": 0,
+              "cost_ns": 201524365408,
+              "saving_ns": 0
+            },
+            "011P": {
+              "before": 0,
+              "cost_ns": 196160081919,
+              "saving_ns": 0
+            },
+            "0122": {
+              "before": 5250,
+              "cost_ns": 93110907670,
+              "saving_ns": 3645180000
+            },
+            "0123": {
+              "before": 5250,
+              "cost_ns": 112765749487,
+              "saving_ns": 3645180000
+            },
+            "012P": {
+              "before": 5250,
+              "cost_ns": 107401465998,
+              "saving_ns": 3645180000
+            },
+            "01P3": {
+              "before": 8766,
+              "cost_ns": 120341633136,
+              "saving_ns": 6500514960
+            },
+            "01PP": {
+              "before": 8766,
+              "cost_ns": 100659615799,
+              "saving_ns": 6500514960
+            },
+            "0P22": {
+              "before": 11550,
+              "cost_ns": 91541881741,
+              "saving_ns": 8019056419
+            },
+            "0P23": {
+              "before": 11550,
+              "cost_ns": 111196723558,
+              "saving_ns": 8019056419
+            },
+            "0P2P": {
+              "before": 11550,
+              "cost_ns": 91532276861,
+              "saving_ns": 8019056419
+            },
+            "0PP3": {
+              "before": 0,
+              "cost_ns": 115329264738,
+              "saving_ns": 0
+            },
+            "0PPP": {
+              "before": 0,
+              "cost_ns": 95647247401,
+              "saving_ns": 0
+            },
+            "P111": {
+              "before": 0,
+              "cost_ns": 189453091596,
+              "saving_ns": 0
+            },
+            "P113": {
+              "before": 0,
+              "cost_ns": 209105134253,
+              "saving_ns": 0
+            },
+            "P11P": {
+              "before": 0,
+              "cost_ns": 189440687556,
+              "saving_ns": 0
+            },
+            "P122": {
+              "before": 5250,
+              "cost_ns": 100691676515,
+              "saving_ns": 3645180000
+            },
+            "P123": {
+              "before": 5250,
+              "cost_ns": 120346518332,
+              "saving_ns": 3645180000
+            },
+            "P12P": {
+              "before": 5250,
+              "cost_ns": 100682071635,
+              "saving_ns": 3645180000
+            },
+            "P1P3": {
+              "before": 0,
+              "cost_ns": 120122753733,
+              "saving_ns": 0
+            },
+            "P1PP": {
+              "before": 0,
+              "cost_ns": 100440736396,
+              "saving_ns": 0
+            },
+            "PP22": {
+              "before": 11550,
+              "cost_ns": 84804916738,
+              "saving_ns": 8019056419
+            },
+            "PP23": {
+              "before": 11550,
+              "cost_ns": 104459758555,
+              "saving_ns": 8019056419
+            },
+            "PP2P": {
+              "before": 11550,
+              "cost_ns": 84795311858,
+              "saving_ns": 8019056419
+            },
+            "PPP3": {
+              "before": 0,
+              "cost_ns": 108592299735,
+              "saving_ns": 0
+            },
+            "PPPP": {
+              "before": 0,
+              "cost_ns": 88910282398,
+              "saving_ns": 0
+            }
+          },
+          "runner": "PP2P",
+          "winner": "0022"
+        },
+        {
+          "margin_ns": 2621978211,
+          "paths": {
+            "0000": {
+              "before": 0,
+              "cost_ns": 218532893736,
+              "saving_ns": 0
+            },
+            "0003": {
+              "before": 0,
+              "cost_ns": 236312859831,
+              "saving_ns": 0
+            },
+            "000P": {
+              "before": 0,
+              "cost_ns": 232580396133,
+              "saving_ns": 0
+            },
+            "0022": {
+              "before": 4594,
+              "cost_ns": 82012329436,
+              "saving_ns": 3189601960
+            },
+            "0023": {
+              "before": 4594,
+              "cost_ns": 99797960171,
+              "saving_ns": 3189601960
+            },
+            "002P": {
+              "before": 4594,
+              "cost_ns": 96065496473,
+              "saving_ns": 3189601960
+            },
+            "00P3": {
+              "before": 6617,
+              "cost_ns": 107076019911,
+              "saving_ns": 4906431997
+            },
+            "00PP": {
+              "before": 6617,
+              "cost_ns": 89263213656,
+              "saving_ns": 4906431997
+            },
+            "0111": {
+              "before": 0,
+              "cost_ns": 186131386503,
+              "saving_ns": 0
+            },
+            "0113": {
+              "before": 0,
+              "cost_ns": 203914218078,
+              "saving_ns": 0
+            },
+            "011P": {
+              "before": 0,
+              "cost_ns": 200181754380,
+              "saving_ns": 0
+            },
+            "0122": {
+              "before": 5985,
+              "cost_ns": 98058583763,
+              "saving_ns": 4155505200
+            },
+            "0123": {
+              "before": 5985,
+              "cost_ns": 115844214498,
+              "saving_ns": 4155505200
+            },
+            "012P": {
+              "before": 5985,
+              "cost_ns": 112111750800,
+              "saving_ns": 4155505200
+            },
+            "01P3": {
+              "before": 8621,
+              "cost_ns": 122601768838,
+              "saving_ns": 6392840637
+            },
+            "01PP": {
+              "before": 8621,
+              "cost_ns": 104788962583,
+              "saving_ns": 6392840637
+            },
+            "0P22": {
+              "before": 13167,
+              "cost_ns": 90103627113,
+              "saving_ns": 9141606880
+            },
+            "0P23": {
+              "before": 13167,
+              "cost_ns": 107889257848,
+              "saving_ns": 9141606880
+            },
+            "0P2P": {
+              "before": 13167,
+              "cost_ns": 90094022233,
+              "saving_ns": 9141606880
+            },
+            "0PP3": {
+              "before": 0,
+              "cost_ns": 111945411948,
+              "saving_ns": 0
+            },
+            "0PPP": {
+              "before": 0,
+              "cost_ns": 94132605693,
+              "saving_ns": 0
+            },
+            "P111": {
+              "before": 0,
+              "cost_ns": 194752014474,
+              "saving_ns": 0
+            },
+            "P113": {
+              "before": 0,
+              "cost_ns": 212534846049,
+              "saving_ns": 0
+            },
+            "P11P": {
+              "before": 0,
+              "cost_ns": 194739610434,
+              "saving_ns": 0
+            },
+            "P122": {
+              "before": 5985,
+              "cost_ns": 106679211734,
+              "saving_ns": 4155505200
+            },
+            "P123": {
+              "before": 5985,
+              "cost_ns": 124464842469,
+              "saving_ns": 4155505200
+            },
+            "P12P": {
+              "before": 5985,
+              "cost_ns": 106669606854,
+              "saving_ns": 4155505200
+            },
+            "P1P3": {
+              "before": 0,
+              "cost_ns": 123552465529,
+              "saving_ns": 0
+            },
+            "P1PP": {
+              "before": 0,
+              "cost_ns": 105739659274,
+              "saving_ns": 0
+            },
+            "PP22": {
+              "before": 13167,
+              "cost_ns": 84643912527,
+              "saving_ns": 9141606880
+            },
+            "PP23": {
+              "before": 13167,
+              "cost_ns": 102429543262,
+              "saving_ns": 9141606880
+            },
+            "PP2P": {
+              "before": 13167,
+              "cost_ns": 84634307647,
+              "saving_ns": 9141606880
+            },
+            "PPP3": {
+              "before": 0,
+              "cost_ns": 106485697362,
+              "saving_ns": 0
+            },
+            "PPPP": {
+              "before": 0,
+              "cost_ns": 88672891107,
+              "saving_ns": 0
+            }
+          },
+          "runner": "PP2P",
+          "winner": "0022"
+        },
+        {
+          "margin_ns": 461935240,
+          "paths": {
+            "0000": {
+              "before": 0,
+              "cost_ns": 219537794113,
+              "saving_ns": 0
+            },
+            "0003": {
+              "before": 0,
+              "cost_ns": 237028571000,
+              "saving_ns": 0
+            },
+            "000P": {
+              "before": 0,
+              "cost_ns": 232250093676,
+              "saving_ns": 0
+            },
+            "0022": {
+              "before": 4455,
+              "cost_ns": 82818320813,
+              "saving_ns": 3092611041
+            },
+            "0023": {
+              "before": 4455,
+              "cost_ns": 100314762340,
+              "saving_ns": 3092611041
+            },
+            "002P": {
+              "before": 4455,
+              "cost_ns": 95536285016,
+              "saving_ns": 3092611041
+            },
+            "00P3": {
+              "before": 5988,
+              "cost_ns": 106922498963,
+              "saving_ns": 4440461280
+            },
+            "00PP": {
+              "before": 5988,
+              "cost_ns": 89398881916,
+              "saving_ns": 4440461280
+            },
+            "0111": {
+              "before": 0,
+              "cost_ns": 187283643799,
+              "saving_ns": 0
+            },
+            "0113": {
+              "before": 0,
+              "cost_ns": 204777286166,
+              "saving_ns": 0
+            },
+            "011P": {
+              "before": 0,
+              "cost_ns": 199998808842,
+              "saving_ns": 0
+            },
+            "0122": {
+              "before": 5804,
+              "cost_ns": 99040613979,
+              "saving_ns": 4029832361
+            },
+            "0123": {
+              "before": 5804,
+              "cost_ns": 116537055506,
+              "saving_ns": 4029832361
+            },
+            "012P": {
+              "before": 5804,
+              "cost_ns": 111758578182,
+              "saving_ns": 4029832361
+            },
+            "01P3": {
+              "before": 7802,
+              "cost_ns": 122736823609,
+              "saving_ns": 5785651120
+            },
+            "01PP": {
+              "before": 7802,
+              "cost_ns": 105213206562,
+              "saving_ns": 5785651120
+            },
+            "0P22": {
+              "before": 12768,
+              "cost_ns": 89754475896,
+              "saving_ns": 8864555721
+            },
+            "0P23": {
+              "before": 12768,
+              "cost_ns": 107250917423,
+              "saving_ns": 8864555721
+            },
+            "0P2P": {
+              "before": 12768,
+              "cost_ns": 89744871016,
+              "saving_ns": 8864555721
+            },
+            "0PP3": {
+              "before": 0,
+              "cost_ns": 111325920283,
+              "saving_ns": 0
+            },
+            "0PPP": {
+              "before": 0,
+              "cost_ns": 93802303236,
+              "saving_ns": 0
+            },
+            "P111": {
+              "before": 0,
+              "cost_ns": 193564168559,
+              "saving_ns": 0
+            },
+            "P113": {
+              "before": 0,
+              "cost_ns": 211057810926,
+              "saving_ns": 0
+            },
+            "P11P": {
+              "before": 0,
+              "cost_ns": 193551764519,
+              "saving_ns": 0
+            },
+            "P122": {
+              "before": 5804,
+              "cost_ns": 105321138739,
+              "saving_ns": 4029832361
+            },
+            "P123": {
+              "before": 5804,
+              "cost_ns": 122817580266,
+              "saving_ns": 4029832361
+            },
+            "P12P": {
+              "before": 5804,
+              "cost_ns": 105311533859,
+              "saving_ns": 4029832361
+            },
+            "P1P3": {
+              "before": 0,
+              "cost_ns": 122075430406,
+              "saving_ns": 0
+            },
+            "P1PP": {
+              "before": 0,
+              "cost_ns": 104551813359,
+              "saving_ns": 0
+            },
+            "PP22": {
+              "before": 12768,
+              "cost_ns": 83289860933,
+              "saving_ns": 8864555721
+            },
+            "PP23": {
+              "before": 12768,
+              "cost_ns": 100786302460,
+              "saving_ns": 8864555721
+            },
+            "PP2P": {
+              "before": 12768,
+              "cost_ns": 83280256053,
+              "saving_ns": 8864555721
+            },
+            "PPP3": {
+              "before": 0,
+              "cost_ns": 104861305320,
+              "saving_ns": 0
+            },
+            "PPPP": {
+              "before": 0,
+              "cost_ns": 87337688273,
+              "saving_ns": 0
+            }
+          },
+          "runner": "PP2P",
+          "winner": "0022"
+        },
+        {
+          "margin_ns": 1155323787,
+          "paths": {
+            "0000": {
+              "before": 0,
+              "cost_ns": 218001110155,
+              "saving_ns": 0
+            },
+            "0003": {
+              "before": 0,
+              "cost_ns": 233653859083,
+              "saving_ns": 0
+            },
+            "000P": {
+              "before": 0,
+              "cost_ns": 229389429427,
+              "saving_ns": 0
+            },
+            "0022": {
+              "before": 4084,
+              "cost_ns": 80750735855,
+              "saving_ns": 2835462666
+            },
+            "0023": {
+              "before": 4084,
+              "cost_ns": 96409149423,
+              "saving_ns": 2835462666
+            },
+            "002P": {
+              "before": 4084,
+              "cost_ns": 92144719767,
+              "saving_ns": 2835462666
+            },
+            "00P3": {
+              "before": 5365,
+              "cost_ns": 102685798635,
+              "saving_ns": 3978469400
+            },
+            "00PP": {
+              "before": 5365,
+              "cost_ns": 87000209547,
+              "saving_ns": 3978469400
+            },
+            "0111": {
+              "before": 0,
+              "cost_ns": 179391876754,
+              "saving_ns": 0
+            },
+            "0113": {
+              "before": 0,
+              "cost_ns": 195047491162,
+              "saving_ns": 0
+            },
+            "011P": {
+              "before": 0,
+              "cost_ns": 190783061506,
+              "saving_ns": 0
+            },
+            "0122": {
+              "before": 5321,
+              "cost_ns": 90696314574,
+              "saving_ns": 3694315346
+            },
+            "0123": {
+              "before": 5321,
+              "cost_ns": 106354728142,
+              "saving_ns": 3694315346
+            },
+            "012P": {
+              "before": 5321,
+              "cost_ns": 102090298486,
+              "saving_ns": 3694315346
+            },
+            "01P3": {
+              "before": 6991,
+              "cost_ns": 112284863522,
+              "saving_ns": 5183835912
+            },
+            "01PP": {
+              "before": 6991,
+              "cost_ns": 96599274434,
+              "saving_ns": 5183835912
+            },
+            "0P22": {
+              "before": 11705,
+              "cost_ns": 86843595527,
+              "saving_ns": 8126722466
+            },
+            "0P23": {
+              "before": 11705,
+              "cost_ns": 102502009095,
+              "saving_ns": 8126722466
+            },
+            "0P2P": {
+              "before": 11705,
+              "cost_ns": 86833990647,
+              "saving_ns": 8126722466
+            },
+            "0PP3": {
+              "before": 0,
+              "cost_ns": 106627228075,
+              "saving_ns": 0
+            },
+            "0PPP": {
+              "before": 0,
+              "cost_ns": 90941638987,
+              "saving_ns": 0
+            },
+            "P111": {
+              "before": 0,
+              "cost_ns": 185885105181,
+              "saving_ns": 0
+            },
+            "P113": {
+              "before": 0,
+              "cost_ns": 201540719589,
+              "saving_ns": 0
+            },
+            "P11P": {
+              "before": 0,
+              "cost_ns": 185872701141,
+              "saving_ns": 0
+            },
+            "P122": {
+              "before": 5321,
+              "cost_ns": 97189543001,
+              "saving_ns": 3694315346
+            },
+            "P123": {
+              "before": 5321,
+              "cost_ns": 112847956569,
+              "saving_ns": 3694315346
+            },
+            "P12P": {
+              "before": 5321,
+              "cost_ns": 97179938121,
+              "saving_ns": 3694315346
+            },
+            "P1P3": {
+              "before": 0,
+              "cost_ns": 112558339069,
+              "saving_ns": 0
+            },
+            "P1PP": {
+              "before": 0,
+              "cost_ns": 96872749981,
+              "saving_ns": 0
+            },
+            "PP22": {
+              "before": 11705,
+              "cost_ns": 81915664522,
+              "saving_ns": 8126722466
+            },
+            "PP23": {
+              "before": 11705,
+              "cost_ns": 97574078090,
+              "saving_ns": 8126722466
+            },
+            "PP2P": {
+              "before": 11705,
+              "cost_ns": 81906059642,
+              "saving_ns": 8126722466
+            },
+            "PPP3": {
+              "before": 0,
+              "cost_ns": 101699297070,
+              "saving_ns": 0
+            },
+            "PPPP": {
+              "before": 0,
+              "cost_ns": 86013707982,
+              "saving_ns": 0
+            }
+          },
+          "runner": "PP2P",
+          "winner": "0022"
+        },
+        {
+          "margin_ns": 9604880,
+          "paths": {
+            "0000": {
+              "before": 0,
+              "cost_ns": 218665810195,
+              "saving_ns": 0
+            },
+            "0003": {
+              "before": 0,
+              "cost_ns": 236381092747,
+              "saving_ns": 0
+            },
+            "000P": {
+              "before": 0,
+              "cost_ns": 229324547425,
+              "saving_ns": 0
+            },
+            "0022": {
+              "before": 4233,
+              "cost_ns": 81628654895,
+              "saving_ns": 2938918375
+            },
+            "0023": {
+              "before": 4233,
+              "cost_ns": 99349602087,
+              "saving_ns": 2938918375
+            },
+            "002P": {
+              "before": 4233,
+              "cost_ns": 92293056765,
+              "saving_ns": 2938918375
+            },
+            "00P3": {
+              "before": 5022,
+              "cost_ns": 104937805337,
+              "saving_ns": 3724114320
+            },
+            "00PP": {
+              "before": 5022,
+              "cost_ns": 87189682625,
+              "saving_ns": 3724114320
+            },
+            "0111": {
+              "before": 0,
+              "cost_ns": 180322905836,
+              "saving_ns": 0
+            },
+            "0113": {
+              "before": 0,
+              "cost_ns": 198041053868,
+              "saving_ns": 0
+            },
+            "011P": {
+              "before": 0,
+              "cost_ns": 190984508546,
+              "saving_ns": 0
+            },
+            "0122": {
+              "before": 5515,
+              "cost_ns": 91809158911,
+              "saving_ns": 3829174800
+            },
+            "0123": {
+              "before": 5515,
+              "cost_ns": 109530106103,
+              "saving_ns": 3829174800
+            },
+            "012P": {
+              "before": 5515,
+              "cost_ns": 102473560781,
+              "saving_ns": 3829174800
+            },
+            "01P3": {
+              "before": 6543,
+              "cost_ns": 114880653018,
+              "saving_ns": 4852027080
+            },
+            "01PP": {
+              "before": 6543,
+              "cost_ns": 97132530306,
+              "saving_ns": 4852027080
+            },
+            "0P22": {
+              "before": 12132,
+              "cost_ns": 86798885005,
+              "saving_ns": 8423225695
+            },
+            "0P23": {
+              "before": 12132,
+              "cost_ns": 104519832197,
+              "saving_ns": 8423225695
+            },
+            "0P2P": {
+              "before": 12132,
+              "cost_ns": 86789280125,
+              "saving_ns": 8423225695
+            },
+            "0PP3": {
+              "before": 0,
+              "cost_ns": 108624879697,
+              "saving_ns": 0
+            },
+            "0PPP": {
+              "before": 0,
+              "cost_ns": 90876756985,
+              "saving_ns": 0
+            },
+            "P111": {
+              "before": 0,
+              "cost_ns": 185421852181,
+              "saving_ns": 0
+            },
+            "P113": {
+              "before": 0,
+              "cost_ns": 203140000213,
+              "saving_ns": 0
+            },
+            "P11P": {
+              "before": 0,
+              "cost_ns": 185409448141,
+              "saving_ns": 0
+            },
+            "P122": {
+              "before": 5515,
+              "cost_ns": 96908105256,
+              "saving_ns": 3829174800
+            },
+            "P123": {
+              "before": 5515,
+              "cost_ns": 114629052448,
+              "saving_ns": 3829174800
+            },
+            "P12P": {
+              "before": 5515,
+              "cost_ns": 96898500376,
+              "saving_ns": 3829174800
+            },
+            "P1P3": {
+              "before": 0,
+              "cost_ns": 114157619693,
+              "saving_ns": 0
+            },
+            "P1PP": {
+              "before": 0,
+              "cost_ns": 96409496981,
+              "saving_ns": 0
+            },
+            "PP22": {
+              "before": 12132,
+              "cost_ns": 81206253960,
+              "saving_ns": 8423225695
+            },
+            "PP23": {
+              "before": 12132,
+              "cost_ns": 98927201152,
+              "saving_ns": 8423225695
+            },
+            "PP2P": {
+              "before": 12132,
+              "cost_ns": 81196649080,
+              "saving_ns": 8423225695
+            },
+            "PPP3": {
+              "before": 0,
+              "cost_ns": 103032248652,
+              "saving_ns": 0
+            },
+            "PPPP": {
+              "before": 0,
+              "cost_ns": 85284125940,
+              "saving_ns": 0
+            }
+          },
+          "runner": "PP22",
+          "winner": "PP2P"
+        }
+      ],
+      "3": [
+        {
+          "margin_ns": 3492488820,
+          "paths": {
+            "0000": {
+              "before": 0,
+              "cost_ns": 280902144153,
+              "saving_ns": 0
+            },
+            "0003": {
+              "before": 7178,
+              "cost_ns": 91408908290,
+              "saving_ns": 4986413040
+            },
+            "000P": {
+              "before": 5226,
+              "cost_ns": 91953583121,
+              "saving_ns": 3881454720
+            },
+            "0022": {
+              "before": 0,
+              "cost_ns": 179008244272,
+              "saving_ns": 0
+            },
+            "0023": {
+              "before": 12038,
+              "cost_ns": 96608805092,
+              "saving_ns": 8362280997
+            },
+            "002P": {
+              "before": 8764,
+              "cost_ns": 97901604520,
+              "saving_ns": 6509198080
+            },
+            "00P3": {
+              "before": 26445,
+              "cost_ns": 92307798541,
+              "saving_ns": 18370506157
+            },
+            "00PP": {
+              "before": 0,
+              "cost_ns": 95800287361,
+              "saving_ns": 0
+            },
+            "0111": {
+              "before": 0,
+              "cost_ns": 231316322751,
+              "saving_ns": 0
+            },
+            "0113": {
+              "before": 9240,
+              "cost_ns": 101449881451,
+              "saving_ns": 6418483957
+            },
+            "011P": {
+              "before": 6727,
+              "cost_ns": 102311804479,
+              "saving_ns": 4996277440
+            },
+            "0122": {
+              "before": 0,
+              "cost_ns": 190484087670,
+              "saving_ns": 0
+            },
+            "0123": {
+              "before": 12038,
+              "cost_ns": 108084648490,
+              "saving_ns": 8362280997
+            },
+            "012P": {
+              "before": 8764,
+              "cost_ns": 109377447918,
+              "saving_ns": 6509198080
+            },
+            "01P3": {
+              "before": 26445,
+              "cost_ns": 103783641939,
+              "saving_ns": 18370506157
+            },
+            "01PP": {
+              "before": 0,
+              "cost_ns": 107276130759,
+              "saving_ns": 0
+            },
+            "0P22": {
+              "before": 0,
+              "cost_ns": 193288938160,
+              "saving_ns": 0
+            },
+            "0P23": {
+              "before": 12038,
+              "cost_ns": 110889498980,
+              "saving_ns": 8362280997
+            },
+            "0P2P": {
+              "before": 0,
+              "cost_ns": 104391333280,
+              "saving_ns": 0
+            },
+            "0PP3": {
+              "before": 26445,
+              "cost_ns": 92270758581,
+              "saving_ns": 18370506157
+            },
+            "0PPP": {
+              "before": 0,
+              "cost_ns": 95763247401,
+              "saving_ns": 0
+            },
+            "P111": {
+              "before": 0,
+              "cost_ns": 238897091596,
+              "saving_ns": 0
+            },
+            "P113": {
+              "before": 9240,
+              "cost_ns": 109030650296,
+              "saving_ns": 6418483957
+            },
+            "P11P": {
+              "before": 0,
+              "cost_ns": 100588687556,
+              "saving_ns": 0
+            },
+            "P122": {
+              "before": 0,
+              "cost_ns": 198064856515,
+              "saving_ns": 0
+            },
+            "P123": {
+              "before": 12038,
+              "cost_ns": 115665417335,
+              "saving_ns": 8362280997
+            },
+            "P12P": {
+              "before": 0,
+              "cost_ns": 109167251635,
+              "saving_ns": 0
+            },
+            "P1P3": {
+              "before": 26445,
+              "cost_ns": 97064247576,
+              "saving_ns": 18370506157
+            },
+            "P1PP": {
+              "before": 0,
+              "cost_ns": 100556736396,
+              "saving_ns": 0
+            },
+            "PP22": {
+              "before": 0,
+              "cost_ns": 186551973157,
+              "saving_ns": 0
+            },
+            "PP23": {
+              "before": 12038,
+              "cost_ns": 104152533977,
+              "saving_ns": 8362280997
+            },
+            "PP2P": {
+              "before": 0,
+              "cost_ns": 97654368277,
+              "saving_ns": 0
+            },
+            "PPP3": {
+              "before": 26445,
+              "cost_ns": 85533793578,
+              "saving_ns": 18370506157
+            },
+            "PPPP": {
+              "before": 0,
+              "cost_ns": 89026282398,
+              "saving_ns": 0
+            }
+          },
+          "runner": "PPPP",
+          "winner": "PPP3"
+        },
+        {
+          "margin_ns": 3561593549,
+          "paths": {
+            "0000": {
+              "before": 0,
+              "cost_ns": 279624893736,
+              "saving_ns": 0
+            },
+            "0003": {
+              "before": 6495,
+              "cost_ns": 88737079156,
+              "saving_ns": 4511780675
+            },
+            "000P": {
+              "before": 5139,
+              "cost_ns": 90503558053,
+              "saving_ns": 3816838080
+            },
+            "0022": {
+              "before": 0,
+              "cost_ns": 178929931396,
+              "saving_ns": 0
+            },
+            "0023": {
+              "before": 10892,
+              "cost_ns": 95457107571,
+              "saving_ns": 7566454560
+            },
+            "002P": {
+              "before": 8619,
+              "cost_ns": 97693594753,
+              "saving_ns": 6401503680
+            },
+            "00P3": {
+              "before": 23928,
+              "cost_ns": 90672240153,
+              "saving_ns": 16622211755
+            },
+            "00PP": {
+              "before": 0,
+              "cost_ns": 94285645653,
+              "saving_ns": 0
+            },
+            "0111": {
+              "before": 0,
+              "cost_ns": 235575386503,
+              "saving_ns": 0
+            },
+            "0113": {
+              "before": 8360,
+              "cost_ns": 104450693278,
+              "saving_ns": 5807524800
+            },
+            "011P": {
+              "before": 6616,
+              "cost_ns": 106416645823,
+              "saving_ns": 4913108557
+            },
+            "0122": {
+              "before": 0,
+              "cost_ns": 195942088963,
+              "saving_ns": 0
+            },
+            "0123": {
+              "before": 10892,
+              "cost_ns": 112469265138,
+              "saving_ns": 7566454560
+            },
+            "012P": {
+              "before": 8619,
+              "cost_ns": 114705752320,
+              "saving_ns": 6401503680
+            },
+            "01P3": {
+              "before": 23928,
+              "cost_ns": 107684397720,
+              "saving_ns": 16622211755
+            },
+            "01PP": {
+              "before": 0,
+              "cost_ns": 111297803220,
+              "saving_ns": 0
+            },
+            "0P22": {
+              "before": 0,
+              "cost_ns": 192973233993,
+              "saving_ns": 0
+            },
+            "0P23": {
+              "before": 10892,
+              "cost_ns": 109500410168,
+              "saving_ns": 7566454560
+            },
+            "0P2P": {
+              "before": 0,
+              "cost_ns": 104075629113,
+              "saving_ns": 0
+            },
+            "0PP3": {
+              "before": 23928,
+              "cost_ns": 90635200193,
+              "saving_ns": 16622211755
+            },
+            "0PPP": {
+              "before": 0,
+              "cost_ns": 94248605693,
+              "saving_ns": 0
+            },
+            "P111": {
+              "before": 0,
+              "cost_ns": 244196014474,
+              "saving_ns": 0
+            },
+            "P113": {
+              "before": 8360,
+              "cost_ns": 113071321249,
+              "saving_ns": 5807524800
+            },
+            "P11P": {
+              "before": 0,
+              "cost_ns": 105887610434,
+              "saving_ns": 0
+            },
+            "P122": {
+              "before": 0,
+              "cost_ns": 204562716934,
+              "saving_ns": 0
+            },
+            "P123": {
+              "before": 10892,
+              "cost_ns": 121089893109,
+              "saving_ns": 7566454560
+            },
+            "P12P": {
+              "before": 0,
+              "cost_ns": 115665112054,
+              "saving_ns": 0
+            },
+            "P1P3": {
+              "before": 23928,
+              "cost_ns": 102242253774,
+              "saving_ns": 16622211755
+            },
+            "P1PP": {
+              "before": 0,
+              "cost_ns": 105855659274,
+              "saving_ns": 0
+            },
+            "PP22": {
+              "before": 0,
+              "cost_ns": 187513519407,
+              "saving_ns": 0
+            },
+            "PP23": {
+              "before": 10892,
+              "cost_ns": 104040695582,
+              "saving_ns": 7566454560
+            },
+            "PP2P": {
+              "before": 0,
+              "cost_ns": 98615914527,
+              "saving_ns": 0
+            },
+            "PPP3": {
+              "before": 23928,
+              "cost_ns": 85175485607,
+              "saving_ns": 16622211755
+            },
+            "PPPP": {
+              "before": 0,
+              "cost_ns": 88788891107,
+              "saving_ns": 0
+            }
+          },
+          "runner": "0003",
+          "winner": "PPP3"
+        },
+        {
+          "margin_ns": 3632093060,
+          "paths": {
+            "0000": {
+              "before": 0,
+              "cost_ns": 280629794113,
+              "saving_ns": 0
+            },
+            "0003": {
+              "before": 6389,
+              "cost_ns": 89526260480,
+              "saving_ns": 4438310520
+            },
+            "000P": {
+              "before": 4651,
+              "cost_ns": 90535702956,
+              "saving_ns": 3454390720
+            },
+            "0022": {
+              "before": 0,
+              "cost_ns": 179638931854,
+              "saving_ns": 0
+            },
+            "0023": {
+              "before": 10715,
+              "cost_ns": 95999947514,
+              "saving_ns": 7443425867
+            },
+            "002P": {
+              "before": 7801,
+              "cost_ns": 97675479854,
+              "saving_ns": 5793416203
+            },
+            "00P3": {
+              "before": 23539,
+              "cost_ns": 90323250136,
+              "saving_ns": 16351710107
+            },
+            "00PP": {
+              "before": 0,
+              "cost_ns": 93955343196,
+              "saving_ns": 0
+            },
+            "0111": {
+              "before": 0,
+              "cost_ns": 236727643799,
+              "saving_ns": 0
+            },
+            "0113": {
+              "before": 8224,
+              "cost_ns": 105408237846,
+              "saving_ns": 5713048320
+            },
+            "011P": {
+              "before": 5987,
+              "cost_ns": 106700144202,
+              "saving_ns": 4446664640
+            },
+            "0122": {
+              "before": 0,
+              "cost_ns": 196798446340,
+              "saving_ns": 0
+            },
+            "0123": {
+              "before": 10715,
+              "cost_ns": 113159462000,
+              "saving_ns": 7443425867
+            },
+            "012P": {
+              "before": 7801,
+              "cost_ns": 114834994340,
+              "saving_ns": 5793416203
+            },
+            "01P3": {
+              "before": 23539,
+              "cost_ns": 107482764622,
+              "saving_ns": 16351710107
+            },
+            "01PP": {
+              "before": 0,
+              "cost_ns": 111114857682,
+              "saving_ns": 0
+            },
+            "0P22": {
+              "before": 0,
+              "cost_ns": 192347031617,
+              "saving_ns": 0
+            },
+            "0P23": {
+              "before": 10715,
+              "cost_ns": 108708047277,
+              "saving_ns": 7443425867
+            },
+            "0P2P": {
+              "before": 0,
+              "cost_ns": 103449426737,
+              "saving_ns": 0
+            },
+            "0PP3": {
+              "before": 23539,
+              "cost_ns": 90286210176,
+              "saving_ns": 16351710107
+            },
+            "0PPP": {
+              "before": 0,
+              "cost_ns": 93918303236,
+              "saving_ns": 0
+            },
+            "P111": {
+              "before": 0,
+              "cost_ns": 243008168559,
+              "saving_ns": 0
+            },
+            "P113": {
+              "before": 8224,
+              "cost_ns": 111688762606,
+              "saving_ns": 5713048320
+            },
+            "P11P": {
+              "before": 0,
+              "cost_ns": 104699764519,
+              "saving_ns": 0
+            },
+            "P122": {
+              "before": 0,
+              "cost_ns": 203078971100,
+              "saving_ns": 0
+            },
+            "P123": {
+              "before": 10715,
+              "cost_ns": 119439986760,
+              "saving_ns": 7443425867
+            },
+            "P12P": {
+              "before": 0,
+              "cost_ns": 114181366220,
+              "saving_ns": 0
+            },
+            "P1P3": {
+              "before": 23539,
+              "cost_ns": 101035720299,
+              "saving_ns": 16351710107
+            },
+            "P1PP": {
+              "before": 0,
+              "cost_ns": 104667813359,
+              "saving_ns": 0
+            },
+            "PP22": {
+              "before": 0,
+              "cost_ns": 185882416654,
+              "saving_ns": 0
+            },
+            "PP23": {
+              "before": 10715,
+              "cost_ns": 102243432314,
+              "saving_ns": 7443425867
+            },
+            "PP2P": {
+              "before": 0,
+              "cost_ns": 96984811774,
+              "saving_ns": 0
+            },
+            "PPP3": {
+              "before": 23539,
+              "cost_ns": 83821595213,
+              "saving_ns": 16351710107
+            },
+            "PPPP": {
+              "before": 0,
+              "cost_ns": 87453688273,
+              "saving_ns": 0
+            }
+          },
+          "runner": "PPPP",
+          "winner": "PPP3"
+        },
+        {
+          "margin_ns": 3750992060,
+          "paths": {
+            "0000": {
+              "before": 0,
+              "cost_ns": 279093110155,
+              "saving_ns": 0
+            },
+            "0003": {
+              "before": 5717,
+              "cost_ns": 86618373523,
+              "saving_ns": 3971485560
+            },
+            "000P": {
+              "before": 4167,
+              "cost_ns": 88034515187,
+              "saving_ns": 3094914240
+            },
+            "0022": {
+              "before": 0,
+              "cost_ns": 177314198521,
+              "saving_ns": 0
+            },
+            "0023": {
+              "before": 9588,
+              "cost_ns": 92620020249,
+              "saving_ns": 6660591840
+            },
+            "002P": {
+              "before": 6989,
+              "cost_ns": 94629312353,
+              "saving_ns": 5190870080
+            },
+            "00P3": {
+              "before": 21064,
+              "cost_ns": 87343686887,
+              "saving_ns": 14632581148
+            },
+            "00PP": {
+              "before": 0,
+              "cost_ns": 91094678947,
+              "saving_ns": 0
+            },
+            "0111": {
+              "before": 0,
+              "cost_ns": 228835876754,
+              "saving_ns": 0
+            },
+            "0113": {
+              "before": 7360,
+              "cost_ns": 96279155454,
+              "saving_ns": 5112335708
+            },
+            "011P": {
+              "before": 5365,
+              "cost_ns": 97947053114,
+              "saving_ns": 3984008392
+            },
+            "0122": {
+              "before": 0,
+              "cost_ns": 188118629920,
+              "saving_ns": 0
+            },
+            "0123": {
+              "before": 9588,
+              "cost_ns": 103424451648,
+              "saving_ns": 6660591840
+            },
+            "012P": {
+              "before": 6989,
+              "cost_ns": 105433743752,
+              "saving_ns": 5190870080
+            },
+            "01P3": {
+              "before": 21064,
+              "cost_ns": 98148118286,
+              "saving_ns": 14632581148
+            },
+            "01PP": {
+              "before": 0,
+              "cost_ns": 101899110346,
+              "saving_ns": 0
+            },
+            "0P22": {
+              "before": 0,
+              "cost_ns": 188698317993,
+              "saving_ns": 0
+            },
+            "0P23": {
+              "before": 9588,
+              "cost_ns": 104004139721,
+              "saving_ns": 6660591840
+            },
+            "0P2P": {
+              "before": 0,
+              "cost_ns": 99800713113,
+              "saving_ns": 0
+            },
+            "0PP3": {
+              "before": 21064,
+              "cost_ns": 87306646927,
+              "saving_ns": 14632581148
+            },
+            "0PPP": {
+              "before": 0,
+              "cost_ns": 91057638987,
+              "saving_ns": 0
+            },
+            "P111": {
+              "before": 0,
+              "cost_ns": 235329105181,
+              "saving_ns": 0
+            },
+            "P113": {
+              "before": 7360,
+              "cost_ns": 102772383881,
+              "saving_ns": 5112335708
+            },
+            "P11P": {
+              "before": 0,
+              "cost_ns": 97020701141,
+              "saving_ns": 0
+            },
+            "P122": {
+              "before": 0,
+              "cost_ns": 194611858347,
+              "saving_ns": 0
+            },
+            "P123": {
+              "before": 9588,
+              "cost_ns": 109917680075,
+              "saving_ns": 6660591840
+            },
+            "P12P": {
+              "before": 0,
+              "cost_ns": 105714253467,
+              "saving_ns": 0
+            },
+            "P1P3": {
+              "before": 21064,
+              "cost_ns": 93237757921,
+              "saving_ns": 14632581148
+            },
+            "P1PP": {
+              "before": 0,
+              "cost_ns": 96988749981,
+              "saving_ns": 0
+            },
+            "PP22": {
+              "before": 0,
+              "cost_ns": 183770386988,
+              "saving_ns": 0
+            },
+            "PP23": {
+              "before": 9588,
+              "cost_ns": 99076208716,
+              "saving_ns": 6660591840
+            },
+            "PP2P": {
+              "before": 0,
+              "cost_ns": 94872782108,
+              "saving_ns": 0
+            },
+            "PPP3": {
+              "before": 21064,
+              "cost_ns": 82378715922,
+              "saving_ns": 14632581148
+            },
+            "PPPP": {
+              "before": 0,
+              "cost_ns": 86129707982,
+              "saving_ns": 0
+            }
+          },
+          "runner": "PPPP",
+          "winner": "PPP3"
+        },
+        {
+          "margin_ns": 3617584980,
+          "paths": {
+            "0000": {
+              "before": 0,
+              "cost_ns": 279757810195,
+              "saving_ns": 0
+            },
+            "0003": {
+              "before": 6471,
+              "cost_ns": 88821818467,
+              "saving_ns": 4495274280
+            },
+            "000P": {
+              "before": 3901,
+              "cost_ns": 88167262195,
+              "saving_ns": 2897285230
+            },
+            "0022": {
+              "before": 0,
+              "cost_ns": 178295573270,
+              "saving_ns": 0
+            },
+            "0023": {
+              "before": 10852,
+              "cost_ns": 94785853102,
+              "saving_ns": 7538667360
+            },
+            "002P": {
+              "before": 6542,
+              "cost_ns": 95213100900,
+              "saving_ns": 4858874240
+            },
+            "00P3": {
+              "before": 23841,
+              "cost_ns": 87412211965,
+              "saving_ns": 16561707692
+            },
+            "00PP": {
+              "before": 0,
+              "cost_ns": 91029796945,
+              "saving_ns": 0
+            },
+            "0111": {
+              "before": 0,
+              "cost_ns": 229766905836,
+              "saving_ns": 0
+            },
+            "0113": {
+              "before": 8330,
+              "cost_ns": 98598369468,
+              "saving_ns": 5786684400
+            },
+            "011P": {
+              "before": 5021,
+              "cost_ns": 98403311426,
+              "saving_ns": 3729197120
+            },
+            "0122": {
+              "before": 0,
+              "cost_ns": 189366333711,
+              "saving_ns": 0
+            },
+            "0123": {
+              "before": 10852,
+              "cost_ns": 105856613543,
+              "saving_ns": 7538667360
+            },
+            "012P": {
+              "before": 6542,
+              "cost_ns": 106283861341,
+              "saving_ns": 4858874240
+            },
+            "01P3": {
+              "before": 23841,
+              "cost_ns": 98482972406,
+              "saving_ns": 16561707692
+            },
+            "01PP": {
+              "before": 0,
+              "cost_ns": 102100557386,
+              "saving_ns": 0
+            },
+            "0P22": {
+              "before": 0,
+              "cost_ns": 188950110700,
+              "saving_ns": 0
+            },
+            "0P23": {
+              "before": 10852,
+              "cost_ns": 105440390532,
+              "saving_ns": 7538667360
+            },
+            "0P2P": {
+              "before": 0,
+              "cost_ns": 100052505820,
+              "saving_ns": 0
+            },
+            "0PP3": {
+              "before": 23841,
+              "cost_ns": 87375172005,
+              "saving_ns": 16561707692
+            },
+            "0PPP": {
+              "before": 0,
+              "cost_ns": 90992756985,
+              "saving_ns": 0
+            },
+            "P111": {
+              "before": 0,
+              "cost_ns": 234865852181,
+              "saving_ns": 0
+            },
+            "P113": {
+              "before": 8330,
+              "cost_ns": 103697315813,
+              "saving_ns": 5786684400
+            },
+            "P11P": {
+              "before": 0,
+              "cost_ns": 96557448141,
+              "saving_ns": 0
+            },
+            "P122": {
+              "before": 0,
+              "cost_ns": 194465280056,
+              "saving_ns": 0
+            },
+            "P123": {
+              "before": 10852,
+              "cost_ns": 110955559888,
+              "saving_ns": 7538667360
+            },
+            "P12P": {
+              "before": 0,
+              "cost_ns": 105567675176,
+              "saving_ns": 0
+            },
+            "P1P3": {
+              "before": 23841,
+              "cost_ns": 92907912001,
+              "saving_ns": 16561707692
+            },
+            "P1PP": {
+              "before": 0,
+              "cost_ns": 96525496981,
+              "saving_ns": 0
+            },
+            "PP22": {
+              "before": 0,
+              "cost_ns": 183357479655,
+              "saving_ns": 0
+            },
+            "PP23": {
+              "before": 10852,
+              "cost_ns": 99847759487,
+              "saving_ns": 7538667360
+            },
+            "PP2P": {
+              "before": 0,
+              "cost_ns": 94459874775,
+              "saving_ns": 0
+            },
+            "PPP3": {
+              "before": 23841,
+              "cost_ns": 81782540960,
+              "saving_ns": 16561707692
+            },
+            "PPPP": {
+              "before": 0,
+              "cost_ns": 85400125940,
+              "saving_ns": 0
+            }
+          },
+          "runner": "PPPP",
+          "winner": "PPP3"
+        }
+      ]
+    },
+    "pen_semeion": {
+      "2": [
+        {
+          "margin_ns": 2894812089,
+          "paths": {
+            "0000": {
+              "before": 0,
+              "cost_ns": 219834114513,
+              "saving_ns": 0
+            },
+            "0003": {
+              "before": 0,
+              "cost_ns": 247321039638,
+              "saving_ns": 0
+            },
+            "000P": {
+              "before": 0,
+              "cost_ns": 234118473561,
+              "saving_ns": 0
+            },
+            "0022": {
+              "before": 3589,
+              "cost_ns": 81875866129,
+              "saving_ns": 2492775840
+            },
+            "0023": {
+              "before": 3589,
+              "cost_ns": 109368455774,
+              "saving_ns": 2492775840
+            },
+            "002P": {
+              "before": 3589,
+              "cost_ns": 96165889697,
+              "saving_ns": 2492775840
+            },
+            "00P3": {
+              "before": 6728,
+              "cost_ns": 118345398118,
+              "saving_ns": 4998030408
+            },
+            "00PP": {
+              "before": 6728,
+              "cost_ns": 90825098193,
+              "saving_ns": 4998030408
+            },
+            "0111": {
+              "before": 0,
+              "cost_ns": 179265877195,
+              "saving_ns": 0
+            },
+            "0113": {
+              "before": 0,
+              "cost_ns": 206755667240,
+              "saving_ns": 0
+            },
+            "011P": {
+              "before": 0,
+              "cost_ns": 193553101163,
+              "saving_ns": 0
+            },
+            "0122": {
+              "before": 4676,
+              "cost_ns": 89966305771,
+              "saving_ns": 3247762560
+            },
+            "0123": {
+              "before": 4676,
+              "cost_ns": 117458895416,
+              "saving_ns": 3247762560
+            },
+            "012P": {
+              "before": 4676,
+              "cost_ns": 104256329339,
+              "saving_ns": 3247762560
+            },
+            "01P3": {
+              "before": 8765,
+              "cost_ns": 125676810488,
+              "saving_ns": 6512044400
+            },
+            "01PP": {
+              "before": 8765,
+              "cost_ns": 98156510563,
+              "saving_ns": 6512044400
+            },
+            "0P22": {
+              "before": 10269,
+              "cost_ns": 91517397141,
+              "saving_ns": 7132095316
+            },
+            "0P23": {
+              "before": 10269,
+              "cost_ns": 119009986786,
+              "saving_ns": 7132095316
+            },
+            "0P2P": {
+              "before": 10269,
+              "cost_ns": 91507257501,
+              "saving_ns": 7132095316
+            },
+            "0PP3": {
+              "before": 0,
+              "cost_ns": 123306545166,
+              "saving_ns": 0
+            },
+            "0PPP": {
+              "before": 0,
+              "cost_ns": 95786245241,
+              "saving_ns": 0
+            },
+            "P111": {
+              "before": 0,
+              "cost_ns": 186847031760,
+              "saving_ns": 0
+            },
+            "P113": {
+              "before": 0,
+              "cost_ns": 214336821805,
+              "saving_ns": 0
+            },
+            "P11P": {
+              "before": 0,
+              "cost_ns": 186834092520,
+              "saving_ns": 0
+            },
+            "P122": {
+              "before": 4676,
+              "cost_ns": 97547460336,
+              "saving_ns": 3247762560
+            },
+            "P123": {
+              "before": 4676,
+              "cost_ns": 125040049981,
+              "saving_ns": 3247762560
+            },
+            "P12P": {
+              "before": 4676,
+              "cost_ns": 97537320696,
+              "saving_ns": 3247762560
+            },
+            "P1P3": {
+              "before": 0,
+              "cost_ns": 125469846245,
+              "saving_ns": 0
+            },
+            "P1PP": {
+              "before": 0,
+              "cost_ns": 97949546320,
+              "saving_ns": 0
+            },
+            "PP22": {
+              "before": 10269,
+              "cost_ns": 84780817858,
+              "saving_ns": 7132095316
+            },
+            "PP23": {
+              "before": 10269,
+              "cost_ns": 112273407503,
+              "saving_ns": 7132095316
+            },
+            "PP2P": {
+              "before": 10269,
+              "cost_ns": 84770678218,
+              "saving_ns": 7132095316
+            },
+            "PPP3": {
+              "before": 0,
+              "cost_ns": 116569965883,
+              "saving_ns": 0
+            },
+            "PPPP": {
+              "before": 0,
+              "cost_ns": 89049665958,
+              "saving_ns": 0
+            }
+          },
+          "runner": "PP2P",
+          "winner": "0022"
+        },
+        {
+          "margin_ns": 3766209005,
+          "paths": {
+            "0000": {
+              "before": 0,
+              "cost_ns": 218556864096,
+              "saving_ns": 0
+            },
+            "0003": {
+              "before": 0,
+              "cost_ns": 245809309762,
+              "saving_ns": 0
+            },
+            "000P": {
+              "before": 0,
+              "cost_ns": 232603831853,
+              "saving_ns": 0
+            },
+            "0022": {
+              "before": 3719,
+              "cost_ns": 80785131122,
+              "saving_ns": 2583068640
+            },
+            "0023": {
+              "before": 3719,
+              "cost_ns": 108043241308,
+              "saving_ns": 2583068640
+            },
+            "002P": {
+              "before": 3719,
+              "cost_ns": 94837763399,
+              "saving_ns": 2583068640
+            },
+            "00P3": {
+              "before": 6616,
+              "cost_ns": 116678883999,
+              "saving_ns": 4915423360
+            },
+            "00PP": {
+              "before": 6616,
+              "cost_ns": 89393063533,
+              "saving_ns": 4915423360
+            },
+            "0111": {
+              "before": 0,
+              "cost_ns": 178824509442,
+              "saving_ns": 0
+            },
+            "0113": {
+              "before": 0,
+              "cost_ns": 206079820028,
+              "saving_ns": 0
+            },
+            "011P": {
+              "before": 0,
+              "cost_ns": 192874342119,
+              "saving_ns": 0
+            },
+            "0122": {
+              "before": 4846,
+              "cost_ns": 89683899982,
+              "saving_ns": 3365608806
+            },
+            "0123": {
+              "before": 4846,
+              "cost_ns": 116942010168,
+              "saving_ns": 3365608806
+            },
+            "012P": {
+              "before": 4846,
+              "cost_ns": 103736532259,
+              "saving_ns": 3365608806
+            },
+            "01P3": {
+              "before": 8620,
+              "cost_ns": 124871886868,
+              "saving_ns": 6403729517
+            },
+            "01PP": {
+              "before": 8620,
+              "cost_ns": 97586066402,
+              "saving_ns": 6403729517
+            },
+            "0P22": {
+              "before": 10642,
+              "cost_ns": 90020808633,
+              "saving_ns": 7390850326
+            },
+            "0P23": {
+              "before": 10642,
+              "cost_ns": 117278918819,
+              "saving_ns": 7390850326
+            },
+            "0P2P": {
+              "before": 10642,
+              "cost_ns": 90010668993,
+              "saving_ns": 7390850326
+            },
+            "0PP3": {
+              "before": 0,
+              "cost_ns": 121557423999,
+              "saving_ns": 0
+            },
+            "0PPP": {
+              "before": 0,
+              "cost_ns": 94271603533,
+              "saving_ns": 0
+            },
+            "P111": {
+              "before": 0,
+              "cost_ns": 187445523133,
+              "saving_ns": 0
+            },
+            "P113": {
+              "before": 0,
+              "cost_ns": 214700833719,
+              "saving_ns": 0
+            },
+            "P11P": {
+              "before": 0,
+              "cost_ns": 187432583893,
+              "saving_ns": 0
+            },
+            "P122": {
+              "before": 4846,
+              "cost_ns": 98304913673,
+              "saving_ns": 3365608806
+            },
+            "P123": {
+              "before": 4846,
+              "cost_ns": 125563023859,
+              "saving_ns": 3365608806
+            },
+            "P12P": {
+              "before": 4846,
+              "cost_ns": 98294774033,
+              "saving_ns": 3365608806
+            },
+            "P1P3": {
+              "before": 0,
+              "cost_ns": 125833858159,
+              "saving_ns": 0
+            },
+            "P1PP": {
+              "before": 0,
+              "cost_ns": 98548037693,
+              "saving_ns": 0
+            },
+            "PP22": {
+              "before": 10642,
+              "cost_ns": 84561479767,
+              "saving_ns": 7390850326
+            },
+            "PP23": {
+              "before": 10642,
+              "cost_ns": 111819589953,
+              "saving_ns": 7390850326
+            },
+            "PP2P": {
+              "before": 10642,
+              "cost_ns": 84551340127,
+              "saving_ns": 7390850326
+            },
+            "PPP3": {
+              "before": 0,
+              "cost_ns": 116098095133,
+              "saving_ns": 0
+            },
+            "PPPP": {
+              "before": 0,
+              "cost_ns": 88812274667,
+              "saving_ns": 0
+            }
+          },
+          "runner": "PP2P",
+          "winner": "0022"
+        },
+        {
+          "margin_ns": 793276385,
+          "paths": {
+            "0000": {
+              "before": 0,
+              "cost_ns": 219561764473,
+              "saving_ns": 0
+            },
+            "0003": {
+              "before": 0,
+              "cost_ns": 250647339390,
+              "saving_ns": 0
+            },
+            "000P": {
+              "before": 0,
+              "cost_ns": 232273529396,
+              "saving_ns": 0
+            },
+            "0022": {
+              "before": 4209,
+              "cost_ns": 82490669308,
+              "saving_ns": 2923403040
+            },
+            "0023": {
+              "before": 4209,
+              "cost_ns": 113581908745,
+              "saving_ns": 2923403040
+            },
+            "002P": {
+              "before": 4209,
+              "cost_ns": 95208098751,
+              "saving_ns": 2923403040
+            },
+            "00P3": {
+              "before": 5988,
+              "cost_ns": 120648573870,
+              "saving_ns": 4448560283
+            },
+            "00PP": {
+              "before": 5988,
+              "cost_ns": 89529624153,
+              "saving_ns": 4448560283
+            },
+            "0111": {
+              "before": 0,
+              "cost_ns": 178610651152,
+              "saving_ns": 0
+            },
+            "0113": {
+              "before": 0,
+              "cost_ns": 209699090989,
+              "saving_ns": 0
+            },
+            "011P": {
+              "before": 0,
+              "cost_ns": 191325280995,
+              "saving_ns": 0
+            },
+            "0122": {
+              "before": 5484,
+              "cost_ns": 90067796652,
+              "saving_ns": 3808826055
+            },
+            "0123": {
+              "before": 5484,
+              "cost_ns": 121159036089,
+              "saving_ns": 3808826055
+            },
+            "012P": {
+              "before": 5484,
+              "cost_ns": 102785226095,
+              "saving_ns": 3808826055
+            },
+            "01P3": {
+              "before": 7801,
+              "cost_ns": 127763853552,
+              "saving_ns": 5795830960
+            },
+            "01PP": {
+              "before": 7801,
+              "cost_ns": 96644903835,
+              "saving_ns": 5795830960
+            },
+            "0P22": {
+              "before": 12043,
+              "cost_ns": 89758314576,
+              "saving_ns": 8364014135
+            },
+            "0P23": {
+              "before": 12043,
+              "cost_ns": 120849554013,
+              "saving_ns": 8364014135
+            },
+            "0P2P": {
+              "before": 12043,
+              "cost_ns": 89748174936,
+              "saving_ns": 8364014135
+            },
+            "0PP3": {
+              "before": 0,
+              "cost_ns": 125060250793,
+              "saving_ns": 0
+            },
+            "0PPP": {
+              "before": 0,
+              "cost_ns": 93941301076,
+              "saving_ns": 0
+            },
+            "P111": {
+              "before": 0,
+              "cost_ns": 184891561632,
+              "saving_ns": 0
+            },
+            "P113": {
+              "before": 0,
+              "cost_ns": 215980001469,
+              "saving_ns": 0
+            },
+            "P11P": {
+              "before": 0,
+              "cost_ns": 184878622392,
+              "saving_ns": 0
+            },
+            "P122": {
+              "before": 5484,
+              "cost_ns": 96348707132,
+              "saving_ns": 3808826055
+            },
+            "P123": {
+              "before": 5484,
+              "cost_ns": 127439946569,
+              "saving_ns": 3808826055
+            },
+            "P12P": {
+              "before": 5484,
+              "cost_ns": 96338567492,
+              "saving_ns": 3808826055
+            },
+            "P1P3": {
+              "before": 0,
+              "cost_ns": 127113025909,
+              "saving_ns": 0
+            },
+            "P1PP": {
+              "before": 0,
+              "cost_ns": 95994076192,
+              "saving_ns": 0
+            },
+            "PP22": {
+              "before": 12043,
+              "cost_ns": 83294085333,
+              "saving_ns": 8364014135
+            },
+            "PP23": {
+              "before": 12043,
+              "cost_ns": 114385324770,
+              "saving_ns": 8364014135
+            },
+            "PP2P": {
+              "before": 12043,
+              "cost_ns": 83283945693,
+              "saving_ns": 8364014135
+            },
+            "PPP3": {
+              "before": 0,
+              "cost_ns": 118596021550,
+              "saving_ns": 0
+            },
+            "PPPP": {
+              "before": 0,
+              "cost_ns": 87477071833,
+              "saving_ns": 0
+            }
+          },
+          "runner": "PP2P",
+          "winner": "0022"
+        },
+        {
+          "margin_ns": 2111382913,
+          "paths": {
+            "0000": {
+              "before": 0,
+              "cost_ns": 218025080515,
+              "saving_ns": 0
+            },
+            "0003": {
+              "before": 0,
+              "cost_ns": 246575560473,
+              "saving_ns": 0
+            },
+            "000P": {
+              "before": 0,
+              "cost_ns": 229412865147,
+              "saving_ns": 0
+            },
+            "0022": {
+              "before": 3354,
+              "cost_ns": 79730147689,
+              "saving_ns": 2329554240
+            },
+            "0023": {
+              "before": 3354,
+              "cost_ns": 108286292167,
+              "saving_ns": 2329554240
+            },
+            "002P": {
+              "before": 3354,
+              "cost_ns": 91123596841,
+              "saving_ns": 2329554240
+            },
+            "00P3": {
+              "before": 5365,
+              "cost_ns": 115715435153,
+              "saving_ns": 3985939792
+            },
+            "00PP": {
+              "before": 5365,
+              "cost_ns": 87131580395,
+              "saving_ns": 3985939792
+            },
+            "0111": {
+              "before": 0,
+              "cost_ns": 175225787197,
+              "saving_ns": 0
+            },
+            "0113": {
+              "before": 0,
+              "cost_ns": 203779132075,
+              "saving_ns": 0
+            },
+            "011P": {
+              "before": 0,
+              "cost_ns": 186616436749,
+              "saving_ns": 0
+            },
+            "0122": {
+              "before": 4370,
+              "cost_ns": 85639203817,
+              "saving_ns": 3034868474
+            },
+            "0123": {
+              "before": 4370,
+              "cost_ns": 114195348295,
+              "saving_ns": 3034868474
+            },
+            "012P": {
+              "before": 4370,
+              "cost_ns": 97032652969,
+              "saving_ns": 3034868474
+            },
+            "01P3": {
+              "before": 6990,
+              "cost_ns": 121122911315,
+              "saving_ns": 5192833992
+            },
+            "01PP": {
+              "before": 6990,
+              "cost_ns": 92539056557,
+              "saving_ns": 5192833992
+            },
+            "0P22": {
+              "before": 9596,
+              "cost_ns": 86779215527,
+              "saving_ns": 6664762474
+            },
+            "0P23": {
+              "before": 9596,
+              "cost_ns": 115335360005,
+              "saving_ns": 6664762474
+            },
+            "0P2P": {
+              "before": 9596,
+              "cost_ns": 86769075887,
+              "saving_ns": 6664762474
+            },
+            "0PP3": {
+              "before": 0,
+              "cost_ns": 119664491585,
+              "saving_ns": 0
+            },
+            "0PPP": {
+              "before": 0,
+              "cost_ns": 91080636827,
+              "saving_ns": 0
+            },
+            "P111": {
+              "before": 0,
+              "cost_ns": 181719401344,
+              "saving_ns": 0
+            },
+            "P113": {
+              "before": 0,
+              "cost_ns": 210272746222,
+              "saving_ns": 0
+            },
+            "P11P": {
+              "before": 0,
+              "cost_ns": 181706462104,
+              "saving_ns": 0
+            },
+            "P122": {
+              "before": 4370,
+              "cost_ns": 92132817964,
+              "saving_ns": 3034868474
+            },
+            "P123": {
+              "before": 4370,
+              "cost_ns": 120688962442,
+              "saving_ns": 3034868474
+            },
+            "P12P": {
+              "before": 4370,
+              "cost_ns": 92122678324,
+              "saving_ns": 3034868474
+            },
+            "P1P3": {
+              "before": 0,
+              "cost_ns": 121405770662,
+              "saving_ns": 0
+            },
+            "P1PP": {
+              "before": 0,
+              "cost_ns": 92821915904,
+              "saving_ns": 0
+            },
+            "PP22": {
+              "before": 9596,
+              "cost_ns": 81851670242,
+              "saving_ns": 6664762474
+            },
+            "PP23": {
+              "before": 9596,
+              "cost_ns": 110407814720,
+              "saving_ns": 6664762474
+            },
+            "PP2P": {
+              "before": 9596,
+              "cost_ns": 81841530602,
+              "saving_ns": 6664762474
+            },
+            "PPP3": {
+              "before": 0,
+              "cost_ns": 114736946300,
+              "saving_ns": 0
+            },
+            "PPPP": {
+              "before": 0,
+              "cost_ns": 86153091542,
+              "saving_ns": 0
+            }
+          },
+          "runner": "PP2P",
+          "winner": "0022"
+        },
+        {
+          "margin_ns": 507274108,
+          "paths": {
+            "0000": {
+              "before": 0,
+              "cost_ns": 218689780555,
+              "saving_ns": 0
+            },
+            "0003": {
+              "before": 0,
+              "cost_ns": 247736281304,
+              "saving_ns": 0
+            },
+            "000P": {
+              "before": 0,
+              "cost_ns": 229347983145,
+              "saving_ns": 0
+            },
+            "0022": {
+              "before": 3516,
+              "cost_ns": 80627132052,
+              "saving_ns": 2442072960
+            },
+            "0023": {
+              "before": 3516,
+              "cost_ns": 109679297321,
+              "saving_ns": 2442072960
+            },
+            "002P": {
+              "before": 3516,
+              "cost_ns": 91290999162,
+              "saving_ns": 2442072960
+            },
+            "00P3": {
+              "before": 5022,
+              "cost_ns": 116401924184,
+              "saving_ns": 3730589550
+            },
+            "00PP": {
+              "before": 5022,
+              "cost_ns": 87322048635,
+              "saving_ns": 3730589550
+            },
+            "0111": {
+              "before": 0,
+              "cost_ns": 175836440985,
+              "saving_ns": 0
+            },
+            "0113": {
+              "before": 0,
+              "cost_ns": 204885806654,
+              "saving_ns": 0
+            },
+            "011P": {
+              "before": 0,
+              "cost_ns": 186497508495,
+              "saving_ns": 0
+            },
+            "0122": {
+              "before": 4581,
+              "cost_ns": 86447749762,
+              "saving_ns": 3181779360
+            },
+            "0123": {
+              "before": 4581,
+              "cost_ns": 115499915031,
+              "saving_ns": 3181779360
+            },
+            "012P": {
+              "before": 4581,
+              "cost_ns": 97111616872,
+              "saving_ns": 3181779360
+            },
+            "01P3": {
+              "before": 6542,
+              "cost_ns": 121832393524,
+              "saving_ns": 4860444320
+            },
+            "01PP": {
+              "before": 6542,
+              "cost_ns": 92752517975,
+              "saving_ns": 4860444320
+            },
+            "0P22": {
+              "before": 10060,
+              "cost_ns": 86736791125,
+              "saving_ns": 6987107917
+            },
+            "0P23": {
+              "before": 10060,
+              "cost_ns": 115788956394,
+              "saving_ns": 6987107917
+            },
+            "0P2P": {
+              "before": 10060,
+              "cost_ns": 86726651485,
+              "saving_ns": 6987107917
+            },
+            "0PP3": {
+              "before": 0,
+              "cost_ns": 120095630374,
+              "saving_ns": 0
+            },
+            "0PPP": {
+              "before": 0,
+              "cost_ns": 91015754825,
+              "saving_ns": 0
+            },
+            "P111": {
+              "before": 0,
+              "cost_ns": 180935773050,
+              "saving_ns": 0
+            },
+            "P113": {
+              "before": 0,
+              "cost_ns": 209985138719,
+              "saving_ns": 0
+            },
+            "P11P": {
+              "before": 0,
+              "cost_ns": 180922833810,
+              "saving_ns": 0
+            },
+            "P122": {
+              "before": 4581,
+              "cost_ns": 91547081827,
+              "saving_ns": 3181779360
+            },
+            "P123": {
+              "before": 4581,
+              "cost_ns": 120599247096,
+              "saving_ns": 3181779360
+            },
+            "P12P": {
+              "before": 4581,
+              "cost_ns": 91536942187,
+              "saving_ns": 3181779360
+            },
+            "P1P3": {
+              "before": 0,
+              "cost_ns": 121118163159,
+              "saving_ns": 0
+            },
+            "P1PP": {
+              "before": 0,
+              "cost_ns": 92038287610,
+              "saving_ns": 0
+            },
+            "PP22": {
+              "before": 10060,
+              "cost_ns": 81144545800,
+              "saving_ns": 6987107917
+            },
+            "PP23": {
+              "before": 10060,
+              "cost_ns": 110196711069,
+              "saving_ns": 6987107917
+            },
+            "PP2P": {
+              "before": 10060,
+              "cost_ns": 81134406160,
+              "saving_ns": 6987107917
+            },
+            "PPP3": {
+              "before": 0,
+              "cost_ns": 114503385049,
+              "saving_ns": 0
+            },
+            "PPPP": {
+              "before": 0,
+              "cost_ns": 85423509500,
+              "saving_ns": 0
+            }
+          },
+          "runner": "PP2P",
+          "winner": "0022"
+        }
+      ],
+      "3": [
+        {
+          "margin_ns": 3014973660,
+          "paths": {
+            "0000": {
+              "before": 0,
+              "cost_ns": 280846114513,
+              "saving_ns": 0
+            },
+            "0003": {
+              "before": 10044,
+              "cost_ns": 97205298358,
+              "saving_ns": 6971741280
+            },
+            "000P": {
+              "before": 5227,
+              "cost_ns": 91944694281,
+              "saving_ns": 3881779280
+            },
+            "0022": {
+              "before": 0,
+              "cost_ns": 178016641969,
+              "saving_ns": 0
+            },
+            "0023": {
+              "before": 16847,
+              "cost_ns": 100123391974,
+              "saving_ns": 11693839640
+            },
+            "002P": {
+              "before": 8767,
+              "cost_ns": 96955940657,
+              "saving_ns": 6510724880
+            },
+            "00P3": {
+              "before": 37002,
+              "cost_ns": 92776154941,
+              "saving_ns": 25683273585
+            },
+            "00PP": {
+              "before": 0,
+              "cost_ns": 95791128601,
+              "saving_ns": 0
+            },
+            "0111": {
+              "before": 0,
+              "cost_ns": 228629877195,
+              "saving_ns": 0
+            },
+            "0113": {
+              "before": 12930,
+              "cost_ns": 104044695640,
+              "saving_ns": 8974971600
+            },
+            "011P": {
+              "before": 6729,
+              "cost_ns": 99671876603,
+              "saving_ns": 4997224560
+            },
+            "0122": {
+              "before": 0,
+              "cost_ns": 186862068331,
+              "saving_ns": 0
+            },
+            "0123": {
+              "before": 16847,
+              "cost_ns": 108968818336,
+              "saving_ns": 11693839640
+            },
+            "012P": {
+              "before": 8767,
+              "cost_ns": 105801367019,
+              "saving_ns": 6510724880
+            },
+            "01P3": {
+              "before": 37002,
+              "cost_ns": 101621581303,
+              "saving_ns": 25683273585
+            },
+            "01PP": {
+              "before": 0,
+              "cost_ns": 104636554963,
+              "saving_ns": 0
+            },
+            "0P22": {
+              "before": 0,
+              "cost_ns": 192297492457,
+              "saving_ns": 0
+            },
+            "0P23": {
+              "before": 16847,
+              "cost_ns": 114404242462,
+              "saving_ns": 11693839640
+            },
+            "0P2P": {
+              "before": 0,
+              "cost_ns": 103447352817,
+              "saving_ns": 0
+            },
+            "0PP3": {
+              "before": 37002,
+              "cost_ns": 92739271581,
+              "saving_ns": 25683273585
+            },
+            "0PPP": {
+              "before": 0,
+              "cost_ns": 95754245241,
+              "saving_ns": 0
+            },
+            "P111": {
+              "before": 0,
+              "cost_ns": 236211031760,
+              "saving_ns": 0
+            },
+            "P113": {
+              "before": 12930,
+              "cost_ns": 111625850205,
+              "saving_ns": 8974971600
+            },
+            "P11P": {
+              "before": 0,
+              "cost_ns": 97950092520,
+              "saving_ns": 0
+            },
+            "P122": {
+              "before": 0,
+              "cost_ns": 194443222896,
+              "saving_ns": 0
+            },
+            "P123": {
+              "before": 16847,
+              "cost_ns": 116549972901,
+              "saving_ns": 11693839640
+            },
+            "P12P": {
+              "before": 0,
+              "cost_ns": 105593083256,
+              "saving_ns": 0
+            },
+            "P1P3": {
+              "before": 37002,
+              "cost_ns": 94902572660,
+              "saving_ns": 25683273585
+            },
+            "P1PP": {
+              "before": 0,
+              "cost_ns": 97917546320,
+              "saving_ns": 0
+            },
+            "PP22": {
+              "before": 0,
+              "cost_ns": 185560913174,
+              "saving_ns": 0
+            },
+            "PP23": {
+              "before": 16847,
+              "cost_ns": 107667663179,
+              "saving_ns": 11693839640
+            },
+            "PP2P": {
+              "before": 0,
+              "cost_ns": 96710773534,
+              "saving_ns": 0
+            },
+            "PPP3": {
+              "before": 37002,
+              "cost_ns": 86002692298,
+              "saving_ns": 25683273585
+            },
+            "PPPP": {
+              "before": 0,
+              "cost_ns": 89017665958,
+              "saving_ns": 0
+            }
+          },
+          "runner": "PPPP",
+          "winner": "PPP3"
+        },
+        {
+          "margin_ns": 3030305980,
+          "paths": {
+            "0000": {
+              "before": 0,
+              "cost_ns": 279568864096,
+              "saving_ns": 0
+            },
+            "0003": {
+              "before": 9959,
+              "cost_ns": 95753074636,
+              "saving_ns": 6912235126
+            },
+            "000P": {
+              "before": 5140,
+              "cost_ns": 90494662253,
+              "saving_ns": 3817169600
+            },
+            "0022": {
+              "before": 0,
+              "cost_ns": 177016199762,
+              "saving_ns": 0
+            },
+            "0023": {
+              "before": 16703,
+              "cost_ns": 98988423588,
+              "saving_ns": 11593886360
+            },
+            "002P": {
+              "before": 8622,
+              "cost_ns": 95825844922,
+              "saving_ns": 6402987117
+            },
+            "00P3": {
+              "before": 36686,
+              "cost_ns": 91246180913,
+              "saving_ns": 25464126446
+            },
+            "00PP": {
+              "before": 0,
+              "cost_ns": 94276486893,
+              "saving_ns": 0
+            },
+            "0111": {
+              "before": 0,
+              "cost_ns": 228188509442,
+              "saving_ns": 0
+            },
+            "0113": {
+              "before": 12820,
+              "cost_ns": 103445201628,
+              "saving_ns": 8898618400
+            },
+            "011P": {
+              "before": 6617,
+              "cost_ns": 99076293239,
+              "saving_ns": 4914048880
+            },
+            "0122": {
+              "before": 0,
+              "cost_ns": 186697508788,
+              "saving_ns": 0
+            },
+            "0123": {
+              "before": 16703,
+              "cost_ns": 108669732614,
+              "saving_ns": 11593886360
+            },
+            "012P": {
+              "before": 8622,
+              "cost_ns": 105507153948,
+              "saving_ns": 6402987117
+            },
+            "01P3": {
+              "before": 36686,
+              "cost_ns": 100927489939,
+              "saving_ns": 25464126446
+            },
+            "01PP": {
+              "before": 0,
+              "cost_ns": 103957795919,
+              "saving_ns": 0
+            },
+            "0P22": {
+              "before": 0,
+              "cost_ns": 191059658959,
+              "saving_ns": 0
+            },
+            "0P23": {
+              "before": 16703,
+              "cost_ns": 113031882785,
+              "saving_ns": 11593886360
+            },
+            "0P2P": {
+              "before": 0,
+              "cost_ns": 102209519319,
+              "saving_ns": 0
+            },
+            "0PP3": {
+              "before": 36686,
+              "cost_ns": 91209297553,
+              "saving_ns": 25464126446
+            },
+            "0PPP": {
+              "before": 0,
+              "cost_ns": 94239603533,
+              "saving_ns": 0
+            },
+            "P111": {
+              "before": 0,
+              "cost_ns": 236809523133,
+              "saving_ns": 0
+            },
+            "P113": {
+              "before": 12820,
+              "cost_ns": 112066215319,
+              "saving_ns": 8898618400
+            },
+            "P11P": {
+              "before": 0,
+              "cost_ns": 98548583893,
+              "saving_ns": 0
+            },
+            "P122": {
+              "before": 0,
+              "cost_ns": 195318522479,
+              "saving_ns": 0
+            },
+            "P123": {
+              "before": 16703,
+              "cost_ns": 117290746305,
+              "saving_ns": 11593886360
+            },
+            "P12P": {
+              "before": 0,
+              "cost_ns": 106468382839,
+              "saving_ns": 0
+            },
+            "P1P3": {
+              "before": 36686,
+              "cost_ns": 95485731713,
+              "saving_ns": 25464126446
+            },
+            "P1PP": {
+              "before": 0,
+              "cost_ns": 98516037693,
+              "saving_ns": 0
+            },
+            "PP22": {
+              "before": 0,
+              "cost_ns": 185600330093,
+              "saving_ns": 0
+            },
+            "PP23": {
+              "before": 16703,
+              "cost_ns": 107572553919,
+              "saving_ns": 11593886360
+            },
+            "PP2P": {
+              "before": 0,
+              "cost_ns": 96750190453,
+              "saving_ns": 0
+            },
+            "PPP3": {
+              "before": 36686,
+              "cost_ns": 85749968687,
+              "saving_ns": 25464126446
+            },
+            "PPPP": {
+              "before": 0,
+              "cost_ns": 88780274667,
+              "saving_ns": 0
+            }
+          },
+          "runner": "PPPP",
+          "winner": "PPP3"
+        },
+        {
+          "margin_ns": 2779889923,
+          "paths": {
+            "0000": {
+              "before": 0,
+              "cost_ns": 280573764473,
+              "saving_ns": 0
+            },
+            "0003": {
+              "before": 11360,
+              "cost_ns": 99618200573,
+              "saving_ns": 7885138817
+            },
+            "000P": {
+              "before": 4652,
+              "cost_ns": 90526768116,
+              "saving_ns": 3454761280
+            },
+            "0022": {
+              "before": 0,
+              "cost_ns": 179062072348,
+              "saving_ns": 0
+            },
+            "0023": {
+              "before": 19054,
+              "cost_ns": 103236125048,
+              "saving_ns": 13225186737
+            },
+            "002P": {
+              "before": 7803,
+              "cost_ns": 97144681871,
+              "saving_ns": 5794819920
+            },
+            "00P3": {
+              "before": 41847,
+              "cost_ns": 91166294513,
+              "saving_ns": 29046839640
+            },
+            "00PP": {
+              "before": 0,
+              "cost_ns": 93946184436,
+              "saving_ns": 0
+            },
+            "0111": {
+              "before": 0,
+              "cost_ns": 227974651152,
+              "saving_ns": 0
+            },
+            "0113": {
+              "before": 14624,
+              "cost_ns": 105812774572,
+              "saving_ns": 10150316417
+            },
+            "011P": {
+              "before": 5989,
+              "cost_ns": 97993610035,
+              "saving_ns": 4447670960
+            },
+            "0122": {
+              "before": 0,
+              "cost_ns": 187524622707,
+              "saving_ns": 0
+            },
+            "0123": {
+              "before": 19054,
+              "cost_ns": 111698675407,
+              "saving_ns": 13225186737
+            },
+            "012P": {
+              "before": 7803,
+              "cost_ns": 105607232230,
+              "saving_ns": 5794819920
+            },
+            "01P3": {
+              "before": 41847,
+              "cost_ns": 99628844872,
+              "saving_ns": 29046839640
+            },
+            "01PP": {
+              "before": 0,
+              "cost_ns": 102408734795,
+              "saving_ns": 0
+            },
+            "0P22": {
+              "before": 0,
+              "cost_ns": 191770328711,
+              "saving_ns": 0
+            },
+            "0P23": {
+              "before": 19054,
+              "cost_ns": 115944381411,
+              "saving_ns": 13225186737
+            },
+            "0P2P": {
+              "before": 0,
+              "cost_ns": 102920189071,
+              "saving_ns": 0
+            },
+            "0PP3": {
+              "before": 41847,
+              "cost_ns": 91129411153,
+              "saving_ns": 29046839640
+            },
+            "0PPP": {
+              "before": 0,
+              "cost_ns": 93909301076,
+              "saving_ns": 0
+            },
+            "P111": {
+              "before": 0,
+              "cost_ns": 234255561632,
+              "saving_ns": 0
+            },
+            "P113": {
+              "before": 14624,
+              "cost_ns": 112093685052,
+              "saving_ns": 10150316417
+            },
+            "P11P": {
+              "before": 0,
+              "cost_ns": 95994622392,
+              "saving_ns": 0
+            },
+            "P122": {
+              "before": 0,
+              "cost_ns": 193805533187,
+              "saving_ns": 0
+            },
+            "P123": {
+              "before": 19054,
+              "cost_ns": 117979585887,
+              "saving_ns": 13225186737
+            },
+            "P12P": {
+              "before": 0,
+              "cost_ns": 104955393547,
+              "saving_ns": 0
+            },
+            "P1P3": {
+              "before": 41847,
+              "cost_ns": 93182186269,
+              "saving_ns": 29046839640
+            },
+            "P1PP": {
+              "before": 0,
+              "cost_ns": 95962076192,
+              "saving_ns": 0
+            },
+            "PP22": {
+              "before": 0,
+              "cost_ns": 185306099468,
+              "saving_ns": 0
+            },
+            "PP23": {
+              "before": 19054,
+              "cost_ns": 109480152168,
+              "saving_ns": 13225186737
+            },
+            "PP2P": {
+              "before": 0,
+              "cost_ns": 96455959828,
+              "saving_ns": 0
+            },
+            "PPP3": {
+              "before": 41847,
+              "cost_ns": 84665181910,
+              "saving_ns": 29046839640
+            },
+            "PPPP": {
+              "before": 0,
+              "cost_ns": 87445071833,
+              "saving_ns": 0
+            }
+          },
+          "runner": "PPPP",
+          "winner": "PPP3"
+        },
+        {
+          "margin_ns": 2945493020,
+          "paths": {
+            "0000": {
+              "before": 0,
+              "cost_ns": 279037080515,
+              "saving_ns": 0
+            },
+            "0003": {
+              "before": 10433,
+              "cost_ns": 96189806513,
+              "saving_ns": 7241753960
+            },
+            "000P": {
+              "before": 4168,
+              "cost_ns": 88025541627,
+              "saving_ns": 3095323520
+            },
+            "0022": {
+              "before": 0,
+              "cost_ns": 175707701929,
+              "saving_ns": 0
+            },
+            "0023": {
+              "before": 17499,
+              "cost_ns": 98425440527,
+              "saving_ns": 12146405880
+            },
+            "002P": {
+              "before": 6992,
+              "cost_ns": 93069255089,
+              "saving_ns": 5191895992
+            },
+            "00P3": {
+              "before": 38434,
+              "cost_ns": 88140027167,
+              "saving_ns": 26677347778
+            },
+            "00PP": {
+              "before": 0,
+              "cost_ns": 91085520187,
+              "saving_ns": 0
+            },
+            "0111": {
+              "before": 0,
+              "cost_ns": 224589787197,
+              "saving_ns": 0
+            },
+            "0113": {
+              "before": 13431,
+              "cost_ns": 100720727617,
+              "saving_ns": 9322404458
+            },
+            "011P": {
+              "before": 5366,
+              "cost_ns": 93747430509,
+              "saving_ns": 3985006240
+            },
+            "0122": {
+              "before": 0,
+              "cost_ns": 182322072291,
+              "saving_ns": 0
+            },
+            "0123": {
+              "before": 17499,
+              "cost_ns": 105039810889,
+              "saving_ns": 12146405880
+            },
+            "012P": {
+              "before": 6992,
+              "cost_ns": 99683625451,
+              "saving_ns": 5191895992
+            },
+            "01P3": {
+              "before": 38434,
+              "cost_ns": 94754397529,
+              "saving_ns": 26677347778
+            },
+            "01PP": {
+              "before": 0,
+              "cost_ns": 97699890549,
+              "saving_ns": 0
+            },
+            "0P22": {
+              "before": 0,
+              "cost_ns": 187091978001,
+              "saving_ns": 0
+            },
+            "0P23": {
+              "before": 17499,
+              "cost_ns": 109809716599,
+              "saving_ns": 12146405880
+            },
+            "0P2P": {
+              "before": 0,
+              "cost_ns": 98241838361,
+              "saving_ns": 0
+            },
+            "0PP3": {
+              "before": 38434,
+              "cost_ns": 88103143807,
+              "saving_ns": 26677347778
+            },
+            "0PPP": {
+              "before": 0,
+              "cost_ns": 91048636827,
+              "saving_ns": 0
+            },
+            "P111": {
+              "before": 0,
+              "cost_ns": 231083401344,
+              "saving_ns": 0
+            },
+            "P113": {
+              "before": 13431,
+              "cost_ns": 107214341764,
+              "saving_ns": 9322404458
+            },
+            "P11P": {
+              "before": 0,
+              "cost_ns": 92822462104,
+              "saving_ns": 0
+            },
+            "P122": {
+              "before": 0,
+              "cost_ns": 188815686438,
+              "saving_ns": 0
+            },
+            "P123": {
+              "before": 17499,
+              "cost_ns": 111533425036,
+              "saving_ns": 12146405880
+            },
+            "P12P": {
+              "before": 0,
+              "cost_ns": 99965546798,
+              "saving_ns": 0
+            },
+            "P1P3": {
+              "before": 38434,
+              "cost_ns": 89844422884,
+              "saving_ns": 26677347778
+            },
+            "P1PP": {
+              "before": 0,
+              "cost_ns": 92789915904,
+              "saving_ns": 0
+            },
+            "PP22": {
+              "before": 0,
+              "cost_ns": 182164432716,
+              "saving_ns": 0
+            },
+            "PP23": {
+              "before": 17499,
+              "cost_ns": 104882171314,
+              "saving_ns": 12146405880
+            },
+            "PP2P": {
+              "before": 0,
+              "cost_ns": 93314293076,
+              "saving_ns": 0
+            },
+            "PPP3": {
+              "before": 38434,
+              "cost_ns": 83175598522,
+              "saving_ns": 26677347778
+            },
+            "PPPP": {
+              "before": 0,
+              "cost_ns": 86121091542,
+              "saving_ns": 0
+            }
+          },
+          "runner": "PPPP",
+          "winner": "PPP3"
+        },
+        {
+          "margin_ns": 2913081660,
+          "paths": {
+            "0000": {
+              "before": 0,
+              "cost_ns": 279701780555,
+              "saving_ns": 0
+            },
+            "0003": {
+              "before": 10614,
+              "cost_ns": 97224891624,
+              "saving_ns": 7367389680
+            },
+            "000P": {
+              "before": 3902,
+              "cost_ns": 88158818475,
+              "saving_ns": 2897164670
+            },
+            "0022": {
+              "before": 0,
+              "cost_ns": 176717205012,
+              "saving_ns": 0
+            },
+            "0023": {
+              "before": 17803,
+              "cost_ns": 99719951921,
+              "saving_ns": 12357418360
+            },
+            "002P": {
+              "before": 6544,
+              "cost_ns": 93681235962,
+              "saving_ns": 4859836160
+            },
+            "00P3": {
+              "before": 39102,
+              "cost_ns": 88107556525,
+              "saving_ns": 27140957209
+            },
+            "00PP": {
+              "before": 0,
+              "cost_ns": 91020638185,
+              "saving_ns": 0
+            },
+            "0111": {
+              "before": 0,
+              "cost_ns": 225200440985,
+              "saving_ns": 0
+            },
+            "0113": {
+              "before": 13664,
+              "cost_ns": 101665350974,
+              "saving_ns": 9484455680
+            },
+            "011P": {
+              "before": 5023,
+              "cost_ns": 93883698785,
+              "saving_ns": 3729809710
+            },
+            "0122": {
+              "before": 0,
+              "cost_ns": 183277529122,
+              "saving_ns": 0
+            },
+            "0123": {
+              "before": 17803,
+              "cost_ns": 106280276031,
+              "saving_ns": 12357418360
+            },
+            "012P": {
+              "before": 6544,
+              "cost_ns": 100241560072,
+              "saving_ns": 4859836160
+            },
+            "01P3": {
+              "before": 39102,
+              "cost_ns": 94667880635,
+              "saving_ns": 27140957209
+            },
+            "01PP": {
+              "before": 0,
+              "cost_ns": 97580962295,
+              "saving_ns": 0
+            },
+            "0P22": {
+              "before": 0,
+              "cost_ns": 187371899042,
+              "saving_ns": 0
+            },
+            "0P23": {
+              "before": 17803,
+              "cost_ns": 110374645951,
+              "saving_ns": 12357418360
+            },
+            "0P2P": {
+              "before": 0,
+              "cost_ns": 98521759402,
+              "saving_ns": 0
+            },
+            "0PP3": {
+              "before": 39102,
+              "cost_ns": 88070673165,
+              "saving_ns": 27140957209
+            },
+            "0PPP": {
+              "before": 0,
+              "cost_ns": 90983754825,
+              "saving_ns": 0
+            },
+            "P111": {
+              "before": 0,
+              "cost_ns": 230299773050,
+              "saving_ns": 0
+            },
+            "P113": {
+              "before": 13664,
+              "cost_ns": 106764683039,
+              "saving_ns": 9484455680
+            },
+            "P11P": {
+              "before": 0,
+              "cost_ns": 92038833810,
+              "saving_ns": 0
+            },
+            "P122": {
+              "before": 0,
+              "cost_ns": 188376861187,
+              "saving_ns": 0
+            },
+            "P123": {
+              "before": 17803,
+              "cost_ns": 111379608096,
+              "saving_ns": 12357418360
+            },
+            "P12P": {
+              "before": 0,
+              "cost_ns": 99526721547,
+              "saving_ns": 0
+            },
+            "P1P3": {
+              "before": 39102,
+              "cost_ns": 89093205950,
+              "saving_ns": 27140957209
+            },
+            "P1PP": {
+              "before": 0,
+              "cost_ns": 92006287610,
+              "saving_ns": 0
+            },
+            "PP22": {
+              "before": 0,
+              "cost_ns": 181779653717,
+              "saving_ns": 0
+            },
+            "PP23": {
+              "before": 17803,
+              "cost_ns": 104782400626,
+              "saving_ns": 12357418360
+            },
+            "PP2P": {
+              "before": 0,
+              "cost_ns": 92929514077,
+              "saving_ns": 0
+            },
+            "PPP3": {
+              "before": 39102,
+              "cost_ns": 82478427840,
+              "saving_ns": 27140957209
+            },
+            "PPPP": {
+              "before": 0,
+              "cost_ns": 85391509500,
+              "saving_ns": 0
+            }
+          },
+          "runner": "PPPP",
+          "winner": "PPP3"
+        }
+      ]
+    }
+  },
+  "hashes": {
+    "journal/comparison.json": "a8637bf8e31b43e8ea031c629d9e1c90b43fc2046c9064bd1f46b3731fb08f19",
+    "journal/device/results.json": "5492de1573876046e5aee604a5e67feb0ccff231ba40938b101fea3600c7c426",
+    "journal/prices/results.json": "19e84a4d937d745d638baf134ed06f6c81ea4725de808b2cbe002e021db6b560"
+  }
+}
