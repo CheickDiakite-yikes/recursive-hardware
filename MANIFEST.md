@@ -1,5 +1,28 @@
 # Reproduction manifest
 
+## Pulse II
+
+[Protocol](edgepulse/PROTOCOL.md) · [Lock](edgepulse/lock.json) · [Follow-up](edgepulse/TERMINAL.md) · [Review](edgepulse/REFEREE.md)
+
+Use `make edgepulse` for the full offline replay. All commands below
+start at the repository root. Fresh builds require the [hardware tools](README.md).
+Archives retain command events and hashes. Host executables, full build
+trees and large intermediate files stay in ignored local run folders.
+
+| Command | Outputs and checks |
+|---|---|
+| `python3 -B -m edgepulse.audit` | [Primary archive](edgepulse/evidence.zip), [native timings](edgepulse/host.json), [57 forks and all primary scores](edgepulse/results.json) |
+| `python3 -B -m edgepulse.report` | [Packed popcounts](edgepulse/paired.zip), [same-core fast program](edgepulse/race.zip), [two-phase fixed control](edgepulse/serial.zip), [costs](edgepulse/comparison.json) |
+| `python3 -B -m edgepulse.terminal` | [Fresh final builds](edgepulse/terminal.zip) and [event times, bitstream matches and price sensitivities](edgepulse/terminal.json) |
+| `python3 -B -m edgepulse.horizon` | [G4 program, RAM, states and transcripts](edgepulse/service.zip), [projected payback](edgepulse/horizon.json) |
+| `python3 -B -m edgepulse.separate` | [Separating examples and emulation](edgepulse/EDGES.md) |
+| `python3 -B -m edgepulse.probes` and `python3 -B -m edgepulse.fault` | [Bound and queries](edgepulse/PROBES.md), [guest substitutions](edgepulse/fault.zip) |
+| `make edgepulse-test` | Circuit, arithmetic, trace, corruption and timing tests |
+| `make edgepulse-rebuild TAG=mine` | Rebuild and compare the primary and fixed controls, service and faults under `runs/edge-rebuild-mine`. [Earlier clean comparison](edgepulse/repeat.json) |
+| `make edgepulse-terminal TAG=mine` | Rebuild from the programmable guest's actual last choices under `runs/edge-terminal-mine` |
+| `python3 -B -m edgepulse.lab --write` | [Offline experiment](edgepulse/lab.html) with fault controls and projected service costs |
+| `make edgepulse-paper REPORT_PY=python3` | [Ten-page PDF](output/pdf/pulse-ii.pdf) with rendered data and negative checks |
+
 ## Pulse
 
 [Commands, raw outputs and three cost ledgers](pulse/reproduction/README.md)

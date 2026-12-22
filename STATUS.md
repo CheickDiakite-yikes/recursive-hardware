@@ -1,5 +1,26 @@
 # Status · 22 December 2026 UTC
 
+## Pulse II
+
+[Paper](output/pdf/pulse-ii.pdf) · [Offline lab](edgepulse/lab.html) · [Methods](edgepulse/README.md) · [Terminal comparison](edgepulse/TERMINAL.md) · [Proof](edgepulse/PROBES.md)
+
+**Building only the final design reached the same circuit sooner.**
+Four builds lost 36.34 s on Optical and 41.48 s on Semeion to searching
+on the programmable processor and building once, using matched prices
+after startup. The gap persists for identical subsequent G4 service.
+Each added layer saved 76,800 search cycles even on blank input.
+The paid compounding and accuracy gates failed. Two previously studied
+histories, simulated at 25 MHz with free transfer. No board or human review.
+
+Ran `make test` (270 passed), `make edgepulse-test` (66 passed),
+`make edgepulse-rebuild TAG=integrated`, `python3 -B -m edgepulse.terminal runs/edge-terminal`
+and `make edgepulse-paper` with ReportLab 4.4.10. A clean export of
+`c8f844b` replayed the archives and reproduced the PDF byte for byte.
+Start with `make edgepulse` or rebuild the last-choice experiment with
+`make edgepulse-terminal TAG=mine`. No known blocker to local replay.
+We have yet to test costly service between generations or a family too
+large for the fixed core under the same cap.
+
 ## Pulse
 
 [Workbench](pulse/studio.html) · [Circuit kit](pulse/pulse-kit.zip) · [Illustrated report](output/pdf/pulse.pdf) · [Evidence](pulse/reproduction/README.md) · [Review](pulse/REVIEW.md)
@@ -15,12 +36,8 @@ startup in the 25 MHz model. The four-row accuracy targets failed. A later
 scheduling comparison saved 13,622 cycles on Semeion and 13,624 with no
 signal. No evidence of recursive compounding or physical-board speed.
 
-Latest commands included `make pulse`, `make test` (204 passed),
-`make pulse-rebuild TAG=clean`, `python3 -B -m pulse.structure --rebuild runs/fresh-graphs`
-and `make pulse-paper` with ReportLab 4.4.10. The clean hardware replay
-took 206 seconds. [Comparison](pulse/reproduction/comparison.json).
-Start with `make pulse` to replay offline or `make pulse-compile TAG=mine`
-for a new export. No board, third-party replication or human peer review.
+Run `make pulse` or `make pulse-compile TAG=mine` for a new export.
+[Earlier reproduction](pulse/reproduction/comparison.json).
 
 ## Earlier work
 

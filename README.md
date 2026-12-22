@@ -1,5 +1,27 @@
 # Can a processor help design its own successor?
 
+## Pulse II · The blank page got faster, too
+
+[Read the paper](output/pdf/pulse-ii.pdf) · [Download the offline demo](https://github.com/CheickDiakite-yikes/recursive-hardware/raw/refs/heads/main/edgepulse/lab.html) · [Methods](edgepulse/README.md) · [One build or four](edgepulse/TERMINAL.md) · [Verification proof](edgepulse/PROBES.md)
+
+A simulated processor chose new connections between pixels. Each change
+saved 76,800 cycles on the next search. Every drawing could be blank
+and the saving would still be there. Rewriting a loop cut it by 35%.
+
+**Building only the last choice reached the same specialized processor
+sooner.** A programmable rival made every decision
+sooner on both histories once started. We gave its last choice to the
+hardware tools. The final configurations, initialized memory, checkpoints
+and traces matched byte for byte. Under matched build prices, the one-build
+route arrived 36.34 seconds earlier on Optical and 41.48 on Semeion.
+Any identical service afterward preserves that lead.
+
+The dedicated circuit did serve drawings faster under the best of three
+programs on each side. Changing the program could reverse the winner.
+The accuracy and paid compounding tests failed. All costs combine local
+tool measurements with simulated execution at 25 MHz and zero board
+transfer time. Run `make edgepulse` to check the archives offline.
+
 ## Pulse · The eight that became a one
 
 [Download the offline workbench](https://github.com/CheickDiakite-yikes/recursive-hardware/raw/refs/heads/main/pulse/studio.html) · [Read the illustrated report](output/pdf/pulse.pdf) · [Circuit kit](pulse/pulse-kit.zip) · [Methods and source](pulse/README.md) · [Replay](pulse/reproduction/README.md)

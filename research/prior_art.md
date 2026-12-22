@@ -222,3 +222,46 @@ The strongest objection is internal to the study. A host can find constant
 columns directly. A writable operator can express every row decision the
 guest makes. An unchanged loop schedule recovers almost the same saving
 on random words as on handwriting. [Responses and scope](../pulse/REVIEW.md).
+
+## Pulse II · 22 December 2026 UTC
+
+The follow-up asks whether a programmable mapping can replace repeated
+specialization, and which verification questions its port can express.
+Search terms included FPGA XNOR population count, dynamic circuit
+specialization, error-tolerant coin weighing and searching games with
+lies. This is a targeted extension of the earlier search. We did not
+reproduce the implementations below or establish priority.
+
+* Umuroglu et al., [FINN, preprint 1612.07119](https://arxiv.org/pdf/1612.07119),
+  §§4.2.1 and 4.3. The authors map binary inner products to comparison
+  and population counting and implement FPGA inference on a ZC706.
+  This is strong precedent for packing binary comparisons. The operator
+  in Pulse II can also be written as Hamming distance on a longer
+  feature vector. The distinctive test here is whether using a selected
+  operator to choose a new one justifies the next hardware build.
+* Davidson, Bruneel and Stroobandt, [Identifying Opportunities for
+  Dynamic Circuit Specialization](https://fp7-faster.eu/_docs/UGENT-SRCS-FPL2012.pdf),
+  FPL 2012, pp. 2–3. Functional density and configuration overhead are
+  already concerns in parameterized Xilinx LUT specialization. Such
+  a mechanism could remove much of our build charge. We have priced
+  whole ECP5 configuration builds. We measured no online parameterized
+  LUT updates. The transferable objection is that a deployment should
+  choose when to specialize and compare with retaining a general design.
+* Pelc, [Searching games with errors](https://www.sciencedirect.com/science/article/pii/S0304397501003036),
+  journal survey, abstract. Bshouty and Mazzawi, [Algorithms for the
+  Coin Weighing Problems with the Presence of Noise](https://eccc.weizmann.ac.il/report/2011/124/download/),
+  ECCC TR11-124, abstract and introduction. Both provide mathematical
+  context for identifying hidden states with unreliable answers. There
+  is no target FPGA in this comparison. Our [specific result](../edgepulse/PROBES.md)
+  uses a byte returned by the existing datapath. The legal query
+  coefficients come from eight coupled permutations. The four operands
+  and collision argument can be checked without a hardware build.
+  General error correction and adversarial search have long histories.
+
+The strongest objection came from constructing a third schedule with
+our own tools. The fixed processor can make all the same decisions, and
+its final choice produces exactly the same bitstreams. Delaying the
+hardware build until then preserves later service at a lower entry
+cost on the two histories. [Design, boundaries and evidence](../edgepulse/TERMINAL.md).
+The claim concerns a particular machine and schedule. A design space
+that cannot be covered under the same cap requires another experiment.
