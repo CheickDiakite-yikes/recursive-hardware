@@ -170,3 +170,59 @@ therefore preserves the loss from a mistaken first choice in seconds,
 even as the moved fraction of all requests tends to zero. The supplement
 checks both starting groups and the two-option expected loss formula.
 The relative loss tends to zero as work grows.
+
+## Changing the program and allowing the old processor to keep working
+
+The original program repeats at most three batches per gap. `flex.csv`
+contains 52 continuous segments of the replacement program. The segment
+names are `s-start-length` for P and `w-start-prefix-length` for wired
+devices, with rounds counted from zero. The five columns give simulated
+ticks with zero extra batches, then one or two extra per gap, then
+(103,59,17) or (13,47,101) extra. The script assembles every plan again.
+The new compile cost of 470,459,708 ns replaces 392,916,750 ns. Both
+charges are common to every plan in their own comparison.
+
+The following sufficient conditions give an interval without relying
+on a single endpoint or a fixed reading time. Both initial devices are
+ready. One can be selected for free. Later loads still interrupt service.
+The comparisons include one base batch per round, both searches and
+reading, as well as every transition cost in the specified schedule.
+
+Suppose a fraction a of a build of duration B can overlap with extra
+reading by the old processor, where 0 <= a <= 1. The total time for the
+build and m old batches of combined duration S is B + max(0,S-aB).
+The new device handles the rest. Coordination is free. No earlier start,
+overlap with a search, or circuit transfer during reading is allowed. A controller able to pause freely at batch boundaries is a model assumption. Neither binary implements it. Each extra
+batch may have its own service times. Use microseconds throughout.
+
+* P takes between 740 and 850 per batch. This allows an added 0 to 100
+  for moving each batch, equal across devices. Older wiring takes at
+  least as long as P. Current wiring saves between 46 and 50. The script
+  verifies these premises for the original rates and all twelve paired
+  sets per reader in gaps two and three. Applying them to arbitrary
+  future requests is a model assumption. The twelve additional sets were measured on the original binary only.
+* For both programs, P wins the base job by over 30,000 against every
+  other plan. In the active gap a plan without the current device can
+  only keep its circuit or switch to an already available P. It has no
+  new build to hide. Such a plan cannot improve its position against P.
+* In gap two use PP2P. Its build takes at most 10,000,000. Other base
+  costs above P are at most 80,000. Let P finish enough batches to use
+  the allowed overlap. This takes at most aB/740 + 1 batches. For N
+  batches, the lead over P is at least
+  46(N - aB/740 - 1) - (1-a)B - 80,000.
+* In gap three consider any plan installing circuit 3. Its base premium
+  over P is at least its build B, at least 15,500,000. The old processor
+  is never faster than P. Its first m batches can recover at most
+  min(aB,850m) from that premium. The rest can save at most 50(N-m).
+  Their summed benefit is bounded above by the value at m=aB/850,
+  even if that relaxed choice is infeasible. P therefore wins by at
+  least (1-a)B - 50(N - aB/850).
+
+The first bound decreases with B and the second increases. Take the
+worst permitted B in each. Let N be any integer from 230,000-213,500a
+through 300,000-282,500a. Use the lower endpoint for the first inequality
+and the upper one for the second. The resulting bounds are affine in a.
+Both exceed 30,000 at 0 and 1, hence throughout. In the second gap any
+optimal plan must install the current device. In the third, P alone
+wins. The interval depends on a. The result makes no claim about one
+job forcing the same decision for every possible degree of overlap.

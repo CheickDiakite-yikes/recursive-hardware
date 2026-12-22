@@ -80,7 +80,11 @@ def extracts():
                 for j in range(1, g):
                     entries[str(j)] = b[f"W{j}"]
                 paired.extend((reader, i, g, h, v) for h,v in sorted(entries.items()))
+    long = get("longer/results")
+    segment_table = [(reader, key, *values) for reader, name in CASES.items()
+                     for key, values in sorted(long["cases"][name]["segments"].items())]
     return {
+        "flex.csv": csv_bytes("reader segment base one two earlier later", segment_table),
         "bills.csv": csv_bytes("reader block path firmware_ns build_ns bytes ticks "
                                "base_ns gap1_ns gap2_ns gap3_ns", bills),
         "prices.csv": csv_bytes("reader block device build_ns bytes", costs),
@@ -126,6 +130,8 @@ def test(blob):
         common = expected["common"]
         check(f'interval {common["first"]} {common["last"]} count {common["count"]}\n'
               in text, "shared cap mismatch")
+        proof = get("robust")["cold_longer"]
+        check(f'Flexible endpoints {proof["first"]} {proof["last"]}' in text, "flexible prices")
         actual = json.loads(invoke("-c", """import contextlib,io,json,runpy
 m = runpy.run_path('check.py')
 with contextlib.redirect_stdout(io.StringIO()):
@@ -142,7 +148,7 @@ print(json.dumps(rows,default=str))"""))
                 target[1].extend(triple(line[block]) for line in ref["matched"])
         check(actual == target, "paired leads or regret mismatch")
         # Defective inputs must stop the checker even under optimized Python.
-        for filename in ("bills.csv", "prices.csv", "paired.csv", "ticks.csv"):
+        for filename in ("bills.csv", "prices.csv", "paired.csv", "ticks.csv", "flex.csv"):
             p = Path(folder, filename)
             raw = p.read_bytes()
             rows = raw.decode().splitlines()
@@ -154,7 +160,7 @@ print(json.dumps(rows,default=str))"""))
             p.write_text("\n".join(rows)+"\n")
             invoke("check.py", succeeds=False)
             p.write_bytes(raw)
-    print("Matched 10 interval proofs, 130 paired decisions. Four corruptions rejected.")
+    print("Matched 10 interval proofs, 130 paired decisions. Five corruptions rejected.")
 
 
 if __name__ == "__main__":

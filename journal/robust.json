@@ -1,0 +1,201 @@
+{
+  "builds_ns": [
+    [
+      7129208874,
+      9763615960
+    ],
+    [
+      15644495708,
+      31077260417
+    ]
+  ],
+  "cold_longer": {
+    "at_100000": {
+      "0022": {
+        "min_margin_ns": 716408630,
+        "q": [
+          0,
+          100000,
+          0
+        ]
+      },
+      "PPPP": {
+        "min_margin_ns": 4460112764,
+        "q": [
+          0,
+          0,
+          100000
+        ]
+      }
+    },
+    "axis_caps": [
+      136556,
+      148620
+    ],
+    "block_dependent_last": 606146,
+    "count": 518913,
+    "early": {
+      "first": 84835,
+      "first_margin_ns": 14030,
+      "gap": 2,
+      "path": "0022"
+    },
+    "first": 84835,
+    "gap_three_only": {
+      "margins_ns": [
+        4927581765,
+        31124
+      ],
+      "path": "PPPP",
+      "points": [
+        [
+          0,
+          0,
+          84835
+        ],
+        [
+          0,
+          0,
+          192841
+        ]
+      ]
+    },
+    "gap_three_only_last": 192841,
+    "inequalities": [
+      {
+        "block": 5,
+        "cap_ns": 6614815110,
+        "case": "pen_semeion",
+        "rival": "P1PP",
+        "weights_ns": [
+          48440,
+          0,
+          0
+        ]
+      },
+      {
+        "block": 4,
+        "cap_ns": 7193238534,
+        "case": "pen_semeion",
+        "rival": "PP2P",
+        "weights_ns": [
+          0,
+          48400,
+          0
+        ]
+      },
+      {
+        "block": 4,
+        "cap_ns": 28759480586,
+        "case": "pen_optical",
+        "rival": "0123",
+        "weights_ns": [
+          47120,
+          47240,
+          48040
+        ]
+      }
+    ],
+    "last": 603747,
+    "waiting": {
+      "margins_ns": [
+        4927581765,
+        4460112764,
+        42470,
+        30534,
+        2226
+      ],
+      "path": "PPPP",
+      "points": [
+        [
+          0,
+          0,
+          84835
+        ],
+        [
+          0,
+          0,
+          100000
+        ],
+        [
+          136556,
+          0,
+          100000
+        ],
+        [
+          136556,
+          148620,
+          100000
+        ],
+        [
+          136556,
+          148620,
+          318571
+        ]
+      ]
+    }
+  },
+  "examples": [
+    [
+      "0",
+      230000,
+      300000
+    ],
+    [
+      "1/2",
+      123250,
+      158750
+    ],
+    [
+      "1",
+      16500,
+      17500
+    ]
+  ],
+  "lower_bounds_ns": [
+    [
+      499954000,
+      500000000
+    ],
+    [
+      57332378,
+      36764705
+    ]
+  ],
+  "premium_ns": [
+    [
+      56074400,
+      56496600
+    ],
+    [
+      63407460,
+      64029660
+    ],
+    [
+      41093380,
+      41725780
+    ]
+  ],
+  "rate_ns": [
+    [
+      741440,
+      743520
+    ],
+    [
+      46520,
+      49360
+    ]
+  ],
+  "sources": {
+    "journal/comparison.json": "a8637bf8e31b43e8ea031c629d9e1c90b43fc2046c9064bd1f46b3731fb08f19",
+    "journal/device/results.json": "5492de1573876046e5aee604a5e67feb0ccff231ba40938b101fea3600c7c426",
+    "journal/diverse/results.json": "1225231c937be7646ff9ff6763ca343e9648d50cc9a699cf8cc83e60015ecc08",
+    "journal/longer/results.json": "7818bc8dc5f493ff52449db807b4d3b1b827b14c63541c5d659cd4b97bf5c849",
+    "journal/prices/results.json": "19e84a4d937d745d638baf134ed06f6c81ea4725de808b2cbe002e021db6b560",
+    "journal/stale/results.json": "617130dc9e857182f652f8e670deb5ced87eb54191eef90edd272e4ef2d7fe5f"
+  },
+  "ticks": [
+    -3415,
+    220
+  ]
+}

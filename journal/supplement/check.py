@@ -1,4 +1,4 @@
-"""Independent integer checks on the four companion tables. Python 3.10+."""
+"""Independent integer checks on the companion tables. Python 3.10+."""
 import csv
 from fractions import Fraction
 from itertools import permutations, product
@@ -18,7 +18,7 @@ def read(filename, fields, key_length):
         require(next(lines) == header, filename, "header")
         for row in lines:
             require(len(row) == len(header), filename, "row length")
-            values = tuple(v if h in ("reader", "device", "path") else int(v)
+            values = tuple(v if h in ("reader", "device", "path", "segment") else int(v)
                            for h, v in zip(header, row))
             key = values[:key_length]
             require(key not in rows and min(values[key_length:]) > 0, filename, key)
@@ -335,6 +335,66 @@ def decisions(tables):
     return original, changed
 
 
+def flexible(tables):
+    """Check a different firmware and reconstruct warm prices without the study code."""
+    prices = read("prices.csv", "reader block device build_ns bytes", 3)
+    flex = read("flex.csv", "reader segment base one two earlier later", 2)
+    paired = read("paired.csv", "reader batch gap device ticks", 4)
+    require(len(flex)==52, "incomplete new firmware")
+    changed = {}
+    for (r,i), table in tables.items():
+        old = read("bills.csv", "reader block path firmware_ns build_ns bytes ticks "
+                   "base_ns gap1_ns gap2_ns gap3_ns", 3)
+        warm, revised, ready = {}, {}, {}
+        for p, bill in table.items():
+            path = []
+            for g, h in enumerate(p):
+                if g and p[g-1]==h:
+                    continue
+                span = len(p[g:])-len(p[g:].lstrip(h))
+                path.append("s-%d-%d"%(g,span) if h=="P" else "w-%d-%s-%d"%(g,h,span))
+            totals = [sum(flex[r,k][j] for k in path) for j in range(5)]
+            for n,q in enumerate(((1,1,1),(2,2,2),(103,59,17),(13,47,101)),1):
+                require(40*(totals[n]-totals[0]) == sum(x*y for x,y in zip(q,bill[1:])),
+                        "flexible launch mismatch",p,q)
+            shift = 40*(totals[0]-old[r,i,p][3]) + 470459708 - 392916750
+            revised[p] = (bill[0]+shift, *bill[1:])
+            # Both possible initial files are free. The first installation
+            # is free too. A later loading of a cached file still costs time.
+            remove = sum(prices[r,i,h][0] for h in set(p)&set("P0"))+100*prices[r,i,p[0]][1]
+            warm[p] = bill[0]-remove
+            ready[p] = revised[p][0]-remove
+            for g in (2,3):
+                for j in range(13):
+                    def rate(h):
+                        if j:
+                            return 40*paired[r,j,g,h][0]
+                        return table[{"P":P,"0":"0000","1":"0111","2":"0022","3":"0003"}[h]][g]
+                    u = rate("P")
+                    require(740000<=u and u+100000<=850000, "batch price")
+                    require(46000<=u-rate(str(g))<=50000, "saving")
+                    if p[g] != str(g):
+                        require(rate(p[g])>=u, "cheaper fallback")
+        changed[r,i] = revised
+        b,c = (prices[r,i,h][0] for h in "23")
+        require(b<=10000000000 and c>=15500000000, "build time")
+        for t in [warm, ready]:
+            require(t["PP2P"]-t[P]-b<=80000000, "return")
+            for p in PATHS-{P}:
+                require(t[p]-t[P]>30000000 and (p[3]!="3" or t[p]-t[P]>=c), "premium")
+    lo = max(earliest(t)[0] for t in changed.values())
+    hi, *_ = interval(changed,lo,"0022",1,joint_upper(changed))
+    print("Flexible endpoints",lo,hi)
+    # Worst cases of the two linear sufficient inequalities (microseconds).
+    for a,x,y in [(0,230000,300000),(1,16500,17500)]:
+        m = Fraction(a*10000000,740)+1
+        crossing = Fraction(a*15500000,850)
+        require(x>=m and y-x>=1000, "empty range")
+        require(46*(x-m)-(1-a)*10000000-80000>30000, "early")
+        require((1-a)*15500000-50*(y-crossing)>30000, "late")
+    print("Both warm-device inequalities clear 30 ms for all fractions.")
+
+
 if __name__ == "__main__":
     data = rebuild()
     print("Reconstructed", sum(map(len, data.values())), "bills")
@@ -342,3 +402,4 @@ if __name__ == "__main__":
     starting_device(data, first)
     remove_work(data)
     decisions(data)
+    flexible(data)

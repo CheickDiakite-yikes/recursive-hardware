@@ -1,0 +1,367 @@
+{
+  "B5_rectangle": {
+    "0000": {
+      "beaten_by": "P1PP",
+      "margin_ns": 46495226180
+    },
+    "0003": {
+      "beaten_by": "P1PP",
+      "margin_ns": 65690210289
+    },
+    "000P": {
+      "beaten_by": "P1PP",
+      "margin_ns": 46479422020
+    },
+    "0022": {
+      "beaten_by": "P1PP",
+      "margin_ns": 49054594477
+    },
+    "0023": {
+      "beaten_by": "P1PP",
+      "margin_ns": 63265214426
+    },
+    "002P": {
+      "beaten_by": "P1PP",
+      "margin_ns": 49044454837
+    },
+    "00P3": {
+      "beaten_by": "P1P3",
+      "margin_ns": 46444077060
+    },
+    "00PP": {
+      "beaten_by": "P1PP",
+      "margin_ns": 46444077060
+    },
+    "0P22": {
+      "beaten_by": "P1PP",
+      "margin_ns": 66246800
+    },
+    "0P23": {
+      "beaten_by": "P1PP",
+      "margin_ns": 14276866749
+    },
+    "0P2P": {
+      "beaten_by": "P1PP",
+      "margin_ns": 56107160
+    },
+    "0PP3": {
+      "beaten_by": "P1P3",
+      "margin_ns": 1983193700
+    },
+    "0PPP": {
+      "beaten_by": "P1PP",
+      "margin_ns": 1983193700
+    },
+    "PP22": {
+      "beaten_by": "P1PP",
+      "margin_ns": 10172400
+    },
+    "PP23": {
+      "beaten_by": "P1PP",
+      "margin_ns": 14220792349
+    },
+    "PP2P": {
+      "beaten_by": "P1PP",
+      "margin_ns": 32760
+    },
+    "PPP3": {
+      "beaten_by": "P1P3",
+      "margin_ns": 1927119300
+    },
+    "PPPP": {
+      "beaten_by": "P1PP",
+      "margin_ns": 1927119300
+    }
+  },
+  "first_tail_total": 51199,
+  "gap1": 50000,
+  "input_hashes": {
+    "bills": "8d1320c579598369bda3d169e74f2e9369f06ba29a6a129010e81445805e5a03",
+    "longer": "7818bc8dc5f493ff52449db807b4d3b1b827b14c63541c5d659cd4b97bf5c849",
+    "paired": "7f2d4c68e44bc9b14927a55d8b7d19eaaa69362a95521e4be5f0c1e5af63b501",
+    "prices": "1963e1967fc29d8a5ac9c9e6f46635c937b36d39930ca4f5a035f736b27b0c7d",
+    "ticks": "c06dbb15d1dd71486f81ad37d1c761d486212dd45d06abb096a7c89077fb6ade"
+  },
+  "late": {
+    "first_common_PP23": 377151,
+    "gap3_at_least": 368430,
+    "last_common_P1P3": 215349,
+    "minimum_shift": 161802,
+    "tables": {
+      "A1": {
+        "first_PP23": 257396,
+        "least_margin_ns": 16680
+      },
+      "A2": {
+        "first_PP23": 231408,
+        "least_margin_ns": 13355
+      },
+      "A3": {
+        "first_PP23": 227689,
+        "least_margin_ns": 320
+      },
+      "A4": {
+        "first_PP23": 215350,
+        "least_margin_ns": 13548
+      },
+      "A5": {
+        "first_PP23": 237668,
+        "least_margin_ns": 17652
+      },
+      "B1": {
+        "first_PP23": 337005,
+        "least_margin_ns": 17203
+      },
+      "B2": {
+        "first_PP23": 333790,
+        "least_margin_ns": 18606
+      },
+      "B3": {
+        "first_PP23": 377151,
+        "least_margin_ns": 9023
+      },
+      "B4": {
+        "first_PP23": 350525,
+        "least_margin_ns": 16502
+      },
+      "B5": {
+        "first_PP23": 356281,
+        "least_margin_ns": 16231
+      }
+    }
+  },
+  "rays": {
+    "P1P3": {
+      "first": 42707,
+      "lead": [
+        33563,
+        "B3",
+        "P1PP"
+      ],
+      "predecessor": [
+        -14957,
+        "B3",
+        "P1PP"
+      ],
+      "saturated_by": 41848
+    },
+    "PP2P": {
+      "first": 51199,
+      "lead": [
+        15640,
+        "B5",
+        "P1PP"
+      ],
+      "predecessor": [
+        -32760,
+        "B5",
+        "P1PP"
+      ],
+      "saturated_by": 13167
+    }
+  },
+  "tests": {
+    "P1P3": {
+      "q": [
+        50000,
+        0,
+        100000
+      ],
+      "tests": {
+        "P_only": {
+          "count": 10,
+          "different_action_ns": 1198700060,
+          "margin_ns": 1198700060,
+          "winners": [
+            "P1P3"
+          ]
+        },
+        "box": {
+          "action_at_least_ns": 1144190337,
+          "margin_at_least_ns": 1144190337
+        },
+        "box_new": {
+          "action_at_least_ns": 1144153497,
+          "margin_at_least_ns": 1144153497
+        },
+        "new_price_grid": {
+          "count": 2000,
+          "different_action_ns": 1144239620,
+          "margin_ns": 1144239620,
+          "winners": [
+            "P1P3"
+          ]
+        },
+        "overlap": {
+          "count": 10,
+          "different_action_ns": 1198700060,
+          "margin_ns": 1198700060,
+          "winners": [
+            "P1P3"
+          ]
+        },
+        "overlap_new": {
+          "count": 10,
+          "different_action_ns": 1198663220,
+          "margin_ns": 1198663220,
+          "winners": [
+            "P1P3"
+          ]
+        },
+        "paired": {
+          "min_action_ns": 1198700060,
+          "panels": 120
+        },
+        "reload": {
+          "count": 10,
+          "different_action_ns": 1198700060,
+          "margin_ns": 31924640,
+          "winners": [
+            "P1P3"
+          ]
+        },
+        "reload_new": {
+          "count": 10,
+          "different_action_ns": 1198663220,
+          "margin_ns": 31959920,
+          "winners": [
+            "P1P3"
+          ]
+        },
+        "serial": {
+          "count": 10,
+          "different_action_ns": 4192778110,
+          "margin_ns": 56074400,
+          "winners": [
+            "PPPP"
+          ]
+        },
+        "serial_new": {
+          "count": 10,
+          "different_action_ns": 4192815110,
+          "margin_ns": 56110880,
+          "winners": [
+            "PPPP"
+          ]
+        },
+        "staging": {
+          "count": 10,
+          "different_action_ns": 1198700060,
+          "margin_ns": 14380520,
+          "winners": [
+            "P1P3"
+          ]
+        },
+        "staging_new": {
+          "count": 10,
+          "different_action_ns": 1198663220,
+          "margin_ns": 14415800,
+          "winners": [
+            "P1P3"
+          ]
+        }
+      }
+    },
+    "PP2P": {
+      "q": [
+        50000,
+        100000,
+        0
+      ],
+      "tests": {
+        "P_only": {
+          "count": 10,
+          "different_action_ns": 1688740180,
+          "margin_ns": 9604880,
+          "winners": [
+            "PP2P"
+          ]
+        },
+        "box": {
+          "action_at_least_ns": 1482128902,
+          "margin_at_least_ns": 9560649
+        },
+        "box_new": {
+          "action_at_least_ns": 1482165382,
+          "margin_at_least_ns": 9596089
+        },
+        "new_price_grid": {
+          "count": 2000,
+          "different_action_ns": 1482448410,
+          "margin_ns": 9640320,
+          "winners": [
+            "PP2P"
+          ]
+        },
+        "overlap": {
+          "count": 10,
+          "different_action_ns": 1688740180,
+          "margin_ns": 9604880,
+          "winners": [
+            "PP2P"
+          ]
+        },
+        "overlap_new": {
+          "count": 10,
+          "different_action_ns": 1688776660,
+          "margin_ns": 9640320,
+          "winners": [
+            "PP2P"
+          ]
+        },
+        "paired": {
+          "min_action_ns": 1684092700,
+          "panels": 120
+        },
+        "reload": {
+          "count": 10,
+          "different_action_ns": 1198726580,
+          "margin_ns": 9604880,
+          "winners": [
+            "P12P"
+          ]
+        },
+        "reload_new": {
+          "count": 10,
+          "different_action_ns": 1198690260,
+          "margin_ns": 9640320,
+          "winners": [
+            "P12P"
+          ]
+        },
+        "serial": {
+          "count": 10,
+          "different_action_ns": 4192778110,
+          "margin_ns": 56074400,
+          "winners": [
+            "PPPP"
+          ]
+        },
+        "serial_new": {
+          "count": 10,
+          "different_action_ns": 4192815110,
+          "margin_ns": 56110880,
+          "winners": [
+            "PPPP"
+          ]
+        },
+        "staging": {
+          "count": 10,
+          "different_action_ns": 1216270700,
+          "margin_ns": 9604880,
+          "winners": [
+            "P12P"
+          ]
+        },
+        "staging_new": {
+          "count": 10,
+          "different_action_ns": 1216234380,
+          "margin_ns": 9640320,
+          "winners": [
+            "P12P"
+          ]
+        }
+      }
+    }
+  }
+}
