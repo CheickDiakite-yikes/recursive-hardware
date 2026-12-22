@@ -1,0 +1,1507 @@
+{
+  "data": {
+    "optical": {
+      "all_builds_excess_s": 87.1604159974257,
+      "full_score": {
+        "1": {
+          "0": {
+            "cycles": 1099685,
+            "install": [
+              112,
+              112,
+              112,
+              112
+            ],
+            "search": [
+              256024,
+              258010,
+              254753,
+              242949
+            ],
+            "service": [
+              21798,
+              21794,
+              21799,
+              21801
+            ],
+            "waits": 11524,
+            "with_load": 1108011
+          },
+          "1": {
+            "cycles": 4306977,
+            "install": [
+              99,
+              99,
+              99,
+              99
+            ],
+            "search": [
+              1194586,
+              1091867,
+              990468,
+              888372
+            ],
+            "service": [
+              35279,
+              35254,
+              35249,
+              35214
+            ],
+            "waits": 11524,
+            "with_load": 4315303
+          },
+          "4": {
+            "cycles": 4306977,
+            "install": [
+              99,
+              99,
+              99,
+              99
+            ],
+            "search": [
+              1194586,
+              1091867,
+              990468,
+              888372
+            ],
+            "service": [
+              35279,
+              35254,
+              35249,
+              35214
+            ],
+            "waits": 11524,
+            "with_load": 4315303
+          }
+        },
+        "3": {
+          "0": {
+            "cycles": 1099949,
+            "install": [
+              178,
+              178,
+              178,
+              178
+            ],
+            "search": [
+              256024,
+              258010,
+              254753,
+              242949
+            ],
+            "service": [
+              21798,
+              21794,
+              21799,
+              21801
+            ],
+            "waits": 11532,
+            "with_load": 1108275
+          },
+          "1": {
+            "cycles": 4307212,
+            "install": [
+              161,
+              161,
+              161,
+              161
+            ],
+            "search": [
+              1194585,
+              1091866,
+              990467,
+              888371
+            ],
+            "service": [
+              35275,
+              35250,
+              35245,
+              35210
+            ],
+            "waits": 11532,
+            "with_load": 4315538
+          },
+          "4": {
+            "cycles": 4307212,
+            "install": [
+              161,
+              161,
+              161,
+              161
+            ],
+            "search": [
+              1194585,
+              1091866,
+              990467,
+              888371
+            ],
+            "service": [
+              35275,
+              35250,
+              35245,
+              35210
+            ],
+            "waits": 11532,
+            "with_load": 4315538
+          }
+        },
+        "4": {
+          "0": {
+            "cycles": 1100498,
+            "install": [
+              288,
+              288,
+              288,
+              288
+            ],
+            "search": [
+              256024,
+              258010,
+              254753,
+              242949
+            ],
+            "service": [
+              21798,
+              21794,
+              21799,
+              21801
+            ],
+            "waits": 11536,
+            "with_load": 1108820
+          },
+          "1": {
+            "cycles": 4307774,
+            "install": [
+              271,
+              271,
+              271,
+              271
+            ],
+            "search": [
+              1194586,
+              1091867,
+              990468,
+              888372
+            ],
+            "service": [
+              35279,
+              35254,
+              35249,
+              35214
+            ],
+            "waits": 11536,
+            "with_load": 4316096
+          },
+          "4": {
+            "cycles": 4307774,
+            "install": [
+              271,
+              271,
+              271,
+              271
+            ],
+            "search": [
+              1194586,
+              1091867,
+              990468,
+              888372
+            ],
+            "service": [
+              35279,
+              35254,
+              35249,
+              35214
+            ],
+            "waits": 11536,
+            "with_load": 4316096
+          }
+        }
+      },
+      "history": [
+        0,
+        4,
+        6,
+        7,
+        39
+      ],
+      "pack_only_gap_s": 1.0782157511685566,
+      "pack_only_s": 1.1225467511685565,
+      "scalar": {
+        "disabled": {
+          "original": {
+            "calls": 0,
+            "search": 9751125,
+            "search_calls": 0,
+            "service": 755333,
+            "total": 10551990
+          },
+          "paired": {
+            "calls": 0,
+            "search": 9776565,
+            "search_calls": 0,
+            "service": 756057,
+            "total": 10578118
+          },
+          "saved": {
+            "calls": 0,
+            "search": -25440,
+            "search_calls": 0,
+            "service": -724,
+            "total": -26128
+          }
+        },
+        "fresh": {
+          "original": {
+            "calls": 39680,
+            "search": 4118073,
+            "search_calls": 38400,
+            "service": 152122,
+            "total": 4316059
+          },
+          "paired": {
+            "calls": 39680,
+            "search": 4159925,
+            "search_calls": 38400,
+            "service": 154650,
+            "total": 4360519
+          },
+          "saved": {
+            "calls": 0,
+            "search": -41852,
+            "search_calls": 0,
+            "service": -2528,
+            "total": -44460
+          }
+        },
+        "generic": {
+          "original": {
+            "calls": 49280,
+            "search": 4586553,
+            "search_calls": 46080,
+            "service": 296464,
+            "total": 4928477
+          },
+          "paired": {
+            "calls": 46080,
+            "search": 4435153,
+            "search_calls": 43520,
+            "service": 252649,
+            "total": 4733406
+          },
+          "saved": {
+            "calls": 3200,
+            "search": 151400,
+            "search_calls": 2560,
+            "service": 43815,
+            "total": 195071
+          }
+        },
+        "keep_g0": {
+          "original": {
+            "calls": 49280,
+            "search": 4586553,
+            "search_calls": 46080,
+            "service": 296029,
+            "total": 4928446
+          },
+          "paired": {
+            "calls": 46080,
+            "search": 4435125,
+            "search_calls": 43520,
+            "service": 252257,
+            "total": 4733326
+          },
+          "saved": {
+            "calls": 3200,
+            "search": 151428,
+            "search_calls": 2560,
+            "service": 43772,
+            "total": 195120
+          }
+        },
+        "keep_g1": {
+          "original": {
+            "calls": 44480,
+            "search": 4351033,
+            "search_calls": 42240,
+            "service": 228187,
+            "total": 4625084
+          },
+          "paired": {
+            "calls": 42880,
+            "search": 4300725,
+            "search_calls": 40960,
+            "service": 209011,
+            "total": 4555680
+          },
+          "saved": {
+            "calls": 1600,
+            "search": 50308,
+            "search_calls": 1280,
+            "service": 19176,
+            "total": 69404
+          }
+        },
+        "original_previous_minus_fresh_search": [
+          76800,
+          76800,
+          76800
+        ],
+        "paired_previous_minus_fresh_search": [
+          49920,
+          49920,
+          49920
+        ],
+        "previous": {
+          "original": {
+            "calls": 44480,
+            "search": 4348473,
+            "search_calls": 42240,
+            "service": 236449,
+            "total": 4630786
+          },
+          "paired": {
+            "calls": 44480,
+            "search": 4309685,
+            "search_calls": 42240,
+            "service": 220833,
+            "total": 4576462
+          },
+          "saved": {
+            "calls": 0,
+            "search": 38788,
+            "search_calls": 0,
+            "service": 15616,
+            "total": 54324
+          }
+        }
+      },
+      "serial_at_fmax_s": [
+        0.020700359532103807,
+        0.020061993714184462,
+        0.019787142046856943
+      ],
+      "serial_cold_s": 11.749186333975377,
+      "serial_live_s": 0.044331,
+      "serial_reduction_over_split": 0.08420269795690705,
+      "split_fast": {
+        "cycles": 1201853,
+        "fetch": 238297,
+        "install": [
+          161,
+          161,
+          161,
+          161
+        ],
+        "loads": 37834,
+        "retired": 232716,
+        "search": [
+          274516,
+          277036,
+          274394,
+          263091
+        ],
+        "service": [
+          24358,
+          29154,
+          29159,
+          29161
+        ],
+        "stores": 10485,
+        "with_load": 1210175
+      },
+      "split_reduction": 0.7290963715579788,
+      "split_reference": {
+        "cycles": 4458857,
+        "fetch": 815322,
+        "install": [
+          138,
+          138,
+          138,
+          138
+        ],
+        "loads": 135533,
+        "retired": 793283,
+        "search": [
+          1225317,
+          1122598,
+          1021199,
+          919103
+        ],
+        "service": [
+          38873,
+          43648,
+          43635,
+          43624
+        ],
+        "stores": 82950,
+        "with_load": 4467179
+      },
+      "transfer_bits": 5455184,
+      "wired_cold_s": 92.2091521214545,
+      "wired_guest_gap_s": 0.12863908,
+      "wired_live_s": 87.2047469974257,
+      "wired_target_s": 0.17297008,
+      "zero_cost_other_than_pack_still_loses": true
+    },
+    "semeion": {
+      "all_builds_excess_s": 51.78706956866606,
+      "full_score": {
+        "1": {
+          "0": {
+            "cycles": 1084241,
+            "install": [
+              112,
+              112,
+              112,
+              112
+            ],
+            "search": [
+              265470,
+              261640,
+              239944,
+              229203
+            ],
+            "service": [
+              21806,
+              21808,
+              21808,
+              21805
+            ],
+            "waits": 11524,
+            "with_load": 1092567
+          },
+          "1": {
+            "cycles": 4306176,
+            "install": [
+              99,
+              99,
+              99,
+              99
+            ],
+            "search": [
+              1194414,
+              1091619,
+              990550,
+              887988
+            ],
+            "service": [
+              35239,
+              35262,
+              35211,
+              35205
+            ],
+            "waits": 11524,
+            "with_load": 4314502
+          },
+          "4": {
+            "cycles": 4306176,
+            "install": [
+              99,
+              99,
+              99,
+              99
+            ],
+            "search": [
+              1194414,
+              1091619,
+              990550,
+              887988
+            ],
+            "service": [
+              35239,
+              35262,
+              35211,
+              35205
+            ],
+            "waits": 11524,
+            "with_load": 4314502
+          }
+        },
+        "3": {
+          "0": {
+            "cycles": 1084505,
+            "install": [
+              178,
+              178,
+              178,
+              178
+            ],
+            "search": [
+              265470,
+              261640,
+              239944,
+              229203
+            ],
+            "service": [
+              21806,
+              21808,
+              21808,
+              21805
+            ],
+            "waits": 11532,
+            "with_load": 1092831
+          },
+          "1": {
+            "cycles": 4306411,
+            "install": [
+              161,
+              161,
+              161,
+              161
+            ],
+            "search": [
+              1194413,
+              1091618,
+              990549,
+              887987
+            ],
+            "service": [
+              35235,
+              35258,
+              35207,
+              35201
+            ],
+            "waits": 11532,
+            "with_load": 4314737
+          },
+          "4": {
+            "cycles": 4306411,
+            "install": [
+              161,
+              161,
+              161,
+              161
+            ],
+            "search": [
+              1194413,
+              1091618,
+              990549,
+              887987
+            ],
+            "service": [
+              35235,
+              35258,
+              35207,
+              35201
+            ],
+            "waits": 11532,
+            "with_load": 4314737
+          }
+        },
+        "4": {
+          "0": {
+            "cycles": 1085054,
+            "install": [
+              288,
+              288,
+              288,
+              288
+            ],
+            "search": [
+              265470,
+              261640,
+              239944,
+              229203
+            ],
+            "service": [
+              21806,
+              21808,
+              21808,
+              21805
+            ],
+            "waits": 11536,
+            "with_load": 1093376
+          },
+          "1": {
+            "cycles": 4306973,
+            "install": [
+              271,
+              271,
+              271,
+              271
+            ],
+            "search": [
+              1194414,
+              1091619,
+              990550,
+              887988
+            ],
+            "service": [
+              35239,
+              35262,
+              35211,
+              35205
+            ],
+            "waits": 11536,
+            "with_load": 4315295
+          },
+          "4": {
+            "cycles": 4306973,
+            "install": [
+              271,
+              271,
+              271,
+              271
+            ],
+            "search": [
+              1194414,
+              1091619,
+              990550,
+              887988
+            ],
+            "service": [
+              35239,
+              35262,
+              35211,
+              35205
+            ],
+            "waits": 11536,
+            "with_load": 4315295
+          }
+        }
+      },
+      "history": [
+        0,
+        1,
+        9,
+        41,
+        105
+      ],
+      "pack_only_gap_s": 0.9493968430435753,
+      "pack_only_s": 0.9931100830435753,
+      "scalar": {
+        "disabled": {
+          "original": {
+            "calls": 0,
+            "search": 9750403,
+            "search_calls": 0,
+            "service": 755320,
+            "total": 10551255
+          },
+          "paired": {
+            "calls": 0,
+            "search": 9775843,
+            "search_calls": 0,
+            "service": 756044,
+            "total": 10577383
+          },
+          "saved": {
+            "calls": 0,
+            "search": -25440,
+            "search_calls": 0,
+            "service": -724,
+            "total": -26128
+          }
+        },
+        "fresh": {
+          "original": {
+            "calls": 39680,
+            "search": 4117351,
+            "search_calls": 38400,
+            "service": 152129,
+            "total": 4315344
+          },
+          "paired": {
+            "calls": 39680,
+            "search": 4159203,
+            "search_calls": 38400,
+            "service": 154649,
+            "total": 4359796
+          },
+          "saved": {
+            "calls": 0,
+            "search": -41852,
+            "search_calls": 0,
+            "service": -2520,
+            "total": -44452
+          }
+        },
+        "generic": {
+          "original": {
+            "calls": 49280,
+            "search": 4585831,
+            "search_calls": 46080,
+            "service": 296447,
+            "total": 4927738
+          },
+          "paired": {
+            "calls": 46080,
+            "search": 4434431,
+            "search_calls": 43520,
+            "service": 252636,
+            "total": 4732671
+          },
+          "saved": {
+            "calls": 3200,
+            "search": 151400,
+            "search_calls": 2560,
+            "service": 43811,
+            "total": 195067
+          }
+        },
+        "keep_g0": {
+          "original": {
+            "calls": 49280,
+            "search": 4585831,
+            "search_calls": 46080,
+            "service": 296024,
+            "total": 4927719
+          },
+          "paired": {
+            "calls": 46080,
+            "search": 4434403,
+            "search_calls": 43520,
+            "service": 252252,
+            "total": 4732599
+          },
+          "saved": {
+            "calls": 3200,
+            "search": 151428,
+            "search_calls": 2560,
+            "service": 43772,
+            "total": 195120
+          }
+        },
+        "keep_g1": {
+          "original": {
+            "calls": 44480,
+            "search": 4350311,
+            "search_calls": 42240,
+            "service": 228227,
+            "total": 4624402
+          },
+          "paired": {
+            "calls": 42880,
+            "search": 4300003,
+            "search_calls": 40960,
+            "service": 209063,
+            "total": 4555010
+          },
+          "saved": {
+            "calls": 1600,
+            "search": 50308,
+            "search_calls": 1280,
+            "service": 19164,
+            "total": 69392
+          }
+        },
+        "original_previous_minus_fresh_search": [
+          76800,
+          76800,
+          76800
+        ],
+        "paired_previous_minus_fresh_search": [
+          49920,
+          49920,
+          49920
+        ],
+        "previous": {
+          "original": {
+            "calls": 44480,
+            "search": 4347751,
+            "search_calls": 42240,
+            "service": 236468,
+            "total": 4630083
+          },
+          "paired": {
+            "calls": 44480,
+            "search": 4308963,
+            "search_calls": 42240,
+            "service": 220852,
+            "total": 4575759
+          },
+          "saved": {
+            "calls": 0,
+            "search": 38788,
+            "search_calls": 0,
+            "service": 15616,
+            "total": 54324
+          }
+        }
+      },
+      "serial_at_fmax_s": [
+        0.020411896512894847,
+        0.019782426430864107,
+        0.01951140486811371
+      ],
+      "serial_cold_s": 11.748568573975378,
+      "serial_live_s": 0.04371324,
+      "serial_reduction_over_split": 0.0852222550540288,
+      "split_fast": {
+        "cycles": 1186319,
+        "fetch": 234871,
+        "install": [
+          161,
+          161,
+          161,
+          161
+        ],
+        "loads": 37782,
+        "retired": 229297,
+        "search": [
+          285042,
+          281452,
+          258406,
+          248568
+        ],
+        "service": [
+          24366,
+          29168,
+          29168,
+          29165
+        ],
+        "stores": 10485,
+        "with_load": 1194641
+      },
+      "split_reduction": 0.7325293668019124,
+      "split_reference": {
+        "cycles": 4458116,
+        "fetch": 815174,
+        "install": [
+          138,
+          138,
+          138,
+          138
+        ],
+        "loads": 135533,
+        "retired": 792983,
+        "search": [
+          1225145,
+          1122350,
+          1021281,
+          918719
+        ],
+        "service": [
+          38865,
+          43664,
+          43629,
+          43603
+        ],
+        "stores": 82950,
+        "with_load": 4466438
+      },
+      "transfer_bits": 5460560,
+      "wired_cold_s": 56.83518793269485,
+      "wired_guest_gap_s": 0.12922824,
+      "wired_live_s": 51.830782808666065,
+      "wired_target_s": 0.17294148,
+      "zero_cost_other_than_pack_still_loses": true
+    },
+    "zero": {
+      "all_builds_excess_s": 41.43489059735077,
+      "full_score": {
+        "1": {
+          "0": {
+            "cycles": 1194867,
+            "install": [
+              112,
+              112,
+              112,
+              112
+            ],
+            "search": [
+              276690,
+              276676,
+              276650,
+              276610
+            ],
+            "service": [
+              21871,
+              21871,
+              21871,
+              21871
+            ],
+            "waits": 11524,
+            "with_load": 1203193
+          },
+          "1": {
+            "cycles": 4338016,
+            "install": [
+              99,
+              99,
+              99,
+              99
+            ],
+            "search": [
+              1203279,
+              1100282,
+              997285,
+              894288
+            ],
+            "service": [
+              35564,
+              35557,
+              35549,
+              35524
+            ],
+            "waits": 11524,
+            "with_load": 4346342
+          },
+          "4": {
+            "cycles": 4338016,
+            "install": [
+              99,
+              99,
+              99,
+              99
+            ],
+            "search": [
+              1203279,
+              1100282,
+              997285,
+              894288
+            ],
+            "service": [
+              35564,
+              35557,
+              35549,
+              35524
+            ],
+            "waits": 11524,
+            "with_load": 4346342
+          }
+        },
+        "3": {
+          "0": {
+            "cycles": 1195131,
+            "install": [
+              178,
+              178,
+              178,
+              178
+            ],
+            "search": [
+              276690,
+              276676,
+              276650,
+              276610
+            ],
+            "service": [
+              21871,
+              21871,
+              21871,
+              21871
+            ],
+            "waits": 11532,
+            "with_load": 1203457
+          },
+          "1": {
+            "cycles": 4338251,
+            "install": [
+              161,
+              161,
+              161,
+              161
+            ],
+            "search": [
+              1203278,
+              1100281,
+              997284,
+              894287
+            ],
+            "service": [
+              35560,
+              35553,
+              35545,
+              35520
+            ],
+            "waits": 11532,
+            "with_load": 4346577
+          },
+          "4": {
+            "cycles": 4338251,
+            "install": [
+              161,
+              161,
+              161,
+              161
+            ],
+            "search": [
+              1203278,
+              1100281,
+              997284,
+              894287
+            ],
+            "service": [
+              35560,
+              35553,
+              35545,
+              35520
+            ],
+            "waits": 11532,
+            "with_load": 4346577
+          }
+        },
+        "4": {
+          "0": {
+            "cycles": 1195680,
+            "install": [
+              288,
+              288,
+              288,
+              288
+            ],
+            "search": [
+              276690,
+              276676,
+              276650,
+              276610
+            ],
+            "service": [
+              21871,
+              21871,
+              21871,
+              21871
+            ],
+            "waits": 11536,
+            "with_load": 1204002
+          },
+          "1": {
+            "cycles": 4338813,
+            "install": [
+              271,
+              271,
+              271,
+              271
+            ],
+            "search": [
+              1203279,
+              1100282,
+              997285,
+              894288
+            ],
+            "service": [
+              35564,
+              35557,
+              35549,
+              35524
+            ],
+            "waits": 11536,
+            "with_load": 4347135
+          },
+          "4": {
+            "cycles": 4338813,
+            "install": [
+              271,
+              271,
+              271,
+              271
+            ],
+            "search": [
+              1203279,
+              1100282,
+              997285,
+              894288
+            ],
+            "service": [
+              35564,
+              35557,
+              35549,
+              35524
+            ],
+            "waits": 11536,
+            "with_load": 4347135
+          }
+        }
+      },
+      "history": [
+        0,
+        1,
+        3,
+        7,
+        15
+      ],
+      "pack_only_gap_s": 1.0036888041566845,
+      "pack_only_s": 1.0518270841566846,
+      "scalar": {
+        "disabled": {
+          "original": {
+            "calls": 0,
+            "search": 9780966,
+            "search_calls": 0,
+            "service": 755565,
+            "total": 10582063
+          },
+          "paired": {
+            "calls": 0,
+            "search": 9806406,
+            "search_calls": 0,
+            "service": 756289,
+            "total": 10608191
+          },
+          "saved": {
+            "calls": 0,
+            "search": -25440,
+            "search_calls": 0,
+            "service": -724,
+            "total": -26128
+          }
+        },
+        "fresh": {
+          "original": {
+            "calls": 39680,
+            "search": 4147914,
+            "search_calls": 38400,
+            "service": 152402,
+            "total": 4346180
+          },
+          "paired": {
+            "calls": 39680,
+            "search": 4189766,
+            "search_calls": 38400,
+            "service": 154930,
+            "total": 4390640
+          },
+          "saved": {
+            "calls": 0,
+            "search": -41852,
+            "search_calls": 0,
+            "service": -2528,
+            "total": -44460
+          }
+        },
+        "generic": {
+          "original": {
+            "calls": 49280,
+            "search": 4616394,
+            "search_calls": 46080,
+            "service": 296692,
+            "total": 4958546
+          },
+          "paired": {
+            "calls": 46080,
+            "search": 4464994,
+            "search_calls": 43520,
+            "service": 252889,
+            "total": 4763487
+          },
+          "saved": {
+            "calls": 3200,
+            "search": 151400,
+            "search_calls": 2560,
+            "service": 43803,
+            "total": 195059
+          }
+        },
+        "keep_g0": {
+          "original": {
+            "calls": 49280,
+            "search": 4616394,
+            "search_calls": 46080,
+            "service": 296273,
+            "total": 4958531
+          },
+          "paired": {
+            "calls": 46080,
+            "search": 4464966,
+            "search_calls": 43520,
+            "service": 252493,
+            "total": 4763403
+          },
+          "saved": {
+            "calls": 3200,
+            "search": 151428,
+            "search_calls": 2560,
+            "service": 43780,
+            "total": 195128
+          }
+        },
+        "keep_g1": {
+          "original": {
+            "calls": 44480,
+            "search": 4380874,
+            "search_calls": 42240,
+            "service": 228488,
+            "total": 4655226
+          },
+          "paired": {
+            "calls": 42880,
+            "search": 4330566,
+            "search_calls": 40960,
+            "service": 209316,
+            "total": 4585826
+          },
+          "saved": {
+            "calls": 1600,
+            "search": 50308,
+            "search_calls": 1280,
+            "service": 19172,
+            "total": 69400
+          }
+        },
+        "original_previous_minus_fresh_search": [
+          76800,
+          76800,
+          76800
+        ],
+        "paired_previous_minus_fresh_search": [
+          49920,
+          49920,
+          49920
+        ],
+        "previous": {
+          "original": {
+            "calls": 44480,
+            "search": 4378314,
+            "search_calls": 42240,
+            "service": 236735,
+            "total": 4660913
+          },
+          "paired": {
+            "calls": 44480,
+            "search": 4339526,
+            "search_calls": 42240,
+            "service": 221119,
+            "total": 4606589
+          },
+          "saved": {
+            "calls": 0,
+            "search": 38788,
+            "search_calls": 0,
+            "service": 15616,
+            "total": 54324
+          }
+        }
+      },
+      "serial_at_fmax_s": [
+        0.022478168849272114,
+        0.02178497824934361,
+        0.02148652149176361
+      ],
+      "serial_cold_s": 11.752993613975377,
+      "serial_live_s": 0.04813828,
+      "serial_reduction_over_split": 0.08235045628675308,
+      "split_fast": {
+        "cycles": 1303134,
+        "fetch": 260254,
+        "install": [
+          161,
+          161,
+          161,
+          161
+        ],
+        "loads": 38628,
+        "retired": 254265,
+        "search": [
+          297540,
+          297526,
+          297500,
+          297460
+        ],
+        "service": [
+          24431,
+          29231,
+          29231,
+          29231
+        ],
+        "stores": 10485,
+        "with_load": 1311456
+      },
+      "split_reduction": 0.7083897191419721,
+      "split_reference": {
+        "cycles": 4488968,
+        "fetch": 821299,
+        "install": [
+          138,
+          138,
+          138,
+          138
+        ],
+        "loads": 135533,
+        "retired": 805458,
+        "search": [
+          1234010,
+          1131013,
+          1028016,
+          925019
+        ],
+        "service": [
+          38930,
+          43723,
+          43711,
+          43686
+        ],
+        "stores": 82950,
+        "with_load": 4497290
+      },
+      "transfer_bits": 5438320,
+      "wired_cold_s": 46.48743400137956,
+      "wired_guest_gap_s": 0.12603664,
+      "wired_live_s": 41.483028877350776,
+      "wired_target_s": 0.17417492,
+      "zero_cost_other_than_pack_still_loses": true
+    }
+  },
+  "digests": {
+    "evidence.zip": "4c92d114dbc3da254dcf0e8e7d95e06c1f2d351cd9dd52e33b8ab5852915728d",
+    "host.json": "d382bded4b1d9358a1d08eb9e5b75573b1359684895a086554e3867be75acba5",
+    "paired.zip": "6a906b81159dbd3388d607d641799a5c3251d8b29deb919348456dc16447a342",
+    "race.zip": "5381e3184ab924b54b2ccc1b6c18c7e5d2c401b30d20efe5c680767139705330",
+    "results.json": "247dc23afcc48b4fcebb907911432fce6d1d29e4727c361ad82d947f2e8b8ab3",
+    "serial.zip": "b7386c194a0789148dd22e3c46700320572c0874acd02c569cff87a7e03afd7a"
+  },
+  "serial_board": [
+    {
+      "ALU54B": 0,
+      "CLKDIVF": 0,
+      "DCCA": 1,
+      "DCSC": 0,
+      "DDRDLL": 0,
+      "DLLDELD": 0,
+      "DP16KD": 16,
+      "DQSBUFM": 0,
+      "DTR": 0,
+      "ECLKBRIDGECS": 0,
+      "ECLKSYNCB": 0,
+      "EHXPLLL": 0,
+      "EXTREFB": 0,
+      "GND": 1,
+      "GSR": 0,
+      "IOLOGIC": 0,
+      "JTAGG": 0,
+      "MULT18X18D": 0,
+      "OSCG": 0,
+      "PCSCLKDIV": 0,
+      "SEDGA": 0,
+      "SIOLOGIC": 0,
+      "TRELLIS_COMB": 2303,
+      "TRELLIS_ECLKBUF": 0,
+      "TRELLIS_FF": 467,
+      "TRELLIS_IO": 88,
+      "TRELLIS_RAMW": 32,
+      "USRMCLK": 0,
+      "VCC": 1,
+      "bit": "88585905b0cdfe70d3b8a210f86ca7f271f7d39b1b8e2e72a0250660dc8af1d0",
+      "bytes": 172164,
+      "mhz": 53.53892517089844,
+      "seed": 7
+    },
+    {
+      "ALU54B": 0,
+      "CLKDIVF": 0,
+      "DCCA": 1,
+      "DCSC": 0,
+      "DDRDLL": 0,
+      "DLLDELD": 0,
+      "DP16KD": 16,
+      "DQSBUFM": 0,
+      "DTR": 0,
+      "ECLKBRIDGECS": 0,
+      "ECLKSYNCB": 0,
+      "EHXPLLL": 0,
+      "EXTREFB": 0,
+      "GND": 1,
+      "GSR": 0,
+      "IOLOGIC": 0,
+      "JTAGG": 0,
+      "MULT18X18D": 0,
+      "OSCG": 0,
+      "PCSCLKDIV": 0,
+      "SEDGA": 0,
+      "SIOLOGIC": 0,
+      "TRELLIS_COMB": 2303,
+      "TRELLIS_ECLKBUF": 0,
+      "TRELLIS_FF": 467,
+      "TRELLIS_IO": 88,
+      "TRELLIS_RAMW": 32,
+      "USRMCLK": 0,
+      "VCC": 1,
+      "bit": "9283bd4ed1683bcfab432793b05edf0b4b0c455a069c1cc2a17b6df993675d8c",
+      "bytes": 173013,
+      "mhz": 55.242515563964844,
+      "seed": 19
+    },
+    {
+      "ALU54B": 0,
+      "CLKDIVF": 0,
+      "DCCA": 1,
+      "DCSC": 0,
+      "DDRDLL": 0,
+      "DLLDELD": 0,
+      "DP16KD": 16,
+      "DQSBUFM": 0,
+      "DTR": 0,
+      "ECLKBRIDGECS": 0,
+      "ECLKSYNCB": 0,
+      "EHXPLLL": 0,
+      "EXTREFB": 0,
+      "GND": 1,
+      "GSR": 0,
+      "IOLOGIC": 0,
+      "JTAGG": 0,
+      "MULT18X18D": 0,
+      "OSCG": 0,
+      "PCSCLKDIV": 0,
+      "SEDGA": 0,
+      "SIOLOGIC": 0,
+      "TRELLIS_COMB": 2303,
+      "TRELLIS_ECLKBUF": 0,
+      "TRELLIS_FF": 467,
+      "TRELLIS_IO": 88,
+      "TRELLIS_RAMW": 32,
+      "USRMCLK": 0,
+      "VCC": 1,
+      "bit": "6a5752c7a63336a0ded74b4f67311751b437fa122ce014dba6b6f32462fcc1cf",
+      "bytes": 172688,
+      "mhz": 56.009857177734375,
+      "seed": 41
+    }
+  ],
+  "serial_build_s": {
+    "generation": 0.000329458,
+    "mutant": 0.46210875001270324,
+    "pack19": 0.23689524992369115,
+    "pack41": 0.24103674991056323,
+    "pack7": 0.2698697909945622,
+    "pnr19": 3.4422405830118805,
+    "pnr41": 3.6467286659171805,
+    "pnr7": 3.668097583926283,
+    "proof": 0.5786886250134557,
+    "simulator": 4.160619667032734,
+    "synth": 6.123625834006816,
+    "traffic": 0.20760883297771215,
+    "traffic-build": 0.06868433300405741
+  },
+  "serial_firmware": {
+    "1": {
+      "bytes": 7489,
+      "seconds": 0.18805287487339228
+    },
+    "3": {
+      "bytes": 7621,
+      "seconds": 0.3258421260397881
+    },
+    "4": {
+      "bytes": 9136,
+      "seconds": 0.853290541912429
+    }
+  },
+  "serial_startup_s": 11.37901320793559,
+  "verification": {
+    "distinct_pairs": 6,
+    "maxima": [
+      164,
+      168,
+      159,
+      163
+    ],
+    "pair_sum_cases": 24310,
+    "probes": [
+      "98a865f0fd07a60f",
+      "9b870fdb894bffe1",
+      "7ba17a87ae4ea8c8",
+      "74c34fbb71c35ce2"
+    ],
+    "settings": 256
+  },
+  "workload": {
+    "bitstreams": 45,
+    "boards": 15,
+    "commands": 244,
+    "forks": 57,
+    "host_job_s": 454.8603097080486,
+    "peak_job_bytes": 306659328,
+    "simulator_s": 131.33076833374798
+  }
+}
