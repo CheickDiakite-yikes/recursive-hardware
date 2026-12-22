@@ -1,0 +1,21 @@
+{
+  "id": "pen-service-v1",
+  "frozen_utc": "2026-12-22T19:25:31+00:00",
+  "scope": "Local input selection freeze before retrieval and timing. Out-of-domain service timing only. No fitting, tuning or accuracy claims.",
+  "dataset": "E. Alpaydin and F. Alimoglu (1996), Pen-Based Recognition of Handwritten Digits, UCI Machine Learning Repository",
+  "doi": "10.24432/C5MG6K",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "pendigits.tes in published order, https://archive.ics.uci.edu/ml/machine-learning-databases/pendigits/pendigits.tes or corresponding UCI dataset 81 archive member",
+  "features": "Use first 16 coordinates as eight consecutive (x,y) points in 0..100. Discard last field before processing. Stop on malformed coordinates.",
+  "raster": "Map each point to (column,row) = (round(7*x/100),round(7*(100-y)/100)). Join adjacent points by straight segments sampled at N+1 endpoints-inclusive equally spaced positions, N = max(1, absolute column difference, absolute row difference). Round each axis independently to nearest integer with half ties up, in both steps. Set bit 8*row+column for each visited square. No smoothing or stroke breaks.",
+  "exclusions": "Reject exact 64-bit grid matches to any Optical Digits tra or tes, any Semeion row, either set of 10 fitted templates, or zero. Use existing Pulse encodings. Reject duplicate grids within the selected sequence, which also eliminates duplicate trajectories.",
+  "sampling": "Take first 128 remaining rows, stopping at 128. No shuffling, outcome selection, score filters or label access. Stop on shortage.",
+  "service": "Four consecutive batches of 32 in accepted order. Pass identical batches to pen_optical and pen_semeion on all devices. Serialize words as lowercase 16-digit hexadecimal, without prefix.",
+  "previous_inputs_sha256": {
+    "pulse/data_model.py": "b560788a70b6da9c56aa9802e8002e2f10ad17da4a9099a5d3b7d265ec00eb06",
+    "pulse/transfer.py": "7880de746469a3265b1020052455706e2733ed44c6b7648fbb4b580f2c760cc1",
+    "pulse/data/optdigits.tra.zlib": "24d04d0a0a2d2d00169748c4ea27b2ae81f5838efda78f517b0dae4981bfaac4",
+    "pulse/data/optdigits.tes.zlib": "9064a8d2ad5eea744fb9def36a4b9f12ad5bde86519ce12afc131b43feeb7466",
+    "pulse/data/semeion.data.zlib": "2daff70723d75828195b26aed51f808b9bfb45d0832cd17dd353e53fab4b6d2f"
+  }
+}
