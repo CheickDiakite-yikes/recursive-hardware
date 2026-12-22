@@ -1,5 +1,26 @@
 # Can a processor help design its own successor?
 
+**[Read the full 28-page research paper](output/pdf/successor.pdf)** · [Download the interactive figure](https://github.com/CheickDiakite-yikes/recursive-hardware/raw/refs/heads/main/flagship/figure.html) · [Reproduce the results](flagship/README.md) · [Read the review](flagship/REVIEW.md)
+
+A processor used a circuit it had chosen to find its next circuit
+sooner. Of 96 searches, 82 produced an acceptable answer on time using
+software. The circuit raised that to 84. A fixed programmable design
+reached 88 and finished first in all 264 searches across the 88 cases
+that passed all three stages.
+
+**When should it build?** On two handwriting collections we tested
+eight schedules with the same final circuit. Waiting until the last
+choice won. Then we let the machines read extra drawings between
+choices. At the recorded prices, however we divided those batches,
+at least one of two ways to wait beat every early build. Page 15
+shows why. Page 25 shows how a change in accounting can reverse a result.
+
+The paper brings together 14 reports, a new comparison and a separate
+mathematical study of changing a design in limited space. The processor
+results combine simulation and measured preparation times. We have no
+physical-board result or evidence of compounding after costs. This is
+an interim report open for review.
+
 ## Pulse II · Building only the final circuit saved time
 
 [Read the illustrated paper](output/pdf/pulse-ii.pdf) · [Download the offline demo](https://github.com/CheickDiakite-yikes/recursive-hardware/raw/refs/heads/main/edgepulse/lab.html) · [Methods](edgepulse/README.md) · [One build or four](edgepulse/TERMINAL.md) · [Verification proof](edgepulse/PROBES.md)

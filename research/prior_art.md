@@ -293,3 +293,30 @@ search sped up, whether any choices changed, the time of every result
 and the exact final files under two build schedules. Our fixed
 alternative holds the entire menu. That limits what this test tells us
 about new operations that a single design cannot accommodate.
+
+## What the integrated comparison contributes
+
+22 December 2026 UTC. For the synthesis we revisited the primary
+sources on self-hosting, custom instruction scheduling, specialization,
+overlays and reconfiguration using their author PDFs, proceedings
+entries and project records. The links on page 26 identify nine
+particularly relevant sources. Their existence rules out treating
+the broad design strategy as a discovery here.
+
+[Huynh and Mitra, DATE 2009, §III and Fig. 2](https://www.comp.nus.edu.sg/~tulika/date09.pdf)
+consider real-time task timing, utilization and custom instruction
+reconfiguration on the Stretch platform. [Wilson, 2019, chapter 5,
+§5.1](https://ufdcimages.uflib.ufl.edu/UF/E0/05/59/87/00001/Wilson_D.pdf#page=67)
+already motivates using programmable hardware to develop a design
+and removing the extra logic for deployment. Both are strong
+objections to novelty based on the idea of scheduling changes
+or specializing once. We did not reproduce those implementations.
+
+Our [price comparison](../flagship/README.md) asks how much hardware
+feedback changes the time to exactly the same final circuit when
+choices, outputs, startup, intermediate workloads and audit work
+can be checked. The additional result is a set of trace-specific
+inequalities for three independently variable intervals and the
+sensitivity to a second set of host charges. Linear comparison itself
+is elementary. The arithmetic supplies a checkable instrument for this
+experiment. We make no priority claim.
