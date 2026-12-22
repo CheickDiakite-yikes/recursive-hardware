@@ -1,0 +1,1357 @@
+{
+  "archived_routes": {
+    "serial": [
+      {
+        "bit": "88585905b0cdfe70d3b8a210f86ca7f271f7d39b1b8e2e72a0250660dc8af1d0",
+        "cells": 2303,
+        "mhz": 53.53892517089844,
+        "seconds": 11.37901320793559,
+        "seed": 7
+      },
+      {
+        "bit": "9283bd4ed1683bcfab432793b05edf0b4b0c455a069c1cc2a17b6df993675d8c",
+        "cells": 2303,
+        "mhz": 55.242515563964844,
+        "seconds": 11.120181665950316,
+        "seed": 19
+      },
+      {
+        "bit": "6a5752c7a63336a0ded74b4f67311751b437fa122ce014dba6b6f32462fcc1cf",
+        "cells": 2303,
+        "mhz": 56.009857177734375,
+        "seconds": 11.328811248842488,
+        "seed": 41
+      }
+    ],
+    "wired-00": [
+      {
+        "bit": "c81a5f9e9c11e6c06864f8c96a85a730f167fa2c4b42591ad17f0c99fb11d506",
+        "cells": 1840,
+        "mhz": 72.00979614257812,
+        "seconds": 4.901040124040672,
+        "seed": 7
+      },
+      {
+        "bit": "53f1cbaff39dd7a8a56351671b6edb74629581552f7aa33a7e844560ca8f2c81",
+        "cells": 1840,
+        "mhz": 76.30093383789062,
+        "seconds": 4.956920999134534,
+        "seed": 19
+      },
+      {
+        "bit": "c951c3bbec3842b92c57e38d56aa91ec9061039bc491e81ba71aaa4b887cae24",
+        "cells": 1840,
+        "mhz": 72.63746643066406,
+        "seconds": 4.855791166107745,
+        "seed": 41
+      }
+    ],
+    "wired-01": [
+      {
+        "bit": "1fb7c55b805256c1362df46ef31622800767a27dc99891a910f21402329d181c",
+        "cells": 1956,
+        "mhz": 71.01264190673828,
+        "seconds": 8.022619623023022,
+        "seed": 7
+      },
+      {
+        "bit": "fbe582e63d8a4594906a9a21faee07308d1f450354dafb7244f2cf8349d79150",
+        "cells": 1956,
+        "mhz": 70.65140533447266,
+        "seconds": 7.56634949802694,
+        "seed": 19
+      },
+      {
+        "bit": "22c8b4ad95a12890ecfecc335a7d87fbbfb7769d1b1cf73b574acc6517d9f432",
+        "cells": 1956,
+        "mhz": 69.94474029541016,
+        "seconds": 7.456527581119846,
+        "seed": 41
+      }
+    ],
+    "wired-04": [
+      {
+        "bit": "83dc94eca3f3995dd696868bf5fdcea3df36b5335cc174ed412489c385536c15",
+        "cells": 1958,
+        "mhz": 73.08872985839844,
+        "seconds": 11.159238333098502,
+        "seed": 7
+      },
+      {
+        "bit": "9f58d9f9f2ba0a39a24fd310b77dbfa21b306465213e1ea8d2fd427eb2ff6cb1",
+        "cells": 1958,
+        "mhz": 70.00350189208984,
+        "seconds": 10.458234415954822,
+        "seed": 19
+      },
+      {
+        "bit": "09c996f108cac18f555a404d1db08a64c81bd74cca217cbb3e5d55c9dd2c90de",
+        "cells": 1958,
+        "mhz": 70.96224975585938,
+        "seconds": 10.68386554204105,
+        "seed": 41
+      }
+    ],
+    "wired-06": [
+      {
+        "bit": "b2ab39484d960fd27c0a86dc39595759fa8ae148b1648d263855064a3a67f36c",
+        "cells": 2102,
+        "mhz": 69.81777954101562,
+        "seconds": 8.632995791195377,
+        "seed": 7
+      },
+      {
+        "bit": "1073550deff89fcd61a95cf4efb7037736ee69f049a2ada6ff68937ec54a629a",
+        "cells": 2102,
+        "mhz": 69.18021392822266,
+        "seconds": 9.128514333206645,
+        "seed": 19
+      },
+      {
+        "bit": "249e655ac37e6462212a78b52ef816cd01559fb7257946c22019a7105ee75db6",
+        "cells": 2102,
+        "mhz": 67.91171264648438,
+        "seconds": 8.54143908216846,
+        "seed": 41
+      }
+    ],
+    "wired-07": [
+      {
+        "bit": "d8ce2791c21af51635924368de6a317d325cc38d7c82462393219cc4d21af152",
+        "cells": 2155,
+        "mhz": 64.94349670410156,
+        "seconds": 16.522621333214715,
+        "seed": 7
+      },
+      {
+        "bit": "95d54fc616912811cc10a2fbb0fa0956331b3e8652bf199e4ee998f9254c8371",
+        "cells": 2155,
+        "mhz": 64.18073272705078,
+        "seconds": 16.16619612505872,
+        "seed": 19
+      },
+      {
+        "bit": "eacbf4f63b8e6c0ceb07c5ada731c9bd9f9aa244b54058b266846d9fb98f6baa",
+        "cells": 2155,
+        "mhz": 61.92333984375,
+        "seconds": 16.134797625208535,
+        "seed": 41
+      }
+    ],
+    "wired-09": [
+      {
+        "bit": "ac63f366bc376cc8d02e6f00c79ceadd6a7ad9487eb1c7dded1f8609c475556f",
+        "cells": 2092,
+        "mhz": 67.19526672363281,
+        "seconds": 7.320284666680619,
+        "seed": 7
+      },
+      {
+        "bit": "4f42b14ac1b1c0d8432a706b740628c807185e074d731dae8bb843ab98e64c01",
+        "cells": 2092,
+        "mhz": 67.7323226928711,
+        "seconds": 7.877329457738325,
+        "seed": 19
+      },
+      {
+        "bit": "1b41d9dabb7da135c15611bc36582da97aeca036d32c5cab66f1b2ce19f519ad",
+        "cells": 2092,
+        "mhz": 68.38074493408203,
+        "seconds": 7.710735583748557,
+        "seed": 41
+      }
+    ],
+    "wired-27": [
+      {
+        "bit": "5e37fd85d4d4da33dd8d0050630b99a1b78bb3ba4845ea09432b20b96560b2d4",
+        "cells": 2247,
+        "mhz": 62.735260009765625,
+        "seconds": 50.71692145991711,
+        "seed": 7
+      },
+      {
+        "bit": "fc8ba3a8d5cc08b9a386eae88ceaebe47c73c68592cd00d968da95440bce0be2",
+        "cells": 2247,
+        "mhz": 62.54299545288086,
+        "seconds": 49.626654042896014,
+        "seed": 19
+      },
+      {
+        "bit": "31934bd3c0664499eda5c80722e8976369a92010ba41eb403815e1f6a6043864",
+        "cells": 2247,
+        "mhz": 60.69434356689453,
+        "seconds": 49.69746341792508,
+        "seed": 41
+      }
+    ],
+    "wired-29": [
+      {
+        "bit": "c4be3d4aba7015c5106e34d89bd44ba06e5b1b6a69f5f11aaa696bb55efa7070",
+        "cells": 2198,
+        "mhz": 64.8424301147461,
+        "seconds": 26.109410665964212,
+        "seed": 7
+      },
+      {
+        "bit": "cf88558bb5d1a33073193c885dd1720e72f9c1ebb9661bf4fc877e8a15f1ea3d",
+        "cells": 2198,
+        "mhz": 65.56087493896484,
+        "seconds": 25.979344207944784,
+        "seed": 19
+      },
+      {
+        "bit": "a62e86965c701620705356bf0ef24259efdab65660a9ec8278b1c4f808d20b7b",
+        "cells": 2198,
+        "mhz": 65.23582458496094,
+        "seconds": 25.926561457838368,
+        "seed": 41
+      }
+    ],
+    "wired-69": [
+      {
+        "bit": "1edf63f0dcb93a3c2574d8db5ead56e48db8e161000607f273c813a70dcfbf54",
+        "cells": 2287,
+        "mhz": 63.367340087890625,
+        "seconds": 10.205526372998214,
+        "seed": 7
+      },
+      {
+        "bit": "a741f40b569a4499dbde62a73c14e1b66f4e5647921e422ea360386f6f313ae5",
+        "cells": 2287,
+        "mhz": 61.29705047607422,
+        "seconds": 10.24606024811343,
+        "seed": 19
+      },
+      {
+        "bit": "76dd5366add056232431cb429d49bf7d1929f9884b9ac2623b4b8ce940b5cd20",
+        "cells": 2287,
+        "mhz": 60.161231994628906,
+        "seconds": 10.011756789985306,
+        "seed": 41
+      }
+    ]
+  },
+  "excluded_pilot": {
+    "board": {
+      "ALU54B": 0,
+      "DP16KD": 16,
+      "MULT18X18D": 0,
+      "TRELLIS_COMB": 1840,
+      "TRELLIS_FF": 449,
+      "bit": "c81a5f9e9c11e6c06864f8c96a85a730f167fa2c4b42591ad17f0c99fb11d506",
+      "bytes": 166667,
+      "bytes_on_disk": 5656056,
+      "elapsed_s": 6.1914345,
+      "generate_ns": 118167,
+      "max_child_bytes": 226967552,
+      "mhz": 72.00979614257812,
+      "stages_s": {
+        "mutant": 0.193729207967408,
+        "pack7": 0.40011316700838506,
+        "pnr7": 3.5171742499805987,
+        "proof": 0.22534404206089675,
+        "synth": 1.7668844580184668,
+        "traffic": 0.029335000086575747,
+        "traffic-build": 0.046595374937169254
+      }
+    },
+    "design": "wired-00",
+    "seconds": 6.1792936670595005
+  },
+  "passes": [
+    {
+      "boards": {
+        "serial": {
+          "ALU54B": 0,
+          "DP16KD": 16,
+          "MULT18X18D": 0,
+          "TRELLIS_COMB": 2303,
+          "TRELLIS_FF": 467,
+          "bit": "88585905b0cdfe70d3b8a210f86ca7f271f7d39b1b8e2e72a0250660dc8af1d0",
+          "bytes": 172164,
+          "bytes_on_disk": 6978396,
+          "elapsed_s": 14.333471917,
+          "generate_ns": 331667,
+          "max_child_bytes": 213123072,
+          "mhz": 53.53892517089844,
+          "stages_s": {
+            "mutant": 0.48849387490190566,
+            "pack7": 0.276403333991766,
+            "pnr7": 5.259891125024296,
+            "proof": 0.49895654106512666,
+            "synth": 7.50176279200241,
+            "traffic": 0.20983083301689476,
+            "traffic-build": 0.06449304101988673
+          }
+        },
+        "wired-00": {
+          "ALU54B": 0,
+          "DP16KD": 16,
+          "MULT18X18D": 0,
+          "TRELLIS_COMB": 1840,
+          "TRELLIS_FF": 449,
+          "bit": "c81a5f9e9c11e6c06864f8c96a85a730f167fa2c4b42591ad17f0c99fb11d506",
+          "bytes": 166667,
+          "bytes_on_disk": 5664311,
+          "elapsed_s": 6.693887292,
+          "generate_ns": 171042,
+          "max_child_bytes": 231014400,
+          "mhz": 72.00979614257812,
+          "stages_s": {
+            "mutant": 0.2687780410051346,
+            "pack7": 0.2420221249340102,
+            "pnr7": 3.2404547079931945,
+            "proof": 0.3510587499476969,
+            "synth": 2.425468874978833,
+            "traffic": 0.04631420795340091,
+            "traffic-build": 0.10678683395963162
+          }
+        },
+        "wired-01": {
+          "ALU54B": 0,
+          "DP16KD": 16,
+          "MULT18X18D": 0,
+          "TRELLIS_COMB": 1956,
+          "TRELLIS_FF": 450,
+          "bit": "1fb7c55b805256c1362df46ef31622800767a27dc99891a910f21402329d181c",
+          "bytes": 167737,
+          "bytes_on_disk": 5934425,
+          "elapsed_s": 8.843144333,
+          "generate_ns": 247208,
+          "max_child_bytes": 233209856,
+          "mhz": 71.01264190673828,
+          "stages_s": {
+            "mutant": 0.2941678341012448,
+            "pack7": 0.2714963750913739,
+            "pnr7": 3.6111400419613346,
+            "proof": 0.30657187500037253,
+            "synth": 4.246478292043321,
+            "traffic": 0.03672504203859717,
+            "traffic-build": 0.06497783400118351
+          }
+        },
+        "wired-04": {
+          "ALU54B": 0,
+          "DP16KD": 16,
+          "MULT18X18D": 0,
+          "TRELLIS_COMB": 1958,
+          "TRELLIS_FF": 450,
+          "bit": "83dc94eca3f3995dd696868bf5fdcea3df36b5335cc174ed412489c385536c15",
+          "bytes": 168043,
+          "bytes_on_disk": 5910778,
+          "elapsed_s": 11.473080375,
+          "generate_ns": 178875,
+          "max_child_bytes": 229851136,
+          "mhz": 73.08872985839844,
+          "stages_s": {
+            "mutant": 0.2823231660295278,
+            "pack7": 0.25593720795586705,
+            "pnr7": 3.3963915000203997,
+            "proof": 0.30442583304829895,
+            "synth": 7.121030707960017,
+            "traffic": 0.036773083033040166,
+            "traffic-build": 0.06513112504035234
+          }
+        },
+        "wired-06": {
+          "ALU54B": 0,
+          "DP16KD": 16,
+          "MULT18X18D": 0,
+          "TRELLIS_COMB": 2102,
+          "TRELLIS_FF": 450,
+          "bit": "b2ab39484d960fd27c0a86dc39595759fa8ae148b1648d263855064a3a67f36c",
+          "bytes": 170379,
+          "bytes_on_disk": 6221034,
+          "elapsed_s": 8.576524042,
+          "generate_ns": 152292,
+          "max_child_bytes": 236929024,
+          "mhz": 69.81777954101562,
+          "stages_s": {
+            "mutant": 0.31513387500308454,
+            "pack7": 0.2606834169710055,
+            "pnr7": 3.0576682499377057,
+            "proof": 0.3154205420287326,
+            "synth": 4.5306039589922875,
+            "traffic": 0.03838429204188287,
+            "traffic-build": 0.046631791978143156
+          }
+        },
+        "wired-07": {
+          "ALU54B": 0,
+          "DP16KD": 16,
+          "MULT18X18D": 0,
+          "TRELLIS_COMB": 2155,
+          "TRELLIS_FF": 450,
+          "bit": "d8ce2791c21af51635924368de6a317d325cc38d7c82462393219cc4d21af152",
+          "bytes": 170697,
+          "bytes_on_disk": 6367418,
+          "elapsed_s": 19.654088708,
+          "generate_ns": 199042,
+          "max_child_bytes": 214499328,
+          "mhz": 64.94349670410156,
+          "stages_s": {
+            "mutant": 0.37139770796056837,
+            "pack7": 0.37451412493828684,
+            "pnr7": 5.556003957986832,
+            "proof": 0.3953640830004588,
+            "synth": 12.861407208023593,
+            "traffic": 0.038648666930384934,
+            "traffic-build": 0.04338916589040309
+          }
+        },
+        "wired-09": {
+          "ALU54B": 0,
+          "DP16KD": 16,
+          "MULT18X18D": 0,
+          "TRELLIS_COMB": 2092,
+          "TRELLIS_FF": 450,
+          "bit": "ac63f366bc376cc8d02e6f00c79ceadd6a7ad9487eb1c7dded1f8609c475556f",
+          "bytes": 170285,
+          "bytes_on_disk": 6183642,
+          "elapsed_s": 7.638816333,
+          "generate_ns": 147000,
+          "max_child_bytes": 234569728,
+          "mhz": 67.19526672363281,
+          "stages_s": {
+            "mutant": 0.3188964579021558,
+            "pack7": 0.24320500006433576,
+            "pnr7": 2.948189749964513,
+            "proof": 0.318496415973641,
+            "synth": 3.724152583978139,
+            "traffic": 0.03408358292654157,
+            "traffic-build": 0.04194412496872246
+          }
+        },
+        "wired-29": {
+          "ALU54B": 0,
+          "DP16KD": 16,
+          "MULT18X18D": 0,
+          "TRELLIS_COMB": 2198,
+          "TRELLIS_FF": 450,
+          "bit": "c4be3d4aba7015c5106e34d89bd44ba06e5b1b6a69f5f11aaa696bb55efa7070",
+          "bytes": 171317,
+          "bytes_on_disk": 6463732,
+          "elapsed_s": 27.48904325,
+          "generate_ns": 215958,
+          "max_child_bytes": 238026752,
+          "mhz": 64.8424301147461,
+          "stages_s": {
+            "mutant": 0.40457158302888274,
+            "pack7": 0.2572647499619052,
+            "pnr7": 3.668410582933575,
+            "proof": 0.40067537501454353,
+            "synth": 22.650050374912098,
+            "traffic": 0.045941916992887855,
+            "traffic-build": 0.051480083959177136
+          }
+        }
+      },
+      "order": [
+        "wired-04",
+        "wired-06",
+        "wired-07",
+        "wired-00",
+        "wired-09",
+        "serial",
+        "wired-01",
+        "wired-29"
+      ],
+      "pass": 1,
+      "seconds": {
+        "serial": 14.300163208022285,
+        "wired-00": 6.6810545827719015,
+        "wired-01": 8.831804502237427,
+        "wired-04": 11.462191498087503,
+        "wired-06": 8.564678418952841,
+        "wired-07": 19.64092395673053,
+        "wired-09": 7.6291149157780485,
+        "wired-29": 27.478610624803068
+      }
+    },
+    {
+      "boards": {
+        "serial": {
+          "ALU54B": 0,
+          "DP16KD": 16,
+          "MULT18X18D": 0,
+          "TRELLIS_COMB": 2303,
+          "TRELLIS_FF": 467,
+          "bit": "88585905b0cdfe70d3b8a210f86ca7f271f7d39b1b8e2e72a0250660dc8af1d0",
+          "bytes": 172164,
+          "bytes_on_disk": 6978398,
+          "elapsed_s": 14.094132709,
+          "generate_ns": 278959,
+          "max_child_bytes": 240697344,
+          "mhz": 53.53892517089844,
+          "stages_s": {
+            "mutant": 0.43003124999813735,
+            "pack7": 0.3753121249610558,
+            "pnr7": 4.9567286249948665,
+            "proof": 0.4532626250293106,
+            "synth": 7.588771249982528,
+            "traffic": 0.20021625002846122,
+            "traffic-build": 0.05817083304282278
+          }
+        },
+        "wired-00": {
+          "ALU54B": 0,
+          "DP16KD": 16,
+          "MULT18X18D": 0,
+          "TRELLIS_COMB": 1840,
+          "TRELLIS_FF": 449,
+          "bit": "c81a5f9e9c11e6c06864f8c96a85a730f167fa2c4b42591ad17f0c99fb11d506",
+          "bytes": 166667,
+          "bytes_on_disk": 5664318,
+          "elapsed_s": 5.414823916,
+          "generate_ns": 187750,
+          "max_child_bytes": 230916096,
+          "mhz": 72.00979614257812,
+          "stages_s": {
+            "mutant": 0.27216870803385973,
+            "pack7": 0.23369599995203316,
+            "pnr7": 2.560802749940194,
+            "proof": 0.24752316705416888,
+            "synth": 1.975057250005193,
+            "traffic": 0.03617179102730006,
+            "traffic-build": 0.07819675002247095
+          }
+        },
+        "wired-01": {
+          "ALU54B": 0,
+          "DP16KD": 16,
+          "MULT18X18D": 0,
+          "TRELLIS_COMB": 1956,
+          "TRELLIS_FF": 450,
+          "bit": "1fb7c55b805256c1362df46ef31622800767a27dc99891a910f21402329d181c",
+          "bytes": 167737,
+          "bytes_on_disk": 5934429,
+          "elapsed_s": 9.683039083,
+          "generate_ns": 203125,
+          "max_child_bytes": 231620608,
+          "mhz": 71.01264190673828,
+          "stages_s": {
+            "mutant": 0.3395308329490945,
+            "pack7": 0.29807066603098065,
+            "pnr7": 4.010719917016104,
+            "proof": 0.3793412500526756,
+            "synth": 4.492969833081588,
+            "traffic": 0.05603974999394268,
+            "traffic-build": 0.09081179206259549
+          }
+        },
+        "wired-04": {
+          "ALU54B": 0,
+          "DP16KD": 16,
+          "MULT18X18D": 0,
+          "TRELLIS_COMB": 1958,
+          "TRELLIS_FF": 450,
+          "bit": "83dc94eca3f3995dd696868bf5fdcea3df36b5335cc174ed412489c385536c15",
+          "bytes": 168043,
+          "bytes_on_disk": 5910774,
+          "elapsed_s": 17.015606625,
+          "generate_ns": 247125,
+          "max_child_bytes": 208437248,
+          "mhz": 73.08872985839844,
+          "stages_s": {
+            "mutant": 0.3960240420419723,
+            "pack7": 0.3783263750374317,
+            "pnr7": 5.28006129199639,
+            "proof": 0.3945658749435097,
+            "synth": 10.375866875052452,
+            "traffic": 0.06011708301957697,
+            "traffic-build": 0.11329700006172061
+          }
+        },
+        "wired-06": {
+          "ALU54B": 0,
+          "DP16KD": 16,
+          "MULT18X18D": 0,
+          "TRELLIS_COMB": 2102,
+          "TRELLIS_FF": 450,
+          "bit": "b2ab39484d960fd27c0a86dc39595759fa8ae148b1648d263855064a3a67f36c",
+          "bytes": 170379,
+          "bytes_on_disk": 6221031,
+          "elapsed_s": 9.779398833,
+          "generate_ns": 211792,
+          "max_child_bytes": 218824704,
+          "mhz": 69.81777954101562,
+          "stages_s": {
+            "mutant": 0.3451366249937564,
+            "pack7": 0.4240440829889849,
+            "pnr7": 3.8998217090265825,
+            "proof": 0.33813425002153963,
+            "synth": 4.65751304209698,
+            "traffic": 0.04224683402571827,
+            "traffic-build": 0.05650762503501028
+          }
+        },
+        "wired-07": {
+          "ALU54B": 0,
+          "DP16KD": 16,
+          "MULT18X18D": 0,
+          "TRELLIS_COMB": 2155,
+          "TRELLIS_FF": 450,
+          "bit": "d8ce2791c21af51635924368de6a317d325cc38d7c82462393219cc4d21af152",
+          "bytes": 170697,
+          "bytes_on_disk": 6367416,
+          "elapsed_s": 17.784664625,
+          "generate_ns": 190542,
+          "max_child_bytes": 221315072,
+          "mhz": 64.94349670410156,
+          "stages_s": {
+            "mutant": 0.37887804105412215,
+            "pack7": 0.2753774579614401,
+            "pnr7": 4.272867875057273,
+            "proof": 0.3817648330004886,
+            "synth": 12.38086254207883,
+            "traffic": 0.03806279192212969,
+            "traffic-build": 0.043708791956305504
+          }
+        },
+        "wired-09": {
+          "ALU54B": 0,
+          "DP16KD": 16,
+          "MULT18X18D": 0,
+          "TRELLIS_COMB": 2092,
+          "TRELLIS_FF": 450,
+          "bit": "ac63f366bc376cc8d02e6f00c79ceadd6a7ad9487eb1c7dded1f8609c475556f",
+          "bytes": 170285,
+          "bytes_on_disk": 6183641,
+          "elapsed_s": 7.915833292,
+          "generate_ns": 194500,
+          "max_child_bytes": 238223360,
+          "mhz": 67.19526672363281,
+          "stages_s": {
+            "mutant": 0.3248727499740198,
+            "pack7": 0.2384233339689672,
+            "pnr7": 3.134757542051375,
+            "proof": 0.31624237506184727,
+            "synth": 3.812425374984741,
+            "traffic": 0.03341970802284777,
+            "traffic-build": 0.045587542001158
+          }
+        },
+        "wired-29": {
+          "ALU54B": 0,
+          "DP16KD": 16,
+          "MULT18X18D": 0,
+          "TRELLIS_COMB": 2198,
+          "TRELLIS_FF": 450,
+          "bit": "c4be3d4aba7015c5106e34d89bd44ba06e5b1b6a69f5f11aaa696bb55efa7070",
+          "bytes": 171317,
+          "bytes_on_disk": 6463729,
+          "elapsed_s": 27.254672167,
+          "generate_ns": 204834,
+          "max_child_bytes": 235487232,
+          "mhz": 64.8424301147461,
+          "stages_s": {
+            "mutant": 0.3960357499308884,
+            "pack7": 0.24536158295813948,
+            "pnr7": 3.364315125043504,
+            "proof": 0.3856370410649106,
+            "synth": 22.763062500045635,
+            "traffic": 0.0411303750006482,
+            "traffic-build": 0.048383957939222455
+          }
+        }
+      },
+      "order": [
+        "wired-09",
+        "wired-29",
+        "serial",
+        "wired-01",
+        "wired-00",
+        "wired-07",
+        "wired-06",
+        "wired-04"
+      ],
+      "pass": 2,
+      "seconds": {
+        "serial": 14.062771917037182,
+        "wired-00": 5.403804166035219,
+        "wired-01": 9.667687166186981,
+        "wired-04": 16.998505667153054,
+        "wired-06": 9.763615960188572,
+        "wired-07": 17.771712875030587,
+        "wired-09": 7.905923126064956,
+        "wired-29": 27.24413116598295
+      }
+    },
+    {
+      "boards": {
+        "serial": {
+          "ALU54B": 0,
+          "DP16KD": 16,
+          "MULT18X18D": 0,
+          "TRELLIS_COMB": 2303,
+          "TRELLIS_FF": 467,
+          "bit": "88585905b0cdfe70d3b8a210f86ca7f271f7d39b1b8e2e72a0250660dc8af1d0",
+          "bytes": 172164,
+          "bytes_on_disk": 6978400,
+          "elapsed_s": 12.758291791,
+          "generate_ns": 337208,
+          "max_child_bytes": 243204096,
+          "mhz": 53.53892517089844,
+          "stages_s": {
+            "mutant": 0.48622841702308506,
+            "pack7": 0.27262412500567734,
+            "pnr7": 3.883415749995038,
+            "proof": 0.4997133750002831,
+            "synth": 7.3152140830643475,
+            "traffic": 0.21631587494630367,
+            "traffic-build": 0.053720250027254224
+          }
+        },
+        "wired-00": {
+          "ALU54B": 0,
+          "DP16KD": 16,
+          "MULT18X18D": 0,
+          "TRELLIS_COMB": 1840,
+          "TRELLIS_FF": 449,
+          "bit": "c81a5f9e9c11e6c06864f8c96a85a730f167fa2c4b42591ad17f0c99fb11d506",
+          "bytes": 166667,
+          "bytes_on_disk": 5664316,
+          "elapsed_s": 6.42434125,
+          "generate_ns": 201167,
+          "max_child_bytes": 203980800,
+          "mhz": 72.00979614257812,
+          "stages_s": {
+            "mutant": 0.2189237920101732,
+            "pack7": 0.2846893749665469,
+            "pnr7": 3.488025916973129,
+            "proof": 0.2160440000006929,
+            "synth": 2.085040375008248,
+            "traffic": 0.053336999961175025,
+            "traffic-build": 0.06244291691109538
+          }
+        },
+        "wired-01": {
+          "ALU54B": 0,
+          "DP16KD": 16,
+          "MULT18X18D": 0,
+          "TRELLIS_COMB": 1956,
+          "TRELLIS_FF": 450,
+          "bit": "1fb7c55b805256c1362df46ef31622800767a27dc99891a910f21402329d181c",
+          "bytes": 167737,
+          "bytes_on_disk": 5934427,
+          "elapsed_s": 8.459538958,
+          "generate_ns": 183333,
+          "max_child_bytes": 230047744,
+          "mhz": 71.01264190673828,
+          "stages_s": {
+            "mutant": 0.2521316660568118,
+            "pack7": 0.28298941696994007,
+            "pnr7": 3.9045030829729512,
+            "proof": 0.25229812506586313,
+            "synth": 3.6714237910928205,
+            "traffic": 0.0315639169421047,
+            "traffic-build": 0.053835166967473924
+          }
+        },
+        "wired-04": {
+          "ALU54B": 0,
+          "DP16KD": 16,
+          "MULT18X18D": 0,
+          "TRELLIS_COMB": 1958,
+          "TRELLIS_FF": 450,
+          "bit": "83dc94eca3f3995dd696868bf5fdcea3df36b5335cc174ed412489c385536c15",
+          "bytes": 168043,
+          "bytes_on_disk": 5910777,
+          "elapsed_s": 17.163757417,
+          "generate_ns": 249084,
+          "max_child_bytes": 205783040,
+          "mhz": 73.08872985839844,
+          "stages_s": {
+            "mutant": 0.4729780839988962,
+            "pack7": 0.28497174999210984,
+            "pnr7": 4.526122250012122,
+            "proof": 0.48010429204441607,
+            "synth": 11.19293983397074,
+            "traffic": 0.07421804196201265,
+            "traffic-build": 0.11427925003226846
+          }
+        },
+        "wired-06": {
+          "ALU54B": 0,
+          "DP16KD": 16,
+          "MULT18X18D": 0,
+          "TRELLIS_COMB": 2102,
+          "TRELLIS_FF": 450,
+          "bit": "b2ab39484d960fd27c0a86dc39595759fa8ae148b1648d263855064a3a67f36c",
+          "bytes": 170379,
+          "bytes_on_disk": 6221035,
+          "elapsed_s": 9.481310666,
+          "generate_ns": 243375,
+          "max_child_bytes": 234897408,
+          "mhz": 69.81777954101562,
+          "stages_s": {
+            "mutant": 0.9621965419501066,
+            "pack7": 0.23443808406591415,
+            "pnr7": 3.050895499996841,
+            "proof": 0.38379916606936604,
+            "synth": 4.734433832927607,
+            "traffic": 0.04337404097896069,
+            "traffic-build": 0.0583354999544099
+          }
+        },
+        "wired-07": {
+          "ALU54B": 0,
+          "DP16KD": 16,
+          "MULT18X18D": 0,
+          "TRELLIS_COMB": 2155,
+          "TRELLIS_FF": 450,
+          "bit": "d8ce2791c21af51635924368de6a317d325cc38d7c82462393219cc4d21af152",
+          "bytes": 170697,
+          "bytes_on_disk": 6367417,
+          "elapsed_s": 17.492781084,
+          "generate_ns": 198750,
+          "max_child_bytes": 234455040,
+          "mhz": 64.94349670410156,
+          "stages_s": {
+            "mutant": 0.3635375830344856,
+            "pack7": 0.2526623330777511,
+            "pnr7": 3.530588375055231,
+            "proof": 0.35888516705017537,
+            "synth": 12.881233708932996,
+            "traffic": 0.041013750014826655,
+            "traffic-build": 0.05440399993676692
+          }
+        },
+        "wired-09": {
+          "ALU54B": 0,
+          "DP16KD": 16,
+          "MULT18X18D": 0,
+          "TRELLIS_COMB": 2092,
+          "TRELLIS_FF": 450,
+          "bit": "ac63f366bc376cc8d02e6f00c79ceadd6a7ad9487eb1c7dded1f8609c475556f",
+          "bytes": 170285,
+          "bytes_on_disk": 6183645,
+          "elapsed_s": 8.959825792,
+          "generate_ns": 188334,
+          "max_child_bytes": 235749376,
+          "mhz": 67.19526672363281,
+          "stages_s": {
+            "mutant": 0.3332658748840913,
+            "pack7": 0.29967041697818786,
+            "pnr7": 3.4738727080402896,
+            "proof": 0.37125424994155765,
+            "synth": 4.373531459015794,
+            "traffic": 0.03842920798342675,
+            "traffic-build": 0.05668308399617672
+          }
+        },
+        "wired-29": {
+          "ALU54B": 0,
+          "DP16KD": 16,
+          "MULT18X18D": 0,
+          "TRELLIS_COMB": 2198,
+          "TRELLIS_FF": 450,
+          "bit": "c4be3d4aba7015c5106e34d89bd44ba06e5b1b6a69f5f11aaa696bb55efa7070",
+          "bytes": 171317,
+          "bytes_on_disk": 6463735,
+          "elapsed_s": 31.088832459,
+          "generate_ns": 236500,
+          "max_child_bytes": 235847680,
+          "mhz": 64.8424301147461,
+          "stages_s": {
+            "mutant": 0.41642254195176065,
+            "pack7": 0.2513396659633145,
+            "pnr7": 3.6084287089761347,
+            "proof": 0.4612857500324026,
+            "synth": 26.231596041005105,
+            "traffic": 0.04495437501464039,
+            "traffic-build": 0.06299683393444866
+          }
+        }
+      },
+      "order": [
+        "wired-04",
+        "wired-00",
+        "wired-06",
+        "serial",
+        "wired-09",
+        "wired-29",
+        "wired-07",
+        "wired-01"
+      ],
+      "pass": 3,
+      "seconds": {
+        "serial": 12.727569083061988,
+        "wired-00": 6.40870454283106,
+        "wired-01": 8.448928499067966,
+        "wired-04": 17.145862586012566,
+        "wired-06": 9.467716040943206,
+        "wired-07": 17.48252366710223,
+        "wired-09": 8.946895334839525,
+        "wired-29": 31.077260416877806
+      }
+    },
+    {
+      "boards": {
+        "serial": {
+          "ALU54B": 0,
+          "DP16KD": 16,
+          "MULT18X18D": 0,
+          "TRELLIS_COMB": 2303,
+          "TRELLIS_FF": 467,
+          "bit": "88585905b0cdfe70d3b8a210f86ca7f271f7d39b1b8e2e72a0250660dc8af1d0",
+          "bytes": 172164,
+          "bytes_on_disk": 6978398,
+          "elapsed_s": 11.43212175,
+          "generate_ns": 354250,
+          "max_child_bytes": 237993984,
+          "mhz": 53.53892517089844,
+          "stages_s": {
+            "mutant": 0.45856954203918576,
+            "pack7": 0.2291095000691712,
+            "pnr7": 3.6380703339818865,
+            "proof": 0.4621355419512838,
+            "synth": 6.362970457994379,
+            "traffic": 0.20147487497888505,
+            "traffic-build": 0.05090429098345339
+          }
+        },
+        "wired-00": {
+          "ALU54B": 0,
+          "DP16KD": 16,
+          "MULT18X18D": 0,
+          "TRELLIS_COMB": 1840,
+          "TRELLIS_FF": 449,
+          "bit": "c81a5f9e9c11e6c06864f8c96a85a730f167fa2c4b42591ad17f0c99fb11d506",
+          "bytes": 166667,
+          "bytes_on_disk": 5664320,
+          "elapsed_s": 4.881828125,
+          "generate_ns": 166959,
+          "max_child_bytes": 230670336,
+          "mhz": 72.00979614257812,
+          "stages_s": {
+            "mutant": 0.18843387498054653,
+            "pack7": 0.22576541698072106,
+            "pnr7": 2.4794974999967963,
+            "proof": 0.18733062501996756,
+            "synth": 1.7256947089917958,
+            "traffic": 0.02604891697410494,
+            "traffic-build": 0.03908258303999901
+          }
+        },
+        "wired-01": {
+          "ALU54B": 0,
+          "DP16KD": 16,
+          "MULT18X18D": 0,
+          "TRELLIS_COMB": 1956,
+          "TRELLIS_FF": 450,
+          "bit": "1fb7c55b805256c1362df46ef31622800767a27dc99891a910f21402329d181c",
+          "bytes": 167737,
+          "bytes_on_disk": 5934426,
+          "elapsed_s": 6.610580542,
+          "generate_ns": 145792,
+          "max_child_bytes": 230342656,
+          "mhz": 71.01264190673828,
+          "stages_s": {
+            "mutant": 0.257289000088349,
+            "pack7": 0.22602825006470084,
+            "pnr7": 2.5547591670183465,
+            "proof": 0.25038645905442536,
+            "synth": 3.241706124972552,
+            "traffic": 0.02847520902287215,
+            "traffic-build": 0.041958500049076974
+          }
+        },
+        "wired-04": {
+          "ALU54B": 0,
+          "DP16KD": 16,
+          "MULT18X18D": 0,
+          "TRELLIS_COMB": 1958,
+          "TRELLIS_FF": 450,
+          "bit": "83dc94eca3f3995dd696868bf5fdcea3df36b5335cc174ed412489c385536c15",
+          "bytes": 168043,
+          "bytes_on_disk": 5910779,
+          "elapsed_s": 10.800098875,
+          "generate_ns": 197291,
+          "max_child_bytes": 231653376,
+          "mhz": 73.08872985839844,
+          "stages_s": {
+            "mutant": 0.24661154090426862,
+            "pack7": 0.2275787079706788,
+            "pnr7": 3.1504896249389276,
+            "proof": 0.25036320893559605,
+            "synth": 6.840111416997388,
+            "traffic": 0.031798374955542386,
+            "traffic-build": 0.043629333027638495
+          }
+        },
+        "wired-06": {
+          "ALU54B": 0,
+          "DP16KD": 16,
+          "MULT18X18D": 0,
+          "TRELLIS_COMB": 2102,
+          "TRELLIS_FF": 450,
+          "bit": "b2ab39484d960fd27c0a86dc39595759fa8ae148b1648d263855064a3a67f36c",
+          "bytes": 170379,
+          "bytes_on_disk": 6221033,
+          "elapsed_s": 8.690906208,
+          "generate_ns": 230667,
+          "max_child_bytes": 235732992,
+          "mhz": 69.81777954101562,
+          "stages_s": {
+            "mutant": 0.3192016660468653,
+            "pack7": 0.23673904198221862,
+            "pnr7": 2.884806792018935,
+            "proof": 0.34439670806750655,
+            "synth": 4.817038957960904,
+            "traffic": 0.03627316700294614,
+            "traffic-build": 0.040979665936902165
+          }
+        },
+        "wired-07": {
+          "ALU54B": 0,
+          "DP16KD": 16,
+          "MULT18X18D": 0,
+          "TRELLIS_COMB": 2155,
+          "TRELLIS_FF": 450,
+          "bit": "d8ce2791c21af51635924368de6a317d325cc38d7c82462393219cc4d21af152",
+          "bytes": 170697,
+          "bytes_on_disk": 6367417,
+          "elapsed_s": 15.655029125,
+          "generate_ns": 418375,
+          "max_child_bytes": 234930176,
+          "mhz": 64.94349670410156,
+          "stages_s": {
+            "mutant": 0.3769168750150129,
+            "pack7": 0.22362766601145267,
+            "pnr7": 3.1905884590232745,
+            "proof": 0.3908147079637274,
+            "synth": 11.381816874956712,
+            "traffic": 0.03872574993874878,
+            "traffic-build": 0.04158699989784509
+          }
+        },
+        "wired-09": {
+          "ALU54B": 0,
+          "DP16KD": 16,
+          "MULT18X18D": 0,
+          "TRELLIS_COMB": 2092,
+          "TRELLIS_FF": 450,
+          "bit": "ac63f366bc376cc8d02e6f00c79ceadd6a7ad9487eb1c7dded1f8609c475556f",
+          "bytes": 170285,
+          "bytes_on_disk": 6183645,
+          "elapsed_s": 7.139410375,
+          "generate_ns": 226250,
+          "max_child_bytes": 235651072,
+          "mhz": 67.19526672363281,
+          "stages_s": {
+            "mutant": 0.30514049995690584,
+            "pack7": 0.2267652910668403,
+            "pnr7": 2.5944985420210287,
+            "proof": 0.3013530829921365,
+            "synth": 3.626115916064009,
+            "traffic": 0.031670707976445556,
+            "traffic-build": 0.04343858396168798
+          }
+        },
+        "wired-29": {
+          "ALU54B": 0,
+          "DP16KD": 16,
+          "MULT18X18D": 0,
+          "TRELLIS_COMB": 2198,
+          "TRELLIS_FF": 450,
+          "bit": "c4be3d4aba7015c5106e34d89bd44ba06e5b1b6a69f5f11aaa696bb55efa7070",
+          "bytes": 171317,
+          "bytes_on_disk": 6463731,
+          "elapsed_s": 28.556769042,
+          "generate_ns": 221084,
+          "max_child_bytes": 238370816,
+          "mhz": 64.8424301147461,
+          "stages_s": {
+            "mutant": 0.46406499994918704,
+            "pack7": 0.2924715830013156,
+            "pnr7": 3.6540733749279752,
+            "proof": 0.4100190830649808,
+            "synth": 23.616513291955926,
+            "traffic": 0.044300457928329706,
+            "traffic-build": 0.06050158303696662
+          }
+        }
+      },
+      "order": [
+        "wired-06",
+        "wired-07",
+        "wired-01",
+        "wired-04",
+        "serial",
+        "wired-00",
+        "wired-09",
+        "wired-29"
+      ],
+      "pass": 4,
+      "seconds": {
+        "serial": 11.403588791998244,
+        "wired-00": 4.8720205849839315,
+        "wired-01": 6.6007485022703225,
+        "wired-04": 10.79077949873004,
+        "wired-06": 8.679666666016278,
+        "wired-07": 15.644495707806774,
+        "wired-09": 7.129208874039054,
+        "wired-29": 28.54216545786468
+      }
+    },
+    {
+      "boards": {
+        "serial": {
+          "ALU54B": 0,
+          "DP16KD": 16,
+          "MULT18X18D": 0,
+          "TRELLIS_COMB": 2303,
+          "TRELLIS_FF": 467,
+          "bit": "88585905b0cdfe70d3b8a210f86ca7f271f7d39b1b8e2e72a0250660dc8af1d0",
+          "bytes": 172164,
+          "bytes_on_disk": 6978399,
+          "elapsed_s": 10.701718417,
+          "generate_ns": 279458,
+          "max_child_bytes": 240386048,
+          "mhz": 53.53892517089844,
+          "stages_s": {
+            "mutant": 0.4467820000136271,
+            "pack7": 0.22315708396490663,
+            "pnr7": 3.269739874987863,
+            "proof": 0.45465858292300254,
+            "synth": 6.017332750023343,
+            "traffic": 0.20184654206968844,
+            "traffic-build": 0.060210458002984524
+          }
+        },
+        "wired-00": {
+          "ALU54B": 0,
+          "DP16KD": 16,
+          "MULT18X18D": 0,
+          "TRELLIS_COMB": 1840,
+          "TRELLIS_FF": 449,
+          "bit": "c81a5f9e9c11e6c06864f8c96a85a730f167fa2c4b42591ad17f0c99fb11d506",
+          "bytes": 166667,
+          "bytes_on_disk": 5664320,
+          "elapsed_s": 5.549197125,
+          "generate_ns": 205875,
+          "max_child_bytes": 208044032,
+          "mhz": 72.00979614257812,
+          "stages_s": {
+            "mutant": 0.18975370901171118,
+            "pack7": 0.25691741704940796,
+            "pnr7": 3.163765500066802,
+            "proof": 0.19784891605377197,
+            "synth": 1.6463206249754876,
+            "traffic": 0.02930133300833404,
+            "traffic-build": 0.052607250050641596
+          }
+        },
+        "wired-01": {
+          "ALU54B": 0,
+          "DP16KD": 16,
+          "MULT18X18D": 0,
+          "TRELLIS_COMB": 1956,
+          "TRELLIS_FF": 450,
+          "bit": "1fb7c55b805256c1362df46ef31622800767a27dc99891a910f21402329d181c",
+          "bytes": 167737,
+          "bytes_on_disk": 5934427,
+          "elapsed_s": 6.555302875,
+          "generate_ns": 157458,
+          "max_child_bytes": 230113280,
+          "mhz": 71.01264190673828,
+          "stages_s": {
+            "mutant": 0.25567333307117224,
+            "pack7": 0.21770220901817083,
+            "pnr7": 2.4844578750198707,
+            "proof": 0.2535257500130683,
+            "synth": 3.2709436669247225,
+            "traffic": 0.02787587500642985,
+            "traffic-build": 0.03636608296073973
+          }
+        },
+        "wired-04": {
+          "ALU54B": 0,
+          "DP16KD": 16,
+          "MULT18X18D": 0,
+          "TRELLIS_COMB": 1958,
+          "TRELLIS_FF": 450,
+          "bit": "83dc94eca3f3995dd696868bf5fdcea3df36b5335cc174ed412489c385536c15",
+          "bytes": 168043,
+          "bytes_on_disk": 5910778,
+          "elapsed_s": 11.0662775,
+          "generate_ns": 204208,
+          "max_child_bytes": 233488384,
+          "mhz": 73.08872985839844,
+          "stages_s": {
+            "mutant": 0.2581660420401022,
+            "pack7": 0.21986591699533165,
+            "pnr7": 2.9277200830401853,
+            "proof": 0.27036966604646295,
+            "synth": 7.30176175001543,
+            "traffic": 0.035060875001363456,
+            "traffic-build": 0.043960000039078295
+          }
+        },
+        "wired-06": {
+          "ALU54B": 0,
+          "DP16KD": 16,
+          "MULT18X18D": 0,
+          "TRELLIS_COMB": 2102,
+          "TRELLIS_FF": 450,
+          "bit": "b2ab39484d960fd27c0a86dc39595759fa8ae148b1648d263855064a3a67f36c",
+          "bytes": 170379,
+          "bytes_on_disk": 6221031,
+          "elapsed_s": 9.00585675,
+          "generate_ns": 401458,
+          "max_child_bytes": 238059520,
+          "mhz": 69.81777954101562,
+          "stages_s": {
+            "mutant": 0.30658683297224343,
+            "pack7": 0.23185254202689976,
+            "pnr7": 3.289533416973427,
+            "proof": 0.30704754195176065,
+            "synth": 4.78599341691006,
+            "traffic": 0.03365287510678172,
+            "traffic-build": 0.0412732909899205
+          }
+        },
+        "wired-07": {
+          "ALU54B": 0,
+          "DP16KD": 16,
+          "MULT18X18D": 0,
+          "TRELLIS_COMB": 2155,
+          "TRELLIS_FF": 450,
+          "bit": "d8ce2791c21af51635924368de6a317d325cc38d7c82462393219cc4d21af152",
+          "bytes": 170697,
+          "bytes_on_disk": 6367418,
+          "elapsed_s": 17.720155875,
+          "generate_ns": 253708,
+          "max_child_bytes": 223657984,
+          "mhz": 64.94349670410156,
+          "stages_s": {
+            "mutant": 0.41197562508750707,
+            "pack7": 0.2449785410426557,
+            "pnr7": 3.9353480000281706,
+            "proof": 0.3934733329806477,
+            "synth": 12.529882790986449,
+            "traffic": 0.048067167052067816,
+            "traffic-build": 0.14305016701109707
+          }
+        },
+        "wired-09": {
+          "ALU54B": 0,
+          "DP16KD": 16,
+          "MULT18X18D": 0,
+          "TRELLIS_COMB": 2092,
+          "TRELLIS_FF": 450,
+          "bit": "ac63f366bc376cc8d02e6f00c79ceadd6a7ad9487eb1c7dded1f8609c475556f",
+          "bytes": 170285,
+          "bytes_on_disk": 6183644,
+          "elapsed_s": 7.484138917,
+          "generate_ns": 216584,
+          "max_child_bytes": 234487808,
+          "mhz": 67.19526672363281,
+          "stages_s": {
+            "mutant": 0.29850445804186165,
+            "pack7": 0.2867759169312194,
+            "pnr7": 2.831405874923803,
+            "proof": 0.2989157079719007,
+            "synth": 3.6890920830192044,
+            "traffic": 0.03124091704376042,
+            "traffic-build": 0.03786037501413375
+          }
+        },
+        "wired-29": {
+          "ALU54B": 0,
+          "DP16KD": 16,
+          "MULT18X18D": 0,
+          "TRELLIS_COMB": 2198,
+          "TRELLIS_FF": 450,
+          "bit": "c4be3d4aba7015c5106e34d89bd44ba06e5b1b6a69f5f11aaa696bb55efa7070",
+          "bytes": 171317,
+          "bytes_on_disk": 6463728,
+          "elapsed_s": 29.048706875,
+          "generate_ns": 190666,
+          "max_child_bytes": 238551040,
+          "mhz": 64.8424301147461,
+          "stages_s": {
+            "mutant": 0.3896227499935776,
+            "pack7": 0.2509999159956351,
+            "pnr7": 3.661859416984953,
+            "proof": 0.4118752080248669,
+            "synth": 24.226969167008065,
+            "traffic": 0.04382987495046109,
+            "traffic-build": 0.05283924995455891
+          }
+        }
+      },
+      "order": [
+        "wired-00",
+        "wired-07",
+        "wired-29",
+        "serial",
+        "wired-09",
+        "wired-06",
+        "wired-04",
+        "wired-01"
+      ],
+      "pass": 5,
+      "seconds": {
+        "serial": 10.674006749985415,
+        "wired-00": 5.536720625216156,
+        "wired-01": 6.5467022500141745,
+        "wired-04": 11.057108541177953,
+        "wired-06": 8.996341374931093,
+        "wired-07": 17.707029332188593,
+        "wired-09": 7.474011916945884,
+        "wired-29": 29.03818624891212
+      }
+    }
+  ],
+  "plan_sha256": "f8e9ac26cd593e0502dce3ed01f4998ba5c2d665237947a1e86b2a27e498ea24",
+  "receipts_sha256": "ae2b55551cc5cb4ff8f4a175846dd332b80e407c3b68c6a60e98cae237fde4f5",
+  "seed": 7,
+  "spread_s": {
+    "serial": {
+      "max": 14.300163208022285,
+      "median": 12.727569083061988,
+      "min": 10.674006749985415
+    },
+    "wired-00": {
+      "max": 6.6810545827719015,
+      "median": 5.536720625216156,
+      "min": 4.8720205849839315
+    },
+    "wired-01": {
+      "max": 9.667687166186981,
+      "median": 8.448928499067966,
+      "min": 6.5467022500141745
+    },
+    "wired-04": {
+      "max": 17.145862586012566,
+      "median": 11.462191498087503,
+      "min": 10.79077949873004
+    },
+    "wired-06": {
+      "max": 9.763615960188572,
+      "median": 8.996341374931093,
+      "min": 8.564678418952841
+    },
+    "wired-07": {
+      "max": 19.64092395673053,
+      "median": 17.707029332188593,
+      "min": 15.644495707806774
+    },
+    "wired-09": {
+      "max": 8.946895334839525,
+      "median": 7.6291149157780485,
+      "min": 7.129208874039054
+    },
+    "wired-29": {
+      "max": 31.077260416877806,
+      "median": 28.54216545786468,
+      "min": 27.24413116598295
+    }
+  },
+  "terminal_s": {
+    "wired-27": 50.71692145991711,
+    "wired-69": 10.205526372998214
+  }
+}
