@@ -3,10 +3,12 @@ from fractions import Fraction
 import json
 from math import ceil
 from pathlib import Path
+from zipfile import ZipFile
 import re
 import subprocess
 from tools.record import require
 from .evidence import read, REPORTS
+from .figure import measurements
 
 PDF = 'output/pdf/successor.pdf'
 
@@ -19,6 +21,27 @@ def printed():
         require(p.endswith(f'{i:02} / 28') and '�' not in p and len(p)>290,
                 f'page numbering or text on {i}')
     return pages
+
+
+def populations(r):
+    """On-time programmable successes and three accepted stages have different membership."""
+    on_time = {p['seed'] for p in r['pairs'] if p['eligible'] and p['bank'] <= r['budget']}
+    chains, timely, clock_only = set(), set(), set()
+    with ZipFile('ring/evidence/study.zip') as archive:
+        for row in r['pairs']:
+            seed = row['seed']
+            entries = [json.loads(archive.read(f'p{seed}/g{g}/admission.json')) for g in range(3)]
+            require((seed in on_time) == entries[1]['bank_success'], 'deadline population')
+            if all(x['eligible'] for x in entries):
+                chains.add(seed)
+            if all(x['success_on'] for x in entries):
+                timely.add(seed)
+            if row['on'] <= r['budget'] < row['off'] and not row['eligible']:
+                clock_only.add(seed)
+    require((len(chains),len(on_time),len(timely)) == (88,88,81) and
+            on_time-chains == {10018,10020,10073} and chains-on_time == {10022,10054,10071}
+            and clock_only=={10086},'misleading population')
+    return len(chains & on_time)
 
 
 def expected():
@@ -79,9 +102,8 @@ def expected():
         21:['at least two successive changes','delivered more correct work'],
         22:['20,000','2,400','650','25 MHz','5%'],
         23:[n(q['continuous']['ticks_saved']),'8,193','100 MB'],
-        24:[n(r['chains']['g3_saved']),n(r['chains']['bank_wins']),n(d['programmable_cells']),
-            f"{deploy['setup_s']:.2f}",n(ceil(deploy['setup_s']/deploy['saving_per_round_s'])),
-            '41 outputs','117 later'],
+        24:[n(r['chains']['g3_saved']),n(r['chains']['bank_wins']),str(populations(r)),
+            f"{deploy['setup_s']:.2f}",n(ceil(deploy['setup_s']/deploy['saving_per_round_s']))],
         26:['Cheng et al.','CHIPS','Huynh and Mitra','Ohsaka and Matsuoka','Lim et al.'],
         27:[f"{sum(g['pages'] for g in d['reports'].values())} pages", '693', 'Pulse II',
             'The eighth stamp'],
@@ -113,6 +135,53 @@ def expected():
     vals[25]=[f"{repeat['compile_change_s']:.3f} seconds",'nine of 63','4,050 EXTRA BATCHES']
     for key in ['continuous','2','programmable']:
         vals[25].append(f"{repeat['matched_s'][key]:.3f} {repeat['asymmetric_s'][key]:.3f}")
+    # New edition. These checks supplement the original experiment checks above.
+    def record(file):
+        return json.loads(Path(file).read_bytes())
+    h=record('flagship/handwriting.json')
+    opt=h['optical']
+    first=opt['pulse1']['test']
+    example=opt['example']
+    support=opt['support']
+    require(not example['in_training'] and example['label']==example['exact']==8
+            and example['tied']==[1,4,8] and example['distance']==6, 'illustrated eight')
+    require(not h['pulse2_gate'] and all(ep[case]['quality']['n']==h[case]['pulse2']['test']['n']
+            for case in cases),'accuracy gate')
+    vals[8] += [n(first[key]) for key in ('n','before','after')]
+    vals[8] += [n(support[key]) for key in ('kept_constant','dropped_varying','constant','varying')]
+    vals[9] += ['failed', '128', 'Optical Digits', 'Semeion']
+    vals[10] += ['41 outputs','117 later',f"{1000*ep[k]['cost']['serial_s']:.0f} milliseconds"]
+    twins=record('rewire/attack.json')['twins']
+    require(len(twins)==32 and all(a['first_earlier']==[[216,0],[24,0]] for a in twins),
+            'timing counterexample')
+    vals[7] += [str(len(twins))+' pairs']
+    vals[8] += ['128 new practice drawings', '1, 4 and 8', 'preserves every answer']
+    vals[15] += list(map(n,measurements()['optical-1']['best']))
+    vals[15] += ['list of missing rules','all nine batches','reading alone']
+    groups=[x['primary'] for x in record('bridge/counts.json')['designs'].values()]
+    require(len(groups)==20 and not any(x['positive_barriers'] for x in groups),
+            'original four-slot results')
+    vals[19] += [n(m['census']['improvable']),str(m['census']['distant_optima'])+' cases',
+                 n(sum(x['blocks'] for x in groups)), str(sum(count for _,count in m['bar']['words']))]
+    reader=record('bridge/readers.json')
+    for key,change in [('TRELLIS_COMB',18),('TRELLIS_FF',1)]:
+        diff={b[key]-a[key] for a,b in zip(reader['four'],reader['five'],strict=True)}
+        require(diff=={change},'spare-slot cost')
+    vals[19] += ['18 more logic cells','one more register']
+    vals[20] += [n(m['turn']['expected']),'90%','10%']
+    vals[22] += ['512','2,048','256']
+    vals[23] += [n(d['programmable_cells']),str(opt['overlap']['all']), '70 sets']
+    vals[23] += [n(opt['pulse2']['unseen'][key]) for key in ('n','before','after','gain','loss')]
+    vals[23] += [n(h[c]['pulse2'][v]['pooled']) for c,v in [(k,'validation'),(k,'test'),('semeion','test')]]
+    deltas=record('flagship/matched/results.json')['comparisons']
+    methods=[deltas[key]['serial_minus_wired'] for key in ('pack4','pack24','direct')]
+    require(all(len(xs)==9 and len(set(xs))==1 for xs in methods),'inconsistent timing swing')
+    vals[24] += [n(abs(xs[0])) for xs in methods]+[n(methods[0][0]-methods[1][0])]
+    margins=[v['margin_s'] for case in vol.values() for row in case['layouts']
+             for v in row['repeat']['proofs'].values()]
+    require(len(margins)==63 and min(margins)>0,'second timing')
+    vals[25] += [f'{min(margins):.3f} seconds','original programs','the new code']
+    vals[26] += ['Wilson','Smallwood and Sondik','Censor-Hillel','Purohit']
     return vals
 
 

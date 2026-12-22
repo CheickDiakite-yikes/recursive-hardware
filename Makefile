@@ -5,6 +5,10 @@ TAG ?= local
 .PHONY: successor successor-paper
 successor:
 	python3 -B -m flagship.evidence
+	python3 -B -m flagship.handwriting
+	python3 -B -m unittest discover -s tests -p 'test_handwriting_review.py' -v
+	python3 -B -m flagship.matched.study
+	python3 -B -m flagship.matched.check
 	python3 -B -m flagship.figure
 	python3 -B -m unittest discover -s tests -p 'test_flagship.py' -v
 	python3 -B -m flagship.check
