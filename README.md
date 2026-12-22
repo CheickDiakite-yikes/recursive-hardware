@@ -2,14 +2,16 @@
 
 ## The eighth stamp
 
-[Read the seven-page paper](output/pdf/eighth.pdf) · [Download the interactive replay](https://github.com/CheickDiakite-yikes/recursive-hardware/raw/refs/heads/main/eighth/eighth.html) · [Check the proof](eighth/README.md) · [Circuit results](eighth/RESULTS.md) · [Adversarial review](eighth/REVIEW.md)
+[Read the revised paper](output/pdf/eighth.pdf) · [Download the interactive replay](https://github.com/CheickDiakite-yikes/recursive-hardware/raw/refs/heads/main/eighth/eighth.html) · [Check the proof](eighth/README.md) · [Circuit results](eighth/RESULTS.md) · [Manuscript review and response](eighth/REFEREE.md)
 
 Two jobs require changing every entry in a box of eight stamps. In one job, **every** route to a cheaper box goes over budget even with a spare place. In the other, **every step** of a particular eight-swap route reduces the price.
 
 * **A sharp threshold.** Start with whole four-letter words. If no pair of distinct incoming stamps serves two outgoing words in a chosen optimal final printing, one spare always suffices through seven changes. At eight, two can be necessary and always suffice. The order costs 852 presses today and 846 after the change. Even the best route with one spare reaches 858. [How a repeated stamp improved the example](eighth/MARGIN.md).
 * **A finite guarantee on outside data.** In 12,616 block-and-capacity cases from 20 EPFL circuits, every best whole-word start can reach every global optimum with one spare. Sixteen cases need it. Ties let us move to a different starting box at the same price. The proof counts presses. It leaves the time to plan, write and verify an update unpaid.
 
-Run `make eighth-audit` with Python 3.10+ and a C++17 compiler. [Commands, raw data and checks](MANIFEST.md) · [Clean rebuild](eighth/receipts/rebuild/rebuild.out). The result concerns a constrained update problem. We have not shown a net advantage from recursive hardware redesign.
+* **What changed under review.** Six-letter words already permit failure at six entries. Charging one byte per letter instead of one slot per stamp, the four-letter example needs exactly 36 bytes to move safely from 32 to 22. A cheaper box may differ in just two stamps yet require four moves. Of the 30 saved distant destinations, 29 tolerate every direct swap order. At the other, 9 in 70 orders exceed the initial bill. [Evidence and scope](eighth/REFEREE.md).
+
+The paper includes both integer tables and a plain-text verifier. Page 14 gives the offline commands. Run `make eighth-audit` with Python 3.10+ and a C++17 compiler. [Commands, raw data and checks](MANIFEST.md) · [Clean rebuild](eighth/receipts/rebuild/rebuild.out). The result concerns a constrained update problem. We have not shown a net advantage from recursive hardware redesign.
 
 ## The seventh stamp
 

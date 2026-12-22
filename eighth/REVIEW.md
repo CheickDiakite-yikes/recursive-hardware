@@ -1,5 +1,8 @@
 # What survived challenge
 
+For the subsequent PDF-only critique, [read the manuscript review and
+responses](REFEREE.md). The earlier design exchanges are recorded below.
+
 22 December 2026 UTC. Automated review and local calculations. No human
 referee, claim of priority, submission or hardware measurement.
 

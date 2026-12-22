@@ -2,6 +2,13 @@
 
 22 December 2026 UTC · Computer-assisted theorem and a circuit-data check
 
+[Revised paper](../output/pdf/eighth.pdf) · [Manuscript review](REFEREE.md) · [Circuit tables and shortest routes](RESULTS.md)
+
+The paper leads with the later 852-press example. This proof starts with
+the 516-press version. Both exhibit the same threshold. The [margin
+argument](MARGIN.md) explains the difference. The [second checker](referee.py)
+included in the PDF verifies both the six- and seven-entry proof tables.
+
 Imagine a print shop with eight stamps and a better set in the mail. The old
 set prints today's order in 516 presses. The new one needs 513. The customer
 will pay for 516. Can the shop keep taking the order while it changes stamps,
