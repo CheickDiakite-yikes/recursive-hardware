@@ -2,6 +2,17 @@ SHELL := /bin/sh
 .DEFAULT_GOAL := env
 export PYTHONDONTWRITEBYTECODE := 1
 TAG ?= local
+.PHONY: successor successor-paper
+successor:
+	python3 -B -m flagship.evidence
+	python3 -B -m flagship.figure
+	python3 -B -m unittest discover -s tests -p 'test_flagship.py' -v
+	python3 -B -m flagship.check
+successor-paper:
+	python3 -B -m flagship.figure
+	$(REPORT_PY) -B -m flagship.paper
+	python3 -B -m flagship.check
+
 .PHONY: edgepulse edgepulse-test edgepulse-rebuild edgepulse-paper edgepulse-terminal
 edgepulse:
 	python3 -B -m edgepulse.report
