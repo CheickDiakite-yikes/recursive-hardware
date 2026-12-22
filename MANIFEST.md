@@ -1,5 +1,20 @@
 # Reproduction manifest
 
+## The eighth stamp
+
+[Theorem](eighth/README.md) · [Margin proof](eighth/MARGIN.md) · [Full circuit tables](eighth/RESULTS.md) · [Review](eighth/REVIEW.md) · [Paper](output/pdf/eighth.pdf) · [Replay](eighth/eighth.html) · [Claims](paper/claims.csv)
+
+| Command from the repository root | What it verifies |
+|---|---|
+| `make eighth` | Python 3.10+ standard library. Check the [prior six-change certificate](seven/layer.jsonl.xz), [1,143 classes](eighth/proof.jsonl.xz), [three full examples](eighth/examples.json), [two route bounds](eighth/margin.py) and [all 12,616 classifications](eighth/blocks.zlib). |
+| `make eighth-test` | Eleven regression tests. Includes a corrupted bill, false uniqueness, a solver false lead, invalid prefixes, omitted orbits, truth-table checks of the clause logic and brute force on tiny dictionaries with ties. |
+| `make eighth-optimum` | Python and C++17. [Count all tied completions](eighth/ties.py), [independently enumerate every subset](eighth/enumerate.cpp), [verify saved global optima and high-distance paths](eighth/verify_optimum.py) and [recompute both extreme targets](eighth/edge.py). |
+| `make eighth-audit` | All three commands, receipt digests, links, claims and demo reconstruction. No solver, downloads or model service required. |
+| `make eighth-rebuild TAG=cold` | A fresh archive of a4732b7 regenerated all nine evidence files byte for byte. Requires Z3 4.15.5, a C++17 compiler and Python. Starts with the pinned [EPFL cells](bridge/cells.zlib). It does not run circuit mapping again. Use a fresh tag or resume an interrupted tag against identical tools and inputs. See [events](eighth/receipts/rebuild/raw-events.jsonl), [output](eighth/receipts/rebuild/rebuild.out), [failed attempts](eighth/receipts/development/attempts.jsonl) and [host](eighth/receipts/README.md). |
+| `make eighth-paper REPORT_PY=python3 eighth-demo` | Rebuild the PDF with ReportLab 4.4.10 and the self-contained HTML file with standard Python from saved data. Open the HTML locally to step through four routes and reject an altered bill. |
+
+The first circuit endpoint was [frozen](eighth/PROTOCOL.md) at 29e5e15. The [global optimum](eighth/OPTIMUM.md) and [tie analysis](eighth/TIES.md) followed at 0918bda and c38388f. The latter two are exploratory. The new certificate generator uses Z3 hints and exact arithmetic. Z3 is outside the proof checker. See the [review procedure](research/gemini_review.md).
+
 ## The seventh stamp
 
 [Model and evidence](seven/README.md) · [Paper](output/pdf/seven.pdf) · [Demo](seven/seven.html) · [Claims](paper/claims.csv) · [Review](seven/REVIEW.md)

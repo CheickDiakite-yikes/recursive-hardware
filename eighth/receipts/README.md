@@ -24,3 +24,9 @@ experiments ran serially on the Mac. Times are observed host wall times.
 Peak resident sizes are process measurements reported by wait4. They
 do not estimate integrated memory use across a process tree, FPGA time,
 or the cost of external model assistance.
+
+A [second clean export](release/events.jsonl) at adcaf05 ran all 125
+repository tests, the new and previous audits, and the demo and paper
+generators. The PDF and HTML each matched the checked-in SHA-256 in
+[the digest inventory](hashes.json). The final audit ran after both were
+rebuilt. [Test log](release/tests.err) · [Audit output](release/audit.out).

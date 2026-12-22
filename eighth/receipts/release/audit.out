@@ -1,0 +1,28 @@
+python3 -B -m eighth.margin
+15 polygon vertices with multiplicity, 45 graphs, margins 1/142, 1/172 and 1/168
+python3 -B seven/upper.py
+{3: {'classes': 13, 'labeled': 53, 'schedules': 27, 'inequalities': 13}, 4: {'classes': 48, 'labeled': 655, 'schedules': 166, 'inequalities': 205}, 5: {'classes': 173, 'labeled': 10428, 'schedules': 1068, 'inequalities': 2186}, 6: {'classes': 665, 'labeled': 203770, 'schedules': 8602, 'inequalities': 20482}}
+python3 -B eighth/check.py
+{"classes": 1143, "classes_with_one_missing": 97, "inequalities": 83237, "labeled": 1966080, "schedules": 19600, "states": 25360}
+python3 -B -m eighth.witness
+364 363 [396, 366, 364] {'items': 32, 'sets': 16, 'subsets': 65536, 'start': 360, 'end': 361, 'better': 1, 'floors': [328, 358, 360]}
+516 513 [561, 519, 516] {'items': 32, 'sets': 16, 'subsets': 65536, 'start': 504, 'end': 507, 'better': 1, 'floors': [459, 501, 504]}
+852 846 [942, 858, 852] {'items': 32, 'sets': 16, 'subsets': 65536, 'start': 1008, 'end': 1014, 'better': 1, 'floors': [918, 1002, 1008]}
+python3 -B -m eighth.reprice
+12616 cases, 1488638 nonempty shared subsets, 43 closed states
+32/7 {'blocks': 4208, 'optimal': 3297, 'zero': 911, 'r2': 92, 'r1': 811, 'r3': 8}
+32/8 {'blocks': 4208, 'optimal': 3223, 'zero': 985, 'r2': 109, 'r1': 852, 'r3': 24}
+64/7 {'blocks': 2100, 'optimal': 1594, 'zero': 499, 'r1': 476, 'r2': 25, 'one': 7, 'r3': 5}
+64/8 {'blocks': 2100, 'optimal': 1554, 'zero': 537, 'r1': 503, 'r2': 39, 'one': 9, 'r3': 4}
+python3 -B -m unittest discover -s tests -p test_eighth.py -v
+python3 -B -m eighth.ties
+{'cases': 12616, 'starts': 186306460, 'pairs': 5979611173884, 'targets': 3757054, 'by_distance': {0: 502869, 1: 2234273, 2: 844003, 3: 163188, 4: 12064, 5: 655, 6: 2}, 'worst': {0: 8305, 1: 2820, 2: 1013, 3: 359, 4: 103, 5: 15, 6: 1}, 'high': {1: 9, 2: 9, 3: 12}, 'nodes': 88023}
+python3 -B -m eighth.verify_optimum
+186306460 whole starts, 3757054 optimal targets, 5979611173884 ordered pairs
+all tied-start extremes [((0, 0), 8305), ((0, 1), 1194), ((0, 2), 131), ((0, 3), 33), ((0, 4), 4), ((0, 5), 1), ((1, 1), 1626), ((1, 2), 581), ((1, 3), 154), ((1, 4), 29), ((1, 5), 2), ((2, 2), 301), ((2, 3), 117), ((2, 4), 50), ((2, 5), 5), ((2, 6), 1), ((3, 3), 55), ((3, 4), 15), ((3, 5), 5), ((4, 4), 5), ((4, 5), 1), ((5, 5), 1)]
+high distance extremes [((1, 1), 9), ((1, 2), 8), ((1, 3), 9), ((2, 2), 1), ((2, 3), 1), ((3, 3), 2)]
+12616 cases, 192786831 shared subsets, 30 long strict descents {'cavlc': 2, 'mem_ctrl': 28}
+python3 -B -m eighth.edge
+['mem_ctrl', 32, 8, 61] {'2': 4760, '3': 3640, '4': 936, '5': 88, '6': 2} [[98, 95, 93, 92, 91, 91, 91], [98, 95, 93, 92, 91, 91, 91]]
+python3 -B -m eighth.audit
+Verified nine rebuilt artifacts, development receipts, claims, proof links and replay.
