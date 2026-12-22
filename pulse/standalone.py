@@ -56,10 +56,13 @@ def pins():
 
 
 def build(r,keep,seeds):
-    centers = model()
+    return build_model(r,keep,seeds,model(),test())
+
+
+def build_model(r,keep,seeds,centers,examples):
     source = r.d/'classifier.v'
     source.write_text(network(centers,keep))
-    rows = [(x,predict(x,centers,FULL)) for x,_ in test()]
+    rows = [(x,predict(x,centers,FULL)) for x,_ in examples]
     for rec in certificate(centers)['witnesses']:
         rows.extend([(rec['x'],rec['class_x']),(rec['y'],rec['class_y'])])
     validate(r,source,rows)

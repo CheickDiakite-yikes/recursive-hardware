@@ -1,0 +1,78 @@
+{
+  "identical": {
+    "chosen": 2064031,
+    "chosen_retired": 418044,
+    "correct": [
+      128,
+      128,
+      128,
+      128
+    ],
+    "deleted": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "fixed": 2077655,
+    "fixed_retired": 416007,
+    "saving": 13624
+  },
+  "uniform0": {
+    "chosen": 2054983,
+    "chosen_retired": 411633,
+    "correct": [
+      19,
+      22,
+      11,
+      16
+    ],
+    "deleted": [
+      5,
+      1,
+      2,
+      4
+    ],
+    "fixed": 2068607,
+    "fixed_retired": 409596,
+    "saving": 13624
+  },
+  "uniform1": {
+    "chosen": 2054502,
+    "chosen_retired": 411168,
+    "correct": [
+      13,
+      17,
+      14,
+      16
+    ],
+    "deleted": [
+      7,
+      6,
+      2,
+      5
+    ],
+    "fixed": 2068126,
+    "fixed_retired": 409134,
+    "saving": 13624
+  },
+  "uniform2": {
+    "chosen": 2054772,
+    "chosen_retired": 411411,
+    "correct": [
+      17,
+      22,
+      13,
+      12
+    ],
+    "deleted": [
+      2,
+      7,
+      6,
+      5
+    ],
+    "fixed": 2068396,
+    "fixed_retired": 409374,
+    "saving": 13624
+  }
+}
