@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "date_utc": "2026-12-22",
+  "source": "bridge/cells.zlib",
+  "sha256": "57a075ecbc78cf75eeb1c1df02ff7264c363aa71826d46bae37dc56c21bfb89e",
+  "designs": 20,
+  "primary": 32,
+  "secondary": [64],
+  "slots": [7, 8],
+  "seconds_per_case": 10,
+  "variant": "primary",
+  "seed": null,
+  "unit": "complete consecutive block starting at offset zero in each design",
+  "endpoint": "existence of any strict reduction in presses reachable at or below start with at most one spare",
+  "questions": ["is improvement possible", "minimum replacements to any improvement", "zero spare reachability", "one spare reachability"]
+}
