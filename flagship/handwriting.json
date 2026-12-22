@@ -1,0 +1,500 @@
+{
+  "optical": {
+    "example": {
+      "distance": 6,
+      "exact": 8,
+      "in_training": false,
+      "index": 8,
+      "label": 8,
+      "number": 9,
+      "pixels": "3c643c18382c3c1c",
+      "predictions": [
+        8,
+        8,
+        6,
+        6,
+        1
+      ],
+      "tied": [
+        1,
+        4,
+        8
+      ]
+    },
+    "layers": [
+      2,
+      1,
+      0,
+      5
+    ],
+    "overlap": {
+      "all": 88,
+      "design": 5,
+      "fit": 80,
+      "raw_distinct_vectors": 0,
+      "service": 2,
+      "test_unique": 1750,
+      "validation": 1
+    },
+    "pulse1": {
+      "test": {
+        "after": 1271,
+        "before": 1395,
+        "changed": 488,
+        "gain": 126,
+        "loss": 250,
+        "n": 1797,
+        "pooled": 1271
+      },
+      "unseen": {
+        "after": 1184,
+        "before": 1319,
+        "changed": 477,
+        "gain": 115,
+        "loss": 250,
+        "n": 1709,
+        "pooled": 1184
+      },
+      "validation": {
+        "after": 113,
+        "before": 128,
+        "changed": 35,
+        "gain": 8,
+        "loss": 23,
+        "n": 152,
+        "pooled": 113
+      }
+    },
+    "pulse2": {
+      "test": {
+        "after": 1397,
+        "before": 1395,
+        "changed": 126,
+        "gain": 44,
+        "loss": 42,
+        "n": 1797,
+        "passed": true,
+        "pooled": 1390,
+        "strict_gain": true,
+        "within_two_pp": true
+      },
+      "unseen": {
+        "after": 1321,
+        "before": 1319,
+        "changed": 126,
+        "gain": 44,
+        "loss": 42,
+        "n": 1709,
+        "pooled": 1314
+      },
+      "validation": {
+        "after": 127,
+        "before": 128,
+        "changed": 7,
+        "gain": 2,
+        "loss": 3,
+        "n": 152,
+        "passed": false,
+        "pooled": 127,
+        "strict_gain": false,
+        "within_two_pp": true
+      }
+    },
+    "row_search": {
+      "design_after": 366,
+      "design_before": 387,
+      "dropped_rows": [
+        1,
+        2,
+        5,
+        7
+      ],
+      "matched_best_mask": true,
+      "pooled_best": 366,
+      "pooled_candidates": 70,
+      "pooled_ties": 1,
+      "scores": [
+        [
+          [
+            1,
+            90
+          ],
+          [
+            2,
+            88
+          ],
+          [
+            3,
+            88
+          ],
+          [
+            4,
+            84
+          ],
+          [
+            5,
+            88
+          ],
+          [
+            6,
+            85
+          ],
+          [
+            7,
+            88
+          ],
+          [
+            8,
+            88
+          ]
+        ],
+        [
+          [
+            2,
+            91
+          ],
+          [
+            3,
+            85
+          ],
+          [
+            4,
+            78
+          ],
+          [
+            5,
+            91
+          ],
+          [
+            6,
+            80
+          ],
+          [
+            7,
+            85
+          ],
+          [
+            8,
+            82
+          ]
+        ],
+        [
+          [
+            3,
+            91
+          ],
+          [
+            4,
+            90
+          ],
+          [
+            5,
+            102
+          ],
+          [
+            6,
+            95
+          ],
+          [
+            7,
+            95
+          ],
+          [
+            8,
+            87
+          ]
+        ],
+        [
+          [
+            3,
+            85
+          ],
+          [
+            4,
+            90
+          ],
+          [
+            6,
+            85
+          ],
+          [
+            7,
+            94
+          ],
+          [
+            8,
+            89
+          ]
+        ]
+      ],
+      "test_correct": [
+        1395,
+        1401,
+        1364,
+        1309,
+        1271
+      ]
+    },
+    "split": {
+      "design": 512,
+      "fit": 3000,
+      "service": 128,
+      "test": 1797,
+      "validation": 152
+    },
+    "support": {
+      "constant": 29,
+      "dropped_varying": 17,
+      "kept": 32,
+      "kept_constant": 14,
+      "mask": "7c7c7c7c3c3c343c",
+      "retained_mask": "ff00ff00ffff0000",
+      "varying": 35,
+      "varying_by_row": [
+        4,
+        3,
+        4,
+        4,
+        5,
+        5,
+        5,
+        5
+      ]
+    }
+  },
+  "pulse2_gate": false,
+  "semeion": {
+    "layers": [
+      0,
+      3,
+      5,
+      6
+    ],
+    "overlap": {
+      "all": 0,
+      "design": 0,
+      "fit": 0,
+      "service": 0,
+      "test_unique": 312,
+      "validation": 0
+    },
+    "pulse1": {
+      "test": {
+        "after": 211,
+        "before": 230,
+        "changed": 89,
+        "gain": 20,
+        "loss": 39,
+        "n": 312,
+        "pooled": 213
+      },
+      "unseen": {
+        "after": 211,
+        "before": 230,
+        "changed": 89,
+        "gain": 20,
+        "loss": 39,
+        "n": 312,
+        "pooled": 213
+      }
+    },
+    "pulse2": {
+      "test": {
+        "after": 216,
+        "before": 230,
+        "changed": 60,
+        "gain": 11,
+        "loss": 25,
+        "n": 312,
+        "passed": false,
+        "pooled": 216,
+        "strict_gain": false,
+        "within_two_pp": true
+      },
+      "unseen": {
+        "after": 216,
+        "before": 230,
+        "changed": 60,
+        "gain": 11,
+        "loss": 25,
+        "n": 312,
+        "pooled": 216
+      }
+    },
+    "row_search": {
+      "design_after": 339,
+      "design_before": 389,
+      "dropped_rows": [
+        8,
+        7,
+        2,
+        4
+      ],
+      "matched_best_mask": false,
+      "pooled_best": 342,
+      "pooled_candidates": 70,
+      "pooled_ties": 1,
+      "scores": [
+        [
+          [
+            1,
+            85
+          ],
+          [
+            2,
+            95
+          ],
+          [
+            3,
+            92
+          ],
+          [
+            4,
+            92
+          ],
+          [
+            5,
+            94
+          ],
+          [
+            6,
+            90
+          ],
+          [
+            7,
+            87
+          ],
+          [
+            8,
+            97
+          ]
+        ],
+        [
+          [
+            1,
+            87
+          ],
+          [
+            2,
+            89
+          ],
+          [
+            3,
+            88
+          ],
+          [
+            4,
+            90
+          ],
+          [
+            5,
+            87
+          ],
+          [
+            6,
+            94
+          ],
+          [
+            7,
+            96
+          ]
+        ],
+        [
+          [
+            1,
+            83
+          ],
+          [
+            2,
+            89
+          ],
+          [
+            3,
+            85
+          ],
+          [
+            4,
+            84
+          ],
+          [
+            5,
+            81
+          ],
+          [
+            6,
+            78
+          ]
+        ],
+        [
+          [
+            1,
+            74
+          ],
+          [
+            3,
+            76
+          ],
+          [
+            4,
+            90
+          ],
+          [
+            5,
+            85
+          ],
+          [
+            6,
+            78
+          ]
+        ]
+      ],
+      "test_correct": [
+        230,
+        223,
+        212,
+        210,
+        211
+      ]
+    },
+    "split": {
+      "design": 512,
+      "fit": 640,
+      "service": 128,
+      "test": 312,
+      "validation": 0
+    },
+    "support": {
+      "constant": 4,
+      "dropped_varying": 28,
+      "kept": 32,
+      "kept_constant": 0,
+      "mask": "7ef3ffffffffffff",
+      "retained_mask": "0000ffff00ff00ff",
+      "varying": 60,
+      "varying_by_row": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        6,
+        6
+      ]
+    }
+  },
+  "sources": {
+    "edgepulse/PROTOCOL.md": "b53202364efd629217d498877cd235e411053793c784d3f88bb485736ee04073",
+    "edgepulse/lock.json": "73602fe3baf248a0642f2c596ef98f297ed3322035aac2e2ed1c3ad862ee30a3",
+    "edgepulse/results.json": "247dc23afcc48b4fcebb907911432fce6d1d29e4727c361ad82d947f2e8b8ab3",
+    "pulse/PROTOCOL.md": "926f85378caa9f5a688f71cb891435e871261543713ecbacc3390aea485991c9",
+    "pulse/TRANSFER.md": "16537a235d396ee623ec6dc7443e83fe48d22df8613839b19109b2f785550706",
+    "pulse/data/optdigits.tes.zlib": "9064a8d2ad5eea744fb9def36a4b9f12ad5bde86519ce12afc131b43feeb7466",
+    "pulse/data/optdigits.tra.zlib": "24d04d0a0a2d2d00169748c4ea27b2ae81f5838efda78f517b0dae4981bfaac4",
+    "pulse/data/semeion.data.zlib": "2daff70723d75828195b26aed51f808b9bfb45d0832cd17dd353e53fab4b6d2f",
+    "pulse/lock.json": "3341b71e789d4a65c9ad796df248161d1d0c6608c18643c6b7f785da3d953d1f",
+    "pulse/results.json": "822e4cc2ce33d274c25f003c7788571832c7007fb8d7ee04a3858be381f7dc82",
+    "pulse/support.json": "876ddf14d947c8dc4103879c4a88737c078d20970ae5d8f450f99a7b04e59cc3",
+    "pulse/transfer.json": "9aa86adee42824228ea54c9a79472af9ca9789eaa1260958f2e68a261770411f"
+  }
+}
