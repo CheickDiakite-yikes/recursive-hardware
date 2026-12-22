@@ -349,7 +349,11 @@ seven:
 	python3 -B seven/upper.py
 	python3 -B seven/check.py
 seven-test:
-	python3 -B -m unittest discover -s tests -p test_seven.py -v
+	python3 -B -m unittest discover -s tests -p 'test_seven*.py' -v
+
+.PHONY: seven-transfer
+seven-transfer:
+	python3 -B seven/transfer.py
 seven-hints:
 	. tools/env.sh && python3 -B -m seven.hints runs/seven-$(TAG)/hints
 seven-rebuild: seven-hints
