@@ -190,3 +190,120 @@ class Calendar(unittest.TestCase):
         self.assertEqual(result['continuous'], dict(
             ticks=one[-1][2]+LOAD, ticks_saved=saving, earlier=117, same=41,
             choice_lead_ticks=[d for d, e in zip(advance, single) if e[0] == 5]))
+
+
+class Service(unittest.TestCase):
+    # The circuit already present in each gap, listed independently of the scheduler.
+    resident = {'none': (0, 0, 0), '1': (1, 1, 1), '2': (0, 2, 2), '3': (0, 0, 3),
+                '12': (1, 2, 2), '13': (1, 1, 3), '23': (0, 2, 3), '123': (1, 2, 3)}
+
+    def intervals(self, events):
+        spans = []
+        for pos, (tag, number, start) in enumerate(events):
+            if tag == 3:
+                stop, index, end = events[pos+33]
+                self.assertEqual((number, stop, index), (len(spans), 8, number))
+                self.assertEqual([t for t, _, _ in events[pos+1:pos+33]], [2]*32)
+                spans.append(end-start)
+        return spans
+
+    def test_service_frontier(self):
+        cases = json.loads(Path('flagship/service.json').read_bytes())['cases']
+        self.assertEqual(set(cases), {'optical', 'semeion', 'zero'})
+        flips = []
+        with (ZipFile('edgepulse/evidence.zip') as wired, ZipFile('edgepulse/serial.zip') as serial,
+              ZipFile('edgepulse/terminal.zip') as fresh):
+            for archive, name in ((wired, 'fw-wired/guest.bin'), (serial, '3-fw/guest.bin')):
+                self.assertEqual(archive.read(name), fresh.read(name))
+            for case, study in cases.items():
+                with self.subTest(case=case):
+                    flips.extend(self.service_history(case, study, wired, serial, fresh))
+        self.assertEqual(len(flips), 9)
+
+    def service_history(self, case, study, wired, serial, fresh):
+        p, c = 'programmable', 'continuous'
+        rival = trace(serial, '3-'+case)
+        one = trace(wired, f'fork-{case}-0-4-wired-00-00')
+        chips = ['wired-00'] + [f'wired-{v:02x}' for t, v, _ in rival if t == 5]
+        spans = {p: self.intervals(rival)[1:], c: self.intervals(one)[1:]}
+        runs = {(g, j): trace(wired, f'fork-{case}-{g}-1-{chips[j]}-{chips[g][-2:]}')
+                for g in range(4) for j in range(g+1)}
+        for name, residents in self.resident.items():
+            spans[name] = [self.intervals(runs[g, j])[0] for g, j in enumerate(residents, 1)]
+        self.assertEqual(study['service_ticks'], spans)
+        self.assertEqual(spans[c], spans['none'])
+        self.assertEqual(len(study['minimum_extra_ticks']), 3)
+        flips = []
+        early = set(self.resident) - {'none'}
+        # An arbitrarily large load in one gap defeats any argument based
+        # solely on the sum. Check all 21 coefficients, including unused gaps.
+        for j in range(3):
+            margin = min(spans[k][j] - spans[p][j] for k in early)
+            self.assertGreater(margin, 0)
+            self.assertEqual(margin, study['minimum_extra_ticks'][j])
+            self.assertGreater(spans[c][j], spans[p][j])
+        for seed, row in zip(SEEDS, study['layouts'], strict=True):
+            self.assertEqual(seed, row['seed'])
+            fees = [charges(wired, key, seed) for key in chips]
+            fw = charges(wired, 'fw-wired')
+            startup = charges(serial, 'serial', seed) + charges(serial, '3-fw')
+            # Start with the initial launch. A change of resident incurs one build.
+            warm = {p: rival[-1][2]+fw, c: one[-1][2]}
+            for k, residents in self.resident.items():
+                warm[k] = sum(runs[g, j][-1][2] for g, j in enumerate((0, *residents)))
+                warm[k] += sum(fees[j] for j in set(residents) - {0})
+            for mode in ('warm', 'cold'):
+                ledger = row[mode]
+                total = {k: t+fees[4]+LOAD for k, t in warm.items()}
+                if mode == 'cold':
+                    for k in total:
+                        total[k] += startup if k == p else fees[0]+fw
+                    revised = dict(total)
+                for k, ticks in total.items():
+                    self.assertAlmostEqual(float(ticks/HZ), ledger['totals_s'][k], places=10)
+                gap = min(total[k]-total[p] for k in early)
+                self.assertGreater(gap, 0)
+                self.assertAlmostEqual(float(gap/HZ), ledger['min_early_minus_programmable_s'], places=10)
+                self.assertGreater(total['none'], total[c])
+
+                def bill(k, n):
+                    return total[k] + n*sum(spans[k])
+
+                switch = ledger['first_equal_batches_per_gap_for_programmable']
+                self.assertIs(type(switch), int)
+                self.assertEqual(switch == 0, mode == 'warm')
+                if switch:
+                    self.assertGreater(switch, 0)
+                    self.assertGreater(bill(p, switch-1), bill(c, switch-1))
+                self.assertLessEqual(bill(p, switch), bill(c, switch))
+                self.assertIs(ledger['tie'], bill(p, switch) == bill(c, switch))
+                n = ledger['at_previous_threshold']
+                self.assertGreater(bill('2', n-1), bill('none', n-1))
+                self.assertLessEqual(bill('2', n), bill('none', n))
+                self.assertLess(bill(p, n), min(bill(k, n) for k in total if k != p))
+                self.assertAlmostEqual(float((bill('2', n)-bill(p, n))/HZ),
+                                       ledger['programmable_lead_over_2_s'], places=10)
+
+            # Reprice the serial startup. A common new wired compiler charge
+            # cancels because all ten policies consume the same binary once.
+            revised[p] += charges(fresh, 'serial', seed) + charges(fresh, '3-fw') - startup
+            for k in early:
+                advantage = revised[p] - revised[k]
+                if advantage > 0:
+                    flips.append((case, seed, k))
+                # To catch continuous, k needs to save its entire initial
+                # deficit. To stay ahead of programmable it can spend at most
+                # its advantage. Even allocating all of it to the best gap
+                # at fractional batch sizes cannot close that deficit.
+                best = max(Fraction(x-y, y-z) for x, y, z in
+                           zip(spans[c], spans[k], spans[p], strict=True))
+                self.assertGreater(revised[k]-revised[c], max(0, advantage)*best)
+
+            # Counterexample to extending this guarantee to unequal prices
+            # for identical firmware. Only the programmable arm now pays
+            # the fresh compiler receipt. Add 4,050 batches in gap two.
+            if seed == 41 and case in ('semeion', 'zero'):
+                revised[p] += charges(fresh, 'fw-wired') - fw
+                adverse = {k: v + 4050*spans[k][1] for k, v in revised.items()}
+                self.assertLess(adverse['2'], min(v for k, v in adverse.items() if k != '2'))
+        return flips

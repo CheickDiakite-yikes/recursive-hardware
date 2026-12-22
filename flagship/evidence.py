@@ -5,7 +5,7 @@ from pathlib import Path
 import subprocess
 import sys
 from tools.record import require, save, sha
-from . import circuits, moves, schedules, search
+from . import circuits, moves, schedules, search, service
 
 ROOT = Path('flagship')
 PATH = ROOT/'evidence.json'
@@ -53,6 +53,8 @@ def assemble():
     m = moves.collect()
     plans = schedules.collect()
     require(plans == json.loads(schedules.PATH.read_bytes()),'changed schedule evidence')
+    stress = service.collect()
+    require(stress == json.loads(service.PATH.read_bytes()),'changed workload comparison')
     for k,study in plans['cases'].items():
         # Defense against conflating the original two programs, now distinct controls.
         require(study['continuous']['ticks_saved']==34164 and
@@ -66,6 +68,8 @@ def assemble():
             cold = route['versus_programmable_cold']
             require((cold['repeated_first'],cold['once_first'])==(41,117),'cold order changed')
     all_sources = set(c.pop('sources'))|set(plans['sources'])|{str(schedules.PATH)}
+    all_sources.update(stress['hashes'])
+    all_sources.add(str(service.PATH))
     for study in s.values():
         all_sources.update(study['paths'])
     for group in m.pop('sources').values():
