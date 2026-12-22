@@ -9,3 +9,4 @@ __pycache__/
 /paper/*.log
 /paper/*.aux
 /paper/*.out
+/output/journal/manuscript.docx

@@ -272,6 +272,25 @@ def starting_device(tables, first):
     require(lead > 0 and clearance(tables.values(), "PP2P", (0, y-1, shift)) <= 0,
             "continuation boundary")
     print("PP2P uniquely optimal on shifted ray from", y+shift, "lead (ns)", lead)
+    # With either start fixed, a minimum-slope continuation wins at
+    # both endpoints. Its price difference from the other continuation
+    # is therefore independent of N for all larger totals.
+    regrets = []
+    for key, t in tables.items():
+        losses = []
+        for q in ((0,y+shift,0),(0,y,shift)):
+            opt = []
+            for choice in ("0022","PP2P"):
+                rivals = [row for p,row in t.items() if p[0]==choice[0] and p!=choice]
+                target = t[choice]
+                require(all(amount(target,q)<amount(row,q) and target[2]<=row[2]
+                            for row in rivals),"within-start alternative",key)
+                opt.append(amount(target,q))
+            losses.append(opt[1]-opt[0])
+        x,z = losses[0],-losses[1]
+        require(x>0 and z>0 and t["0022"][2]==t["PP2P"][2],"fixed loss")
+        regrets.append(Fraction(x*z,x+z))
+    print("Smallest worst expected loss for that shift (ns)", min(regrets))
 
 
 def remove_work(tables):

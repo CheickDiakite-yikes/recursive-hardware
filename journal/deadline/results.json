@@ -1,0 +1,795 @@
+{
+  "archive": "345eb0755f4bc08b94a46d2e70102cdc35fb7a837804bdea26dcc0dce78ca07d",
+  "cases": {
+    "optical": {
+      "counts": {
+        "bypass_only": 0,
+        "different": 70797,
+        "empty": 146865,
+        "enabled_only": 40845,
+        "same": 975826
+      },
+      "image": "85c5bbd56c1b1a77f888f46e5c6736e2e85d5c368eccd3b33da40960676eab53",
+      "intervals": [
+        {
+          "first": 0,
+          "last": 146864,
+          "status": "empty",
+          "winners": {
+            "P": null,
+            "bypass": null,
+            "enabled": null
+          }
+        },
+        {
+          "first": 146865,
+          "last": 150710,
+          "status": "enabled_only",
+          "winners": {
+            "P": null,
+            "bypass": null,
+            "enabled": 0
+          }
+        },
+        {
+          "first": 150711,
+          "last": 187709,
+          "status": "enabled_only",
+          "winners": {
+            "P": 0,
+            "bypass": null,
+            "enabled": 0
+          }
+        },
+        {
+          "first": 187710,
+          "last": 289123,
+          "status": "same",
+          "winners": {
+            "P": 0,
+            "bypass": 0,
+            "enabled": 0
+          }
+        },
+        {
+          "first": 289124,
+          "last": 296800,
+          "status": "different",
+          "winners": {
+            "P": 0,
+            "bypass": 0,
+            "enabled": 1
+          }
+        },
+        {
+          "first": 296801,
+          "last": 359920,
+          "status": "different",
+          "winners": {
+            "P": 1,
+            "bypass": 0,
+            "enabled": 1
+          }
+        },
+        {
+          "first": 359921,
+          "last": 1234332,
+          "status": "same",
+          "winners": {
+            "P": 1,
+            "bypass": 1,
+            "enabled": 1
+          }
+        }
+      ],
+      "last": 1234332,
+      "mask": 4,
+      "methods": {
+        "P": {
+          "calls": 8964,
+          "emit": 1036482,
+          "scores": [
+            {
+              "best": 87,
+              "correct": 87,
+              "incumbent": 0,
+              "k": 0,
+              "ticks": 150711
+            },
+            {
+              "best": 89,
+              "correct": 89,
+              "incumbent": 1,
+              "k": 1,
+              "ticks": 296801
+            },
+            {
+              "best": 89,
+              "correct": 88,
+              "incumbent": 1,
+              "k": 3,
+              "ticks": 446865
+            },
+            {
+              "best": 89,
+              "correct": 84,
+              "incumbent": 1,
+              "k": 4,
+              "ticks": 590377
+            },
+            {
+              "best": 89,
+              "correct": 85,
+              "incumbent": 1,
+              "k": 5,
+              "ticks": 737757
+            },
+            {
+              "best": 89,
+              "correct": 87,
+              "incumbent": 1,
+              "k": 6,
+              "ticks": 885166
+            },
+            {
+              "best": 89,
+              "correct": 88,
+              "incumbent": 1,
+              "k": 7,
+              "ticks": 1036431
+            }
+          ],
+          "ticks": 1036489,
+          "waits": 8963
+        },
+        "bypass": {
+          "calls": 17920,
+          "emit": 1234390,
+          "scores": [
+            {
+              "best": 87,
+              "correct": 87,
+              "incumbent": 0,
+              "k": 0,
+              "ticks": 187710
+            },
+            {
+              "best": 89,
+              "correct": 89,
+              "incumbent": 1,
+              "k": 1,
+              "ticks": 359921
+            },
+            {
+              "best": 89,
+              "correct": 88,
+              "incumbent": 1,
+              "k": 3,
+              "ticks": 535249
+            },
+            {
+              "best": 89,
+              "correct": 84,
+              "incumbent": 1,
+              "k": 4,
+              "ticks": 706247
+            },
+            {
+              "best": 89,
+              "correct": 85,
+              "incumbent": 1,
+              "k": 5,
+              "ticks": 881090
+            },
+            {
+              "best": 89,
+              "correct": 87,
+              "incumbent": 1,
+              "k": 6,
+              "ticks": 1056185
+            },
+            {
+              "best": 89,
+              "correct": 88,
+              "incumbent": 1,
+              "k": 7,
+              "ticks": 1234332
+            }
+          ],
+          "ticks": 1234397,
+          "waits": 0
+        },
+        "enabled": {
+          "calls": 17920,
+          "emit": 1013837,
+          "scores": [
+            {
+              "best": 87,
+              "correct": 87,
+              "incumbent": 0,
+              "k": 0,
+              "ticks": 146865
+            },
+            {
+              "best": 89,
+              "correct": 89,
+              "incumbent": 1,
+              "k": 1,
+              "ticks": 289124
+            },
+            {
+              "best": 89,
+              "correct": 88,
+              "incumbent": 1,
+              "k": 3,
+              "ticks": 434500
+            },
+            {
+              "best": 89,
+              "correct": 84,
+              "incumbent": 1,
+              "k": 4,
+              "ticks": 575546
+            },
+            {
+              "best": 89,
+              "correct": 85,
+              "incumbent": 1,
+              "k": 5,
+              "ticks": 720437
+            },
+            {
+              "best": 89,
+              "correct": 87,
+              "incumbent": 1,
+              "k": 6,
+              "ticks": 865580
+            },
+            {
+              "best": 89,
+              "correct": 88,
+              "incumbent": 1,
+              "k": 7,
+              "ticks": 1013775
+            }
+          ],
+          "ticks": 1013844,
+          "waits": 0
+        }
+      },
+      "packed_P_emission": 286470,
+      "states": {
+        "P": "31d3b79080cf82e29fe58acfc806e447a3c64e8fa568f2749a6926dbaf91bcdc",
+        "wired": "36647b5c27ac6e320869a65877d47b8cbb76733625ba135ddd2626fa7469794a"
+      }
+    },
+    "semeion": {
+      "counts": {
+        "bypass_only": 0,
+        "different": 164024,
+        "empty": 150793,
+        "enabled_only": 37084,
+        "same": 882281
+      },
+      "image": "6f6adb4ebaa5a81f2d0f8213281e8ca6959f64d8384a25299eb159d3407340f4",
+      "intervals": [
+        {
+          "first": 0,
+          "last": 150792,
+          "status": "empty",
+          "winners": {
+            "P": null,
+            "bypass": null,
+            "enabled": null
+          }
+        },
+        {
+          "first": 150793,
+          "last": 154661,
+          "status": "enabled_only",
+          "winners": {
+            "P": null,
+            "bypass": null,
+            "enabled": 1
+          }
+        },
+        {
+          "first": 154662,
+          "last": 187876,
+          "status": "enabled_only",
+          "winners": {
+            "P": 1,
+            "bypass": null,
+            "enabled": 1
+          }
+        },
+        {
+          "first": 187877,
+          "last": 293007,
+          "status": "same",
+          "winners": {
+            "P": 1,
+            "bypass": 1,
+            "enabled": 1
+          }
+        },
+        {
+          "first": 293008,
+          "last": 300760,
+          "status": "different",
+          "winners": {
+            "P": 1,
+            "bypass": 1,
+            "enabled": 2
+          }
+        },
+        {
+          "first": 300761,
+          "last": 360043,
+          "status": "different",
+          "winners": {
+            "P": 2,
+            "bypass": 1,
+            "enabled": 2
+          }
+        },
+        {
+          "first": 360044,
+          "last": 438279,
+          "status": "same",
+          "winners": {
+            "P": 2,
+            "bypass": 2,
+            "enabled": 2
+          }
+        },
+        {
+          "first": 438280,
+          "last": 450720,
+          "status": "different",
+          "winners": {
+            "P": 2,
+            "bypass": 2,
+            "enabled": 3
+          }
+        },
+        {
+          "first": 450721,
+          "last": 535267,
+          "status": "different",
+          "winners": {
+            "P": 3,
+            "bypass": 2,
+            "enabled": 3
+          }
+        },
+        {
+          "first": 535268,
+          "last": 1234181,
+          "status": "same",
+          "winners": {
+            "P": 3,
+            "bypass": 3,
+            "enabled": 3
+          }
+        }
+      ],
+      "last": 1234181,
+      "mask": 1,
+      "methods": {
+        "P": {
+          "calls": 8964,
+          "emit": 1040170,
+          "scores": [
+            {
+              "best": 94,
+              "correct": 94,
+              "incumbent": 1,
+              "k": 1,
+              "ticks": 154662
+            },
+            {
+              "best": 96,
+              "correct": 96,
+              "incumbent": 2,
+              "k": 2,
+              "ticks": 300761
+            },
+            {
+              "best": 99,
+              "correct": 99,
+              "incumbent": 3,
+              "k": 3,
+              "ticks": 450721
+            },
+            {
+              "best": 99,
+              "correct": 99,
+              "incumbent": 3,
+              "k": 4,
+              "ticks": 594093
+            },
+            {
+              "best": 99,
+              "correct": 95,
+              "incumbent": 3,
+              "k": 5,
+              "ticks": 741458
+            },
+            {
+              "best": 99,
+              "correct": 98,
+              "incumbent": 3,
+              "k": 6,
+              "ticks": 888892
+            },
+            {
+              "best": 99,
+              "correct": 95,
+              "incumbent": 3,
+              "k": 7,
+              "ticks": 1040117
+            }
+          ],
+          "ticks": 1040177,
+          "waits": 8963
+        },
+        "bypass": {
+          "calls": 17920,
+          "emit": 1234241,
+          "scores": [
+            {
+              "best": 94,
+              "correct": 94,
+              "incumbent": 1,
+              "k": 1,
+              "ticks": 187877
+            },
+            {
+              "best": 96,
+              "correct": 96,
+              "incumbent": 2,
+              "k": 2,
+              "ticks": 360044
+            },
+            {
+              "best": 99,
+              "correct": 99,
+              "incumbent": 3,
+              "k": 3,
+              "ticks": 535268
+            },
+            {
+              "best": 99,
+              "correct": 99,
+              "incumbent": 3,
+              "k": 4,
+              "ticks": 706126
+            },
+            {
+              "best": 99,
+              "correct": 95,
+              "incumbent": 3,
+              "k": 5,
+              "ticks": 880954
+            },
+            {
+              "best": 99,
+              "correct": 98,
+              "incumbent": 3,
+              "k": 6,
+              "ticks": 1056074
+            },
+            {
+              "best": 99,
+              "correct": 95,
+              "incumbent": 3,
+              "k": 7,
+              "ticks": 1234181
+            }
+          ],
+          "ticks": 1234248,
+          "waits": 0
+        },
+        "enabled": {
+          "calls": 17920,
+          "emit": 1017449,
+          "scores": [
+            {
+              "best": 94,
+              "correct": 94,
+              "incumbent": 1,
+              "k": 1,
+              "ticks": 150793
+            },
+            {
+              "best": 96,
+              "correct": 96,
+              "incumbent": 2,
+              "k": 2,
+              "ticks": 293008
+            },
+            {
+              "best": 99,
+              "correct": 99,
+              "incumbent": 3,
+              "k": 3,
+              "ticks": 438280
+            },
+            {
+              "best": 99,
+              "correct": 99,
+              "incumbent": 3,
+              "k": 4,
+              "ticks": 579186
+            },
+            {
+              "best": 99,
+              "correct": 95,
+              "incumbent": 3,
+              "k": 5,
+              "ticks": 724062
+            },
+            {
+              "best": 99,
+              "correct": 98,
+              "incumbent": 3,
+              "k": 6,
+              "ticks": 869230
+            },
+            {
+              "best": 99,
+              "correct": 95,
+              "incumbent": 3,
+              "k": 7,
+              "ticks": 1017385
+            }
+          ],
+          "ticks": 1017456,
+          "waits": 0
+        }
+      },
+      "packed_P_emission": 290114,
+      "states": {
+        "P": "500db5c45af7bb9cdcee156b89c29faf618aebb806c5bea18a88ef55bf269cb0",
+        "wired": "a2037a722c6602c473c07980e17af4b029060c6797fd553f9e24f2a1d3ee37c1"
+      }
+    },
+    "zero": {
+      "counts": {
+        "bypass_only": 0,
+        "different": 0,
+        "empty": 151993,
+        "enabled_only": 37084,
+        "same": 1053778
+      },
+      "image": "a73603f1a0fb282efc981b150a7164ab1a0a972f968b0b51260eabc719eec18d",
+      "intervals": [
+        {
+          "first": 0,
+          "last": 151992,
+          "status": "empty",
+          "winners": {
+            "P": null,
+            "bypass": null,
+            "enabled": null
+          }
+        },
+        {
+          "first": 151993,
+          "last": 155861,
+          "status": "enabled_only",
+          "winners": {
+            "P": null,
+            "bypass": null,
+            "enabled": 1
+          }
+        },
+        {
+          "first": 155862,
+          "last": 189076,
+          "status": "enabled_only",
+          "winners": {
+            "P": 1,
+            "bypass": null,
+            "enabled": 1
+          }
+        },
+        {
+          "first": 189077,
+          "last": 1242854,
+          "status": "same",
+          "winners": {
+            "P": 1,
+            "bypass": 1,
+            "enabled": 1
+          }
+        }
+      ],
+      "last": 1242854,
+      "mask": 1,
+      "methods": {
+        "P": {
+          "calls": 8964,
+          "emit": 1048841,
+          "scores": [
+            {
+              "best": 128,
+              "correct": 128,
+              "incumbent": 1,
+              "k": 1,
+              "ticks": 155862
+            },
+            {
+              "best": 128,
+              "correct": 128,
+              "incumbent": 1,
+              "k": 2,
+              "ticks": 303215
+            },
+            {
+              "best": 128,
+              "correct": 128,
+              "incumbent": 1,
+              "k": 3,
+              "ticks": 454409
+            },
+            {
+              "best": 128,
+              "correct": 128,
+              "incumbent": 1,
+              "k": 4,
+              "ticks": 599101
+            },
+            {
+              "best": 128,
+              "correct": 128,
+              "incumbent": 1,
+              "k": 5,
+              "ticks": 747681
+            },
+            {
+              "best": 128,
+              "correct": 128,
+              "incumbent": 1,
+              "k": 6,
+              "ticks": 896315
+            },
+            {
+              "best": 128,
+              "correct": 128,
+              "incumbent": 1,
+              "k": 7,
+              "ticks": 1048790
+            }
+          ],
+          "ticks": 1048848,
+          "waits": 8963
+        },
+        "bypass": {
+          "calls": 17920,
+          "emit": 1242912,
+          "scores": [
+            {
+              "best": 128,
+              "correct": 128,
+              "incumbent": 1,
+              "k": 1,
+              "ticks": 189077
+            },
+            {
+              "best": 128,
+              "correct": 128,
+              "incumbent": 1,
+              "k": 2,
+              "ticks": 362498
+            },
+            {
+              "best": 128,
+              "correct": 128,
+              "incumbent": 1,
+              "k": 3,
+              "ticks": 538956
+            },
+            {
+              "best": 128,
+              "correct": 128,
+              "incumbent": 1,
+              "k": 4,
+              "ticks": 711134
+            },
+            {
+              "best": 128,
+              "correct": 128,
+              "incumbent": 1,
+              "k": 5,
+              "ticks": 887177
+            },
+            {
+              "best": 128,
+              "correct": 128,
+              "incumbent": 1,
+              "k": 6,
+              "ticks": 1063497
+            },
+            {
+              "best": 128,
+              "correct": 128,
+              "incumbent": 1,
+              "k": 7,
+              "ticks": 1242854
+            }
+          ],
+          "ticks": 1242919,
+          "waits": 0
+        },
+        "enabled": {
+          "calls": 17920,
+          "emit": 1026120,
+          "scores": [
+            {
+              "best": 128,
+              "correct": 128,
+              "incumbent": 1,
+              "k": 1,
+              "ticks": 151993
+            },
+            {
+              "best": 128,
+              "correct": 128,
+              "incumbent": 1,
+              "k": 2,
+              "ticks": 295462
+            },
+            {
+              "best": 128,
+              "correct": 128,
+              "incumbent": 1,
+              "k": 3,
+              "ticks": 441968
+            },
+            {
+              "best": 128,
+              "correct": 128,
+              "incumbent": 1,
+              "k": 4,
+              "ticks": 584194
+            },
+            {
+              "best": 128,
+              "correct": 128,
+              "incumbent": 1,
+              "k": 5,
+              "ticks": 730285
+            },
+            {
+              "best": 128,
+              "correct": 128,
+              "incumbent": 1,
+              "k": 6,
+              "ticks": 876653
+            },
+            {
+              "best": 128,
+              "correct": 128,
+              "incumbent": 1,
+              "k": 7,
+              "ticks": 1026058
+            }
+          ],
+          "ticks": 1026127,
+          "waits": 0
+        }
+      },
+      "packed_P_emission": 305213,
+      "states": {
+        "P": "ea7509293fd349add0e82d6d9dfebbb8f398473667c38e7dd0f45c83411ee7b7",
+        "wired": "27d55007045c4ce0ca9ec0aabd60409ee495b7dfe35954be79705dc6695ea237"
+      }
+    }
+  },
+  "firmware": "cbc38fcd81da53bf5caa67e39d44ef6f7c43587258fe07f5d4d38c81575e89aa",
+  "firmware_bytes": 5396,
+  "scope": "034dc26d8eaef0d64246a786bdc776ba194c33905a9a9b24fbcb777e9b1376f6",
+  "wrong_incumbent_rejected": true
+}

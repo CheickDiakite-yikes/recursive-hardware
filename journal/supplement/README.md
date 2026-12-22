@@ -162,3 +162,11 @@ allocation above, `PP2P` itself wins uniquely across all tables from
 218,024 onward. The checker solves each pairwise inequality for the
 first strict win and also tests the preceding integer. These statements
 about unbounded totals assume the same constant rates indefinitely.
+
+For every total from 218,024 onward, 0022 is cheapest among simple starts
+and PP2P among programmable starts for both allocations. Each of the
+two plans has the same minimal gap-two rate. Adding batches to gap two
+therefore preserves the loss from a mistaken first choice in seconds,
+even as the moved fraction of all requests tends to zero. The supplement
+checks both starting groups and the two-option expected loss formula.
+The relative loss tends to zero as work grows.
