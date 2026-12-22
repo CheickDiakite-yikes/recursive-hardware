@@ -17,7 +17,7 @@
 
 The first circuit endpoint was [frozen](eighth/PROTOCOL.md) at 29e5e15. The [global optimum](eighth/OPTIMUM.md) and [tie analysis](eighth/TIES.md) followed at 0918bda and c38388f. The latter two are exploratory. The new certificate generator uses Z3 hints and exact arithmetic. Z3 is outside the proof checker. See the [review procedure](research/gemini_review.md).
 
-The [manuscript review](eighth/REFEREE.md) led to exploratory move, order, byte and word-length tests. The [clean run at 933d863](eighth/receipts/manuscript/README.md) also includes an isolated replay of the proof table from the revised PDF. The three embedded files match their [source digests](eighth/receipts/manuscript/933d863/digests.out).
+The [manuscript review](eighth/REFEREE.md) led to exploratory move, order, byte and word-length tests. The [clean runs at 933d863 and 30a4832](eighth/receipts/manuscript/README.md) include an isolated replay of the proof table from each revised PDF. The three embedded files match their [source digests](eighth/receipts/manuscript/30a4832/digests.out). With Poppler installed, run `python3 -B -m eighth.receipts.manuscript.readback` to check the final typeset tables against the data.
 
 ## The seventh stamp
 

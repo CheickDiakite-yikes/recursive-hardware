@@ -1,0 +1,25 @@
+test_best_can_have_a_second_improvement (test_eighth.Eighth.test_best_can_have_a_second_improvement) ... ok
+test_both_examples_by_independent_census (test_eighth.Eighth.test_both_examples_by_independent_census) ... ok
+test_circuit_check_rejects_tampering (test_eighth.Eighth.test_circuit_check_rejects_tampering) ... ok
+test_count_every_swap_order (test_eighth.Eighth.test_count_every_swap_order) ... ok
+test_illegal_edges_and_terms (test_eighth.Eighth.test_illegal_edges_and_terms) ... ok
+test_leaf_does_not_allow_balanced_split (test_eighth.Eighth.test_leaf_does_not_allow_balanced_split) ... ok
+test_ninth_stamp_before_tenth (test_eighth.Eighth.test_ninth_stamp_before_tenth) ... ok
+test_one_orbit_is_not_universal (test_eighth.Eighth.test_one_orbit_is_not_universal) ... ok
+test_order_obstruction_by_hand (test_eighth.Eighth.test_order_obstruction_by_hand) ... ok
+test_prefixes (test_eighth.Eighth.test_prefixes) ... ok
+test_referee_verifier_rejects_bad_proofs (test_eighth.Eighth.test_referee_verifier_rejects_bad_proofs) ... ok
+test_refutation_versus_enumeration (test_eighth.Eighth.test_refutation_versus_enumeration) ... ok
+test_restricted_route_false_alarm (test_eighth.Eighth.test_restricted_route_false_alarm) ... ok
+test_seven_needs_a_missing_endpoint (test_eighth.Eighth.test_seven_needs_a_missing_endpoint) ... ok
+test_shorter_route_is_detected (test_eighth.Eighth.test_shorter_route_is_detected) ... ok
+test_six_letter_capacity_matters (test_eighth.Eighth.test_six_letter_capacity_matters) ... ok
+test_small_static_box (test_eighth.Eighth.test_small_static_box) ... ok
+test_strict_detour (test_eighth.Eighth.test_strict_detour) ... ok
+test_three_move_shortcut (test_eighth.Eighth.test_three_move_shortcut) ... ok
+test_ties_against_every_dictionary (test_eighth.Eighth.test_ties_against_every_dictionary) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.483s
+
+OK

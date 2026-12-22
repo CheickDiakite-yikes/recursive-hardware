@@ -51,14 +51,31 @@ has been no submission or acceptance by a journal or conference.
   derived the argument below and sent it back for a fourth challenge.
   Gemini found it sound and asked us to explain overlapping fragments
   and the seven-press gap explicitly. The [15-page edition](../output/pdf/eighth.pdf)
-  includes those details. Gemini reviewed the preceding PDFs and this
-  argument separately. The final typeset file was checked locally.
+  includes those details.
 * **What remains open?** How early can one spare fail at length six?
   What is the exact worst-case growth beyond eight replacements or
   under byte budgets? Does any processor pay back the whole cost of
   redesign? The arithmetic on two example orders settles none of these
   questions. The upper proof still assumes more mathematics than the
   print-shop story. The full circuit census requires the repository.
+
+### Fifth round on the final PDF
+
+Gemini reported reading all fifteen pages of the [file at
+30a4832](https://github.com/CheickDiakite-yikes/recursive-hardware/blob/30a4832e10f9e014803e33415580702dad1f99fa/output/pdf/eighth.pdf)
+and returned the matching SHA-256
+`9f338dd8d82935b39c3111a57a5b6484e46bc422d530b433cb6508e0a9af0599`.
+It confirmed the block 75 premises, the detour on page 12, the byte proof
+on page 14 and the print citations. It reported finding no further
+mathematical error in the text. It did not execute the attached verifier
+or the EPFL analysis. Those are [local checks](receipts/manuscript/README.md).
+Page 15 pins a7b329f for the experimental inputs, scripts and proof tables.
+Use 30a4832 for the revised PDF generator and the added regression tests.
+
+The last challenge asks for a sharp first failure at length six and bounds
+as distance and word length grow. To establish six as first in this class,
+one would need a one-spare proof through five at that length for all allowed
+weights. A verified example at a smaller distance would refute that answer.
 
 ## Does the threshold survive six letters? (original pages 1, 4, 7)
 

@@ -6,8 +6,9 @@ when available, within the no-paid-compute constraint. One completed
 cycle is documented in [the evidence log](../eighth/REVIEW.md). For the
 [manuscript review](../eighth/REFEREE.md) we opened a fresh conversation,
 requested the PDF digest and one detail per page, and withheld the
-supporting proof notes until after the first verdict. A subsequent pass
-reviewed the revised PDF. Keep the exact edition of each critique.
+supporting proof notes until after the first verdict. We sent the revised
+paper, the byte proof and the final edition back for separate challenges.
+Keep the exact edition of each critique.
 
 1. **Before seeing a new outcome**, send the model, definitions and cost
    ledger to the reviewer. Ask for a competing explanation, a counterexample
