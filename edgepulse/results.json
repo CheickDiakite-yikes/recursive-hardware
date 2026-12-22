@@ -1,0 +1,6610 @@
+{
+  "boards": {
+    "bank-00": {
+      "all_seeds_s": 13.53373125227053,
+      "cost_s": [
+        6.617870584096537,
+        6.825913751114869,
+        7.059126251110585
+      ],
+      "fit": true,
+      "kind": "bank",
+      "mask": 0,
+      "parts_s": {
+        "generation": 0.000295834,
+        "mutant": 0.44728445797227323,
+        "pack19": 0.24271487502846867,
+        "pack41": 0.2486291250679642,
+        "pack7": 0.27218358404934406,
+        "pnr19": 3.098609209060669,
+        "pnr41": 3.3259074590168893,
+        "pnr7": 2.861097333021462,
+        "proof": 0.46217820805031806,
+        "simulator": 4.036234540981241,
+        "synth": 2.458789583062753,
+        "traffic": 0.052882084040902555,
+        "traffic-build": 0.06315949989948422
+      },
+      "routes": [
+        {
+          "ALU54B": 0,
+          "CLKDIVF": 0,
+          "DCCA": 1,
+          "DCSC": 0,
+          "DDRDLL": 0,
+          "DLLDELD": 0,
+          "DP16KD": 16,
+          "DQSBUFM": 0,
+          "DTR": 0,
+          "ECLKBRIDGECS": 0,
+          "ECLKSYNCB": 0,
+          "EHXPLLL": 0,
+          "EXTREFB": 0,
+          "GND": 1,
+          "GSR": 0,
+          "IOLOGIC": 0,
+          "JTAGG": 0,
+          "MULT18X18D": 0,
+          "OSCG": 0,
+          "PCSCLKDIV": 0,
+          "SEDGA": 0,
+          "SIOLOGIC": 0,
+          "TRELLIS_COMB": 2294,
+          "TRELLIS_ECLKBUF": 0,
+          "TRELLIS_FF": 450,
+          "TRELLIS_IO": 88,
+          "TRELLIS_RAMW": 32,
+          "USRMCLK": 0,
+          "VCC": 1,
+          "bit": "763558853a251e255dd261cf2bbf49ccec1c4705d1d45f80bf999cbfc1774d0b",
+          "bytes": 172410,
+          "mhz": 70.2740707397461,
+          "seed": 7
+        },
+        {
+          "ALU54B": 0,
+          "CLKDIVF": 0,
+          "DCCA": 1,
+          "DCSC": 0,
+          "DDRDLL": 0,
+          "DLLDELD": 0,
+          "DP16KD": 16,
+          "DQSBUFM": 0,
+          "DTR": 0,
+          "ECLKBRIDGECS": 0,
+          "ECLKSYNCB": 0,
+          "EHXPLLL": 0,
+          "EXTREFB": 0,
+          "GND": 1,
+          "GSR": 0,
+          "IOLOGIC": 0,
+          "JTAGG": 0,
+          "MULT18X18D": 0,
+          "OSCG": 0,
+          "PCSCLKDIV": 0,
+          "SEDGA": 0,
+          "SIOLOGIC": 0,
+          "TRELLIS_COMB": 2294,
+          "TRELLIS_ECLKBUF": 0,
+          "TRELLIS_FF": 450,
+          "TRELLIS_IO": 88,
+          "TRELLIS_RAMW": 32,
+          "USRMCLK": 0,
+          "VCC": 1,
+          "bit": "eba4c915d29a425f08e5f4747011bdc915b34ef692cfed1de6e723f906edc49c",
+          "bytes": 172264,
+          "mhz": 73.12614440917969,
+          "seed": 19
+        },
+        {
+          "ALU54B": 0,
+          "CLKDIVF": 0,
+          "DCCA": 1,
+          "DCSC": 0,
+          "DDRDLL": 0,
+          "DLLDELD": 0,
+          "DP16KD": 16,
+          "DQSBUFM": 0,
+          "DTR": 0,
+          "ECLKBRIDGECS": 0,
+          "ECLKSYNCB": 0,
+          "EHXPLLL": 0,
+          "EXTREFB": 0,
+          "GND": 1,
+          "GSR": 0,
+          "IOLOGIC": 0,
+          "JTAGG": 0,
+          "MULT18X18D": 0,
+          "OSCG": 0,
+          "PCSCLKDIV": 0,
+          "SEDGA": 0,
+          "SIOLOGIC": 0,
+          "TRELLIS_COMB": 2294,
+          "TRELLIS_ECLKBUF": 0,
+          "TRELLIS_FF": 450,
+          "TRELLIS_IO": 88,
+          "TRELLIS_RAMW": 32,
+          "USRMCLK": 0,
+          "VCC": 1,
+          "bit": "dc9dd950fdcf0b8ece81a51224b6b09a5ea8fae61ddd310f27c77d1abfa6bf7e",
+          "bytes": 172512,
+          "mhz": 75.70596313476562,
+          "seed": 41
+        }
+      ]
+    },
+    "parallel-00": {
+      "all_seeds_s": 38.202196166342944,
+      "cost_s": [
+        29.340754998107336,
+        29.53115899821733,
+        29.395735582178354
+      ],
+      "fit": false,
+      "kind": "parallel",
+      "mask": 0,
+      "parts_s": {
+        "generation": 0.000253041,
+        "mutant": 0.9127318330574781,
+        "pack19": 0.25356070906855166,
+        "pack41": 0.2583372090011835,
+        "pack7": 0.26997812499757856,
+        "pnr19": 4.244871583068743,
+        "pnr41": 4.104671667097136,
+        "pnr7": 4.0380501670297235,
+        "proof": 8.144546082941815,
+        "synth": 15.86747733305674,
+        "traffic": 0.03820312500465661,
+        "traffic-build": 0.06951529101934284
+      },
+      "routes": [
+        {
+          "ALU54B": 0,
+          "CLKDIVF": 0,
+          "DCCA": 1,
+          "DCSC": 0,
+          "DDRDLL": 0,
+          "DLLDELD": 0,
+          "DP16KD": 16,
+          "DQSBUFM": 0,
+          "DTR": 0,
+          "ECLKBRIDGECS": 0,
+          "ECLKSYNCB": 0,
+          "EHXPLLL": 0,
+          "EXTREFB": 0,
+          "GND": 1,
+          "GSR": 0,
+          "IOLOGIC": 0,
+          "JTAGG": 0,
+          "MULT18X18D": 0,
+          "OSCG": 0,
+          "PCSCLKDIV": 0,
+          "SEDGA": 0,
+          "SIOLOGIC": 0,
+          "TRELLIS_COMB": 2729,
+          "TRELLIS_ECLKBUF": 0,
+          "TRELLIS_FF": 458,
+          "TRELLIS_IO": 88,
+          "TRELLIS_RAMW": 32,
+          "USRMCLK": 0,
+          "VCC": 1,
+          "bit": "9263c384a31e3a1943090118c8d3841efe20087141729dc43f0d54a1039a6407",
+          "bytes": 177965,
+          "mhz": 52.140357971191406,
+          "seed": 7
+        },
+        {
+          "ALU54B": 0,
+          "CLKDIVF": 0,
+          "DCCA": 1,
+          "DCSC": 0,
+          "DDRDLL": 0,
+          "DLLDELD": 0,
+          "DP16KD": 16,
+          "DQSBUFM": 0,
+          "DTR": 0,
+          "ECLKBRIDGECS": 0,
+          "ECLKSYNCB": 0,
+          "EHXPLLL": 0,
+          "EXTREFB": 0,
+          "GND": 1,
+          "GSR": 0,
+          "IOLOGIC": 0,
+          "JTAGG": 0,
+          "MULT18X18D": 0,
+          "OSCG": 0,
+          "PCSCLKDIV": 0,
+          "SEDGA": 0,
+          "SIOLOGIC": 0,
+          "TRELLIS_COMB": 2729,
+          "TRELLIS_ECLKBUF": 0,
+          "TRELLIS_FF": 458,
+          "TRELLIS_IO": 88,
+          "TRELLIS_RAMW": 32,
+          "USRMCLK": 0,
+          "VCC": 1,
+          "bit": "133abc219886dcd4b79913c9c036e29ad9b0fb975ebd0a586552ecdc79303024",
+          "bytes": 177356,
+          "mhz": 52.5210075378418,
+          "seed": 19
+        },
+        {
+          "ALU54B": 0,
+          "CLKDIVF": 0,
+          "DCCA": 1,
+          "DCSC": 0,
+          "DDRDLL": 0,
+          "DLLDELD": 0,
+          "DP16KD": 16,
+          "DQSBUFM": 0,
+          "DTR": 0,
+          "ECLKBRIDGECS": 0,
+          "ECLKSYNCB": 0,
+          "EHXPLLL": 0,
+          "EXTREFB": 0,
+          "GND": 1,
+          "GSR": 0,
+          "IOLOGIC": 0,
+          "JTAGG": 0,
+          "MULT18X18D": 0,
+          "OSCG": 0,
+          "PCSCLKDIV": 0,
+          "SEDGA": 0,
+          "SIOLOGIC": 0,
+          "TRELLIS_COMB": 2729,
+          "TRELLIS_ECLKBUF": 0,
+          "TRELLIS_FF": 458,
+          "TRELLIS_IO": 88,
+          "TRELLIS_RAMW": 32,
+          "USRMCLK": 0,
+          "VCC": 1,
+          "bit": "8cb6c7056fb608704fb67d2657648abef0b3d57ad966e9f412930586fa78a021",
+          "bytes": 177735,
+          "mhz": 51.15089797973633,
+          "seed": 41
+        }
+      ]
+    },
+    "split-00": {
+      "all_seeds_s": 22.57023291679379,
+      "cost_s": [
+        14.518176166860387,
+        13.82829541671835,
+        14.67887358291354
+      ],
+      "fit": true,
+      "kind": "split",
+      "mask": 0,
+      "parts_s": {
+        "generation": 0.000203125,
+        "mutant": 0.4908136249287054,
+        "pack19": 0.25380766694433987,
+        "pack41": 0.24637154198717326,
+        "pack7": 0.2685252500232309,
+        "pnr19": 3.346931624924764,
+        "pnr41": 4.204945916077122,
+        "pnr7": 4.022094791987911,
+        "proof": 0.5763116659363732,
+        "simulator": 4.213044666103087,
+        "synth": 9.059324875008315,
+        "traffic": 0.03437995899002999,
+        "traffic-build": 0.06652287498582155
+      },
+      "routes": [
+        {
+          "ALU54B": 0,
+          "CLKDIVF": 0,
+          "DCCA": 1,
+          "DCSC": 0,
+          "DDRDLL": 0,
+          "DLLDELD": 0,
+          "DP16KD": 16,
+          "DQSBUFM": 0,
+          "DTR": 0,
+          "ECLKBRIDGECS": 0,
+          "ECLKSYNCB": 0,
+          "EHXPLLL": 0,
+          "EXTREFB": 0,
+          "GND": 1,
+          "GSR": 0,
+          "IOLOGIC": 0,
+          "JTAGG": 0,
+          "MULT18X18D": 0,
+          "OSCG": 0,
+          "PCSCLKDIV": 0,
+          "SEDGA": 0,
+          "SIOLOGIC": 0,
+          "TRELLIS_COMB": 2355,
+          "TRELLIS_ECLKBUF": 0,
+          "TRELLIS_FF": 458,
+          "TRELLIS_IO": 88,
+          "TRELLIS_RAMW": 32,
+          "USRMCLK": 0,
+          "VCC": 1,
+          "bit": "12aec2f2f17c5cd63d89d40333577c75dcef2ad0ff8230bff8929ae67a569653",
+          "bytes": 173209,
+          "mhz": 58.001277923583984,
+          "seed": 7
+        },
+        {
+          "ALU54B": 0,
+          "CLKDIVF": 0,
+          "DCCA": 1,
+          "DCSC": 0,
+          "DDRDLL": 0,
+          "DLLDELD": 0,
+          "DP16KD": 16,
+          "DQSBUFM": 0,
+          "DTR": 0,
+          "ECLKBRIDGECS": 0,
+          "ECLKSYNCB": 0,
+          "EHXPLLL": 0,
+          "EXTREFB": 0,
+          "GND": 1,
+          "GSR": 0,
+          "IOLOGIC": 0,
+          "JTAGG": 0,
+          "MULT18X18D": 0,
+          "OSCG": 0,
+          "PCSCLKDIV": 0,
+          "SEDGA": 0,
+          "SIOLOGIC": 0,
+          "TRELLIS_COMB": 2355,
+          "TRELLIS_ECLKBUF": 0,
+          "TRELLIS_FF": 458,
+          "TRELLIS_IO": 88,
+          "TRELLIS_RAMW": 32,
+          "USRMCLK": 0,
+          "VCC": 1,
+          "bit": "4130889bf4e7359e17fa4ae8062688bbdc37fd05c41c3999440d750af18b20a8",
+          "bytes": 173328,
+          "mhz": 57.53740310668945,
+          "seed": 19
+        },
+        {
+          "ALU54B": 0,
+          "CLKDIVF": 0,
+          "DCCA": 1,
+          "DCSC": 0,
+          "DDRDLL": 0,
+          "DLLDELD": 0,
+          "DP16KD": 16,
+          "DQSBUFM": 0,
+          "DTR": 0,
+          "ECLKBRIDGECS": 0,
+          "ECLKSYNCB": 0,
+          "EHXPLLL": 0,
+          "EXTREFB": 0,
+          "GND": 1,
+          "GSR": 0,
+          "IOLOGIC": 0,
+          "JTAGG": 0,
+          "MULT18X18D": 0,
+          "OSCG": 0,
+          "PCSCLKDIV": 0,
+          "SEDGA": 0,
+          "SIOLOGIC": 0,
+          "TRELLIS_COMB": 2355,
+          "TRELLIS_ECLKBUF": 0,
+          "TRELLIS_FF": 458,
+          "TRELLIS_IO": 88,
+          "TRELLIS_RAMW": 32,
+          "USRMCLK": 0,
+          "VCC": 1,
+          "bit": "06f7d6690fcaf4ead1f52f7ad3aee6cd0f71dc3b74e358a3734f711d0339221f",
+          "bytes": 173147,
+          "mhz": 57.31644058227539,
+          "seed": 41
+        }
+      ]
+    },
+    "tile-00": {
+      "all_seeds_s": 12.518960501194098,
+      "cost_s": [
+        6.182314959015795,
+        6.196322957995445,
+        5.857158584064901
+      ],
+      "fit": true,
+      "kind": "tile",
+      "mask": 0,
+      "parts_s": {
+        "generation": 0.00018975,
+        "mutant": 0.3043816660065204,
+        "pack19": 0.2692438750527799,
+        "pack41": 0.24077679205220193,
+        "pack7": 0.26416645909193903,
+        "pnr19": 3.0686610830016434,
+        "pnr41": 2.7579637920716777,
+        "pnr7": 3.059730499982834,
+        "proof": 0.36446920898742974,
+        "simulator": 4.206923207966611,
+        "synth": 2.0753292919835076,
+        "traffic": 0.05507358303293586,
+        "traffic-build": 0.058974499930627644
+      },
+      "routes": [
+        {
+          "ALU54B": 0,
+          "CLKDIVF": 0,
+          "DCCA": 1,
+          "DCSC": 0,
+          "DDRDLL": 0,
+          "DLLDELD": 0,
+          "DP16KD": 16,
+          "DQSBUFM": 0,
+          "DTR": 0,
+          "ECLKBRIDGECS": 0,
+          "ECLKSYNCB": 0,
+          "EHXPLLL": 0,
+          "EXTREFB": 0,
+          "GND": 1,
+          "GSR": 0,
+          "IOLOGIC": 0,
+          "JTAGG": 0,
+          "MULT18X18D": 0,
+          "OSCG": 0,
+          "PCSCLKDIV": 0,
+          "SEDGA": 0,
+          "SIOLOGIC": 0,
+          "TRELLIS_COMB": 2092,
+          "TRELLIS_ECLKBUF": 0,
+          "TRELLIS_FF": 450,
+          "TRELLIS_IO": 88,
+          "TRELLIS_RAMW": 32,
+          "USRMCLK": 0,
+          "VCC": 1,
+          "bit": "a06eb8b7b7bdaa4f91b67952ce757adfaf939cfd954dc75b29377731f8ed2f57",
+          "bytes": 169927,
+          "mhz": 74.1564712524414,
+          "seed": 7
+        },
+        {
+          "ALU54B": 0,
+          "CLKDIVF": 0,
+          "DCCA": 1,
+          "DCSC": 0,
+          "DDRDLL": 0,
+          "DLLDELD": 0,
+          "DP16KD": 16,
+          "DQSBUFM": 0,
+          "DTR": 0,
+          "ECLKBRIDGECS": 0,
+          "ECLKSYNCB": 0,
+          "EHXPLLL": 0,
+          "EXTREFB": 0,
+          "GND": 1,
+          "GSR": 0,
+          "IOLOGIC": 0,
+          "JTAGG": 0,
+          "MULT18X18D": 0,
+          "OSCG": 0,
+          "PCSCLKDIV": 0,
+          "SEDGA": 0,
+          "SIOLOGIC": 0,
+          "TRELLIS_COMB": 2092,
+          "TRELLIS_ECLKBUF": 0,
+          "TRELLIS_FF": 450,
+          "TRELLIS_IO": 88,
+          "TRELLIS_RAMW": 32,
+          "USRMCLK": 0,
+          "VCC": 1,
+          "bit": "6e4ea4aab2508681967c04d7e943a533f6756bbcae6fddc54d49228f377fe799",
+          "bytes": 169896,
+          "mhz": 71.0227279663086,
+          "seed": 19
+        },
+        {
+          "ALU54B": 0,
+          "CLKDIVF": 0,
+          "DCCA": 1,
+          "DCSC": 0,
+          "DDRDLL": 0,
+          "DLLDELD": 0,
+          "DP16KD": 16,
+          "DQSBUFM": 0,
+          "DTR": 0,
+          "ECLKBRIDGECS": 0,
+          "ECLKSYNCB": 0,
+          "EHXPLLL": 0,
+          "EXTREFB": 0,
+          "GND": 1,
+          "GSR": 0,
+          "IOLOGIC": 0,
+          "JTAGG": 0,
+          "MULT18X18D": 0,
+          "OSCG": 0,
+          "PCSCLKDIV": 0,
+          "SEDGA": 0,
+          "SIOLOGIC": 0,
+          "TRELLIS_COMB": 2092,
+          "TRELLIS_ECLKBUF": 0,
+          "TRELLIS_FF": 450,
+          "TRELLIS_IO": 88,
+          "TRELLIS_RAMW": 32,
+          "USRMCLK": 0,
+          "VCC": 1,
+          "bit": "2bad1a5407e633a573d85dca02bc6dcd9c74eff86d1aadd808816d0af47cd819",
+          "bytes": 169983,
+          "mhz": 68.60592651367188,
+          "seed": 41
+        }
+      ]
+    },
+    "wired-00": {
+      "all_seeds_s": 10.587224791207925,
+      "cost_s": [
+        4.901040124040672,
+        4.956920999134534,
+        4.855791166107745
+      ],
+      "fit": true,
+      "kind": "wired",
+      "mask": 0,
+      "parts_s": {
+        "generation": 0.000130459,
+        "mutant": 0.19415450002998114,
+        "pack19": 0.24068862502463162,
+        "pack41": 0.2345592500641942,
+        "pack7": 0.2505342080257833,
+        "pnr19": 2.65296862507239,
+        "pnr41": 2.557968167006038,
+        "pnr7": 2.5872421669773757,
+        "proof": 0.19588958309032023,
+        "simulator": 4.1424330830341205,
+        "synth": 1.5982672079699114,
+        "traffic": 0.02812166593503207,
+        "traffic-build": 0.04670033301226795
+      },
+      "routes": [
+        {
+          "ALU54B": 0,
+          "CLKDIVF": 0,
+          "DCCA": 1,
+          "DCSC": 0,
+          "DDRDLL": 0,
+          "DLLDELD": 0,
+          "DP16KD": 16,
+          "DQSBUFM": 0,
+          "DTR": 0,
+          "ECLKBRIDGECS": 0,
+          "ECLKSYNCB": 0,
+          "EHXPLLL": 0,
+          "EXTREFB": 0,
+          "GND": 1,
+          "GSR": 0,
+          "IOLOGIC": 0,
+          "JTAGG": 0,
+          "MULT18X18D": 0,
+          "OSCG": 0,
+          "PCSCLKDIV": 0,
+          "SEDGA": 0,
+          "SIOLOGIC": 0,
+          "TRELLIS_COMB": 1840,
+          "TRELLIS_ECLKBUF": 0,
+          "TRELLIS_FF": 449,
+          "TRELLIS_IO": 88,
+          "TRELLIS_RAMW": 32,
+          "USRMCLK": 0,
+          "VCC": 1,
+          "bit": "c81a5f9e9c11e6c06864f8c96a85a730f167fa2c4b42591ad17f0c99fb11d506",
+          "bytes": 166667,
+          "mhz": 72.00979614257812,
+          "seed": 7
+        },
+        {
+          "ALU54B": 0,
+          "CLKDIVF": 0,
+          "DCCA": 1,
+          "DCSC": 0,
+          "DDRDLL": 0,
+          "DLLDELD": 0,
+          "DP16KD": 16,
+          "DQSBUFM": 0,
+          "DTR": 0,
+          "ECLKBRIDGECS": 0,
+          "ECLKSYNCB": 0,
+          "EHXPLLL": 0,
+          "EXTREFB": 0,
+          "GND": 1,
+          "GSR": 0,
+          "IOLOGIC": 0,
+          "JTAGG": 0,
+          "MULT18X18D": 0,
+          "OSCG": 0,
+          "PCSCLKDIV": 0,
+          "SEDGA": 0,
+          "SIOLOGIC": 0,
+          "TRELLIS_COMB": 1840,
+          "TRELLIS_ECLKBUF": 0,
+          "TRELLIS_FF": 449,
+          "TRELLIS_IO": 88,
+          "TRELLIS_RAMW": 32,
+          "USRMCLK": 0,
+          "VCC": 1,
+          "bit": "53f1cbaff39dd7a8a56351671b6edb74629581552f7aa33a7e844560ca8f2c81",
+          "bytes": 166504,
+          "mhz": 76.30093383789062,
+          "seed": 19
+        },
+        {
+          "ALU54B": 0,
+          "CLKDIVF": 0,
+          "DCCA": 1,
+          "DCSC": 0,
+          "DDRDLL": 0,
+          "DLLDELD": 0,
+          "DP16KD": 16,
+          "DQSBUFM": 0,
+          "DTR": 0,
+          "ECLKBRIDGECS": 0,
+          "ECLKSYNCB": 0,
+          "EHXPLLL": 0,
+          "EXTREFB": 0,
+          "GND": 1,
+          "GSR": 0,
+          "IOLOGIC": 0,
+          "JTAGG": 0,
+          "MULT18X18D": 0,
+          "OSCG": 0,
+          "PCSCLKDIV": 0,
+          "SEDGA": 0,
+          "SIOLOGIC": 0,
+          "TRELLIS_COMB": 1840,
+          "TRELLIS_ECLKBUF": 0,
+          "TRELLIS_FF": 449,
+          "TRELLIS_IO": 88,
+          "TRELLIS_RAMW": 32,
+          "USRMCLK": 0,
+          "VCC": 1,
+          "bit": "c951c3bbec3842b92c57e38d56aa91ec9061039bc491e81ba71aaa4b887cae24",
+          "bytes": 166149,
+          "mhz": 72.63746643066406,
+          "seed": 41
+        }
+      ]
+    },
+    "wired-01": {
+      "all_seeds_s": 13.927811121947999,
+      "cost_s": [
+        8.022619623023022,
+        7.56634949802694,
+        7.456527581119846
+      ],
+      "fit": true,
+      "kind": "wired",
+      "mask": 1,
+      "parts_s": {
+        "generation": 0.000171333,
+        "mutant": 0.2715475420700386,
+        "pack19": 0.2300483329454437,
+        "pack41": 0.23385349998716265,
+        "pack7": 0.26824737491551787,
+        "pnr19": 2.7774583749705926,
+        "pnr41": 2.663831291021779,
+        "pnr7": 3.1955294579965994,
+        "proof": 0.41778129106387496,
+        "simulator": 4.115284375031479,
+        "synth": 3.7572916250210255,
+        "traffic": 0.03544383298140019,
+        "traffic-build": 0.07660716597456485
+      },
+      "routes": [
+        {
+          "ALU54B": 0,
+          "CLKDIVF": 0,
+          "DCCA": 1,
+          "DCSC": 0,
+          "DDRDLL": 0,
+          "DLLDELD": 0,
+          "DP16KD": 16,
+          "DQSBUFM": 0,
+          "DTR": 0,
+          "ECLKBRIDGECS": 0,
+          "ECLKSYNCB": 0,
+          "EHXPLLL": 0,
+          "EXTREFB": 0,
+          "GND": 1,
+          "GSR": 0,
+          "IOLOGIC": 0,
+          "JTAGG": 0,
+          "MULT18X18D": 0,
+          "OSCG": 0,
+          "PCSCLKDIV": 0,
+          "SEDGA": 0,
+          "SIOLOGIC": 0,
+          "TRELLIS_COMB": 1956,
+          "TRELLIS_ECLKBUF": 0,
+          "TRELLIS_FF": 450,
+          "TRELLIS_IO": 88,
+          "TRELLIS_RAMW": 32,
+          "USRMCLK": 0,
+          "VCC": 1,
+          "bit": "1fb7c55b805256c1362df46ef31622800767a27dc99891a910f21402329d181c",
+          "bytes": 167737,
+          "mhz": 71.01264190673828,
+          "seed": 7
+        },
+        {
+          "ALU54B": 0,
+          "CLKDIVF": 0,
+          "DCCA": 1,
+          "DCSC": 0,
+          "DDRDLL": 0,
+          "DLLDELD": 0,
+          "DP16KD": 16,
+          "DQSBUFM": 0,
+          "DTR": 0,
+          "ECLKBRIDGECS": 0,
+          "ECLKSYNCB": 0,
+          "EHXPLLL": 0,
+          "EXTREFB": 0,
+          "GND": 1,
+          "GSR": 0,
+          "IOLOGIC": 0,
+          "JTAGG": 0,
+          "MULT18X18D": 0,
+          "OSCG": 0,
+          "PCSCLKDIV": 0,
+          "SEDGA": 0,
+          "SIOLOGIC": 0,
+          "TRELLIS_COMB": 1956,
+          "TRELLIS_ECLKBUF": 0,
+          "TRELLIS_FF": 450,
+          "TRELLIS_IO": 88,
+          "TRELLIS_RAMW": 32,
+          "USRMCLK": 0,
+          "VCC": 1,
+          "bit": "fbe582e63d8a4594906a9a21faee07308d1f450354dafb7244f2cf8349d79150",
+          "bytes": 168302,
+          "mhz": 70.65140533447266,
+          "seed": 19
+        },
+        {
+          "ALU54B": 0,
+          "CLKDIVF": 0,
+          "DCCA": 1,
+          "DCSC": 0,
+          "DDRDLL": 0,
+          "DLLDELD": 0,
+          "DP16KD": 16,
+          "DQSBUFM": 0,
+          "DTR": 0,
+          "ECLKBRIDGECS": 0,
+          "ECLKSYNCB": 0,
+          "EHXPLLL": 0,
+          "EXTREFB": 0,
+          "GND": 1,
+          "GSR": 0,
+          "IOLOGIC": 0,
+          "JTAGG": 0,
+          "MULT18X18D": 0,
+          "OSCG": 0,
+          "PCSCLKDIV": 0,
+          "SEDGA": 0,
+          "SIOLOGIC": 0,
+          "TRELLIS_COMB": 1956,
+          "TRELLIS_ECLKBUF": 0,
+          "TRELLIS_FF": 450,
+          "TRELLIS_IO": 88,
+          "TRELLIS_RAMW": 32,
+          "USRMCLK": 0,
+          "VCC": 1,
+          "bit": "22c8b4ad95a12890ecfecc335a7d87fbbfb7769d1b1cf73b574acc6517d9f432",
+          "bytes": 168317,
+          "mhz": 69.94474029541016,
+          "seed": 41
+        }
+      ]
+    },
+    "wired-03": {
+      "all_seeds_s": 14.030402208986,
+      "cost_s": [
+        7.397424751036111,
+        7.518682958982195,
+        6.919314332963209
+      ],
+      "fit": true,
+      "kind": "wired",
+      "mask": 3,
+      "parts_s": {
+        "generation": 0.000180833,
+        "mutant": 0.32212712499313056,
+        "pack19": 0.23114016698673368,
+        "pack41": 0.23959741601720452,
+        "pack7": 0.2643286670790985,
+        "pnr19": 3.385032874997705,
+        "pnr41": 2.7772069999482483,
+        "pnr7": 3.230586166959256,
+        "proof": 0.31071033293846995,
+        "simulator": 4.016021666000597,
+        "synth": 3.1715222090715542,
+        "traffic": 0.03883120801765472,
+        "traffic-build": 0.05913820897694677
+      },
+      "routes": [
+        {
+          "ALU54B": 0,
+          "CLKDIVF": 0,
+          "DCCA": 1,
+          "DCSC": 0,
+          "DDRDLL": 0,
+          "DLLDELD": 0,
+          "DP16KD": 16,
+          "DQSBUFM": 0,
+          "DTR": 0,
+          "ECLKBRIDGECS": 0,
+          "ECLKSYNCB": 0,
+          "EHXPLLL": 0,
+          "EXTREFB": 0,
+          "GND": 1,
+          "GSR": 0,
+          "IOLOGIC": 0,
+          "JTAGG": 0,
+          "MULT18X18D": 0,
+          "OSCG": 0,
+          "PCSCLKDIV": 0,
+          "SEDGA": 0,
+          "SIOLOGIC": 0,
+          "TRELLIS_COMB": 2040,
+          "TRELLIS_ECLKBUF": 0,
+          "TRELLIS_FF": 450,
+          "TRELLIS_IO": 88,
+          "TRELLIS_RAMW": 32,
+          "USRMCLK": 0,
+          "VCC": 1,
+          "bit": "eeefd0623e6b772fa10102285d394ae9345e9f2b8ce8f1be2d98cc298cf99b29",
+          "bytes": 169352,
+          "mhz": 64.77103424072266,
+          "seed": 7
+        },
+        {
+          "ALU54B": 0,
+          "CLKDIVF": 0,
+          "DCCA": 1,
+          "DCSC": 0,
+          "DDRDLL": 0,
+          "DLLDELD": 0,
+          "DP16KD": 16,
+          "DQSBUFM": 0,
+          "DTR": 0,
+          "ECLKBRIDGECS": 0,
+          "ECLKSYNCB": 0,
+          "EHXPLLL": 0,
+          "EXTREFB": 0,
+          "GND": 1,
+          "GSR": 0,
+          "IOLOGIC": 0,
+          "JTAGG": 0,
+          "MULT18X18D": 0,
+          "OSCG": 0,
+          "PCSCLKDIV": 0,
+          "SEDGA": 0,
+          "SIOLOGIC": 0,
+          "TRELLIS_COMB": 2040,
+          "TRELLIS_ECLKBUF": 0,
+          "TRELLIS_FF": 450,
+          "TRELLIS_IO": 88,
+          "TRELLIS_RAMW": 32,
+          "USRMCLK": 0,
+          "VCC": 1,
+          "bit": "becf25bcf946f718a099ad5dfaba4dc2fb495b2fce09488ccc56ff59a4a74cab",
+          "bytes": 169573,
+          "mhz": 65.34666442871094,
+          "seed": 19
+        },
+        {
+          "ALU54B": 0,
+          "CLKDIVF": 0,
+          "DCCA": 1,
+          "DCSC": 0,
+          "DDRDLL": 0,
+          "DLLDELD": 0,
+          "DP16KD": 16,
+          "DQSBUFM": 0,
+          "DTR": 0,
+          "ECLKBRIDGECS": 0,
+          "ECLKSYNCB": 0,
+          "EHXPLLL": 0,
+          "EXTREFB": 0,
+          "GND": 1,
+          "GSR": 0,
+          "IOLOGIC": 0,
+          "JTAGG": 0,
+          "MULT18X18D": 0,
+          "OSCG": 0,
+          "PCSCLKDIV": 0,
+          "SEDGA": 0,
+          "SIOLOGIC": 0,
+          "TRELLIS_COMB": 2040,
+          "TRELLIS_ECLKBUF": 0,
+          "TRELLIS_FF": 450,
+          "TRELLIS_IO": 88,
+          "TRELLIS_RAMW": 32,
+          "USRMCLK": 0,
+          "VCC": 1,
+          "bit": "d54b2f950586fd549baead74f672f6a8f18837bf5567902bb10d85361ec619fb",
+          "bytes": 169867,
+          "mhz": 67.2449722290039,
+          "seed": 41
+        }
+      ]
+    },
+    "wired-04": {
+      "all_seeds_s": 17.14597312510657,
+      "cost_s": [
+        11.159238333098502,
+        10.458234415954822,
+        10.68386554204105
+      ],
+      "fit": true,
+      "kind": "wired",
+      "mask": 4,
+      "parts_s": {
+        "generation": 0.000133084,
+        "mutant": 0.2711991249816492,
+        "pack19": 0.2423968749353662,
+        "pack41": 0.24738608405459672,
+        "pack7": 0.26533454202581197,
+        "pnr19": 2.6381549580255523,
+        "pnr41": 2.8587968749925494,
+        "pnr7": 3.3162212080787867,
+        "proof": 0.2926832080120221,
+        "simulator": 4.389880709000863,
+        "synth": 6.912858666968532,
+        "traffic": 0.03920170804485679,
+        "traffic-build": 0.06160679098684341
+      },
+      "routes": [
+        {
+          "ALU54B": 0,
+          "CLKDIVF": 0,
+          "DCCA": 1,
+          "DCSC": 0,
+          "DDRDLL": 0,
+          "DLLDELD": 0,
+          "DP16KD": 16,
+          "DQSBUFM": 0,
+          "DTR": 0,
+          "ECLKBRIDGECS": 0,
+          "ECLKSYNCB": 0,
+          "EHXPLLL": 0,
+          "EXTREFB": 0,
+          "GND": 1,
+          "GSR": 0,
+          "IOLOGIC": 0,
+          "JTAGG": 0,
+          "MULT18X18D": 0,
+          "OSCG": 0,
+          "PCSCLKDIV": 0,
+          "SEDGA": 0,
+          "SIOLOGIC": 0,
+          "TRELLIS_COMB": 1958,
+          "TRELLIS_ECLKBUF": 0,
+          "TRELLIS_FF": 450,
+          "TRELLIS_IO": 88,
+          "TRELLIS_RAMW": 32,
+          "USRMCLK": 0,
+          "VCC": 1,
+          "bit": "83dc94eca3f3995dd696868bf5fdcea3df36b5335cc174ed412489c385536c15",
+          "bytes": 168043,
+          "mhz": 73.08872985839844,
+          "seed": 7
+        },
+        {
+          "ALU54B": 0,
+          "CLKDIVF": 0,
+          "DCCA": 1,
+          "DCSC": 0,
+          "DDRDLL": 0,
+          "DLLDELD": 0,
+          "DP16KD": 16,
+          "DQSBUFM": 0,
+          "DTR": 0,
+          "ECLKBRIDGECS": 0,
+          "ECLKSYNCB": 0,
+          "EHXPLLL": 0,
+          "EXTREFB": 0,
+          "GND": 1,
+          "GSR": 0,
+          "IOLOGIC": 0,
+          "JTAGG": 0,
+          "MULT18X18D": 0,
+          "OSCG": 0,
+          "PCSCLKDIV": 0,
+          "SEDGA": 0,
+          "SIOLOGIC": 0,
+          "TRELLIS_COMB": 1958,
+          "TRELLIS_ECLKBUF": 0,
+          "TRELLIS_FF": 450,
+          "TRELLIS_IO": 88,
+          "TRELLIS_RAMW": 32,
+          "USRMCLK": 0,
+          "VCC": 1,
+          "bit": "9f58d9f9f2ba0a39a24fd310b77dbfa21b306465213e1ea8d2fd427eb2ff6cb1",
+          "bytes": 168168,
+          "mhz": 70.00350189208984,
+          "seed": 19
+        },
+        {
+          "ALU54B": 0,
+          "CLKDIVF": 0,
+          "DCCA": 1,
+          "DCSC": 0,
+          "DDRDLL": 0,
+          "DLLDELD": 0,
+          "DP16KD": 16,
+          "DQSBUFM": 0,
+          "DTR": 0,
+          "ECLKBRIDGECS": 0,
+          "ECLKSYNCB": 0,
+          "EHXPLLL": 0,
+          "EXTREFB": 0,
+          "GND": 1,
+          "GSR": 0,
+          "IOLOGIC": 0,
+          "JTAGG": 0,
+          "MULT18X18D": 0,
+          "OSCG": 0,
+          "PCSCLKDIV": 0,
+          "SEDGA": 0,
+          "SIOLOGIC": 0,
+          "TRELLIS_COMB": 1958,
+          "TRELLIS_ECLKBUF": 0,
+          "TRELLIS_FF": 450,
+          "TRELLIS_IO": 88,
+          "TRELLIS_RAMW": 32,
+          "USRMCLK": 0,
+          "VCC": 1,
+          "bit": "09c996f108cac18f555a404d1db08a64c81bd74cca217cbb3e5d55c9dd2c90de",
+          "bytes": 168857,
+          "mhz": 70.96224975585938,
+          "seed": 41
+        }
+      ]
+    },
+    "wired-06": {
+      "all_seeds_s": 15.779112458273254,
+      "cost_s": [
+        8.632995791195377,
+        9.128514333206645,
+        8.54143908216846
+      ],
+      "fit": true,
+      "kind": "wired",
+      "mask": 6,
+      "parts_s": {
+        "generation": 0.000146166,
+        "mutant": 0.33205045806244016,
+        "pack19": 0.23675083403941244,
+        "pack41": 0.23462779098190367,
+        "pack7": 0.27680125006008893,
+        "pnr19": 3.629845125018619,
+        "pnr41": 3.0448929170379415,
+        "pnr7": 3.094276166986674,
+        "proof": 0.3856863749679178,
+        "simulator": 4.726712582982145,
+        "synth": 4.438769333064556,
+        "traffic": 0.04282466706354171,
+        "traffic-build": 0.06244137499015778
+      },
+      "routes": [
+        {
+          "ALU54B": 0,
+          "CLKDIVF": 0,
+          "DCCA": 1,
+          "DCSC": 0,
+          "DDRDLL": 0,
+          "DLLDELD": 0,
+          "DP16KD": 16,
+          "DQSBUFM": 0,
+          "DTR": 0,
+          "ECLKBRIDGECS": 0,
+          "ECLKSYNCB": 0,
+          "EHXPLLL": 0,
+          "EXTREFB": 0,
+          "GND": 1,
+          "GSR": 0,
+          "IOLOGIC": 0,
+          "JTAGG": 0,
+          "MULT18X18D": 0,
+          "OSCG": 0,
+          "PCSCLKDIV": 0,
+          "SEDGA": 0,
+          "SIOLOGIC": 0,
+          "TRELLIS_COMB": 2102,
+          "TRELLIS_ECLKBUF": 0,
+          "TRELLIS_FF": 450,
+          "TRELLIS_IO": 88,
+          "TRELLIS_RAMW": 32,
+          "USRMCLK": 0,
+          "VCC": 1,
+          "bit": "b2ab39484d960fd27c0a86dc39595759fa8ae148b1648d263855064a3a67f36c",
+          "bytes": 170379,
+          "mhz": 69.81777954101562,
+          "seed": 7
+        },
+        {
+          "ALU54B": 0,
+          "CLKDIVF": 0,
+          "DCCA": 1,
+          "DCSC": 0,
+          "DDRDLL": 0,
+          "DLLDELD": 0,
+          "DP16KD": 16,
+          "DQSBUFM": 0,
+          "DTR": 0,
+          "ECLKBRIDGECS": 0,
+          "ECLKSYNCB": 0,
+          "EHXPLLL": 0,
+          "EXTREFB": 0,
+          "GND": 1,
+          "GSR": 0,
+          "IOLOGIC": 0,
+          "JTAGG": 0,
+          "MULT18X18D": 0,
+          "OSCG": 0,
+          "PCSCLKDIV": 0,
+          "SEDGA": 0,
+          "SIOLOGIC": 0,
+          "TRELLIS_COMB": 2102,
+          "TRELLIS_ECLKBUF": 0,
+          "TRELLIS_FF": 450,
+          "TRELLIS_IO": 88,
+          "TRELLIS_RAMW": 32,
+          "USRMCLK": 0,
+          "VCC": 1,
+          "bit": "1073550deff89fcd61a95cf4efb7037736ee69f049a2ada6ff68937ec54a629a",
+          "bytes": 170530,
+          "mhz": 69.18021392822266,
+          "seed": 19
+        },
+        {
+          "ALU54B": 0,
+          "CLKDIVF": 0,
+          "DCCA": 1,
+          "DCSC": 0,
+          "DDRDLL": 0,
+          "DLLDELD": 0,
+          "DP16KD": 16,
+          "DQSBUFM": 0,
+          "DTR": 0,
+          "ECLKBRIDGECS": 0,
+          "ECLKSYNCB": 0,
+          "EHXPLLL": 0,
+          "EXTREFB": 0,
+          "GND": 1,
+          "GSR": 0,
+          "IOLOGIC": 0,
+          "JTAGG": 0,
+          "MULT18X18D": 0,
+          "OSCG": 0,
+          "PCSCLKDIV": 0,
+          "SEDGA": 0,
+          "SIOLOGIC": 0,
+          "TRELLIS_COMB": 2102,
+          "TRELLIS_ECLKBUF": 0,
+          "TRELLIS_FF": 450,
+          "TRELLIS_IO": 88,
+          "TRELLIS_RAMW": 32,
+          "USRMCLK": 0,
+          "VCC": 1,
+          "bit": "249e655ac37e6462212a78b52ef816cd01559fb7257946c22019a7105ee75db6",
+          "bytes": 169997,
+          "mhz": 67.91171264648438,
+          "seed": 41
+        }
+      ]
+    },
+    "wired-07": {
+      "all_seeds_s": 23.905650667228997,
+      "cost_s": [
+        16.522621333214715,
+        16.16619612505872,
+        16.134797625208535
+      ],
+      "fit": true,
+      "kind": "wired",
+      "mask": 7,
+      "parts_s": {
+        "generation": 0.0001575,
+        "mutant": 0.40115754201542586,
+        "pack19": 0.24011358397547156,
+        "pack41": 0.23834295908454806,
+        "pack7": 0.2638076670700684,
+        "pnr19": 3.467100332956761,
+        "pnr41": 3.437472457997501,
+        "pnr7": 3.7998314580181614,
+        "proof": 0.4951580000342801,
+        "simulator": 4.528426667093299,
+        "synth": 11.45429108303506,
+        "traffic": 0.04384233301971108,
+        "traffic-build": 0.06437575002200902
+      },
+      "routes": [
+        {
+          "ALU54B": 0,
+          "CLKDIVF": 0,
+          "DCCA": 1,
+          "DCSC": 0,
+          "DDRDLL": 0,
+          "DLLDELD": 0,
+          "DP16KD": 16,
+          "DQSBUFM": 0,
+          "DTR": 0,
+          "ECLKBRIDGECS": 0,
+          "ECLKSYNCB": 0,
+          "EHXPLLL": 0,
+          "EXTREFB": 0,
+          "GND": 1,
+          "GSR": 0,
+          "IOLOGIC": 0,
+          "JTAGG": 0,
+          "MULT18X18D": 0,
+          "OSCG": 0,
+          "PCSCLKDIV": 0,
+          "SEDGA": 0,
+          "SIOLOGIC": 0,
+          "TRELLIS_COMB": 2155,
+          "TRELLIS_ECLKBUF": 0,
+          "TRELLIS_FF": 450,
+          "TRELLIS_IO": 88,
+          "TRELLIS_RAMW": 32,
+          "USRMCLK": 0,
+          "VCC": 1,
+          "bit": "d8ce2791c21af51635924368de6a317d325cc38d7c82462393219cc4d21af152",
+          "bytes": 170697,
+          "mhz": 64.94349670410156,
+          "seed": 7
+        },
+        {
+          "ALU54B": 0,
+          "CLKDIVF": 0,
+          "DCCA": 1,
+          "DCSC": 0,
+          "DDRDLL": 0,
+          "DLLDELD": 0,
+          "DP16KD": 16,
+          "DQSBUFM": 0,
+          "DTR": 0,
+          "ECLKBRIDGECS": 0,
+          "ECLKSYNCB": 0,
+          "EHXPLLL": 0,
+          "EXTREFB": 0,
+          "GND": 1,
+          "GSR": 0,
+          "IOLOGIC": 0,
+          "JTAGG": 0,
+          "MULT18X18D": 0,
+          "OSCG": 0,
+          "PCSCLKDIV": 0,
+          "SEDGA": 0,
+          "SIOLOGIC": 0,
+          "TRELLIS_COMB": 2155,
+          "TRELLIS_ECLKBUF": 0,
+          "TRELLIS_FF": 450,
+          "TRELLIS_IO": 88,
+          "TRELLIS_RAMW": 32,
+          "USRMCLK": 0,
+          "VCC": 1,
+          "bit": "95d54fc616912811cc10a2fbb0fa0956331b3e8652bf199e4ee998f9254c8371",
+          "bytes": 170793,
+          "mhz": 64.18073272705078,
+          "seed": 19
+        },
+        {
+          "ALU54B": 0,
+          "CLKDIVF": 0,
+          "DCCA": 1,
+          "DCSC": 0,
+          "DDRDLL": 0,
+          "DLLDELD": 0,
+          "DP16KD": 16,
+          "DQSBUFM": 0,
+          "DTR": 0,
+          "ECLKBRIDGECS": 0,
+          "ECLKSYNCB": 0,
+          "EHXPLLL": 0,
+          "EXTREFB": 0,
+          "GND": 1,
+          "GSR": 0,
+          "IOLOGIC": 0,
+          "JTAGG": 0,
+          "MULT18X18D": 0,
+          "OSCG": 0,
+          "PCSCLKDIV": 0,
+          "SEDGA": 0,
+          "SIOLOGIC": 0,
+          "TRELLIS_COMB": 2155,
+          "TRELLIS_ECLKBUF": 0,
+          "TRELLIS_FF": 450,
+          "TRELLIS_IO": 88,
+          "TRELLIS_RAMW": 32,
+          "USRMCLK": 0,
+          "VCC": 1,
+          "bit": "eacbf4f63b8e6c0ceb07c5ada731c9bd9f9aa244b54058b266846d9fb98f6baa",
+          "bytes": 170412,
+          "mhz": 61.92333984375,
+          "seed": 41
+        }
+      ]
+    },
+    "wired-09": {
+      "all_seeds_s": 14.127598374687022,
+      "cost_s": [
+        7.320284666680619,
+        7.877329457738325,
+        7.710735583748557
+      ],
+      "fit": true,
+      "kind": "wired",
+      "mask": 9,
+      "parts_s": {
+        "generation": 0.00015125,
+        "mutant": 0.3132341669406742,
+        "pack19": 0.23976008291356266,
+        "pack41": 0.24340379203204066,
+        "pack7": 0.23557787504978478,
+        "pnr19": 3.2471937080845237,
+        "pnr41": 3.0769561249762774,
+        "pnr7": 2.6943311248905957,
+        "proof": 0.31904424994718283,
+        "simulator": 3.7564459999557585,
+        "synth": 3.6728917500004172,
+        "traffic": 0.036339790909551084,
+        "traffic-build": 0.04871445894241333
+      },
+      "routes": [
+        {
+          "ALU54B": 0,
+          "CLKDIVF": 0,
+          "DCCA": 1,
+          "DCSC": 0,
+          "DDRDLL": 0,
+          "DLLDELD": 0,
+          "DP16KD": 16,
+          "DQSBUFM": 0,
+          "DTR": 0,
+          "ECLKBRIDGECS": 0,
+          "ECLKSYNCB": 0,
+          "EHXPLLL": 0,
+          "EXTREFB": 0,
+          "GND": 1,
+          "GSR": 0,
+          "IOLOGIC": 0,
+          "JTAGG": 0,
+          "MULT18X18D": 0,
+          "OSCG": 0,
+          "PCSCLKDIV": 0,
+          "SEDGA": 0,
+          "SIOLOGIC": 0,
+          "TRELLIS_COMB": 2092,
+          "TRELLIS_ECLKBUF": 0,
+          "TRELLIS_FF": 450,
+          "TRELLIS_IO": 88,
+          "TRELLIS_RAMW": 32,
+          "USRMCLK": 0,
+          "VCC": 1,
+          "bit": "ac63f366bc376cc8d02e6f00c79ceadd6a7ad9487eb1c7dded1f8609c475556f",
+          "bytes": 170285,
+          "mhz": 67.19526672363281,
+          "seed": 7
+        },
+        {
+          "ALU54B": 0,
+          "CLKDIVF": 0,
+          "DCCA": 1,
+          "DCSC": 0,
+          "DDRDLL": 0,
+          "DLLDELD": 0,
+          "DP16KD": 16,
+          "DQSBUFM": 0,
+          "DTR": 0,
+          "ECLKBRIDGECS": 0,
+          "ECLKSYNCB": 0,
+          "EHXPLLL": 0,
+          "EXTREFB": 0,
+          "GND": 1,
+          "GSR": 0,
+          "IOLOGIC": 0,
+          "JTAGG": 0,
+          "MULT18X18D": 0,
+          "OSCG": 0,
+          "PCSCLKDIV": 0,
+          "SEDGA": 0,
+          "SIOLOGIC": 0,
+          "TRELLIS_COMB": 2092,
+          "TRELLIS_ECLKBUF": 0,
+          "TRELLIS_FF": 450,
+          "TRELLIS_IO": 88,
+          "TRELLIS_RAMW": 32,
+          "USRMCLK": 0,
+          "VCC": 1,
+          "bit": "4f42b14ac1b1c0d8432a706b740628c807185e074d731dae8bb843ab98e64c01",
+          "bytes": 170054,
+          "mhz": 67.7323226928711,
+          "seed": 19
+        },
+        {
+          "ALU54B": 0,
+          "CLKDIVF": 0,
+          "DCCA": 1,
+          "DCSC": 0,
+          "DDRDLL": 0,
+          "DLLDELD": 0,
+          "DP16KD": 16,
+          "DQSBUFM": 0,
+          "DTR": 0,
+          "ECLKBRIDGECS": 0,
+          "ECLKSYNCB": 0,
+          "EHXPLLL": 0,
+          "EXTREFB": 0,
+          "GND": 1,
+          "GSR": 0,
+          "IOLOGIC": 0,
+          "JTAGG": 0,
+          "MULT18X18D": 0,
+          "OSCG": 0,
+          "PCSCLKDIV": 0,
+          "SEDGA": 0,
+          "SIOLOGIC": 0,
+          "TRELLIS_COMB": 2092,
+          "TRELLIS_ECLKBUF": 0,
+          "TRELLIS_FF": 450,
+          "TRELLIS_IO": 88,
+          "TRELLIS_RAMW": 32,
+          "USRMCLK": 0,
+          "VCC": 1,
+          "bit": "1b41d9dabb7da135c15611bc36582da97aeca036d32c5cab66f1b2ce19f519ad",
+          "bytes": 169731,
+          "mhz": 68.38074493408203,
+          "seed": 41
+        }
+      ]
+    },
+    "wired-0f": {
+      "all_seeds_s": 16.66066658421417,
+      "cost_s": [
+        9.366188250076931,
+        9.022584667024176,
+        9.270334083065364
+      ],
+      "fit": true,
+      "kind": "wired",
+      "mask": 15,
+      "parts_s": {
+        "generation": 0.000209458,
+        "mutant": 0.43900862499140203,
+        "pack19": 0.23807874997146428,
+        "pack41": 0.2386619170429185,
+        "pack7": 0.25544337509199977,
+        "pnr19": 3.285285709076561,
+        "pnr41": 3.5324519580462947,
+        "pnr7": 3.61152466700878,
+        "proof": 0.4266657920088619,
+        "simulator": 4.003969667013735,
+        "synth": 4.53745262499433,
+        "traffic": 0.04663733299821615,
+        "traffic-build": 0.0492463749833405
+      },
+      "routes": [
+        {
+          "ALU54B": 0,
+          "CLKDIVF": 0,
+          "DCCA": 1,
+          "DCSC": 0,
+          "DDRDLL": 0,
+          "DLLDELD": 0,
+          "DP16KD": 16,
+          "DQSBUFM": 0,
+          "DTR": 0,
+          "ECLKBRIDGECS": 0,
+          "ECLKSYNCB": 0,
+          "EHXPLLL": 0,
+          "EXTREFB": 0,
+          "GND": 1,
+          "GSR": 0,
+          "IOLOGIC": 0,
+          "JTAGG": 0,
+          "MULT18X18D": 0,
+          "OSCG": 0,
+          "PCSCLKDIV": 0,
+          "SEDGA": 0,
+          "SIOLOGIC": 0,
+          "TRELLIS_COMB": 2241,
+          "TRELLIS_ECLKBUF": 0,
+          "TRELLIS_FF": 450,
+          "TRELLIS_IO": 88,
+          "TRELLIS_RAMW": 32,
+          "USRMCLK": 0,
+          "VCC": 1,
+          "bit": "c26acd18d3bd53dc24e06e030a41d272c778d3a220e22081296425e5b1d908ca",
+          "bytes": 172004,
+          "mhz": 61.93867874145508,
+          "seed": 7
+        },
+        {
+          "ALU54B": 0,
+          "CLKDIVF": 0,
+          "DCCA": 1,
+          "DCSC": 0,
+          "DDRDLL": 0,
+          "DLLDELD": 0,
+          "DP16KD": 16,
+          "DQSBUFM": 0,
+          "DTR": 0,
+          "ECLKBRIDGECS": 0,
+          "ECLKSYNCB": 0,
+          "EHXPLLL": 0,
+          "EXTREFB": 0,
+          "GND": 1,
+          "GSR": 0,
+          "IOLOGIC": 0,
+          "JTAGG": 0,
+          "MULT18X18D": 0,
+          "OSCG": 0,
+          "PCSCLKDIV": 0,
+          "SEDGA": 0,
+          "SIOLOGIC": 0,
+          "TRELLIS_COMB": 2241,
+          "TRELLIS_ECLKBUF": 0,
+          "TRELLIS_FF": 450,
+          "TRELLIS_IO": 88,
+          "TRELLIS_RAMW": 32,
+          "USRMCLK": 0,
+          "VCC": 1,
+          "bit": "eac37fbe88f3826107eb1bb70f5be6876e51dc46d83325ef196c9df57f26ebbe",
+          "bytes": 172103,
+          "mhz": 62.94454574584961,
+          "seed": 19
+        },
+        {
+          "ALU54B": 0,
+          "CLKDIVF": 0,
+          "DCCA": 1,
+          "DCSC": 0,
+          "DDRDLL": 0,
+          "DLLDELD": 0,
+          "DP16KD": 16,
+          "DQSBUFM": 0,
+          "DTR": 0,
+          "ECLKBRIDGECS": 0,
+          "ECLKSYNCB": 0,
+          "EHXPLLL": 0,
+          "EXTREFB": 0,
+          "GND": 1,
+          "GSR": 0,
+          "IOLOGIC": 0,
+          "JTAGG": 0,
+          "MULT18X18D": 0,
+          "OSCG": 0,
+          "PCSCLKDIV": 0,
+          "SEDGA": 0,
+          "SIOLOGIC": 0,
+          "TRELLIS_COMB": 2241,
+          "TRELLIS_ECLKBUF": 0,
+          "TRELLIS_FF": 450,
+          "TRELLIS_IO": 88,
+          "TRELLIS_RAMW": 32,
+          "USRMCLK": 0,
+          "VCC": 1,
+          "bit": "937e0d0419345e0cd82efa1a0cd1f2cf459ff1425f01b50e434be4243fd713bf",
+          "bytes": 172604,
+          "mhz": 62.441463470458984,
+          "seed": 41
+        }
+      ]
+    },
+    "wired-27": {
+      "all_seeds_s": 59.072491169009496,
+      "cost_s": [
+        50.71692145991711,
+        49.626654042896014,
+        49.69746341792507
+      ],
+      "fit": true,
+      "kind": "wired",
+      "mask": 39,
+      "parts_s": {
+        "generation": 0.000294167,
+        "mutant": 0.4731524999951944,
+        "pack19": 0.2558042090386152,
+        "pack41": 0.37542070797644556,
+        "pack7": 0.3166032920125872,
+        "pnr19": 3.8865759579930454,
+        "pnr41": 3.8377688340842724,
+        "pnr7": 4.916044292040169,
+        "proof": 0.5177867088932544,
+        "simulator": 7.0499469169881195,
+        "synth": 44.3782868339913,
+        "traffic": 0.050328874960541725,
+        "traffic-build": 0.06442479102406651
+      },
+      "routes": [
+        {
+          "ALU54B": 0,
+          "CLKDIVF": 0,
+          "DCCA": 1,
+          "DCSC": 0,
+          "DDRDLL": 0,
+          "DLLDELD": 0,
+          "DP16KD": 16,
+          "DQSBUFM": 0,
+          "DTR": 0,
+          "ECLKBRIDGECS": 0,
+          "ECLKSYNCB": 0,
+          "EHXPLLL": 0,
+          "EXTREFB": 0,
+          "GND": 1,
+          "GSR": 0,
+          "IOLOGIC": 0,
+          "JTAGG": 0,
+          "MULT18X18D": 0,
+          "OSCG": 0,
+          "PCSCLKDIV": 0,
+          "SEDGA": 0,
+          "SIOLOGIC": 0,
+          "TRELLIS_COMB": 2247,
+          "TRELLIS_ECLKBUF": 0,
+          "TRELLIS_FF": 450,
+          "TRELLIS_IO": 88,
+          "TRELLIS_RAMW": 32,
+          "USRMCLK": 0,
+          "VCC": 1,
+          "bit": "5e37fd85d4d4da33dd8d0050630b99a1b78bb3ba4845ea09432b20b96560b2d4",
+          "bytes": 172779,
+          "mhz": 62.735260009765625,
+          "seed": 7
+        },
+        {
+          "ALU54B": 0,
+          "CLKDIVF": 0,
+          "DCCA": 1,
+          "DCSC": 0,
+          "DDRDLL": 0,
+          "DLLDELD": 0,
+          "DP16KD": 16,
+          "DQSBUFM": 0,
+          "DTR": 0,
+          "ECLKBRIDGECS": 0,
+          "ECLKSYNCB": 0,
+          "EHXPLLL": 0,
+          "EXTREFB": 0,
+          "GND": 1,
+          "GSR": 0,
+          "IOLOGIC": 0,
+          "JTAGG": 0,
+          "MULT18X18D": 0,
+          "OSCG": 0,
+          "PCSCLKDIV": 0,
+          "SEDGA": 0,
+          "SIOLOGIC": 0,
+          "TRELLIS_COMB": 2247,
+          "TRELLIS_ECLKBUF": 0,
+          "TRELLIS_FF": 450,
+          "TRELLIS_IO": 88,
+          "TRELLIS_RAMW": 32,
+          "USRMCLK": 0,
+          "VCC": 1,
+          "bit": "fc8ba3a8d5cc08b9a386eae88ceaebe47c73c68592cd00d968da95440bce0be2",
+          "bytes": 172315,
+          "mhz": 62.54299545288086,
+          "seed": 19
+        },
+        {
+          "ALU54B": 0,
+          "CLKDIVF": 0,
+          "DCCA": 1,
+          "DCSC": 0,
+          "DDRDLL": 0,
+          "DLLDELD": 0,
+          "DP16KD": 16,
+          "DQSBUFM": 0,
+          "DTR": 0,
+          "ECLKBRIDGECS": 0,
+          "ECLKSYNCB": 0,
+          "EHXPLLL": 0,
+          "EXTREFB": 0,
+          "GND": 1,
+          "GSR": 0,
+          "IOLOGIC": 0,
+          "JTAGG": 0,
+          "MULT18X18D": 0,
+          "OSCG": 0,
+          "PCSCLKDIV": 0,
+          "SEDGA": 0,
+          "SIOLOGIC": 0,
+          "TRELLIS_COMB": 2247,
+          "TRELLIS_ECLKBUF": 0,
+          "TRELLIS_FF": 450,
+          "TRELLIS_IO": 88,
+          "TRELLIS_RAMW": 32,
+          "USRMCLK": 0,
+          "VCC": 1,
+          "bit": "31934bd3c0664499eda5c80722e8976369a92010ba41eb403815e1f6a6043864",
+          "bytes": 172275,
+          "mhz": 60.69434356689453,
+          "seed": 41
+        }
+      ]
+    },
+    "wired-29": {
+      "all_seeds_s": 32.874473415932115,
+      "cost_s": [
+        26.109410665964212,
+        25.979344207944784,
+        25.926561457838368
+      ],
+      "fit": true,
+      "kind": "wired",
+      "mask": 41,
+      "parts_s": {
+        "generation": 0.000209917,
+        "mutant": 0.3871989999897778,
+        "pack19": 0.23455187503714114,
+        "pack41": 0.2357557499781251,
+        "pack7": 0.2377799580572173,
+        "pnr19": 3.1743708750000224,
+        "pnr41": 3.1203842499526218,
+        "pnr7": 3.301209249999374,
+        "proof": 0.37845204095356166,
+        "simulator": 3.801632500020787,
+        "synth": 21.71546966698952,
+        "traffic": 0.04200470796786249,
+        "traffic-build": 0.04708612500689924
+      },
+      "routes": [
+        {
+          "ALU54B": 0,
+          "CLKDIVF": 0,
+          "DCCA": 1,
+          "DCSC": 0,
+          "DDRDLL": 0,
+          "DLLDELD": 0,
+          "DP16KD": 16,
+          "DQSBUFM": 0,
+          "DTR": 0,
+          "ECLKBRIDGECS": 0,
+          "ECLKSYNCB": 0,
+          "EHXPLLL": 0,
+          "EXTREFB": 0,
+          "GND": 1,
+          "GSR": 0,
+          "IOLOGIC": 0,
+          "JTAGG": 0,
+          "MULT18X18D": 0,
+          "OSCG": 0,
+          "PCSCLKDIV": 0,
+          "SEDGA": 0,
+          "SIOLOGIC": 0,
+          "TRELLIS_COMB": 2198,
+          "TRELLIS_ECLKBUF": 0,
+          "TRELLIS_FF": 450,
+          "TRELLIS_IO": 88,
+          "TRELLIS_RAMW": 32,
+          "USRMCLK": 0,
+          "VCC": 1,
+          "bit": "c4be3d4aba7015c5106e34d89bd44ba06e5b1b6a69f5f11aaa696bb55efa7070",
+          "bytes": 171317,
+          "mhz": 64.8424301147461,
+          "seed": 7
+        },
+        {
+          "ALU54B": 0,
+          "CLKDIVF": 0,
+          "DCCA": 1,
+          "DCSC": 0,
+          "DDRDLL": 0,
+          "DLLDELD": 0,
+          "DP16KD": 16,
+          "DQSBUFM": 0,
+          "DTR": 0,
+          "ECLKBRIDGECS": 0,
+          "ECLKSYNCB": 0,
+          "EHXPLLL": 0,
+          "EXTREFB": 0,
+          "GND": 1,
+          "GSR": 0,
+          "IOLOGIC": 0,
+          "JTAGG": 0,
+          "MULT18X18D": 0,
+          "OSCG": 0,
+          "PCSCLKDIV": 0,
+          "SEDGA": 0,
+          "SIOLOGIC": 0,
+          "TRELLIS_COMB": 2198,
+          "TRELLIS_ECLKBUF": 0,
+          "TRELLIS_FF": 450,
+          "TRELLIS_IO": 88,
+          "TRELLIS_RAMW": 32,
+          "USRMCLK": 0,
+          "VCC": 1,
+          "bit": "cf88558bb5d1a33073193c885dd1720e72f9c1ebb9661bf4fc877e8a15f1ea3d",
+          "bytes": 171168,
+          "mhz": 65.56087493896484,
+          "seed": 19
+        },
+        {
+          "ALU54B": 0,
+          "CLKDIVF": 0,
+          "DCCA": 1,
+          "DCSC": 0,
+          "DDRDLL": 0,
+          "DLLDELD": 0,
+          "DP16KD": 16,
+          "DQSBUFM": 0,
+          "DTR": 0,
+          "ECLKBRIDGECS": 0,
+          "ECLKSYNCB": 0,
+          "EHXPLLL": 0,
+          "EXTREFB": 0,
+          "GND": 1,
+          "GSR": 0,
+          "IOLOGIC": 0,
+          "JTAGG": 0,
+          "MULT18X18D": 0,
+          "OSCG": 0,
+          "PCSCLKDIV": 0,
+          "SEDGA": 0,
+          "SIOLOGIC": 0,
+          "TRELLIS_COMB": 2198,
+          "TRELLIS_ECLKBUF": 0,
+          "TRELLIS_FF": 450,
+          "TRELLIS_IO": 88,
+          "TRELLIS_RAMW": 32,
+          "USRMCLK": 0,
+          "VCC": 1,
+          "bit": "a62e86965c701620705356bf0ef24259efdab65660a9ec8278b1c4f808d20b7b",
+          "bytes": 171056,
+          "mhz": 65.23582458496094,
+          "seed": 41
+        }
+      ]
+    },
+    "wired-69": {
+      "all_seeds_s": 17.6417073310569,
+      "cost_s": [
+        10.205526372998214,
+        10.24606024811343,
+        10.011756789985306
+      ],
+      "fit": true,
+      "kind": "wired",
+      "mask": 105,
+      "parts_s": {
+        "generation": 0.00016075,
+        "mutant": 0.4350914160022512,
+        "pack19": 0.23957283305935562,
+        "pack41": 0.24166408402379602,
+        "pack7": 0.25150487502105534,
+        "pnr19": 3.595669375034049,
+        "pnr41": 3.3592746659414843,
+        "pnr7": 3.5432034579571337,
+        "proof": 0.437057500006631,
+        "simulator": 4.011216416954994,
+        "synth": 5.44069454097189,
+        "traffic": 0.04646974999923259,
+        "traffic-build": 0.05134408304002136
+      },
+      "routes": [
+        {
+          "ALU54B": 0,
+          "CLKDIVF": 0,
+          "DCCA": 1,
+          "DCSC": 0,
+          "DDRDLL": 0,
+          "DLLDELD": 0,
+          "DP16KD": 16,
+          "DQSBUFM": 0,
+          "DTR": 0,
+          "ECLKBRIDGECS": 0,
+          "ECLKSYNCB": 0,
+          "EHXPLLL": 0,
+          "EXTREFB": 0,
+          "GND": 1,
+          "GSR": 0,
+          "IOLOGIC": 0,
+          "JTAGG": 0,
+          "MULT18X18D": 0,
+          "OSCG": 0,
+          "PCSCLKDIV": 0,
+          "SEDGA": 0,
+          "SIOLOGIC": 0,
+          "TRELLIS_COMB": 2287,
+          "TRELLIS_ECLKBUF": 0,
+          "TRELLIS_FF": 450,
+          "TRELLIS_IO": 88,
+          "TRELLIS_RAMW": 32,
+          "USRMCLK": 0,
+          "VCC": 1,
+          "bit": "1edf63f0dcb93a3c2574d8db5ead56e48db8e161000607f273c813a70dcfbf54",
+          "bytes": 173231,
+          "mhz": 63.367340087890625,
+          "seed": 7
+        },
+        {
+          "ALU54B": 0,
+          "CLKDIVF": 0,
+          "DCCA": 1,
+          "DCSC": 0,
+          "DDRDLL": 0,
+          "DLLDELD": 0,
+          "DP16KD": 16,
+          "DQSBUFM": 0,
+          "DTR": 0,
+          "ECLKBRIDGECS": 0,
+          "ECLKSYNCB": 0,
+          "EHXPLLL": 0,
+          "EXTREFB": 0,
+          "GND": 1,
+          "GSR": 0,
+          "IOLOGIC": 0,
+          "JTAGG": 0,
+          "MULT18X18D": 0,
+          "OSCG": 0,
+          "PCSCLKDIV": 0,
+          "SEDGA": 0,
+          "SIOLOGIC": 0,
+          "TRELLIS_COMB": 2287,
+          "TRELLIS_ECLKBUF": 0,
+          "TRELLIS_FF": 450,
+          "TRELLIS_IO": 88,
+          "TRELLIS_RAMW": 32,
+          "USRMCLK": 0,
+          "VCC": 1,
+          "bit": "a741f40b569a4499dbde62a73c14e1b66f4e5647921e422ea360386f6f313ae5",
+          "bytes": 173307,
+          "mhz": 61.29705047607422,
+          "seed": 19
+        },
+        {
+          "ALU54B": 0,
+          "CLKDIVF": 0,
+          "DCCA": 1,
+          "DCSC": 0,
+          "DDRDLL": 0,
+          "DLLDELD": 0,
+          "DP16KD": 16,
+          "DQSBUFM": 0,
+          "DTR": 0,
+          "ECLKBRIDGECS": 0,
+          "ECLKSYNCB": 0,
+          "EHXPLLL": 0,
+          "EXTREFB": 0,
+          "GND": 1,
+          "GSR": 0,
+          "IOLOGIC": 0,
+          "JTAGG": 0,
+          "MULT18X18D": 0,
+          "OSCG": 0,
+          "PCSCLKDIV": 0,
+          "SEDGA": 0,
+          "SIOLOGIC": 0,
+          "TRELLIS_COMB": 2287,
+          "TRELLIS_ECLKBUF": 0,
+          "TRELLIS_FF": 450,
+          "TRELLIS_IO": 88,
+          "TRELLIS_RAMW": 32,
+          "USRMCLK": 0,
+          "VCC": 1,
+          "bit": "76dd5366add056232431cb429d49bf7d1929f9884b9ac2623b4b8ce940b5cd20",
+          "bytes": 173325,
+          "mhz": 60.161231994628906,
+          "seed": 41
+        }
+      ]
+    }
+  },
+  "bundle": "4c92d114dbc3da254dcf0e8e7d95e06c1f2d351cd9dd52e33b8ab5852915728d",
+  "data": {
+    "optical": {
+      "difference_s": 87.0260463174257,
+      "fastest_fixed": "split",
+      "fixed": {
+        "bank": {
+          "after_start_s": 0.19711048,
+          "cold_s": 7.138628605090526,
+          "cycles": 4927762,
+          "ops": [
+            2560,
+            2560,
+            2560,
+            2560
+          ],
+          "routed_guest_s": [
+            0.0701220513928891,
+            0.06738714367909991,
+            0.06509080389384912
+          ],
+          "search": [
+            1206141,
+            1150778,
+            1099295,
+            1047115
+          ],
+          "service4": 149781
+        },
+        "bank-sw": {
+          "after_start_s": 0.420723,
+          "cold_s": 7.3622411250905255,
+          "cycles": 10518075,
+          "ops": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "routed_guest_s": [
+            0.14967220326474007,
+            0.14383467205854275,
+            0.13893324335992627
+          ],
+          "search": [
+            2518090,
+            2462727,
+            2411244,
+            2359064
+          ],
+          "service4": 320552
+        },
+        "split": {
+          "after_start_s": 0.17870068,
+          "cold_s": 14.964648554824517,
+          "cycles": 4467517,
+          "ops": [
+            2560,
+            2560,
+            2560,
+            2560
+          ],
+          "routed_guest_s": [
+            0.07702445807980131,
+            0.07764544033584642,
+            0.07794477386618354
+          ],
+          "search": [
+            1225346,
+            1122623,
+            1021220,
+            919120
+          ],
+          "service4": 43725
+        },
+        "split-sw": {
+          "after_start_s": 0.420723,
+          "cold_s": 15.206670874824518,
+          "cycles": 10518075,
+          "ops": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "routed_guest_s": [
+            0.1813421251486466,
+            0.18280413143597612,
+            0.18350886574859332
+          ],
+          "search": [
+            2518090,
+            2462727,
+            2411244,
+            2359064
+          ],
+          "service4": 320552
+        },
+        "tile": {
+          "after_start_s": 0.19224648,
+          "cold_s": 6.633973147118356,
+          "cycles": 4806162,
+          "ops": [
+            5120,
+            5120,
+            5120,
+            5120
+          ],
+          "routed_guest_s": [
+            0.06481109360825701,
+            0.06767076029915273,
+            0.07005461837239706
+          ],
+          "search": [
+            1180541,
+            1125178,
+            1073695,
+            1021515
+          ],
+          "service4": 143381
+        },
+        "tile-sw": {
+          "after_start_s": 0.420723,
+          "cold_s": 6.862449667118356,
+          "cycles": 10518075,
+          "ops": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "routed_guest_s": [
+            0.1418362392702676,
+            0.1480944945537647,
+            0.15331146352063252
+          ],
+          "search": [
+            2518090,
+            2462727,
+            2411244,
+            2359064
+          ],
+          "service4": 320552
+        },
+        "wired": {
+          "after_start_s": 0.19577128,
+          "cold_s": 5.200176404028788,
+          "cycles": 4894282,
+          "ops": [
+            11520,
+            11520,
+            11520,
+            11520
+          ],
+          "routed_guest_s": [
+            0.06796689148111748,
+            0.06414445739810233,
+            0.067379580270353
+          ],
+          "search": [
+            1226947,
+            1171584,
+            1120101,
+            1067921
+          ],
+          "service4": 125688
+        },
+        "wired-generic": {
+          "after_start_s": 0.19578512,
+          "cold_s": 5.200190244028788,
+          "cycles": 4894628,
+          "ops": [
+            11520,
+            11520,
+            11520,
+            11520
+          ],
+          "routed_guest_s": [
+            0.06797169638292994,
+            0.06414899207392603,
+            0.06738434365235133
+          ],
+          "search": [
+            1226947,
+            1171584,
+            1120101,
+            1067921
+          ],
+          "service4": 125777
+        },
+        "wired-sw": {
+          "after_start_s": 0.42072312,
+          "cold_s": 5.425128244028788,
+          "cycles": 10518078,
+          "ops": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "routed_guest_s": [
+            0.1460645434848113,
+            0.1378499249084784,
+            0.1448023797751813
+          ],
+          "search": [
+            2518090,
+            2462727,
+            2411244,
+            2359064
+          ],
+          "service4": 320552
+        }
+      },
+      "free_guest_deficit_s": 86.8530762374257,
+      "gates": {
+        "faster": false,
+        "paid": false,
+        "test": true,
+        "validation": false
+      },
+      "history": [
+        0,
+        4,
+        6,
+        7,
+        39
+      ],
+      "marginals": [
+        {
+          "base": 1171584,
+          "current": 1094784,
+          "delta": 76800,
+          "g": 1,
+          "g1": 1094784,
+          "net_s": -11.156166333098502,
+          "previous": 1171584,
+          "repeat_search_minimum": 3633,
+          "saved_s": 0.003072,
+          "setup_s": 11.159238333098502
+        },
+        {
+          "base": 1120101,
+          "current": 963941,
+          "delta": 76800,
+          "g": 2,
+          "g1": 1040741,
+          "net_s": -8.629923791195377,
+          "previous": 1040741,
+          "repeat_search_minimum": 2811,
+          "saved_s": 0.003072,
+          "setup_s": 8.632995791195377
+        },
+        {
+          "base": 1067921,
+          "current": 832401,
+          "delta": 76800,
+          "g": 3,
+          "g1": 988561,
+          "net_s": -16.519549333214716,
+          "previous": 909201,
+          "repeat_search_minimum": 5379,
+          "saved_s": 0.003072,
+          "setup_s": 16.522621333214715
+        }
+      ],
+      "native_s": 6.0625e-06,
+      "pack_only_deficit_s": 0.9438460711685566,
+      "quality": {
+        "design_n": 512,
+        "design_unique_inputs": 512,
+        "history": [
+          0,
+          4,
+          6,
+          7,
+          39
+        ],
+        "limitations": [
+          "One ordered history per supplied split. Repeated images and stages are not independent trials.",
+          "The public Pulse data have been studied before. These counts describe the supplied rows only.",
+          "The fixed comparison sees every design window, including future windows. It tests quality with extra search.",
+          "Feature overlap here excludes fitting and service inputs. Writer independence needs separate evidence.",
+          "Prediction accuracy alone establishes no timing, resource or recursive benefit."
+        ],
+        "overlap": {
+          "test": {
+            "n": 1797,
+            "rows_seen_in_design": 5,
+            "rows_seen_in_validation": 1,
+            "unique_inputs": 1750
+          },
+          "validation": {
+            "n": 152,
+            "rows_seen_in_design": 0,
+            "unique_inputs": 152
+          }
+        },
+        "stages": [
+          {
+            "design_correct": 387,
+            "fixed_design_correct": 387,
+            "fixed_mask": 0,
+            "fixed_scores": [
+              [
+                0,
+                387
+              ]
+            ],
+            "mask": 0,
+            "step": 0,
+            "test": {
+              "baseline_correct": 1395,
+              "classes": [
+                {
+                  "baseline_correct": 175,
+                  "correct": 175,
+                  "digit": 0,
+                  "fixed_correct": 175,
+                  "n": 178
+                },
+                {
+                  "baseline_correct": 130,
+                  "correct": 130,
+                  "digit": 1,
+                  "fixed_correct": 130,
+                  "n": 182
+                },
+                {
+                  "baseline_correct": 135,
+                  "correct": 135,
+                  "digit": 2,
+                  "fixed_correct": 135,
+                  "n": 177
+                },
+                {
+                  "baseline_correct": 122,
+                  "correct": 122,
+                  "digit": 3,
+                  "fixed_correct": 122,
+                  "n": 183
+                },
+                {
+                  "baseline_correct": 153,
+                  "correct": 153,
+                  "digit": 4,
+                  "fixed_correct": 153,
+                  "n": 181
+                },
+                {
+                  "baseline_correct": 139,
+                  "correct": 139,
+                  "digit": 5,
+                  "fixed_correct": 139,
+                  "n": 182
+                },
+                {
+                  "baseline_correct": 155,
+                  "correct": 155,
+                  "digit": 6,
+                  "fixed_correct": 155,
+                  "n": 181
+                },
+                {
+                  "baseline_correct": 167,
+                  "correct": 167,
+                  "digit": 7,
+                  "fixed_correct": 167,
+                  "n": 179
+                },
+                {
+                  "baseline_correct": 93,
+                  "correct": 93,
+                  "digit": 8,
+                  "fixed_correct": 93,
+                  "n": 174
+                },
+                {
+                  "baseline_correct": 126,
+                  "correct": 126,
+                  "digit": 9,
+                  "fixed_correct": 126,
+                  "n": 180
+                }
+              ],
+              "correct": 1395,
+              "fixed_correct": 1395,
+              "fixed_predictions": "011349178301234547390123456789095545028934177319001174401163373346664115095181001763217113439171843140536941754472177579511143089809234567890123426789017340678909576509898497735100227820126337334666491509512200116323731391768471405969617844721227548140010101234567890125456787012345678909556959108417739100227520126397334666471107528200174321746313717684314099676875447282257954684908530923856789012345078901204567000955500389849773810022792012699999466649190052820010692174639291068421405960117514026215705488490095011089671702187567100213496780095569091914177951002274201269370946664015095242001769217166180176105110556061750472122579571179019101294567890129456789012345646901056809848414495100887810116997934666491501528100176928444983987687317053646175817888277454881908480123450719012345071901234567890957650959541773510022752022633793466049850952120017637174631391761431405349617544721725795458490191229456789022345688902234967590955690989849773622782022633709466640250952520017602246320917694324053696279447282297954470598082945678301294567830123496733035545038984877351007220126337934646791509522500876321746317317621314053196175447282157354231102320123466733012945678901230567800955650989541773510022772012633733466649850352370017632174631391763438405369617544728227735488495798047345678901130567890903456789095565098084177351005078009763979946664915096280001763217463139176849140436961754470322673548849080922856799092345675909234667590955650989849773590022742092632733066649950952520097632974639399769499405369697541725225795455490508012145421901094149011345478909156105811417737100024800126377334646291549598017432171691911768431401349617244722579524101710123456739012345678901714567390955650969841777510022782082618713446649190992820087632174631301768438409349687544723225799488490893",
+              "n": 1797,
+              "predictions": "011349178301234547390123456789095545028934177319001174401163373346664115095181001763217113439171843140536941754472177579511143089809234567890123426789017340678909576509898497735100227820126337334666491509512200116323731391768471405969617844721227548140010101234567890125456787012345678909556959108417739100227520126397334666471107528200174321746313717684314099676875447282257954684908530923856789012345078901204567000955500389849773810022792012699999466649190052820010692174639291068421405960117514026215705488490095011089671702187567100213496780095569091914177951002274201269370946664015095242001769217166180176105110556061750472122579571179019101294567890129456789012345646901056809848414495100887810116997934666491501528100176928444983987687317053646175817888277454881908480123450719012345071901234567890957650959541773510022752022633793466049850952120017637174631391761431405349617544721725795458490191229456789022345688902234967590955690989849773622782022633709466640250952520017602246320917694324053696279447282297954470598082945678301294567830123496733035545038984877351007220126337934646791509522500876321746317317621314053196175447282157354231102320123466733012945678901230567800955650989541773510022772012633733466649850352370017632174631391763438405369617544728227735488495798047345678901130567890903456789095565098084177351005078009763979946664915096280001763217463139176849140436961754470322673548849080922856799092345675909234667590955650989849773590022742092632733066649950952520097632974639399769499405369697541725225795455490508012145421901094149011345478909156105811417737100024800126377334646291549598017432171691911768431401349617244722579524101710123456739012345678901714567390955650969841777510022782082618713446649190992820087632174631301768438409349687544723225799488490893",
+              "vs_baseline": {
+                "both_correct": 1395,
+                "both_wrong": 402,
+                "disagree": 0,
+                "gain": 0,
+                "loss": 0
+              },
+              "vs_fixed": {
+                "both_correct": 1395,
+                "both_wrong": 402,
+                "disagree": 0,
+                "gain": 0,
+                "loss": 0
+              }
+            },
+            "validation": {
+              "baseline_correct": 128,
+              "classes": [
+                {
+                  "baseline_correct": 14,
+                  "correct": 14,
+                  "digit": 0,
+                  "fixed_correct": 14,
+                  "n": 14
+                },
+                {
+                  "baseline_correct": 11,
+                  "correct": 11,
+                  "digit": 1,
+                  "fixed_correct": 11,
+                  "n": 17
+                },
+                {
+                  "baseline_correct": 13,
+                  "correct": 13,
+                  "digit": 2,
+                  "fixed_correct": 13,
+                  "n": 15
+                },
+                {
+                  "baseline_correct": 14,
+                  "correct": 14,
+                  "digit": 3,
+                  "fixed_correct": 14,
+                  "n": 19
+                },
+                {
+                  "baseline_correct": 13,
+                  "correct": 13,
+                  "digit": 4,
+                  "fixed_correct": 13,
+                  "n": 14
+                },
+                {
+                  "baseline_correct": 5,
+                  "correct": 5,
+                  "digit": 5,
+                  "fixed_correct": 5,
+                  "n": 9
+                },
+                {
+                  "baseline_correct": 16,
+                  "correct": 16,
+                  "digit": 6,
+                  "fixed_correct": 16,
+                  "n": 16
+                },
+                {
+                  "baseline_correct": 16,
+                  "correct": 16,
+                  "digit": 7,
+                  "fixed_correct": 16,
+                  "n": 16
+                },
+                {
+                  "baseline_correct": 10,
+                  "correct": 10,
+                  "digit": 8,
+                  "fixed_correct": 10,
+                  "n": 14
+                },
+                {
+                  "baseline_correct": 16,
+                  "correct": 16,
+                  "digit": 9,
+                  "fixed_correct": 16,
+                  "n": 18
+                }
+              ],
+              "correct": 128,
+              "fixed_correct": 128,
+              "fixed_predictions": "09496272499889769985839934916517024290939777351049380862569763028837406307023432847049704702276610618439161267972094941976763360061189833989630090223175",
+              "n": 152,
+              "predictions": "09496272499889769985839934916517024290939777351049380862569763028837406307023432847049704702276610618439161267972094941976763360061189833989630090223175",
+              "vs_baseline": {
+                "both_correct": 128,
+                "both_wrong": 24,
+                "disagree": 0,
+                "gain": 0,
+                "loss": 0
+              },
+              "vs_fixed": {
+                "both_correct": 128,
+                "both_wrong": 24,
+                "disagree": 0,
+                "gain": 0,
+                "loss": 0
+              }
+            }
+          },
+          {
+            "design_correct": 391,
+            "fixed_design_correct": 391,
+            "fixed_mask": 4,
+            "fixed_scores": [
+              [
+                1,
+                376
+              ],
+              [
+                2,
+                379
+              ],
+              [
+                4,
+                391
+              ],
+              [
+                8,
+                390
+              ],
+              [
+                16,
+                381
+              ],
+              [
+                32,
+                388
+              ],
+              [
+                64,
+                383
+              ],
+              [
+                128,
+                376
+              ]
+            ],
+            "mask": 4,
+            "step": 1,
+            "test": {
+              "baseline_correct": 1395,
+              "classes": [
+                {
+                  "baseline_correct": 175,
+                  "correct": 173,
+                  "digit": 0,
+                  "fixed_correct": 173,
+                  "n": 178
+                },
+                {
+                  "baseline_correct": 130,
+                  "correct": 128,
+                  "digit": 1,
+                  "fixed_correct": 128,
+                  "n": 182
+                },
+                {
+                  "baseline_correct": 135,
+                  "correct": 134,
+                  "digit": 2,
+                  "fixed_correct": 134,
+                  "n": 177
+                },
+                {
+                  "baseline_correct": 122,
+                  "correct": 121,
+                  "digit": 3,
+                  "fixed_correct": 121,
+                  "n": 183
+                },
+                {
+                  "baseline_correct": 153,
+                  "correct": 160,
+                  "digit": 4,
+                  "fixed_correct": 160,
+                  "n": 181
+                },
+                {
+                  "baseline_correct": 139,
+                  "correct": 142,
+                  "digit": 5,
+                  "fixed_correct": 142,
+                  "n": 182
+                },
+                {
+                  "baseline_correct": 155,
+                  "correct": 156,
+                  "digit": 6,
+                  "fixed_correct": 156,
+                  "n": 181
+                },
+                {
+                  "baseline_correct": 167,
+                  "correct": 160,
+                  "digit": 7,
+                  "fixed_correct": 160,
+                  "n": 179
+                },
+                {
+                  "baseline_correct": 93,
+                  "correct": 93,
+                  "digit": 8,
+                  "fixed_correct": 93,
+                  "n": 174
+                },
+                {
+                  "baseline_correct": 126,
+                  "correct": 128,
+                  "digit": 9,
+                  "fixed_correct": 128,
+                  "n": 180
+                }
+              ],
+              "correct": 1395,
+              "fixed_correct": 1395,
+              "fixed_predictions": "011349178301234547390123456789095545058934177319001174701163373346664115095181001763217413439171843140536941754472177579511143089809234567890923426789097340678909556509898497735100227820126337334666491509512200116323731391768471405969617844721227548140010101234567890125456787012345678909556959198417735400227920126397334666491407528200174321746313917684314099676875447282257954684908530923856789012345078901204567090955500589849773510022792012699999466649190052820010692174639291068421405960117514026285795488490095011089621701197567100211496780095569091914177551002274201269379546664015095242001769217666190176105140556061750472122579571179010101394567890129456784012345678901056409848414495100887810116957937666441401428100176928444983987684317053646175817888277454881908480123450719012345071901234567800957650959541273510022752022633793466940850952120017637174631391761431405349617544721725795458490191229456789022345688901234967590955690989842773022782022633799466640250952520017602246320917694324053696275447282297954472598082945678301294567330123496733035545038984877351107220126337234646791509522500876321546317317621314053696175447282157354234102320123466733012945678901334567800955650989541773510022772012633733466649850352320017632174631391763438405369647544728224735488495798047345678901130567890912456789095565098084177351005378309363979946664915096289001763217463139176845140436961754479322573548849080922456799092345605909234667590955650989849773590022742092632733466649950952520097632974639399769499405369697544725225795455490508012145421901094449017345478909156405811417335100024800126373334646291549598017432131691991368431401349617244722479524101510123456739012345678901714567390955650969841773510022782082618713446649190992820087632174631391768438409349687544723225799488490893",
+              "n": 1797,
+              "predictions": "011349178301234547390123456789095545058934177319001174701163373346664115095181001763217413439171843140536941754472177579511143089809234567890923426789097340678909556509898497735100227820126337334666491509512200116323731391768471405969617844721227548140010101234567890125456787012345678909556959198417735400227920126397334666491407528200174321746313917684314099676875447282257954684908530923856789012345078901204567090955500589849773510022792012699999466649190052820010692174639291068421405960117514026285795488490095011089621701197567100211496780095569091914177551002274201269379546664015095242001769217666190176105140556061750472122579571179010101394567890129456784012345678901056409848414495100887810116957937666441401428100176928444983987684317053646175817888277454881908480123450719012345071901234567800957650959541273510022752022633793466940850952120017637174631391761431405349617544721725795458490191229456789022345688901234967590955690989842773022782022633799466640250952520017602246320917694324053696275447282297954472598082945678301294567330123496733035545038984877351107220126337234646791509522500876321546317317621314053696175447282157354234102320123466733012945678901334567800955650989541773510022772012633733466649850352320017632174631391763438405369647544728224735488495798047345678901130567890912456789095565098084177351005378309363979946664915096289001763217463139176845140436961754479322573548849080922456799092345605909234667590955650989849773590022742092632733466649950952520097632974639399769499405369697544725225795455490508012145421901094449017345478909156405811417335100024800126373334646291549598017432131691991368431401349617244722479524101510123456739012345678901714567390955650969841773510022782082618713446649190992820087632174631391768438409349687544723225799488490893",
+              "vs_baseline": {
+                "both_correct": 1367,
+                "both_wrong": 374,
+                "disagree": 87,
+                "gain": 28,
+                "loss": 28
+              },
+              "vs_fixed": {
+                "both_correct": 1395,
+                "both_wrong": 402,
+                "disagree": 0,
+                "gain": 0,
+                "loss": 0
+              }
+            },
+            "validation": {
+              "baseline_correct": 128,
+              "classes": [
+                {
+                  "baseline_correct": 14,
+                  "correct": 14,
+                  "digit": 0,
+                  "fixed_correct": 14,
+                  "n": 14
+                },
+                {
+                  "baseline_correct": 11,
+                  "correct": 11,
+                  "digit": 1,
+                  "fixed_correct": 11,
+                  "n": 17
+                },
+                {
+                  "baseline_correct": 13,
+                  "correct": 13,
+                  "digit": 2,
+                  "fixed_correct": 13,
+                  "n": 15
+                },
+                {
+                  "baseline_correct": 14,
+                  "correct": 14,
+                  "digit": 3,
+                  "fixed_correct": 14,
+                  "n": 19
+                },
+                {
+                  "baseline_correct": 13,
+                  "correct": 14,
+                  "digit": 4,
+                  "fixed_correct": 14,
+                  "n": 14
+                },
+                {
+                  "baseline_correct": 5,
+                  "correct": 5,
+                  "digit": 5,
+                  "fixed_correct": 5,
+                  "n": 9
+                },
+                {
+                  "baseline_correct": 16,
+                  "correct": 16,
+                  "digit": 6,
+                  "fixed_correct": 16,
+                  "n": 16
+                },
+                {
+                  "baseline_correct": 16,
+                  "correct": 16,
+                  "digit": 7,
+                  "fixed_correct": 16,
+                  "n": 16
+                },
+                {
+                  "baseline_correct": 10,
+                  "correct": 10,
+                  "digit": 8,
+                  "fixed_correct": 10,
+                  "n": 14
+                },
+                {
+                  "baseline_correct": 16,
+                  "correct": 17,
+                  "digit": 9,
+                  "fixed_correct": 17,
+                  "n": 18
+                }
+              ],
+              "correct": 130,
+              "fixed_correct": 130,
+              "fixed_predictions": "09496272499889769985839934916517024290939777351049380862569763028837406397023435847049704702276614618439161267972094941976763360061189833989630090223175",
+              "n": 152,
+              "predictions": "09496272499889769985839934916517024290939777351049380862569763028837406397023435847049704702276614618439161267972094941976763360061189833989630090223175",
+              "vs_baseline": {
+                "both_correct": 128,
+                "both_wrong": 22,
+                "disagree": 3,
+                "gain": 2,
+                "loss": 0
+              },
+              "vs_fixed": {
+                "both_correct": 130,
+                "both_wrong": 22,
+                "disagree": 0,
+                "gain": 0,
+                "loss": 0
+              }
+            }
+          },
+          {
+            "design_correct": 390,
+            "fixed_design_correct": 392,
+            "fixed_mask": 36,
+            "fixed_scores": [
+              [
+                3,
+                375
+              ],
+              [
+                5,
+                385
+              ],
+              [
+                6,
+                390
+              ],
+              [
+                9,
+                389
+              ],
+              [
+                10,
+                390
+              ],
+              [
+                12,
+                390
+              ],
+              [
+                17,
+                377
+              ],
+              [
+                18,
+                379
+              ],
+              [
+                20,
+                387
+              ],
+              [
+                24,
+                388
+              ],
+              [
+                33,
+                389
+              ],
+              [
+                34,
+                387
+              ],
+              [
+                36,
+                392
+              ],
+              [
+                40,
+                391
+              ],
+              [
+                48,
+                389
+              ],
+              [
+                65,
+                376
+              ],
+              [
+                66,
+                382
+              ],
+              [
+                68,
+                385
+              ],
+              [
+                72,
+                390
+              ],
+              [
+                80,
+                384
+              ],
+              [
+                96,
+                385
+              ],
+              [
+                129,
+                366
+              ],
+              [
+                130,
+                372
+              ],
+              [
+                132,
+                387
+              ],
+              [
+                136,
+                381
+              ],
+              [
+                144,
+                374
+              ],
+              [
+                160,
+                384
+              ],
+              [
+                192,
+                368
+              ]
+            ],
+            "mask": 6,
+            "step": 2,
+            "test": {
+              "baseline_correct": 1395,
+              "classes": [
+                {
+                  "baseline_correct": 175,
+                  "correct": 173,
+                  "digit": 0,
+                  "fixed_correct": 174,
+                  "n": 178
+                },
+                {
+                  "baseline_correct": 130,
+                  "correct": 116,
+                  "digit": 1,
+                  "fixed_correct": 128,
+                  "n": 182
+                },
+                {
+                  "baseline_correct": 135,
+                  "correct": 133,
+                  "digit": 2,
+                  "fixed_correct": 133,
+                  "n": 177
+                },
+                {
+                  "baseline_correct": 122,
+                  "correct": 131,
+                  "digit": 3,
+                  "fixed_correct": 122,
+                  "n": 183
+                },
+                {
+                  "baseline_correct": 153,
+                  "correct": 152,
+                  "digit": 4,
+                  "fixed_correct": 160,
+                  "n": 181
+                },
+                {
+                  "baseline_correct": 139,
+                  "correct": 132,
+                  "digit": 5,
+                  "fixed_correct": 143,
+                  "n": 182
+                },
+                {
+                  "baseline_correct": 155,
+                  "correct": 158,
+                  "digit": 6,
+                  "fixed_correct": 158,
+                  "n": 181
+                },
+                {
+                  "baseline_correct": 167,
+                  "correct": 158,
+                  "digit": 7,
+                  "fixed_correct": 165,
+                  "n": 179
+                },
+                {
+                  "baseline_correct": 93,
+                  "correct": 91,
+                  "digit": 8,
+                  "fixed_correct": 94,
+                  "n": 174
+                },
+                {
+                  "baseline_correct": 126,
+                  "correct": 127,
+                  "digit": 9,
+                  "fixed_correct": 129,
+                  "n": 180
+                }
+              ],
+              "correct": 1371,
+              "fixed_correct": 1406,
+              "fixed_predictions": "011349178301234547390123456789095545058934177319001174701163373346664115095181001763217413439171843140536941754472177579511143089809234567890123426789017340678909556509898497735100227820126337334666491509512200116323731391768471405969617844721227548140010101234567890125456787012345678909556959198417735400227920126397334666471407528200174321746313717684314099676875447282257954684908530923856789012345078901204567090955530589849773810022792012699499466649190052820017692174639291068421405960117514726285795488490095011989621701197567100213496780095569091964177951002274201269379946664915095242001769217166190176105140556061750472122579581179080101294567890129456784012345678901056509848414495100887810116997937666441401528100176928446983987684317053646175817888277454881908480123450719012345071901234567800957650959541273510022752022633793466949850952120017637174631391761431405349617544721725795458490191229456789022345688902234967590955690989849773022782022633799466640250952520027602246320917694324053696279447282297954472598082945678301294567330123496733035565038984877351007220126337934646791509522500876321546317317621314053696175447282157354234902320123466733012945678901334567800955650989541773510022772012633733466649870352370017632174631391763438405369647544728227735488495798047345678901130567890912456789095565098084177351005978909563979946664915096289001763217463139176849140436961754479323573548849080922456799092345675909234667590955650989849773590022742092632733466649950952520097632974639399769499405369697544725225795455490508012145421901094449011345478909556409811417735100024800126377334646291549598017432121691911868431401349617244722579524501710123456739012345678901754567390955650969841773510022782082618793446649190992820087632174631391768438409349687544723225799488490893",
+              "n": 1797,
+              "predictions": "011349178901234547390123456739095565028934177319001174701163373346664115095181001763217413439171843140576941754472177579511143089809234567890923456789012348678909556809898497735900227820126337334666494509512200116321731391768471405969617844721227148149038101234567890125426787012345678909556959198417735400227920126397334666491107528200174321746313917684314093676875447282257954654908930923856789012345678901204560600955530380849773510022092022639993466649190052820017692174639291068421405960115544026285705488490095021089621502137067100213496780095569091914177551002274201260370546664015090242001763217666180276805110556084750472122579081179010101394567890829456784012345678904056809848414495100887810116997937666441501538100776928444383987687317053646175817888277424881908480123450719012342071901234567890957650959541773510022752022633793466040350952320017637174631391761431405349677544721725795498490191223456789022345688902234967590095690989842773022782022633709466640250952520027602246320927694324053696279447282297954472598082345678301294567330123496733035545038984877351067220126338934666791509523500876321846317117621314053696175495282157354234103330123466739012945678901330567800955650989541773510022782012633733066649850352320017632174631391763438405369617244738227735485495798092345678901330567890992456789095565098084177351005978909363979946664915096289001763217463139176849140136961754479322675548849080922656759092345675309234667590955650989849773590022792092632733066649950952520097632974639399769439405369690948725225795455490505012145421901094149087345478909556109818417830100024800126377334646591549598017432138631311868431401349617244722479584101570123456739012345673901814567390955650369841773510022782082618713446649150992820087638874631391768018409349687544723229799488490893",
+              "vs_baseline": {
+                "both_correct": 1327,
+                "both_wrong": 358,
+                "disagree": 158,
+                "gain": 44,
+                "loss": 68
+              },
+              "vs_fixed": {
+                "both_correct": 1334,
+                "both_wrong": 354,
+                "disagree": 159,
+                "gain": 37,
+                "loss": 72
+              }
+            },
+            "validation": {
+              "baseline_correct": 128,
+              "classes": [
+                {
+                  "baseline_correct": 14,
+                  "correct": 14,
+                  "digit": 0,
+                  "fixed_correct": 14,
+                  "n": 14
+                },
+                {
+                  "baseline_correct": 11,
+                  "correct": 9,
+                  "digit": 1,
+                  "fixed_correct": 11,
+                  "n": 17
+                },
+                {
+                  "baseline_correct": 13,
+                  "correct": 13,
+                  "digit": 2,
+                  "fixed_correct": 13,
+                  "n": 15
+                },
+                {
+                  "baseline_correct": 14,
+                  "correct": 15,
+                  "digit": 3,
+                  "fixed_correct": 14,
+                  "n": 19
+                },
+                {
+                  "baseline_correct": 13,
+                  "correct": 14,
+                  "digit": 4,
+                  "fixed_correct": 14,
+                  "n": 14
+                },
+                {
+                  "baseline_correct": 5,
+                  "correct": 5,
+                  "digit": 5,
+                  "fixed_correct": 4,
+                  "n": 9
+                },
+                {
+                  "baseline_correct": 16,
+                  "correct": 16,
+                  "digit": 6,
+                  "fixed_correct": 16,
+                  "n": 16
+                },
+                {
+                  "baseline_correct": 16,
+                  "correct": 15,
+                  "digit": 7,
+                  "fixed_correct": 16,
+                  "n": 16
+                },
+                {
+                  "baseline_correct": 10,
+                  "correct": 9,
+                  "digit": 8,
+                  "fixed_correct": 11,
+                  "n": 14
+                },
+                {
+                  "baseline_correct": 16,
+                  "correct": 17,
+                  "digit": 9,
+                  "fixed_correct": 17,
+                  "n": 18
+                }
+              ],
+              "correct": 127,
+              "fixed_correct": 130,
+              "fixed_predictions": "09496272499889769985839934916617024290939777351049380862569763028837406397023432847049704702276614618439161267972094941976763360061189833989680090223175",
+              "n": 152,
+              "predictions": "09496272499889769985839934916517024290939177351049380862569763028837406397023433847049704702276614619439861267972094941976763360063189833989650090223175",
+              "vs_baseline": {
+                "both_correct": 124,
+                "both_wrong": 21,
+                "disagree": 8,
+                "gain": 3,
+                "loss": 4
+              },
+              "vs_fixed": {
+                "both_correct": 125,
+                "both_wrong": 20,
+                "disagree": 7,
+                "gain": 2,
+                "loss": 5
+              }
+            }
+          },
+          {
+            "design_correct": 390,
+            "fixed_design_correct": 396,
+            "fixed_mask": 44,
+            "fixed_scores": [
+              [
+                7,
+                390
+              ],
+              [
+                11,
+                386
+              ],
+              [
+                13,
+                392
+              ],
+              [
+                14,
+                393
+              ],
+              [
+                19,
+                381
+              ],
+              [
+                21,
+                386
+              ],
+              [
+                22,
+                388
+              ],
+              [
+                25,
+                387
+              ],
+              [
+                26,
+                388
+              ],
+              [
+                28,
+                389
+              ],
+              [
+                35,
+                392
+              ],
+              [
+                37,
+                391
+              ],
+              [
+                38,
+                392
+              ],
+              [
+                41,
+                386
+              ],
+              [
+                42,
+                392
+              ],
+              [
+                44,
+                396
+              ],
+              [
+                49,
+                385
+              ],
+              [
+                50,
+                384
+              ],
+              [
+                52,
+                394
+              ],
+              [
+                56,
+                389
+              ],
+              [
+                67,
+                380
+              ],
+              [
+                69,
+                388
+              ],
+              [
+                70,
+                392
+              ],
+              [
+                73,
+                386
+              ],
+              [
+                74,
+                392
+              ],
+              [
+                76,
+                389
+              ],
+              [
+                81,
+                380
+              ],
+              [
+                82,
+                383
+              ],
+              [
+                84,
+                387
+              ],
+              [
+                88,
+                388
+              ],
+              [
+                97,
+                387
+              ],
+              [
+                98,
+                390
+              ],
+              [
+                100,
+                386
+              ],
+              [
+                104,
+                388
+              ],
+              [
+                112,
+                386
+              ],
+              [
+                131,
+                369
+              ],
+              [
+                133,
+                383
+              ],
+              [
+                134,
+                385
+              ],
+              [
+                137,
+                378
+              ],
+              [
+                138,
+                382
+              ],
+              [
+                140,
+                385
+              ],
+              [
+                145,
+                372
+              ],
+              [
+                146,
+                377
+              ],
+              [
+                148,
+                380
+              ],
+              [
+                152,
+                379
+              ],
+              [
+                161,
+                384
+              ],
+              [
+                162,
+                383
+              ],
+              [
+                164,
+                387
+              ],
+              [
+                168,
+                385
+              ],
+              [
+                176,
+                379
+              ],
+              [
+                193,
+                373
+              ],
+              [
+                194,
+                374
+              ],
+              [
+                196,
+                383
+              ],
+              [
+                200,
+                384
+              ],
+              [
+                208,
+                373
+              ],
+              [
+                224,
+                379
+              ]
+            ],
+            "mask": 7,
+            "step": 3,
+            "test": {
+              "baseline_correct": 1395,
+              "classes": [
+                {
+                  "baseline_correct": 175,
+                  "correct": 175,
+                  "digit": 0,
+                  "fixed_correct": 175,
+                  "n": 178
+                },
+                {
+                  "baseline_correct": 130,
+                  "correct": 120,
+                  "digit": 1,
+                  "fixed_correct": 124,
+                  "n": 182
+                },
+                {
+                  "baseline_correct": 135,
+                  "correct": 134,
+                  "digit": 2,
+                  "fixed_correct": 134,
+                  "n": 177
+                },
+                {
+                  "baseline_correct": 122,
+                  "correct": 125,
+                  "digit": 3,
+                  "fixed_correct": 122,
+                  "n": 183
+                },
+                {
+                  "baseline_correct": 153,
+                  "correct": 156,
+                  "digit": 4,
+                  "fixed_correct": 157,
+                  "n": 181
+                },
+                {
+                  "baseline_correct": 139,
+                  "correct": 136,
+                  "digit": 5,
+                  "fixed_correct": 141,
+                  "n": 182
+                },
+                {
+                  "baseline_correct": 155,
+                  "correct": 159,
+                  "digit": 6,
+                  "fixed_correct": 156,
+                  "n": 181
+                },
+                {
+                  "baseline_correct": 167,
+                  "correct": 157,
+                  "digit": 7,
+                  "fixed_correct": 165,
+                  "n": 179
+                },
+                {
+                  "baseline_correct": 93,
+                  "correct": 91,
+                  "digit": 8,
+                  "fixed_correct": 88,
+                  "n": 174
+                },
+                {
+                  "baseline_correct": 126,
+                  "correct": 119,
+                  "digit": 9,
+                  "fixed_correct": 132,
+                  "n": 180
+                }
+              ],
+              "correct": 1372,
+              "fixed_correct": 1394,
+              "fixed_predictions": "011349178301234548390123456789095545058934177319007174401163373346664115095181001763217413439171843140536941754472177579511143089809234567890123426789017340678909556509892497735900227820126337334666491509512200116323731391768471405769617844721227548140010101234567890125456787012345678909556909198417735400227520126397334666471407528200174321746313717684314099676875447282257954684908530923856789012345078901204567690955500589849773810022792012699099466649190052820010692174639291068421405960117514026285795488890095011989621701197567100213496769095569091964177951002274201269379946664915095242001769217166190176105140556061750472822579571479089101394567890129456784012545676901456809848484495800887810116957937666441501528100176928444983987687317053646875817888277404881908480123450719012345071901234567890957650959541773510022752022633793466949850952120017637174631391761431405349687544721725795458490191229456789022345688902234967590995690989849773522782022633709466640250952520017602246320917694324053696279447282297954472598082945678301294567330123496733035545032984877351007320126337234646791509522500876321746317317621314053696175447222157354237102320123466735012945678901234567800955650959541773510022772012633733466649850352320017632174631391763438405369647544728227735488495798047345678901130567890913456789095565098084177351005578909563979946664915096289001763217463139176845140436961754479323573548849080922456799092345675909234667590955650989849773590022742092632733466649950952520097632974639399769499405369697944725225795455490598012145421901094449011345478909156405811417235100024800126377334646291549598017432171691991768431401349617244722579524101710123456739012345678901714567390955650969241773510022782082618793446649190992820087632174631391768438409349687544723225799488490893",
+              "n": 1797,
+              "predictions": "011349178901234547390123456789095565028934177318001174701163373346664115095181001763217413439171843140576941754472177579511143089809234567890123456789017348678909556809898497735100227820126337334666494509512200116328731391763471405969617844721227148149030101234567890125456787012345678909556909198417735400227820126397334666491407528200174321746313917684314099676875447282257954614908530923856789012345678901204569630955530380849773510022992022639999466649190052320010692174631291768421405960110544426215705488490895021289621502137067100211496786095969091514177551002274202260370546668915099242001765217661130176105140556361750472122579084179010101294567890829456784012345678104056809848414455100887810116957337666441401538100176928444383987687347053646175417888257404881908480123450719012342071901234567890957650959541373510022352022633795466040350952320017637174631391761431405949677544721725795458490191229456789022345688902234967590955690989842773022782022633799466640250952520027602246320927694324053696275447282297954472598082945678301294567330123496733035565038984877351007320126338234666731509523500876321846317217631314055156175495282157354234103330123466733012945678901334567800955650989541773510022782012633733066649850352320017632174631391763438405369617244728224735488435798092345678501330567890993456789095565098084177351005978309763979946664915096289001763217463130176849140136961754479322573548849030922656799092345675309234967590955650983849773590022792092632733066649950952520097632974639399769439405369697944725225795455490505012145421901094149087345478909506109818417838100024800126373334646591549538017432138631311768431401349617244722579554101570123456739012345673901714567390955650369841773510022782082618713446649150992820087638174631391768458409349687544723225799488490893",
+              "vs_baseline": {
+                "both_correct": 1324,
+                "both_wrong": 354,
+                "disagree": 176,
+                "gain": 48,
+                "loss": 71
+              },
+              "vs_fixed": {
+                "both_correct": 1321,
+                "both_wrong": 352,
+                "disagree": 188,
+                "gain": 51,
+                "loss": 73
+              }
+            },
+            "validation": {
+              "baseline_correct": 128,
+              "classes": [
+                {
+                  "baseline_correct": 14,
+                  "correct": 14,
+                  "digit": 0,
+                  "fixed_correct": 14,
+                  "n": 14
+                },
+                {
+                  "baseline_correct": 11,
+                  "correct": 11,
+                  "digit": 1,
+                  "fixed_correct": 11,
+                  "n": 17
+                },
+                {
+                  "baseline_correct": 13,
+                  "correct": 13,
+                  "digit": 2,
+                  "fixed_correct": 13,
+                  "n": 15
+                },
+                {
+                  "baseline_correct": 14,
+                  "correct": 15,
+                  "digit": 3,
+                  "fixed_correct": 14,
+                  "n": 19
+                },
+                {
+                  "baseline_correct": 13,
+                  "correct": 14,
+                  "digit": 4,
+                  "fixed_correct": 14,
+                  "n": 14
+                },
+                {
+                  "baseline_correct": 5,
+                  "correct": 5,
+                  "digit": 5,
+                  "fixed_correct": 4,
+                  "n": 9
+                },
+                {
+                  "baseline_correct": 16,
+                  "correct": 16,
+                  "digit": 6,
+                  "fixed_correct": 16,
+                  "n": 16
+                },
+                {
+                  "baseline_correct": 16,
+                  "correct": 14,
+                  "digit": 7,
+                  "fixed_correct": 16,
+                  "n": 16
+                },
+                {
+                  "baseline_correct": 10,
+                  "correct": 9,
+                  "digit": 8,
+                  "fixed_correct": 10,
+                  "n": 14
+                },
+                {
+                  "baseline_correct": 16,
+                  "correct": 14,
+                  "digit": 9,
+                  "fixed_correct": 17,
+                  "n": 18
+                }
+              ],
+              "correct": 125,
+              "fixed_correct": 129,
+              "fixed_predictions": "09496272499889769985839934916617024290939777351049380862569763028837406397023453847049704702276614618439161267972094941976763360061189833989630090223175",
+              "n": 152,
+              "predictions": "09496272499889769985839934916517024290939175351041380862569763028837466367023433847049704702276614619439161267372094941976763360061283833989650090223175",
+              "vs_baseline": {
+                "both_correct": 122,
+                "both_wrong": 21,
+                "disagree": 12,
+                "gain": 3,
+                "loss": 6
+              },
+              "vs_fixed": {
+                "both_correct": 122,
+                "both_wrong": 20,
+                "disagree": 12,
+                "gain": 3,
+                "loss": 7
+              }
+            }
+          },
+          {
+            "design_correct": 392,
+            "fixed_design_correct": 395,
+            "fixed_mask": 46,
+            "fixed_scores": [
+              [
+                15,
+                389
+              ],
+              [
+                23,
+                386
+              ],
+              [
+                27,
+                382
+              ],
+              [
+                29,
+                386
+              ],
+              [
+                30,
+                392
+              ],
+              [
+                39,
+                392
+              ],
+              [
+                43,
+                390
+              ],
+              [
+                45,
+                392
+              ],
+              [
+                46,
+                395
+              ],
+              [
+                51,
+                383
+              ],
+              [
+                53,
+                391
+              ],
+              [
+                54,
+                394
+              ],
+              [
+                57,
+                388
+              ],
+              [
+                58,
+                390
+              ],
+              [
+                60,
+                390
+              ],
+              [
+                71,
+                385
+              ],
+              [
+                75,
+                386
+              ],
+              [
+                77,
+                388
+              ],
+              [
+                78,
+                390
+              ],
+              [
+                83,
+                383
+              ],
+              [
+                85,
+                385
+              ],
+              [
+                86,
+                390
+              ],
+              [
+                89,
+                383
+              ],
+              [
+                90,
+                389
+              ],
+              [
+                92,
+                388
+              ],
+              [
+                99,
+                390
+              ],
+              [
+                101,
+                386
+              ],
+              [
+                102,
+                390
+              ],
+              [
+                105,
+                389
+              ],
+              [
+                106,
+                393
+              ],
+              [
+                108,
+                388
+              ],
+              [
+                113,
+                387
+              ],
+              [
+                114,
+                391
+              ],
+              [
+                116,
+                388
+              ],
+              [
+                120,
+                389
+              ],
+              [
+                135,
+                385
+              ],
+              [
+                139,
+                378
+              ],
+              [
+                141,
+                389
+              ],
+              [
+                142,
+                387
+              ],
+              [
+                147,
+                375
+              ],
+              [
+                149,
+                382
+              ],
+              [
+                150,
+                382
+              ],
+              [
+                153,
+                378
+              ],
+              [
+                154,
+                380
+              ],
+              [
+                156,
+                382
+              ],
+              [
+                163,
+                384
+              ],
+              [
+                165,
+                386
+              ],
+              [
+                166,
+                387
+              ],
+              [
+                169,
+                387
+              ],
+              [
+                170,
+                393
+              ],
+              [
+                172,
+                390
+              ],
+              [
+                177,
+                382
+              ],
+              [
+                178,
+                380
+              ],
+              [
+                180,
+                386
+              ],
+              [
+                184,
+                381
+              ],
+              [
+                195,
+                373
+              ],
+              [
+                197,
+                384
+              ],
+              [
+                198,
+                384
+              ],
+              [
+                201,
+                381
+              ],
+              [
+                202,
+                387
+              ],
+              [
+                204,
+                387
+              ],
+              [
+                209,
+                379
+              ],
+              [
+                210,
+                383
+              ],
+              [
+                212,
+                383
+              ],
+              [
+                216,
+                384
+              ],
+              [
+                225,
+                380
+              ],
+              [
+                226,
+                386
+              ],
+              [
+                228,
+                383
+              ],
+              [
+                232,
+                382
+              ],
+              [
+                240,
+                380
+              ]
+            ],
+            "mask": 39,
+            "step": 4,
+            "test": {
+              "baseline_correct": 1395,
+              "classes": [
+                {
+                  "baseline_correct": 175,
+                  "correct": 174,
+                  "digit": 0,
+                  "fixed_correct": 174,
+                  "n": 178
+                },
+                {
+                  "baseline_correct": 130,
+                  "correct": 122,
+                  "digit": 1,
+                  "fixed_correct": 118,
+                  "n": 182
+                },
+                {
+                  "baseline_correct": 135,
+                  "correct": 135,
+                  "digit": 2,
+                  "fixed_correct": 135,
+                  "n": 177
+                },
+                {
+                  "baseline_correct": 122,
+                  "correct": 122,
+                  "digit": 3,
+                  "fixed_correct": 125,
+                  "n": 183
+                },
+                {
+                  "baseline_correct": 153,
+                  "correct": 160,
+                  "digit": 4,
+                  "fixed_correct": 155,
+                  "n": 181
+                },
+                {
+                  "baseline_correct": 139,
+                  "correct": 136,
+                  "digit": 5,
+                  "fixed_correct": 135,
+                  "n": 182
+                },
+                {
+                  "baseline_correct": 155,
+                  "correct": 159,
+                  "digit": 6,
+                  "fixed_correct": 158,
+                  "n": 181
+                },
+                {
+                  "baseline_correct": 167,
+                  "correct": 165,
+                  "digit": 7,
+                  "fixed_correct": 162,
+                  "n": 179
+                },
+                {
+                  "baseline_correct": 93,
+                  "correct": 94,
+                  "digit": 8,
+                  "fixed_correct": 95,
+                  "n": 174
+                },
+                {
+                  "baseline_correct": 126,
+                  "correct": 130,
+                  "digit": 9,
+                  "fixed_correct": 133,
+                  "n": 180
+                }
+              ],
+              "correct": 1397,
+              "fixed_correct": 1390,
+              "fixed_predictions": "011349178301234548390123456789095565028934177319001174401163373346664115095181001763217413439171843140556941754472177579511143089801234567890123426789012348678909576509892497735900227820126337334666494509512200116323731391768471405969617844721227548149018101234567890125456787012345678909556959198417735400227520126397334666491407528200174321746313917684314099676875447282257954684908530923856789012345678901204567600955530589849773810022792012639999466649190052820017692174639291068421405960110544026285795488490095011989621702137067100213896780095569091964177951002274201269370546664915095242001769217666190176805140556081750472822579081179089101394567890829456784012345676901056809848484495800887810116997937666441501528100776928444383987687317053646875817888277454881908480123450719012345071901234567890957650959541773510022752022633793466049850952120017637174631391761431405349677544721725795458490191229456789022345688902234967590995690989849773922782022633709466640250992520027602246320927694324053696279447282297954472598082945678301294567330123496733035545038984877351007320126338934666791509522500876321846317117621314053696175447282157354234102330123466735012945678901234567800955650989541773510022782012633733066649870352320017632174631391763438405369617544738227735488495798097345678901930567890913456789095565098084177351005978909363979946664915096289001763217463139176849140436961754479322673548849080922856799092345675909234667590955650989849773590022792092632733066649950952520097632974639399769499405369697944725225795455490598012145421901094149081345478909556109818417237100024800126377334646291549598017432178691311868431401349617244722579524101570123456739012345673901814567390955650969841773510022782082618713446649190992820087632874631391768058409349687544723225799488490893",
+              "n": 1797,
+              "predictions": "011349178901234547390123456789095565028934177319001174701163373346664115095181001763217413439171843140576941754472177579511143089801234567890123456789017348678909556809898417735100227820126337334666494509512200116328731391763471405969617844721227548149030101234567890125456787012345678909556959198417735400227820126397334666491407528200174321746313917684314099676875447282257954684908530923856789012345678901204567630955530389849773810022792022699999466649190052820017692174639291768421405960117544426215705488490895021989621702137067100213496789095969091914177951002274202269370546664915099242001769217662180176105140556361750472122579081179010101294567890829456784012345678104056809848414495100887810116997937666441501538200176928444383987684317053646175817888277454881908480123450719012342071901234567890957650959541773510022752022633795466040350952320017637174631391761431405949677544721725795458490191229456789022345688902234967590955690989849773022782022633799466640250952520027602246320927694324053696275447282297954472598082945678301294567330123496733035565038984877351007320126338934666791509522500876321846317217631314053196175447282157354234102330123466733012945678901334567800955650989541773510022772012633733466649870352320017632174631391763438402369617544728227735488495798092345678901930567890993456789095565098084177351005978909763979946664915096289001763217463139176849140436961754479322573548849080922856799092345675909234967590955650989849773590022792092632733466649950952520097632974639399769499405369697944725225795455490508012145421901094149087345478909586109818417838100024800126377334646591549598017432138691311768431401349617244722579524101570123456739012345673901754567390955650969841773510022782082618713446649150992820087638174631391768458409349687544723225799488490893",
+              "vs_baseline": {
+                "both_correct": 1353,
+                "both_wrong": 358,
+                "disagree": 126,
+                "gain": 44,
+                "loss": 42
+              },
+              "vs_fixed": {
+                "both_correct": 1362,
+                "both_wrong": 372,
+                "disagree": 93,
+                "gain": 35,
+                "loss": 28
+              }
+            },
+            "validation": {
+              "baseline_correct": 128,
+              "classes": [
+                {
+                  "baseline_correct": 14,
+                  "correct": 14,
+                  "digit": 0,
+                  "fixed_correct": 14,
+                  "n": 14
+                },
+                {
+                  "baseline_correct": 11,
+                  "correct": 11,
+                  "digit": 1,
+                  "fixed_correct": 10,
+                  "n": 17
+                },
+                {
+                  "baseline_correct": 13,
+                  "correct": 13,
+                  "digit": 2,
+                  "fixed_correct": 13,
+                  "n": 15
+                },
+                {
+                  "baseline_correct": 14,
+                  "correct": 14,
+                  "digit": 3,
+                  "fixed_correct": 14,
+                  "n": 19
+                },
+                {
+                  "baseline_correct": 13,
+                  "correct": 14,
+                  "digit": 4,
+                  "fixed_correct": 14,
+                  "n": 14
+                },
+                {
+                  "baseline_correct": 5,
+                  "correct": 5,
+                  "digit": 5,
+                  "fixed_correct": 5,
+                  "n": 9
+                },
+                {
+                  "baseline_correct": 16,
+                  "correct": 16,
+                  "digit": 6,
+                  "fixed_correct": 16,
+                  "n": 16
+                },
+                {
+                  "baseline_correct": 16,
+                  "correct": 15,
+                  "digit": 7,
+                  "fixed_correct": 15,
+                  "n": 16
+                },
+                {
+                  "baseline_correct": 10,
+                  "correct": 9,
+                  "digit": 8,
+                  "fixed_correct": 9,
+                  "n": 14
+                },
+                {
+                  "baseline_correct": 16,
+                  "correct": 16,
+                  "digit": 9,
+                  "fixed_correct": 17,
+                  "n": 18
+                }
+              ],
+              "correct": 127,
+              "fixed_correct": 127,
+              "fixed_predictions": "09496272499889769985839934916517024290939977351049380862569763028837466397023453847049704702276614619439861267972094941976763360061189833989650090223175",
+              "n": 152,
+              "predictions": "09496272499889769985839934916517024290939977351049380862569763028837466397023432847049704702276614619439161267372094941976763360061189833989650090223175",
+              "vs_baseline": {
+                "both_correct": 125,
+                "both_wrong": 22,
+                "disagree": 7,
+                "gain": 2,
+                "loss": 3
+              },
+              "vs_fixed": {
+                "both_correct": 125,
+                "both_wrong": 23,
+                "disagree": 4,
+                "gain": 2,
+                "loss": 2
+              }
+            }
+          }
+        ]
+      },
+      "rebuilt": {
+        "after_all_routes_s": 116.07619749961832,
+        "after_start_s": 87.2047469974257,
+        "build_s": [
+          87.0317769174257,
+          85.3795989171162,
+          85.05756566734311
+        ],
+        "bytes": 681898,
+        "cold_s": 92.2091521214545,
+        "cycles": 4324252,
+        "guest_s": 0.17297008,
+        "ops": [
+          11520,
+          10240,
+          8960,
+          7680
+        ],
+        "routed_guest_s": [
+          0.06160752704364745,
+          0.06159617472638527,
+          0.06299759978352758
+        ],
+        "search": [
+          1226947,
+          1094784,
+          963941,
+          832401
+        ],
+        "service4": 38011,
+        "software": [
+          2518090,
+          2462727,
+          2411244,
+          2359064
+        ],
+        "transfer_s_at_MBps": {
+          "1": 0.681898,
+          "10": 0.0681898,
+          "100": 0.00681898
+        }
+      },
+      "stages": [
+        {
+          "after": 4,
+          "predictions": [
+            2,
+            8,
+            3,
+            7,
+            1,
+            2,
+            5,
+            4,
+            9,
+            9,
+            3,
+            0,
+            9,
+            5,
+            5,
+            1,
+            7,
+            4,
+            3,
+            0,
+            9,
+            7,
+            6,
+            5,
+            3,
+            1,
+            7,
+            2,
+            5,
+            2,
+            0,
+            1
+          ],
+          "scores": [
+            [
+              0,
+              86
+            ],
+            [
+              1,
+              84
+            ],
+            [
+              2,
+              91
+            ],
+            [
+              3,
+              90
+            ],
+            [
+              4,
+              87
+            ],
+            [
+              5,
+              87
+            ],
+            [
+              6,
+              85
+            ],
+            [
+              7,
+              87
+            ]
+          ],
+          "start": 0
+        },
+        {
+          "after": 6,
+          "predictions": [
+            7,
+            5,
+            5,
+            8,
+            4,
+            2,
+            3,
+            0,
+            3,
+            8,
+            9,
+            1,
+            3,
+            2,
+            8,
+            9,
+            6,
+            3,
+            8,
+            9,
+            0,
+            6,
+            0,
+            9,
+            9,
+            3,
+            3,
+            5,
+            4,
+            4,
+            4,
+            6
+          ],
+          "scores": [
+            [
+              0,
+              87
+            ],
+            [
+              1,
+              89
+            ],
+            [
+              3,
+              88
+            ],
+            [
+              4,
+              84
+            ],
+            [
+              5,
+              85
+            ],
+            [
+              6,
+              87
+            ],
+            [
+              7,
+              88
+            ]
+          ],
+          "start": 4
+        },
+        {
+          "after": 7,
+          "predictions": [
+            7,
+            2,
+            2,
+            1,
+            0,
+            6,
+            3,
+            4,
+            7,
+            4,
+            4,
+            9,
+            7,
+            9,
+            5,
+            5,
+            6,
+            2,
+            9,
+            0,
+            7,
+            4,
+            2,
+            4,
+            9,
+            8,
+            1,
+            2,
+            1,
+            3,
+            0,
+            7
+          ],
+          "scores": [
+            [
+              0,
+              106
+            ],
+            [
+              3,
+              102
+            ],
+            [
+              4,
+              102
+            ],
+            [
+              5,
+              106
+            ],
+            [
+              6,
+              102
+            ],
+            [
+              7,
+              103
+            ]
+          ],
+          "start": 6
+        },
+        {
+          "after": 39,
+          "predictions": [
+            3,
+            4,
+            7,
+            3,
+            8,
+            8,
+            7,
+            2,
+            7,
+            2,
+            5,
+            9,
+            8,
+            5,
+            3,
+            4,
+            1,
+            2,
+            8,
+            7,
+            7,
+            3,
+            0,
+            6,
+            4,
+            4,
+            9,
+            8,
+            0,
+            8,
+            6,
+            5
+          ],
+          "scores": [
+            [
+              3,
+              108
+            ],
+            [
+              4,
+              108
+            ],
+            [
+              5,
+              109
+            ],
+            [
+              6,
+              108
+            ],
+            [
+              7,
+              104
+            ]
+          ],
+          "start": 7
+        }
+      ]
+    },
+    "semeion": {
+      "difference_s": 51.652112088666065,
+      "fastest_fixed": "split",
+      "fixed": {
+        "bank": {
+          "after_start_s": 0.19708204,
+          "cold_s": 7.1386001650905255,
+          "cycles": 4927051,
+          "ops": [
+            2560,
+            2560,
+            2560,
+            2560
+          ],
+          "routed_guest_s": [
+            0.0701119338631585,
+            0.06737742075434099,
+            0.0650814122954788
+          ],
+          "search": [
+            1205969,
+            1150530,
+            1099377,
+            1046731
+          ],
+          "service4": 149792
+        },
+        "bank-sw": {
+          "after_start_s": 0.4206936,
+          "cold_s": 7.362211725090526,
+          "cycles": 10517340,
+          "ops": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "routed_guest_s": [
+            0.14966174421501857,
+            0.14382462093379197,
+            0.13892353474557723
+          ],
+          "search": [
+            2517918,
+            2462479,
+            2411326,
+            2358680
+          ],
+          "service4": 320557
+        },
+        "split": {
+          "after_start_s": 0.17867072,
+          "cold_s": 14.964618594824517,
+          "cycles": 4466768,
+          "ops": [
+            2560,
+            2560,
+            2560,
+            2560
+          ],
+          "routed_guest_s": [
+            0.07701154457122333,
+            0.07763242271670551,
+            0.0779317060623843
+          ],
+          "search": [
+            1225174,
+            1122375,
+            1021302,
+            918736
+          ],
+          "service4": 43707
+        },
+        "split-sw": {
+          "after_start_s": 0.4206936,
+          "cold_s": 15.206641474824517,
+          "cycles": 10517340,
+          "ops": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "routed_guest_s": [
+            0.18132945301406073,
+            0.18279135713681915,
+            0.18349604220280902
+          ],
+          "search": [
+            2517918,
+            2462479,
+            2411326,
+            2358680
+          ],
+          "service4": 320557
+        },
+        "tile": {
+          "after_start_s": 0.19221804,
+          "cold_s": 6.633944707118356,
+          "cycles": 4805451,
+          "ops": [
+            5120,
+            5120,
+            5120,
+            5120
+          ],
+          "routed_guest_s": [
+            0.06480150577339928,
+            0.06766074941925049,
+            0.07004425483624019
+          ],
+          "search": [
+            1180369,
+            1124930,
+            1073777,
+            1021131
+          ],
+          "service4": 143392
+        },
+        "tile-sw": {
+          "after_start_s": 0.4206936,
+          "cold_s": 6.862420267118356,
+          "cycles": 10517340,
+          "ops": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "routed_guest_s": [
+            0.14182632779541468,
+            0.14808414575386578,
+            0.15330075016047034
+          ],
+          "search": [
+            2517918,
+            2462479,
+            2411326,
+            2358680
+          ],
+          "service4": 320557
+        },
+        "wired": {
+          "after_start_s": 0.1957422,
+          "cold_s": 5.200147324028788,
+          "cycles": 4893555,
+          "ops": [
+            11520,
+            11520,
+            11520,
+            11520
+          ],
+          "routed_guest_s": [
+            0.06795679563251154,
+            0.06413492933647277,
+            0.0673695716613565
+          ],
+          "search": [
+            1226775,
+            1171336,
+            1120183,
+            1067537
+          ],
+          "service4": 125691
+        },
+        "wired-generic": {
+          "after_start_s": 0.19575556,
+          "cold_s": 5.200160684028789,
+          "cycles": 4893889,
+          "ops": [
+            11520,
+            11520,
+            11520,
+            11520
+          ],
+          "routed_guest_s": [
+            0.0679614338903305,
+            0.06413930674030259,
+            0.06737416983935489
+          ],
+          "search": [
+            1226775,
+            1171336,
+            1120183,
+            1067537
+          ],
+          "service4": 125782
+        },
+        "wired-sw": {
+          "after_start_s": 0.42069372,
+          "cold_s": 5.425098844028788,
+          "cycles": 10517343,
+          "ops": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "routed_guest_s": [
+            0.14605433654020972,
+            0.1378402919988529,
+            0.14479226103018483
+          ],
+          "search": [
+            2517918,
+            2462479,
+            2411326,
+            2358680
+          ],
+          "service4": 320557
+        }
+      },
+      "free_guest_deficit_s": 51.47917060866607,
+      "gates": {
+        "faster": false,
+        "paid": false,
+        "test": false
+      },
+      "history": [
+        0,
+        1,
+        9,
+        41,
+        105
+      ],
+      "marginals": [
+        {
+          "base": 1171336,
+          "current": 1094536,
+          "delta": 76800,
+          "g": 1,
+          "g1": 1094536,
+          "net_s": -8.019547623023023,
+          "previous": 1171336,
+          "repeat_search_minimum": 2612,
+          "saved_s": 0.003072,
+          "setup_s": 8.022619623023022
+        },
+        {
+          "base": 1120183,
+          "current": 964023,
+          "delta": 76800,
+          "g": 2,
+          "g1": 1040823,
+          "net_s": -7.317212666680619,
+          "previous": 1040823,
+          "repeat_search_minimum": 2383,
+          "saved_s": 0.003072,
+          "setup_s": 7.320284666680619
+        },
+        {
+          "base": 1067537,
+          "current": 832017,
+          "delta": 76800,
+          "g": 3,
+          "g1": 988177,
+          "net_s": -26.106338665964213,
+          "previous": 908817,
+          "repeat_search_minimum": 8500,
+          "saved_s": 0.003072,
+          "setup_s": 26.109410665964212
+        }
+      ],
+      "native_s": 6.09375e-06,
+      "pack_only_deficit_s": 0.8144393630435753,
+      "quality": {
+        "design_n": 512,
+        "design_unique_inputs": 512,
+        "history": [
+          0,
+          1,
+          9,
+          41,
+          105
+        ],
+        "limitations": [
+          "One ordered history per supplied split. Repeated images and stages are not independent trials.",
+          "The public Pulse data have been studied before. These counts describe the supplied rows only.",
+          "The fixed comparison sees every design window, including future windows. It tests quality with extra search.",
+          "Feature overlap here excludes fitting and service inputs. Writer independence needs separate evidence.",
+          "Prediction accuracy alone establishes no timing, resource or recursive benefit."
+        ],
+        "overlap": {
+          "test": {
+            "n": 312,
+            "rows_seen_in_design": 0,
+            "unique_inputs": 312
+          },
+          "validation": null
+        },
+        "stages": [
+          {
+            "design_correct": 389,
+            "fixed_design_correct": 389,
+            "fixed_mask": 0,
+            "fixed_scores": [
+              [
+                0,
+                389
+              ]
+            ],
+            "mask": 0,
+            "step": 0,
+            "test": {
+              "baseline_correct": 230,
+              "classes": [
+                {
+                  "baseline_correct": 23,
+                  "correct": 23,
+                  "digit": 0,
+                  "fixed_correct": 23,
+                  "n": 23
+                },
+                {
+                  "baseline_correct": 26,
+                  "correct": 26,
+                  "digit": 1,
+                  "fixed_correct": 26,
+                  "n": 37
+                },
+                {
+                  "baseline_correct": 17,
+                  "correct": 17,
+                  "digit": 2,
+                  "fixed_correct": 17,
+                  "n": 28
+                },
+                {
+                  "baseline_correct": 31,
+                  "correct": 31,
+                  "digit": 3,
+                  "fixed_correct": 31,
+                  "n": 36
+                },
+                {
+                  "baseline_correct": 26,
+                  "correct": 26,
+                  "digit": 4,
+                  "fixed_correct": 26,
+                  "n": 30
+                },
+                {
+                  "baseline_correct": 25,
+                  "correct": 25,
+                  "digit": 5,
+                  "fixed_correct": 25,
+                  "n": 37
+                },
+                {
+                  "baseline_correct": 19,
+                  "correct": 19,
+                  "digit": 6,
+                  "fixed_correct": 19,
+                  "n": 28
+                },
+                {
+                  "baseline_correct": 22,
+                  "correct": 22,
+                  "digit": 7,
+                  "fixed_correct": 22,
+                  "n": 27
+                },
+                {
+                  "baseline_correct": 25,
+                  "correct": 25,
+                  "digit": 8,
+                  "fixed_correct": 25,
+                  "n": 37
+                },
+                {
+                  "baseline_correct": 16,
+                  "correct": 16,
+                  "digit": 9,
+                  "fixed_correct": 16,
+                  "n": 29
+                }
+              ],
+              "correct": 230,
+              "fixed_correct": 230,
+              "fixed_predictions": "328081324327403141873999261766622811433385231895664731496540158456046878335485785327183373373809533070159520957933582758769687496403341775036558367053154881838704050013438167143608181181609713601331383185644727103975751424792340752806238579532843058980430637155033306448704330878141198632311650829251808851307425",
+              "n": 312,
+              "predictions": "328081324327403141873999261766622811433385231895664731496540158456046878335485785327183373373809533070159520957933582758769687496403341775036558367053154881838704050013438167143608181181609713601331383185644727103975751424792340752806238579532843058980430637155033306448704330878141198632311650829251808851307425",
+              "vs_baseline": {
+                "both_correct": 230,
+                "both_wrong": 82,
+                "disagree": 0,
+                "gain": 0,
+                "loss": 0
+              },
+              "vs_fixed": {
+                "both_correct": 230,
+                "both_wrong": 82,
+                "disagree": 0,
+                "gain": 0,
+                "loss": 0
+              }
+            },
+            "validation": null
+          },
+          {
+            "design_correct": 377,
+            "fixed_design_correct": 377,
+            "fixed_mask": 1,
+            "fixed_scores": [
+              [
+                1,
+                377
+              ],
+              [
+                2,
+                365
+              ],
+              [
+                4,
+                368
+              ],
+              [
+                8,
+                374
+              ],
+              [
+                16,
+                374
+              ],
+              [
+                32,
+                370
+              ],
+              [
+                64,
+                373
+              ],
+              [
+                128,
+                377
+              ]
+            ],
+            "mask": 1,
+            "step": 1,
+            "test": {
+              "baseline_correct": 230,
+              "classes": [
+                {
+                  "baseline_correct": 23,
+                  "correct": 23,
+                  "digit": 0,
+                  "fixed_correct": 23,
+                  "n": 23
+                },
+                {
+                  "baseline_correct": 26,
+                  "correct": 26,
+                  "digit": 1,
+                  "fixed_correct": 26,
+                  "n": 37
+                },
+                {
+                  "baseline_correct": 17,
+                  "correct": 17,
+                  "digit": 2,
+                  "fixed_correct": 17,
+                  "n": 28
+                },
+                {
+                  "baseline_correct": 31,
+                  "correct": 30,
+                  "digit": 3,
+                  "fixed_correct": 30,
+                  "n": 36
+                },
+                {
+                  "baseline_correct": 26,
+                  "correct": 24,
+                  "digit": 4,
+                  "fixed_correct": 24,
+                  "n": 30
+                },
+                {
+                  "baseline_correct": 25,
+                  "correct": 24,
+                  "digit": 5,
+                  "fixed_correct": 24,
+                  "n": 37
+                },
+                {
+                  "baseline_correct": 19,
+                  "correct": 18,
+                  "digit": 6,
+                  "fixed_correct": 18,
+                  "n": 28
+                },
+                {
+                  "baseline_correct": 22,
+                  "correct": 18,
+                  "digit": 7,
+                  "fixed_correct": 18,
+                  "n": 27
+                },
+                {
+                  "baseline_correct": 25,
+                  "correct": 24,
+                  "digit": 8,
+                  "fixed_correct": 24,
+                  "n": 37
+                },
+                {
+                  "baseline_correct": 16,
+                  "correct": 12,
+                  "digit": 9,
+                  "fixed_correct": 12,
+                  "n": 29
+                }
+              ],
+              "correct": 216,
+              "fixed_correct": 216,
+              "fixed_predictions": "228087324327403141853799261766625811433385331095264838496549158456046877335485787321183373571809532070155120957533882753766687696403641770037558017083154851838704050013439187143678381181608815601321373182649727103975751424192340752800238579532843058980430671155033906448700330618161197602311650825251802801307425",
+              "n": 312,
+              "predictions": "228087324327403141853799261766625811433385331095264838496549158456046877335485787321183373571809532070155120957533882753766687696403641770037558017083154851838704050013439187143678381181608815601321373182649727103975751424192340752800238579532843058980430671155033906448700330618161197602311650825251802801307425",
+              "vs_baseline": {
+                "both_correct": 206,
+                "both_wrong": 72,
+                "disagree": 56,
+                "gain": 10,
+                "loss": 24
+              },
+              "vs_fixed": {
+                "both_correct": 216,
+                "both_wrong": 96,
+                "disagree": 0,
+                "gain": 0,
+                "loss": 0
+              }
+            },
+            "validation": null
+          },
+          {
+            "design_correct": 374,
+            "fixed_design_correct": 374,
+            "fixed_mask": 9,
+            "fixed_scores": [
+              [
+                3,
+                356
+              ],
+              [
+                5,
+                366
+              ],
+              [
+                6,
+                347
+              ],
+              [
+                9,
+                374
+              ],
+              [
+                10,
+                354
+              ],
+              [
+                12,
+                345
+              ],
+              [
+                17,
+                366
+              ],
+              [
+                18,
+                364
+              ],
+              [
+                20,
+                350
+              ],
+              [
+                24,
+                363
+              ],
+              [
+                33,
+                369
+              ],
+              [
+                34,
+                359
+              ],
+              [
+                36,
+                356
+              ],
+              [
+                40,
+                363
+              ],
+              [
+                48,
+                349
+              ],
+              [
+                65,
+                371
+              ],
+              [
+                66,
+                360
+              ],
+              [
+                68,
+                368
+              ],
+              [
+                72,
+                372
+              ],
+              [
+                80,
+                364
+              ],
+              [
+                96,
+                374
+              ],
+              [
+                129,
+                368
+              ],
+              [
+                130,
+                364
+              ],
+              [
+                132,
+                365
+              ],
+              [
+                136,
+                368
+              ],
+              [
+                144,
+                367
+              ],
+              [
+                160,
+                373
+              ],
+              [
+                192,
+                354
+              ]
+            ],
+            "mask": 9,
+            "step": 2,
+            "test": {
+              "baseline_correct": 230,
+              "classes": [
+                {
+                  "baseline_correct": 23,
+                  "correct": 23,
+                  "digit": 0,
+                  "fixed_correct": 23,
+                  "n": 23
+                },
+                {
+                  "baseline_correct": 26,
+                  "correct": 23,
+                  "digit": 1,
+                  "fixed_correct": 23,
+                  "n": 37
+                },
+                {
+                  "baseline_correct": 17,
+                  "correct": 17,
+                  "digit": 2,
+                  "fixed_correct": 17,
+                  "n": 28
+                },
+                {
+                  "baseline_correct": 31,
+                  "correct": 30,
+                  "digit": 3,
+                  "fixed_correct": 30,
+                  "n": 36
+                },
+                {
+                  "baseline_correct": 26,
+                  "correct": 23,
+                  "digit": 4,
+                  "fixed_correct": 23,
+                  "n": 30
+                },
+                {
+                  "baseline_correct": 25,
+                  "correct": 20,
+                  "digit": 5,
+                  "fixed_correct": 20,
+                  "n": 37
+                },
+                {
+                  "baseline_correct": 19,
+                  "correct": 19,
+                  "digit": 6,
+                  "fixed_correct": 19,
+                  "n": 28
+                },
+                {
+                  "baseline_correct": 22,
+                  "correct": 17,
+                  "digit": 7,
+                  "fixed_correct": 17,
+                  "n": 27
+                },
+                {
+                  "baseline_correct": 25,
+                  "correct": 26,
+                  "digit": 8,
+                  "fixed_correct": 26,
+                  "n": 37
+                },
+                {
+                  "baseline_correct": 16,
+                  "correct": 12,
+                  "digit": 9,
+                  "fixed_correct": 12,
+                  "n": 29
+                }
+              ],
+              "correct": 210,
+              "fixed_correct": 210,
+              "fixed_predictions": "228087324327403147883899261766622811433385931095664738496545158496046877335485787321183773573309532070169520957533882798766611696403641772038558017083154857838704090013438187143898381181608813601351373182649727103973751474792340702800238579532843058980430671152033306488700336818161197602311650825231802858367425",
+              "n": 312,
+              "predictions": "228087324327403147883899261766622811433385931095664738496545158496046877335485787321183773573309532070169520957533882798766611696403641772038558017083154857838704090013438187143898381181608813601351373182649727103973751474792340702800238579532843058980430671152033306488700336818161197602311650825231802858367425",
+              "vs_baseline": {
+                "both_correct": 199,
+                "both_wrong": 71,
+                "disagree": 63,
+                "gain": 11,
+                "loss": 31
+              },
+              "vs_fixed": {
+                "both_correct": 210,
+                "both_wrong": 102,
+                "disagree": 0,
+                "gain": 0,
+                "loss": 0
+              }
+            },
+            "validation": null
+          },
+          {
+            "design_correct": 372,
+            "fixed_design_correct": 374,
+            "fixed_mask": 97,
+            "fixed_scores": [
+              [
+                7,
+                348
+              ],
+              [
+                11,
+                350
+              ],
+              [
+                13,
+                351
+              ],
+              [
+                14,
+                340
+              ],
+              [
+                19,
+                354
+              ],
+              [
+                21,
+                361
+              ],
+              [
+                22,
+                350
+              ],
+              [
+                25,
+                363
+              ],
+              [
+                26,
+                357
+              ],
+              [
+                28,
+                347
+              ],
+              [
+                35,
+                345
+              ],
+              [
+                37,
+                365
+              ],
+              [
+                38,
+                349
+              ],
+              [
+                41,
+                372
+              ],
+              [
+                42,
+                357
+              ],
+              [
+                44,
+                354
+              ],
+              [
+                49,
+                360
+              ],
+              [
+                50,
+                347
+              ],
+              [
+                52,
+                339
+              ],
+              [
+                56,
+                352
+              ],
+              [
+                67,
+                354
+              ],
+              [
+                69,
+                367
+              ],
+              [
+                70,
+                363
+              ],
+              [
+                73,
+                366
+              ],
+              [
+                74,
+                361
+              ],
+              [
+                76,
+                360
+              ],
+              [
+                81,
+                367
+              ],
+              [
+                82,
+                360
+              ],
+              [
+                84,
+                363
+              ],
+              [
+                88,
+                368
+              ],
+              [
+                97,
+                374
+              ],
+              [
+                98,
+                359
+              ],
+              [
+                100,
+                364
+              ],
+              [
+                104,
+                369
+              ],
+              [
+                112,
+                352
+              ],
+              [
+                131,
+                350
+              ],
+              [
+                133,
+                365
+              ],
+              [
+                134,
+                364
+              ],
+              [
+                137,
+                372
+              ],
+              [
+                138,
+                366
+              ],
+              [
+                140,
+                360
+              ],
+              [
+                145,
+                370
+              ],
+              [
+                146,
+                360
+              ],
+              [
+                148,
+                361
+              ],
+              [
+                152,
+                365
+              ],
+              [
+                161,
+                369
+              ],
+              [
+                162,
+                357
+              ],
+              [
+                164,
+                365
+              ],
+              [
+                168,
+                364
+              ],
+              [
+                176,
+                352
+              ],
+              [
+                193,
+                355
+              ],
+              [
+                194,
+                347
+              ],
+              [
+                196,
+                354
+              ],
+              [
+                200,
+                357
+              ],
+              [
+                208,
+                359
+              ],
+              [
+                224,
+                365
+              ]
+            ],
+            "mask": 41,
+            "step": 3,
+            "test": {
+              "baseline_correct": 230,
+              "classes": [
+                {
+                  "baseline_correct": 23,
+                  "correct": 23,
+                  "digit": 0,
+                  "fixed_correct": 23,
+                  "n": 23
+                },
+                {
+                  "baseline_correct": 26,
+                  "correct": 24,
+                  "digit": 1,
+                  "fixed_correct": 26,
+                  "n": 37
+                },
+                {
+                  "baseline_correct": 17,
+                  "correct": 19,
+                  "digit": 2,
+                  "fixed_correct": 18,
+                  "n": 28
+                },
+                {
+                  "baseline_correct": 31,
+                  "correct": 29,
+                  "digit": 3,
+                  "fixed_correct": 29,
+                  "n": 36
+                },
+                {
+                  "baseline_correct": 26,
+                  "correct": 23,
+                  "digit": 4,
+                  "fixed_correct": 23,
+                  "n": 30
+                },
+                {
+                  "baseline_correct": 25,
+                  "correct": 21,
+                  "digit": 5,
+                  "fixed_correct": 22,
+                  "n": 37
+                },
+                {
+                  "baseline_correct": 19,
+                  "correct": 19,
+                  "digit": 6,
+                  "fixed_correct": 19,
+                  "n": 28
+                },
+                {
+                  "baseline_correct": 22,
+                  "correct": 17,
+                  "digit": 7,
+                  "fixed_correct": 23,
+                  "n": 27
+                },
+                {
+                  "baseline_correct": 25,
+                  "correct": 22,
+                  "digit": 8,
+                  "fixed_correct": 20,
+                  "n": 37
+                },
+                {
+                  "baseline_correct": 16,
+                  "correct": 12,
+                  "digit": 9,
+                  "fixed_correct": 12,
+                  "n": 29
+                }
+              ],
+              "correct": 209,
+              "fixed_correct": 215,
+              "fixed_predictions": "228087326327403147873993261776605811433325231065661231496549158456046877325480796321183373573209534070155520957933882153766617696403341775078553017053154887831704050013438167745628381181609713601351373185646727103175751424192340782806338579632849058980430671155037966443700330678151193602311650829251802801307425",
+              "n": 312,
+              "predictions": "328087324327403147883893261766622811433325731595664931496545158456046870325485787321153973573809532070169520957933882793766617696403341772078553017053154857831704090013438165145688381181608813601351373182646727103975751474792340702806238579532843058980430671155033306488700333218151193602311650829231802851307425",
+              "vs_baseline": {
+                "both_correct": 201,
+                "both_wrong": 74,
+                "disagree": 59,
+                "gain": 8,
+                "loss": 29
+              },
+              "vs_fixed": {
+                "both_correct": 193,
+                "both_wrong": 81,
+                "disagree": 51,
+                "gain": 16,
+                "loss": 22
+              }
+            },
+            "validation": null
+          },
+          {
+            "design_correct": 375,
+            "fixed_design_correct": 375,
+            "fixed_mask": 105,
+            "fixed_scores": [
+              [
+                15,
+                345
+              ],
+              [
+                23,
+                354
+              ],
+              [
+                27,
+                352
+              ],
+              [
+                29,
+                351
+              ],
+              [
+                30,
+                350
+              ],
+              [
+                39,
+                354
+              ],
+              [
+                43,
+                352
+              ],
+              [
+                45,
+                365
+              ],
+              [
+                46,
+                347
+              ],
+              [
+                51,
+                347
+              ],
+              [
+                53,
+                354
+              ],
+              [
+                54,
+                341
+              ],
+              [
+                57,
+                353
+              ],
+              [
+                58,
+                351
+              ],
+              [
+                60,
+                338
+              ],
+              [
+                71,
+                345
+              ],
+              [
+                75,
+                354
+              ],
+              [
+                77,
+                360
+              ],
+              [
+                78,
+                354
+              ],
+              [
+                83,
+                351
+              ],
+              [
+                85,
+                363
+              ],
+              [
+                86,
+                353
+              ],
+              [
+                89,
+                367
+              ],
+              [
+                90,
+                365
+              ],
+              [
+                92,
+                362
+              ],
+              [
+                99,
+                351
+              ],
+              [
+                101,
+                367
+              ],
+              [
+                102,
+                348
+              ],
+              [
+                105,
+                375
+              ],
+              [
+                106,
+                365
+              ],
+              [
+                108,
+                356
+              ],
+              [
+                113,
+                361
+              ],
+              [
+                114,
+                353
+              ],
+              [
+                116,
+                351
+              ],
+              [
+                120,
+                358
+              ],
+              [
+                135,
+                357
+              ],
+              [
+                139,
+                360
+              ],
+              [
+                141,
+                361
+              ],
+              [
+                142,
+                352
+              ],
+              [
+                147,
+                358
+              ],
+              [
+                149,
+                362
+              ],
+              [
+                150,
+                350
+              ],
+              [
+                153,
+                370
+              ],
+              [
+                154,
+                368
+              ],
+              [
+                156,
+                356
+              ],
+              [
+                163,
+                353
+              ],
+              [
+                165,
+                368
+              ],
+              [
+                166,
+                357
+              ],
+              [
+                169,
+                368
+              ],
+              [
+                170,
+                360
+              ],
+              [
+                172,
+                361
+              ],
+              [
+                177,
+                354
+              ],
+              [
+                178,
+                347
+              ],
+              [
+                180,
+                351
+              ],
+              [
+                184,
+                352
+              ],
+              [
+                195,
+                349
+              ],
+              [
+                197,
+                360
+              ],
+              [
+                198,
+                350
+              ],
+              [
+                201,
+                359
+              ],
+              [
+                202,
+                357
+              ],
+              [
+                204,
+                356
+              ],
+              [
+                209,
+                360
+              ],
+              [
+                210,
+                353
+              ],
+              [
+                212,
+                363
+              ],
+              [
+                216,
+                357
+              ],
+              [
+                225,
+                365
+              ],
+              [
+                226,
+                355
+              ],
+              [
+                228,
+                362
+              ],
+              [
+                232,
+                365
+              ],
+              [
+                240,
+                354
+              ]
+            ],
+            "mask": 105,
+            "step": 4,
+            "test": {
+              "baseline_correct": 230,
+              "classes": [
+                {
+                  "baseline_correct": 23,
+                  "correct": 23,
+                  "digit": 0,
+                  "fixed_correct": 23,
+                  "n": 23
+                },
+                {
+                  "baseline_correct": 26,
+                  "correct": 25,
+                  "digit": 1,
+                  "fixed_correct": 25,
+                  "n": 37
+                },
+                {
+                  "baseline_correct": 17,
+                  "correct": 17,
+                  "digit": 2,
+                  "fixed_correct": 17,
+                  "n": 28
+                },
+                {
+                  "baseline_correct": 31,
+                  "correct": 29,
+                  "digit": 3,
+                  "fixed_correct": 29,
+                  "n": 36
+                },
+                {
+                  "baseline_correct": 26,
+                  "correct": 25,
+                  "digit": 4,
+                  "fixed_correct": 25,
+                  "n": 30
+                },
+                {
+                  "baseline_correct": 25,
+                  "correct": 23,
+                  "digit": 5,
+                  "fixed_correct": 23,
+                  "n": 37
+                },
+                {
+                  "baseline_correct": 19,
+                  "correct": 19,
+                  "digit": 6,
+                  "fixed_correct": 19,
+                  "n": 28
+                },
+                {
+                  "baseline_correct": 22,
+                  "correct": 21,
+                  "digit": 7,
+                  "fixed_correct": 21,
+                  "n": 27
+                },
+                {
+                  "baseline_correct": 25,
+                  "correct": 21,
+                  "digit": 8,
+                  "fixed_correct": 21,
+                  "n": 37
+                },
+                {
+                  "baseline_correct": 16,
+                  "correct": 13,
+                  "digit": 9,
+                  "fixed_correct": 13,
+                  "n": 29
+                }
+              ],
+              "correct": 216,
+              "fixed_correct": 216,
+              "fixed_predictions": "328087324327403147883893261716625811433325731595664931496543158456046877325485796321183973573209534070159520957933882793766617696403341775078558017063154857831704090013438167745618381181608713601351373182646727103975751494192340702806338579032843058980490671155033906448700330678151193602311650829251802851307425",
+              "n": 312,
+              "predictions": "328087324327403147883893261716625811433325731595664931496543158456046877325485796321183973573209534070159520957933882793766617696403341775078558017063154857831704090013438167745618381181608713601351373182646727103975751494192340702806338579032843058980490671155033906448700330678151193602311650829251802851307425",
+              "vs_baseline": {
+                "both_correct": 205,
+                "both_wrong": 71,
+                "disagree": 60,
+                "gain": 11,
+                "loss": 25
+              },
+              "vs_fixed": {
+                "both_correct": 216,
+                "both_wrong": 96,
+                "disagree": 0,
+                "gain": 0,
+                "loss": 0
+              }
+            },
+            "validation": null
+          }
+        ]
+      },
+      "rebuilt": {
+        "after_all_routes_s": 78.74453172362404,
+        "after_start_s": 51.830782808666065,
+        "build_s": [
+          51.657841328666066,
+          51.66908341182348,
+          51.105581412692075
+        ],
+        "bytes": 682570,
+        "cold_s": 56.83518793269485,
+        "cycles": 4323537,
+        "guest_s": 0.17294148,
+        "ops": [
+          11520,
+          10240,
+          8960,
+          7680
+        ],
+        "routed_guest_s": [
+          0.06264111765322944,
+          0.06146251410960423,
+          0.062397359643086056
+        ],
+        "search": [
+          1226775,
+          1094536,
+          964023,
+          832017
+        ],
+        "service4": 38002,
+        "software": [
+          2517918,
+          2462479,
+          2411326,
+          2358680
+        ],
+        "transfer_s_at_MBps": {
+          "1": 0.68257,
+          "10": 0.068257,
+          "100": 0.0068257
+        }
+      },
+      "stages": [
+        {
+          "after": 1,
+          "predictions": [
+            8,
+            8,
+            5,
+            7,
+            6,
+            3,
+            1,
+            6,
+            4,
+            3,
+            3,
+            3,
+            3,
+            7,
+            1,
+            7,
+            1,
+            8,
+            7,
+            7,
+            3,
+            6,
+            1,
+            6,
+            0,
+            1,
+            4,
+            2,
+            3,
+            8,
+            1,
+            3
+          ],
+          "scores": [
+            [
+              0,
+              96
+            ],
+            [
+              1,
+              91
+            ],
+            [
+              2,
+              88
+            ],
+            [
+              3,
+              86
+            ],
+            [
+              4,
+              88
+            ],
+            [
+              5,
+              90
+            ],
+            [
+              6,
+              96
+            ],
+            [
+              7,
+              96
+            ]
+          ],
+          "start": 0
+        },
+        {
+          "after": 9,
+          "predictions": [
+            6,
+            4,
+            8,
+            4,
+            4,
+            6,
+            8,
+            3,
+            0,
+            8,
+            7,
+            0,
+            2,
+            4,
+            3,
+            5,
+            1,
+            2,
+            4,
+            6,
+            8,
+            9,
+            2,
+            5,
+            8,
+            5,
+            6,
+            5,
+            4,
+            0,
+            3,
+            3
+          ],
+          "scores": [
+            [
+              1,
+              94
+            ],
+            [
+              2,
+              96
+            ],
+            [
+              3,
+              99
+            ],
+            [
+              4,
+              99
+            ],
+            [
+              5,
+              95
+            ],
+            [
+              6,
+              98
+            ],
+            [
+              7,
+              95
+            ]
+          ],
+          "start": 1
+        },
+        {
+          "after": 41,
+          "predictions": [
+            3,
+            7,
+            1,
+            4,
+            8,
+            3,
+            6,
+            8,
+            6,
+            6,
+            1,
+            6,
+            0,
+            6,
+            4,
+            8,
+            5,
+            4,
+            4,
+            1,
+            3,
+            2,
+            8,
+            5,
+            6,
+            2,
+            6,
+            7,
+            6,
+            4,
+            3,
+            0
+          ],
+          "scores": [
+            [
+              1,
+              88
+            ],
+            [
+              2,
+              89
+            ],
+            [
+              4,
+              88
+            ],
+            [
+              5,
+              92
+            ],
+            [
+              6,
+              90
+            ],
+            [
+              7,
+              87
+            ]
+          ],
+          "start": 9
+        },
+        {
+          "after": 105,
+          "predictions": [
+            4,
+            0,
+            0,
+            1,
+            7,
+            8,
+            4,
+            7,
+            0,
+            4,
+            1,
+            1,
+            8,
+            1,
+            9,
+            2,
+            3,
+            3,
+            0,
+            1,
+            3,
+            4,
+            6,
+            8,
+            2,
+            5,
+            3,
+            3,
+            7,
+            1,
+            9,
+            5
+          ],
+          "scores": [
+            [
+              1,
+              90
+            ],
+            [
+              2,
+              95
+            ],
+            [
+              4,
+              93
+            ],
+            [
+              6,
+              97
+            ],
+            [
+              7,
+              95
+            ]
+          ],
+          "start": 41
+        }
+      ]
+    },
+    "zero": {
+      "difference_s": 41.303123757350775,
+      "fastest_fixed": "split",
+      "fixed": {
+        "bank": {
+          "after_start_s": 0.19831388,
+          "cold_s": 7.1398320050905255,
+          "cycles": 4957847,
+          "ops": [
+            2560,
+            2560,
+            2560,
+            2560
+          ],
+          "routed_guest_s": [
+            0.07055016093149001,
+            0.06779855604389871,
+            0.06548819663220508
+          ],
+          "search": [
+            1214834,
+            1159193,
+            1106112,
+            1053031
+          ],
+          "service4": 149843
+        },
+        "bank-sw": {
+          "after_start_s": 0.42192592,
+          "cold_s": 7.363444045090526,
+          "cycles": 10548148,
+          "ops": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "routed_guest_s": [
+            0.1501001420433455,
+            0.14424592032334563,
+            0.13933047759029288
+          ],
+          "search": [
+            2526783,
+            2471142,
+            2418061,
+            2364980
+          ],
+          "service4": 320614
+        },
+        "split": {
+          "after_start_s": 0.17990512,
+          "cold_s": 14.965852994824518,
+          "cycles": 4497628,
+          "ops": [
+            2560,
+            2560,
+            2560,
+            2560
+          ],
+          "routed_guest_s": [
+            0.07754360181383543,
+            0.07816876948130969,
+            0.07847012051531428
+          ],
+          "search": [
+            1234039,
+            1131038,
+            1028037,
+            925036
+          ],
+          "service4": 43793
+        },
+        "split-sw": {
+          "after_start_s": 0.42192592,
+          "cold_s": 15.207873794824517,
+          "cycles": 10548148,
+          "ops": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "routed_guest_s": [
+            0.18186061372470214,
+            0.183326800141483,
+            0.1840335494116835
+          ],
+          "search": [
+            2526783,
+            2471142,
+            2418061,
+            2364980
+          ],
+          "service4": 320614
+        },
+        "tile": {
+          "after_start_s": 0.19344988,
+          "cold_s": 6.635176547118356,
+          "cycles": 4836247,
+          "ops": [
+            5120,
+            5120,
+            5120,
+            5120
+          ],
+          "routed_guest_s": [
+            0.06521678982723682,
+            0.06809435709501604,
+            0.0704931373390348
+          ],
+          "search": [
+            1189234,
+            1133593,
+            1080512,
+            1027431
+          ],
+          "service4": 143443
+        },
+        "tile-sw": {
+          "after_start_s": 0.42192592,
+          "cold_s": 6.863652587118356,
+          "cycles": 10548148,
+          "ops": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "routed_guest_s": [
+            0.1422417736692498,
+            0.14851792238962966,
+            0.1537498075752676
+          ],
+          "search": [
+            2526783,
+            2471142,
+            2418061,
+            2364980
+          ],
+          "service4": 320614
+        },
+        "wired": {
+          "after_start_s": 0.19697468,
+          "cold_s": 5.201379804028789,
+          "cycles": 4924367,
+          "ops": [
+            11520,
+            11520,
+            11520,
+            11520
+          ],
+          "routed_guest_s": [
+            0.0683846818598103,
+            0.06453875139277242,
+            0.06779376046520763
+          ],
+          "search": [
+            1235640,
+            1179999,
+            1126918,
+            1073837
+          ],
+          "service4": 125750
+        },
+        "wired-generic": {
+          "after_start_s": 0.19698788,
+          "cold_s": 5.201393004028788,
+          "cycles": 4924697,
+          "ops": [
+            11520,
+            11520,
+            11520,
+            11520
+          ],
+          "routed_guest_s": [
+            0.06838926456963143,
+            0.06454307637260427,
+            0.06779830357520604
+          ],
+          "search": [
+            1235640,
+            1179999,
+            1126918,
+            1073837
+          ],
+          "service4": 125839
+        },
+        "wired-sw": {
+          "after_start_s": 0.42192604,
+          "cold_s": 5.426331164028788,
+          "cycles": 10548151,
+          "ops": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "routed_guest_s": [
+            0.14648216721951063,
+            0.13824406163115457,
+            0.14521639476603598
+          ],
+          "search": [
+            2526783,
+            2471142,
+            2418061,
+            2364980
+          ],
+          "service4": 320614
+        }
+      },
+      "free_guest_deficit_s": 41.12894883735078,
+      "gates": {
+        "faster": false,
+        "paid": false
+      },
+      "history": [
+        0,
+        1,
+        3,
+        7,
+        15
+      ],
+      "marginals": [
+        {
+          "base": 1179999,
+          "current": 1103199,
+          "delta": 76800,
+          "g": 1,
+          "g1": 1103199,
+          "net_s": -8.019547623023023,
+          "previous": 1179999,
+          "repeat_search_minimum": 2612,
+          "saved_s": 0.003072,
+          "setup_s": 8.022619623023022
+        },
+        {
+          "base": 1126918,
+          "current": 970758,
+          "delta": 76800,
+          "g": 2,
+          "g1": 1047558,
+          "net_s": -7.39435275103611,
+          "previous": 1047558,
+          "repeat_search_minimum": 2409,
+          "saved_s": 0.003072,
+          "setup_s": 7.397424751036111
+        },
+        {
+          "base": 1073837,
+          "current": 838317,
+          "delta": 76800,
+          "g": 3,
+          "g1": 994477,
+          "net_s": -16.519549333214716,
+          "previous": 915117,
+          "repeat_search_minimum": 5379,
+          "saved_s": 0.003072,
+          "setup_s": 16.522621333214715
+        }
+      ],
+      "pack_only_deficit_s": 0.8719219641566845,
+      "rebuilt": {
+        "after_all_routes_s": 68.69870550237717,
+        "after_start_s": 41.483028877350776,
+        "build_s": [
+          41.30885395735078,
+          40.27381324909203,
+          39.78097362235695
+        ],
+        "bytes": 679790,
+        "cold_s": 46.48743400137956,
+        "cycles": 4354373,
+        "guest_s": 0.17417492,
+        "ops": [
+          11520,
+          10240,
+          8960,
+          7680
+        ],
+        "routed_guest_s": [
+          0.06363759286706872,
+          0.06273844778742765,
+          0.063817395270732
+        ],
+        "search": [
+          1235640,
+          1103199,
+          970758,
+          838317
+        ],
+        "service4": 38073,
+        "software": [
+          2526783,
+          2471142,
+          2418061,
+          2364980
+        ],
+        "transfer_s_at_MBps": {
+          "1": 0.67979,
+          "10": 0.067979,
+          "100": 0.0067979
+        }
+      },
+      "stages": [
+        {
+          "after": 1,
+          "predictions": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "scores": [
+            [
+              0,
+              128
+            ],
+            [
+              1,
+              128
+            ],
+            [
+              2,
+              128
+            ],
+            [
+              3,
+              128
+            ],
+            [
+              4,
+              128
+            ],
+            [
+              5,
+              128
+            ],
+            [
+              6,
+              128
+            ],
+            [
+              7,
+              128
+            ]
+          ],
+          "start": 0
+        },
+        {
+          "after": 3,
+          "predictions": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "scores": [
+            [
+              1,
+              128
+            ],
+            [
+              2,
+              128
+            ],
+            [
+              3,
+              128
+            ],
+            [
+              4,
+              128
+            ],
+            [
+              5,
+              128
+            ],
+            [
+              6,
+              128
+            ],
+            [
+              7,
+              128
+            ]
+          ],
+          "start": 1
+        },
+        {
+          "after": 7,
+          "predictions": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "scores": [
+            [
+              2,
+              128
+            ],
+            [
+              3,
+              128
+            ],
+            [
+              4,
+              128
+            ],
+            [
+              5,
+              128
+            ],
+            [
+              6,
+              128
+            ],
+            [
+              7,
+              128
+            ]
+          ],
+          "start": 3
+        },
+        {
+          "after": 15,
+          "predictions": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "scores": [
+            [
+              3,
+              128
+            ],
+            [
+              4,
+              128
+            ],
+            [
+              5,
+              128
+            ],
+            [
+              6,
+              128
+            ],
+            [
+              7,
+              128
+            ]
+          ],
+          "start": 7
+        }
+      ]
+    }
+  },
+  "firmware_s": {
+    "bank": 0.3236475409939885,
+    "split": 0.26777170796412975,
+    "tile": 0.25941170810256153,
+    "wired": 0.10336499998811632
+  },
+  "host": "d382bded4b1d9358a1d08eb9e5b75573b1359684895a086554e3867be75acba5",
+  "passed": false,
+  "protocol": "73602fe3baf248a0642f2c596ef98f297ed3322035aac2e2ed1c3ad862ee30a3",
+  "workload": {
+    "bitstreams": 45,
+    "boards": 15,
+    "commands": 244,
+    "forks": 57,
+    "host_job_s": 454.8603097080486,
+    "peak_job_bytes": 306659328,
+    "simulator_s": 131.33076833374798
+  }
+}
