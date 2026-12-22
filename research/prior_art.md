@@ -320,3 +320,50 @@ inequalities for three independently variable intervals and the
 sensitivity to a second set of host charges. Linear comparison itself
 is elementary. The arithmetic supplies a checkable instrument for this
 experiment. We make no priority claim.
+
+## 22 December 2026 UTC · When is a faster circuit worth the wait?
+
+This pass tested the closest alternative explanation for the timing
+result. An ordinary scheduling effect can explain why it pays to wait
+even if the hardware has no influence on what comes next. The main
+experiment fixes the choices in advance. Only the separate deadline
+experiment lets elapsed time change the available choice.
+
+Searches included “optimal placement-aware trace-based scheduling
+hardware reconfigurations”, “dynamic circuit specialization break-even
+cost reconfiguration caching accelerator scheduling online” and
+“自设计 芯片 自举 运行 搜索 处理器 自动设计 自我进化 专用 协同设计 处理器 加速器”.
+The following papers inform the interpretation. We did not use their
+software or reproduce their performance claims. No priority claim
+depends on this search.
+
+* [Cheng et al., IJCAI 2024](https://www.ijcai.org/proceedings/2024/425),
+  pp. 3843–3853. The QiMeng work motivated our question. The earlier
+  [one-bit check](../fixtures/qimeng-bit88/README.md) is separate from
+  the PicoRV32 handwriting study. Cite the team for processor design
+  from examples. Our new scheduling results use none of those timings.
+* [Huynh and Mitra, DATE 2009](https://www.comp.nus.edu.sg/~tulika/date09.pdf),
+  abstract and §I. Their real-time embedded system already has to
+  choose where custom instructions are worth reconfiguring under
+  deadlines. The fact that an instruction speeds an individual task
+  cannot establish an improvement to the schedule.
+* [Sim, Wong and Teich, FCCM 2009](https://www.comp.nus.edu.sg/~wongwf/papers/FCCM09.pdf),
+  abstract and introduction. Known execution traces and placement
+  already support optimizing when to configure FPGA accelerators.
+  Our enumeration of 34 schedules is a small offline comparison.
+  The two examples on page 10 ask what the machine can decide with
+  the same information about the present and total work.
+* [Valente et al., Journal of Systems Architecture 168 (2025), 103570](https://doi.org/10.1016/j.sysarc.2025.103570),
+  abstract. Contention can change reconfiguration delay on a Zynq
+  UltraScale+ platform. We have no measurement of simultaneous reading
+  and construction on a board. Transfer times and overlap in the paper
+  are assumptions, with a separate charge for the temporary reload.
+* [Borodin, Linial and Saks, JACM 39 (1992)](https://www.cs.huji.ac.il/~nati/PAPERS/bls_online.pdf),
+  introduction and task-system definition. A switching cost makes
+  information about future requests valuable in many settings. Our
+  example quantifies one mechanism in the measured program. It supplies
+  neither a general lower bound for online scheduling nor a new online
+  algorithm.
+
+The [review](../journal/REVIEW.md) explains which results change with
+the starting circuit, price, program, overlap and number of switches.

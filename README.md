@@ -1,5 +1,26 @@
 # Can a processor help design its own successor?
 
+**[When is a faster circuit worth the wait?](output/pdf/when.pdf)** · [Methods and data](journal/README.md) · [Review](journal/REVIEW.md) · [Independent arithmetic checks](output/journal/evidence.zip) · [Figures](output/journal/figures.zip)
+
+A simulated processor chose rules for reading handwriting. Building
+each new rule into a circuit saved about **2.67 milliseconds** on the
+next search. Preparing the file took seconds. We measured 40 builds,
+priced 34 ways to run the complete job and asked when reading between
+searches could repay that delay.
+
+Page 10 holds the amount of work waiting now and the total work fixed.
+The timing of the next delivery can reverse the best decision today,
+even when each circuit takes the same time to build. That example
+assumes nearly all construction can overlap with reading and permits
+one switch per round. Allow an extra return to the programmable
+processor and the conflict disappears at the measured prices.
+
+This 13-page article is an exploratory systems study. The long workloads
+are projections. No physical board, outside replication or journal review.
+Run `make journal-audit` for offline replay.
+
+## Earlier program overview
+
 **[Read the full 28-page research paper](output/pdf/successor.pdf)** · [Download the interactive figure](https://github.com/CheickDiakite-yikes/recursive-hardware/raw/refs/heads/main/flagship/figure.html) · [Reproduce the results](flagship/README.md) · [Read the full-paper review](flagship/READER_REVIEW.md)
 
 A simulated processor chose a circuit that helped it find the next
@@ -18,8 +39,9 @@ we found that only one program prepared a list of rules while we timed
 reading. We ran a [new test](flagship/matched/README.md) with the same
 drawings and three ways to record a score. With each processor's best
 tested routine, the custom circuit went from slower to faster in all
-nine batches. This measures reading alone. We have yet to run the full
-schedules with those programs. Pages 15 and 24 show what changed.
+nine batches. Pages 15 and 24 show what changed. The [follow-up
+experiment](journal/README.md) measures those routines inside complete
+jobs, including the cases where the circuit lacks a rule.
 
 The paper brings together 14 reports, a new comparison and a separate
 mathematical study of changing a design in limited space. The processor

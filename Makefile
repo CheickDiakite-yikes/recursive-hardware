@@ -2,7 +2,7 @@ SHELL := /bin/sh
 .DEFAULT_GOAL := env
 export PYTHONDONTWRITEBYTECODE := 1
 TAG ?= local
-.PHONY: journal journal-audit journal-paper
+.PHONY: journal journal-audit journal-paper journal-figures
 journal:
 	python3 -B -m journal.inputs.build
 	python3 -B -m journal.compare
@@ -32,6 +32,8 @@ journal-audit: journal
 	python3 -B -m journal.longer.check
 	python3 -B -m journal.deadline.study
 	python3 -B -m journal.deadline.dense
+journal-figures:
+	$(REPORT_PY) -B -m journal.figures
 journal-paper:
 	$(REPORT_PY) -B -m journal.paper
 	python3 -B -m journal.supplement.make

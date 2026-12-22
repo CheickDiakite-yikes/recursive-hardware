@@ -1,5 +1,18 @@
 # Reproduction manifest
 
+## When is a faster circuit worth the wait?
+
+[Article](output/pdf/when.pdf) · [Study and protocols](journal/README.md) · [Price controls](journal/MECHANISM.md) · [Adversarial review](journal/REVIEW.md)
+
+| Command | Outputs and checks |
+|---|---|
+| `make journal` | Recompute schedule costs, exact intervals, two independent arithmetic checks, parameter bounds and 123 manuscript checks. |
+| `make journal-audit` | Add archived build times, all 390 primary launches, 288 extra-batch runs, 64 and 260 changed-program launches, the saved-state deadline experiment, and rejection controls. |
+| `make journal-paper REPORT_PY=python3` | Regenerate [the PDF](output/pdf/when.pdf) and [standalone arithmetic supplement](output/journal/evidence.zip). |
+| `make journal-figures REPORT_PY=python3` | Regenerate [eight vector drawings with captions](output/journal/figures.zip). |
+| `python3 -B -m journal.mechanism` | Verify [the equal-price experiment](journal/mechanism.json), multi-seed prices and the continuous bound in Figure 7. |
+| `python3 -B -m journal.deadline.dense` | Check every tick of the new fork and reject [the original faulty run](journal/deadline/rejected.zip). |
+
 ## Integrated paper
 
 [Paper](output/pdf/successor.pdf) · [Methods](flagship/README.md) · [Full review](flagship/READER_REVIEW.md) · [Earlier objections](flagship/REVIEW.md) · [Claim ledger](paper/claims.csv)
