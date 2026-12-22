@@ -51,3 +51,18 @@ Do not change the recorded work, final cost, program, admission rules,
 or quality gates. These comparisons leave out non-prefix substitutions,
 asynchronous builds, continuous state and extra work between choices.
 No policy frontier for other workloads or physical hardware follows.
+
+### Additional sensitivity before looking at combined outcomes
+
+Following the reviewer challenge, also test the footprint of all wired
+prefixes at 2,300 cells, just below the later two-phase unit (2,303),
+using existing layout reports. This cap is deliberately chosen after
+seeing the areas and says nothing about the feasibility of other fixed
+designs. Price full configuration transfers at 1, 10 and 100 MB/s.
+In a separate extrapolation add n exact copies of each of the three
+intermediate 32-drawing service intervals between markers 3 and 8.
+Find the first integer n for which waiting until the end is no longer
+strictly cheapest among the eight. Assume no other costs for copies.
+This tests sensitivity to the length of use, not new workloads,
+prolonged execution or the time to change a program. Repeating final
+service alone is a different comparison.
