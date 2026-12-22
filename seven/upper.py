@@ -16,12 +16,12 @@ def need(ok, message):
         raise ValueError(message)
 
 
-def check_case(edges, states, conflicts):
+def check_case(edges, states, conflicts, cap=2):
     n = len(edges)
     need(3 <= n <= 6, "unexpected order")
     need(all(type(i) is int and 0 <= i < n for e in edges for i in e), "column")
     counts = Counter((a, b) for a, b in edges)
-    need(all(a == b or (a < b and count <= 2) for (a, b), count in counts.items()),
+    need(all(a == b or (a < b and count <= cap) for (a, b), count in counts.items()),
          "illegal pair")
     layers = [[] for _ in range(n-2)]
     rows, cols = [], []
@@ -85,23 +85,24 @@ def check_case(edges, states, conflicts):
     return len(paths), len(conflicts)
 
 
-def expected(n):
+def expected(n, cap=2):
     # Count independently by assigning multiplicities to each unordered
-    # edge in turn, unrestricted for loops and at most two for other edges.
+    # edge in turn, unrestricted for loops and at most cap for other edges.
     count = [1] + [0]*n
     for a in range(n):
         for b in range(a, n):
-            limit = n if a == b else 2
+            limit = n if a == b else cap
             count = [sum(count[max(0, i-limit):i+1]) for i in range(n+1)]
     return count[n]
 
 
-def verify(lines):
+def verify(lines, *, extended=False):
     seen = {n: set() for n in range(3, 7)}
     stats = {n: Counter() for n in seen}
+    caps = {n: (4 if extended and n <= 5 else 2) for n in seen}
     for line in lines:
         edges, states, conflicts = json.loads(line)
-        paths, count = check_case(edges, states, conflicts)
+        paths, count = check_case(edges, states, conflicts, caps[len(edges)])
         n = len(edges)
         # Encode each edge by one byte, with its smaller endpoint first.
         # Sorting forgets the names of rows. Renaming all columns expands
@@ -114,7 +115,7 @@ def verify(lines):
         seen[n].update(orbit)
         stats[n].update(classes=1, labeled=len(orbit), schedules=paths, inequalities=count)
     for n in seen:
-        need(len(seen[n]) == expected(n), "missing graph")
+        need(len(seen[n]) == expected(n, caps[n]), "missing graph")
     return {n: dict(row) for n, row in stats.items()}
 
 

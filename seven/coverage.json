@@ -1,0 +1,69 @@
+{
+  "combined": {
+    "3": {
+      "classes": 14,
+      "inequalities": 14,
+      "labeled": 56,
+      "schedules": 30
+    },
+    "4": {
+      "classes": 53,
+      "inequalities": 225,
+      "labeled": 715,
+      "schedules": 186
+    },
+    "5": {
+      "classes": 197,
+      "inequalities": 2482,
+      "labeled": 11618,
+      "schedules": 1269
+    },
+    "6": {
+      "classes": 665,
+      "inequalities": 20482,
+      "labeled": 203770,
+      "schedules": 8602
+    }
+  },
+  "examples": [
+    {
+      "better": 1,
+      "end": 61,
+      "floors": [
+        52,
+        59,
+        60
+      ],
+      "items": 18,
+      "sets": 10,
+      "start": 60,
+      "subsets": 1024
+    },
+    {
+      "better": 1,
+      "end": 259,
+      "floors": [
+        235,
+        257,
+        258
+      ],
+      "items": 24,
+      "sets": 12,
+      "start": 258,
+      "subsets": 4096
+    },
+    {
+      "better": 1,
+      "end": 1939,
+      "floors": [
+        1793,
+        1937,
+        1938
+      ],
+      "items": 28,
+      "sets": 14,
+      "start": 1938,
+      "subsets": 16384
+    }
+  ]
+}

@@ -40,3 +40,9 @@ From the repository root, run `python3 -B seven/check.py`. It needs only Python 
 Run `make seven-test` for the negative controls. To regenerate the evidence with the original solver, use `make seven-rebuild TAG=fresh` with Z3 4.15.5 on the path. Allow several minutes. Keep the tag to resume an interrupted job and use a new one to start over. [hints.py](hints.py) asks Z3 for small schedule families. [generate.py](generate.py) builds integer certificates using exact pivots. Different solver versions can select different families. The rebuild target tests byte identity on the original stack. A different valid proof can be checked directly with `seven.upper.verify` on the decompressed lines.
 
 This example is a mathematical construction. It uses the exact same rules as the one-spare theorem. It does not measure industrial frequency, physical area, search time or recursive speedup.
+
+## What changes the answer?
+
+The [coverage version](COVERAGE.md) isolates the effect of the two possible orders of a pair of pieces. It gives sharp first failures at seven, six and five as more repeated overlaps are allowed. It comes with [30 more cases](extra.jsonl.xz) and a separate exhaustive test of three weighted set systems. If operations must be separate insertions and deletions, [one more slot](PROOF.md#what-if-a-write-and-a-deletion-must-be-separate) exactly reproduces each of the atomic-swap peaks.
+
+A [fresh export of ea8c783](receipts/events.jsonl) passed 105 tests, both archived QiMeng checks, the bridge audit and a byte-for-byte regeneration of both dictionary certificates. This was a same-machine rerun. The expanded coverage checker came later.

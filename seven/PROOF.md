@@ -95,8 +95,14 @@ Here is the whole calculation. In column P keep the four protected stamps, and i
 
 A cheaper finished dictionary needs M < 0 with q reset to zero. Only ABCD qualifies, and attaining -1 requires all seven old words gone and three outside purchases worth 144 each. These can only be abcd, efgh and ijkl. Shortening even one of those private stamps costs at least one more press per copy. This also establishes uniqueness before projection.
 
-Now suppose H <= 144 throughout. Consider the first disappearance of a protected word. By F the shared set immediately afterwards must be **ABD or ABCD**. Before the move every set of at least three shared stamps already has P > 144. So ABCD is impossible. To reach ABD the preceding set must be AD or BD, since AB also costs too much.
+Now suppose H <= 144 throughout. Consider the first disappearance of a protected word. Elementwise projection loses at most one entry in a step, so exactly one protected word is missing just afterwards. This is why the column F applies even though M can be smaller. By F the shared set immediately afterwards must be **ABD or ABCD**. Before the move every set of at least three shared stamps already has P > 144. So ABCD is impossible. To reach ABD the preceding set must be AD or BD, since AB also costs too much.
 
 In ABD the best value 116 requires both AD and BD whole words missing. Keeping either increases it by at least 36. Both therefore had to be absent before the move, since the lost word was protected. In AD omitting BD costs another 72 above 103. In BD omitting AD costs another 12 above 133. The smaller total is **145**. This contradicts the assumed ceiling.
 
 Every successful path therefore reaches at least 2,082 + 145 - 144q for q = 0 or 1. The starting bill itself bounds the peak at q = 2. The [three paths](cert.json) attain all three bounds. This argument handles arbitrary detours. The separate [full boundary check](check.py) skips projection entirely.
+
+## What if a write and a deletion must be separate?
+
+For these same rules, the best peak with q spare slots and atomic swaps equals the best peak with q + 1 spare slots and **only** individual insertions and deletions. Replace each swap by insertion first and deletion second. The extra intermediate dictionary contains its predecessor, so its bill cannot rise. Conversely, erase each state of size k + q + 1 from a path using separate operations. These states are isolated peaks of size, and the dictionaries on either side differ by at most one exchange. Drop repetitions. All remaining bills already occurred in the path.
+
+Thus the worst-case extra space at two through six replacements becomes two, and at seven it becomes three. For a single change one extra slot can be necessary if a deletion must come first in a full box. Two equally frequent words ABCD and EFGH in a one-entry box give such a tie. No space is needed to do nothing. This conversion assumes insertions immediately become usable and only the bill and capacity matter.

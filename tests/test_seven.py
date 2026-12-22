@@ -93,3 +93,13 @@ class Seven(unittest.TestCase):
             result.append(min(h for k, h in prices))
             table.append("| " + label + " | " + " | ".join(map(str, result)) + " |")
         self.assertIn("\n".join(table), (base/"PROOF.md").read_text())
+
+    def test_more_parallel_pairs(self):
+        from seven.coverage import main
+        from seven.upper import expected
+        actual = main()
+        self.assertEqual(actual, json.loads((base/"coverage.json").read_text()))
+        self.assertEqual([r["better"] for r in actual["examples"]], [1, 1, 1])
+        self.assertEqual([r["start"]-r["floors"][1] for r in actual["examples"]], [1, 1, 1])
+        self.assertEqual([expected(k, 4)-expected(k) for k in (3, 4, 5)], [3, 60, 1190])
+        self.assertEqual(expected(5, 5)-expected(5, 4), 10)

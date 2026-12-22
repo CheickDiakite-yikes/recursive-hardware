@@ -358,3 +358,11 @@ seven-rebuild: seven-hints
 	cmp seven/cert.json runs/seven-$(TAG)/cert.json
 	cmp seven/layer.jsonl.xz runs/seven-$(TAG)/proof/layer.jsonl.xz
 	$(MAKE) seven
+
+.PHONY: seven-coverage seven-extra
+seven-coverage:
+	python3 -B -m seven.coverage
+seven-extra:
+	. tools/env.sh && python3 -B -m seven.extra runs/seven-$(TAG)/extra
+	cmp seven/extra.jsonl.xz runs/seven-$(TAG)/extra/extra.jsonl.xz
+	$(MAKE) seven-coverage
