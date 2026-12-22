@@ -1,0 +1,2 @@
+python3 -B -m seven.paper
+output/pdf/seven.pdf

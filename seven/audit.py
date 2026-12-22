@@ -28,16 +28,21 @@ def audit():
                           "seven/paper.py", "tests/test_seven_transfer.py"}, "review inventory")
     for p, expected in revised.items():
         need(digest(root/p) == expected, p)
-    for folder, count in [("receipts", 105), ("receipts/final", 108)]:
+    runs = [
+        ("receipts", 105, {"fixture", "pilot", "tests", "check", "audit", "rebuild"}),
+        ("receipts/final", 108, {"tests", "quick", "controls", "extra", "demo", "paper", "rebuild"}),
+        ("receipts/referee", 114, {"tests", "audit", "censuses", "generate", "paper", "claims"}),
+    ]
+    for folder, count, labels in runs:
         directory = base/folder
         events = [json.loads(s) for s in (directory/"events.jsonl").read_text().splitlines()]
-        labels = ({"fixture", "pilot", "tests", "check", "audit", "rebuild"} if count == 105
-                  else {"tests", "quick", "controls", "extra", "demo", "paper", "rebuild"})
         need(len(events) == len(labels) and {e["stage"] for e in events} == labels, "stage list")
         for e in events:
             stage = e["stage"]
             need(e["exit"] == 0 and not e.get("timeout"), stage)
-            if stage != "demo":  # absolute build path, digest only
+            if stage == "generate":  # stdout is the entire public transfer record
+                need(digest(base/"transfer.json") == e["stdout_sha"], stage)
+            elif stage != "demo":  # absolute build path, digest only
                 need(digest(directory/(stage+".out")) == e["stdout_sha"], stage)
         log = (directory/"tests.err").read_text()
         need(f"Ran {count} tests" in log and log.strip().endswith("OK"), "test receipt")
@@ -67,6 +72,9 @@ def audit():
     need(moved["summary"]["blocked_with_a_changed_crossing"] == 22, "transfer symmetry")
     need(moved["summary"]["three_cheapest_levels_at_seven"] ==
          [[-1, 1], [0, 1], [28, 3]], "third price")
+    gains = [max(7*(x-a) - 4*x*(3-a) for a in range(min(x, 2)+1)) for x in range(1, 6)]
+    need(gains == [-5, -8, -5, -2, 1] and ", ".join(map(str, gains[:4])) in
+         (base/"COVERAGE.md").read_text(), "five-set uniqueness")
     screen = (base/"receipts/screen.log").read_text().splitlines()
     need(Counter(s.split()[-1] for s in screen) == {"timeout": 3, "unsat": 21}, "screen")
     with (root/"paper/claims.csv").open(newline="") as f:

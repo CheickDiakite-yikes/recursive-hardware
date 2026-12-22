@@ -1,0 +1,22 @@
+test_complete (test_seven.Seven.test_complete) ... ok
+test_distance (test_seven.Seven.test_distance) ... ok
+test_false_bill (test_seven.Seven.test_false_bill) ... ok
+test_faulty_path (test_seven.Seven.test_faulty_path) ... ok
+test_hand_table (test_seven.Seven.test_hand_table) ... ok
+test_illegal_edge_and_capacity (test_seven.Seven.test_illegal_edge_and_capacity) ... ok
+test_missing_or_repeated_class (test_seven.Seven.test_missing_or_repeated_class) ... ok
+test_more_parallel_pairs (test_seven.Seven.test_more_parallel_pairs) ... ok
+test_multipliers (test_seven.Seven.test_multipliers) ... ok
+test_single_edits (test_seven.Seven.test_single_edits) ... ok
+test_unsealed (test_seven.Seven.test_unsealed) ... ok
+test_adverse_transfer (test_seven_transfer.Transfer.test_adverse_transfer) ... ok
+test_agrees_with_projected_single_edits (test_seven_transfer.Transfer.test_agrees_with_projected_single_edits) ... ok
+test_complete (test_seven_transfer.Transfer.test_complete) ... ok
+test_detour_avoiding_cut (test_seven_transfer.Transfer.test_detour_avoiding_cut) ... ok
+test_projected_transfer_replay (test_seven_transfer.Transfer.test_projected_transfer_replay) ... ok
+test_scaled_boundaries (test_seven_transfer.Transfer.test_scaled_boundaries) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 6.309s
+
+OK

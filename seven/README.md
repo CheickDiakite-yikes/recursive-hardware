@@ -54,3 +54,5 @@ The [coverage version](COVERAGE.md) isolates the effect of the two possible orde
 A [fresh export of ea8c783](receipts/events.jsonl) passed 105 tests, both archived QiMeng checks, the bridge audit and a byte-for-byte regeneration of both dictionary certificates. This was a same-machine rerun. The expanded coverage checker came later.
 
 The [second clean export](receipts/final/events.jsonl) at a9d12cc checks all 108 tests, the extension, sensitivity analysis and the generated HTML and PDF. The [published digests](receipts/final/hashes.json) cover the eight key files. Run `make seven-audit` to check the results and receipts offline. To regenerate just the report and interactive file use `make seven-demo seven-paper REPORT_PY=python3` with ReportLab 4.4.10.
+
+The [reviewed edition](receipts/referee/events.jsonl) at 8c9d140 passed 114 tests and reproduced the nine-page paper and transfer data byte for byte. The [original eight pages](receipts/referee/f2de93f.pdf) remain available for comparison. See the [response to both automated reviews](REVIEW.md).
