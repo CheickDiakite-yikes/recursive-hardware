@@ -1,0 +1,145 @@
+{
+  "boards": {
+    "serial": {
+      "path": "serial/try0/obj/Vsystem",
+      "sha256": "90cf4b675403daf8b969bf5274c6fe68ccefdf50dc0447e8ddf69102015a9062"
+    },
+    "wired-00": {
+      "path": "wired-00/try0/obj/Vsystem",
+      "sha256": "3850be5ee7e5fb273744768986aa157edf706e69cb1ecd2b7f10484eb0dee338"
+    },
+    "wired-01": {
+      "path": "wired-01/try0/obj/Vsystem",
+      "sha256": "f29dc18aa085c4c1bd6c1fe15fe6e39ad53c16c0b5b5dc1fc98fc795e9cd529f"
+    },
+    "wired-03": {
+      "path": "wired-03/try0/obj/Vsystem",
+      "sha256": "829e525f5ab941761483dd7596ebe02aa6bfa197c7fd847914515b9689c82b2e"
+    },
+    "wired-04": {
+      "path": "wired-04/try0/obj/Vsystem",
+      "sha256": "81bb3300d86e089073ce20c81c0dafb23851d2b613f3439d10df733ab0d74b91"
+    },
+    "wired-06": {
+      "path": "wired-06/try0/obj/Vsystem",
+      "sha256": "e10eb9dcadba3ac3e14c3cbd52c1c04996d8c8659ac93827a5d33a00a98e7d19"
+    },
+    "wired-07": {
+      "path": "wired-07/try0/obj/Vsystem",
+      "sha256": "9ade3e1f2b82c6fe00377e32dc466ac4ddc56b38b03ec9da589fa68849171ee6"
+    },
+    "wired-09": {
+      "path": "wired-09/try0/obj/Vsystem",
+      "sha256": "c1712269a5020de8fcb820f49110ce4db582451bdc287b218b3f4a934ef5d206"
+    },
+    "wired-0f": {
+      "path": "wired-0f/try0/obj/Vsystem",
+      "sha256": "3c6a2070bd12908b830162622c6ecc2ef5113826b9c7dd194f2b29a0a4c5aa2f"
+    },
+    "wired-27": {
+      "path": "wired-27/try0/obj/Vsystem",
+      "sha256": "2181f177a403b94e442567ced0f38e3a55ef0dfb94b5015bfdc15c6f7b332168"
+    },
+    "wired-29": {
+      "path": "wired-29/try0/obj/Vsystem",
+      "sha256": "b05ec62e56893936660df6e8c5a0eee5d2c2241d0414e982fafc4d05d000daf6"
+    },
+    "wired-69": {
+      "path": "wired-69/try0/obj/Vsystem",
+      "sha256": "d1fee1005feb5b8168708c45583bab54c6d3aad57bb11b32a7611eac297d06d0"
+    }
+  },
+  "cases": [
+    "optical",
+    "pen_optical",
+    "pen_semeion",
+    "semeion",
+    "zero"
+  ],
+  "extra": "6fe7cd1a4b19149741dba8796b37ec14c812b6162b88aec874db389b4a7acd4e",
+  "files": {
+    "edgepulse/chips.py": "353b5e576fd37adad7aca5021e41182f108686713a7208db705ed14228113b4d",
+    "edgepulse/fault.py": "2cf600374560c5bca16fd710c7efe1c9efa9802a996620da08c144dc9d6b7552",
+    "edgepulse/guest.c": "6ed122a8a646ee4b8878dd53950bdc7294b8c033a8f1367d7480151a65756078",
+    "edgepulse/known.h": "50148ef0734e49016e28505a31e6dc4c2a36516a143797ca9010e7d0f1a58934",
+    "edgepulse/lock.json": "73602fe3baf248a0642f2c596ef98f297ed3322035aac2e2ed1c3ad862ee30a3",
+    "edgepulse/oracle.py": "e745f8cd68f564e62f6a750bd76ea4723a3e38dd0618cdf762411ab2c8b07a4c",
+    "edgepulse/race.c": "431cf3069d90405c45c4914ba391b1ead1c6062188603c46b64f209c0700a443",
+    "edgepulse/results.json": "247dc23afcc48b4fcebb907911432fce6d1d29e4727c361ad82d947f2e8b8ab3",
+    "edgepulse/run.py": "d1e91fb4549ba83f427697e531a36c1d2ac2304f9eb805f97d9d25418c5d6cc9",
+    "edgepulse/serial_build.py": "fac5b203b6139fc551d8d3df376575ad8570c0024bb46f686e5ae9b953388771",
+    "edgepulse/serial_run.py": "7da6e87a8eb958f931d5e04db515c0b45e7988ecd9e51444c5b37ca3beeb0547",
+    "edgepulse/service.py": "5f4e07a654c928f5cce3d2511513287419a57c9614934d498fbebd7213df8237",
+    "flagship/matched/study.py": "8f6aec2e97145b59e150637d7f1c4cf93ed71596fc44899e6e364f69895ab2ac",
+    "journal/device/PLAN.md": "ebc2aeb31e4e8bb0a7693c40176a25e7f5d58d5af0ef76511ea86cae8dcc8638",
+    "journal/device/kernel.c": "3cb2db5bd2896e655cb3368d47435fe088f2f75791747219dfa38932bddc3168",
+    "journal/device/study.py": "973b55b5c72becf8d52e1888f9d5a6a78c8bf6b6e42762825112e8f74ed0b39c",
+    "pulse/build.py": "9649075be3f5cea5cf8c5e8387864ff925bfe11a4a5f9ed3982cddaadbc5e771",
+    "pulse/receipts.py": "477b09e08cb2523ee8c3a286fba4d7f92badda2a7d102e4762f09c30fef4fb7a",
+    "shared/stage.py": "901e14a7123e2aea08f0fb23353ac2e94fcb4f443f262c2bcc9b6af4bf7f821c",
+    "src/link.ld": "be0bd26a77afc961bab0751d70949c9322b7b1baf9800a2ecfb1ee8631b2c0f5",
+    "src/start.S": "3aa53172926afc446b990615f34e77a90d7830186008874fbaaaa859462000a7",
+    "tools/flat.py": "35262dc87bdcc8739e0df42ef798289d5578c422f3e309ec6b6650874579f53a",
+    "tools/record.py": "d2ea9e7d190a9182846fb95c601ad50b2d06d27b4733cfbb8871b014e2178bf7"
+  },
+  "flags": [
+    "zig",
+    "cc",
+    "-target",
+    "riscv32-freestanding",
+    "-mcpu=generic_rv32",
+    "-mabi=ilp32",
+    "-ffreestanding",
+    "-nostdlib",
+    "-fno-stack-protector",
+    "-O3",
+    "-mno-relax",
+    "-fomit-frame-pointer",
+    "-g0",
+    "-Wl,-T,src/link.ld",
+    "-I.",
+    "-DKIND=3",
+    "src/start.S"
+  ],
+  "headers": {
+    "common.h": "fcbf0210a5785742531a6d84fdbaab1134fa3cbf5c9f0252f27362726f51622d",
+    "packed.h": "ee9c8ddc0ba704aceaf6efa09c8654cc8e5ef7a604459e97c45453d8ae0356de"
+  },
+  "inputs": "b109ed0b3aca16215bfeaeff4d56644c9e4d2b0275c3852bd4378ce68a677283",
+  "intervals": [
+    "w-0-0-1",
+    "w-0-0-2",
+    "w-0-0-3",
+    "w-0-0-4",
+    "s-0-1",
+    "s-0-2",
+    "s-0-3",
+    "s-0-4",
+    "w-1-0-1",
+    "w-1-1-1",
+    "w-1-1-2",
+    "w-1-1-3",
+    "s-1-1",
+    "s-1-2",
+    "s-1-3",
+    "w-2-0-1",
+    "w-2-1-1",
+    "w-2-2-1",
+    "w-2-2-2",
+    "s-2-1",
+    "s-2-2",
+    "w-3-0-1",
+    "w-3-1-1",
+    "w-3-2-1",
+    "w-3-3-1",
+    "s-3-1"
+  ],
+  "primary": "4c92d114dbc3da254dcf0e8e7d95e06c1f2d351cd9dd52e33b8ab5852915728d",
+  "repeats": [
+    1,
+    2,
+    3
+  ],
+  "serial": "b7386c194a0789148dd22e3c46700320572c0874acd02c569cff87a7e03afd7a",
+  "tag": "integrated-v1"
+}
