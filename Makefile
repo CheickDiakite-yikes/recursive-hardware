@@ -386,3 +386,16 @@ seven-sensitivity:
 .PHONY: seven-audit
 seven-audit: seven seven-test seven-coverage
 	python3 -B -m seven.audit
+
+.PHONY: eighth eighth-test eighth-rebuild
+eighth:
+	python3 -B eighth/check.py
+	python3 -B -m eighth.witness
+	python3 -B -m eighth.reprice
+
+eighth-test:
+	python3 -B -m unittest discover -s tests -p test_eighth.py -v
+
+eighth-rebuild:
+	@test -n "$(TAG)" || (echo "use TAG=fresh"; exit 1)
+	. tools/env.sh && python3 -B -m eighth.rebuild runs/eighth-$(TAG)

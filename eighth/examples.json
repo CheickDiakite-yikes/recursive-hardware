@@ -1,0 +1,266 @@
+[
+  {
+    "coverage": {
+      "better": 1,
+      "end": 361,
+      "floors": [
+        328,
+        358,
+        360
+      ],
+      "items": 32,
+      "sets": 16,
+      "start": 360,
+      "subsets": 65536
+    },
+    "end": 363,
+    "old": [
+      "AACC",
+      "AADD",
+      "AAEE",
+      "BBCC",
+      "BBDD",
+      "BBEE",
+      "CCEE",
+      "DDEE"
+    ],
+    "paths": [
+      {
+        "bills": [
+          364,
+          388,
+          396,
+          390,
+          390,
+          384,
+          384,
+          378,
+          363
+        ],
+        "closed": {
+          "outside": 190560,
+          "sizes": {
+            "8": 780
+          },
+          "states": 780
+        },
+        "extra": 0,
+        "peak": 396,
+        "steps": "AC/A AE/E CE/C AD/1 DE/D BC/2 BD/B BE/3"
+      },
+      {
+        "bills": [
+          364,
+          358,
+          366,
+          366,
+          360,
+          360,
+          354,
+          354,
+          348,
+          363
+        ],
+        "closed": {
+          "outside": 444285,
+          "sizes": {
+            "8": 1,
+            "9": 1450
+          },
+          "states": 1451
+        },
+        "extra": 1,
+        "peak": 366,
+        "steps": "/A AE/E AC/1 CE/C AD/2 DE/D BC/3 BD/B BE/"
+      },
+      {
+        "bills": [
+          364,
+          358,
+          352,
+          352,
+          345,
+          345,
+          339,
+          339,
+          333,
+          348,
+          363
+        ],
+        "closed": null,
+        "extra": 2,
+        "peak": 364,
+        "steps": "/A /C AE/1 CE/E AD/2 DE/D BC/3 BD/B BE/ AC/"
+      }
+    ],
+    "shared": [
+      "AA",
+      "BB",
+      "CC",
+      "DD",
+      "EE"
+    ],
+    "stamps": 80,
+    "start": 364,
+    "target": [
+      "AA",
+      "BB",
+      "CC",
+      "DD",
+      "EE",
+      "abcd",
+      "efgh",
+      "ijkl"
+    ],
+    "words": {
+      "AACC": 15,
+      "AADD": 15,
+      "AAEE": 15,
+      "AAmn": 6,
+      "BBCC": 15,
+      "BBDD": 15,
+      "BBEE": 15,
+      "BBop": 6,
+      "CCEE": 15,
+      "CCqr": 6,
+      "DDEE": 15,
+      "DDst": 6,
+      "EEuv": 7,
+      "abcd": 10,
+      "efgh": 10,
+      "ijkl": 10
+    }
+  },
+  {
+    "coverage": {
+      "better": 1,
+      "end": 507,
+      "floors": [
+        459,
+        501,
+        504
+      ],
+      "items": 32,
+      "sets": 16,
+      "start": 504,
+      "subsets": 65536
+    },
+    "end": 513,
+    "old": [
+      "AACC",
+      "AADD",
+      "AAEE",
+      "BBCC",
+      "BBDD",
+      "BBEE",
+      "CCEE",
+      "DDEE"
+    ],
+    "paths": [
+      {
+        "bills": [
+          516,
+          549,
+          561,
+          552,
+          552,
+          543,
+          543,
+          534,
+          513
+        ],
+        "closed": {
+          "outside": 187880,
+          "sizes": {
+            "8": 764
+          },
+          "states": 764
+        },
+        "extra": 0,
+        "peak": 561,
+        "steps": "AC/A AE/C CE/E AD/1 DE/D BC/2 BD/B BE/3"
+      },
+      {
+        "bills": [
+          516,
+          507,
+          519,
+          519,
+          510,
+          510,
+          501,
+          501,
+          492,
+          513
+        ],
+        "closed": {
+          "outside": 423845,
+          "sizes": {
+            "8": 1,
+            "9": 1370
+          },
+          "states": 1371
+        },
+        "extra": 1,
+        "peak": 519,
+        "steps": "/A AC/C AE/1 CE/E AD/2 DE/D BC/3 BD/B BE/"
+      },
+      {
+        "bills": [
+          516,
+          507,
+          498,
+          498,
+          489,
+          489,
+          480,
+          480,
+          471,
+          492,
+          513
+        ],
+        "closed": null,
+        "extra": 2,
+        "peak": 516,
+        "steps": "/A /C AE/1 CE/E AD/2 DE/D BC/3 BD/B BE/ AC/"
+      }
+    ],
+    "shared": [
+      "AA",
+      "BB",
+      "CC",
+      "DD",
+      "EE"
+    ],
+    "stamps": 80,
+    "start": 516,
+    "target": [
+      "AA",
+      "BB",
+      "CC",
+      "DD",
+      "EE",
+      "abcd",
+      "efgh",
+      "ijkl"
+    ],
+    "words": {
+      "AACC": 21,
+      "AADD": 21,
+      "AAEE": 21,
+      "AAmn": 9,
+      "BBCC": 21,
+      "BBDD": 21,
+      "BBEE": 21,
+      "BBop": 9,
+      "CCEE": 21,
+      "CCqr": 9,
+      "DDEE": 21,
+      "DDst": 9,
+      "EEuv": 9,
+      "abcd": 14,
+      "efgh": 14,
+      "ijkl": 14
+    }
+  }
+]

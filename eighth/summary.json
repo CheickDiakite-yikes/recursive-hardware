@@ -1,0 +1,506 @@
+{
+  "32/7": {
+    "adder": {
+      "blocks": 6,
+      "optimal": 6
+    },
+    "arbiter": {
+      "blocks": 101,
+      "optimal": 101
+    },
+    "bar": {
+      "blocks": 48,
+      "optimal": 48
+    },
+    "cavlc": {
+      "blocks": 6,
+      "r1": 5,
+      "r3": 1,
+      "zero": 6
+    },
+    "ctrl": {
+      "blocks": 1,
+      "r1": 1,
+      "zero": 1
+    },
+    "dec": {
+      "blocks": 8,
+      "optimal": 8
+    },
+    "div": {
+      "blocks": 783,
+      "optimal": 709,
+      "r1": 59,
+      "r2": 13,
+      "r3": 2,
+      "zero": 74
+    },
+    "hyp": {
+      "blocks": 1736,
+      "optimal": 1604,
+      "r1": 116,
+      "r2": 15,
+      "r3": 1,
+      "zero": 132
+    },
+    "i2c": {
+      "blocks": 13,
+      "optimal": 3,
+      "r1": 9,
+      "r2": 1,
+      "zero": 10
+    },
+    "int2float": {
+      "blocks": 2,
+      "r1": 2,
+      "zero": 2
+    },
+    "log2": {
+      "blocks": 288,
+      "optimal": 149,
+      "r1": 109,
+      "r2": 28,
+      "r3": 2,
+      "zero": 139
+    },
+    "max": {
+      "blocks": 26,
+      "optimal": 23,
+      "r1": 3,
+      "zero": 3
+    },
+    "mem_ctrl": {
+      "blocks": 435,
+      "optimal": 37,
+      "r1": 382,
+      "r2": 15,
+      "r3": 1,
+      "zero": 398
+    },
+    "multiplier": {
+      "blocks": 220,
+      "optimal": 159,
+      "r1": 51,
+      "r2": 9,
+      "r3": 1,
+      "zero": 61
+    },
+    "priority": {
+      "blocks": 8,
+      "optimal": 8
+    },
+    "router": {
+      "blocks": 2,
+      "r1": 2,
+      "zero": 2
+    },
+    "sin": {
+      "blocks": 53,
+      "optimal": 14,
+      "r1": 31,
+      "r2": 8,
+      "zero": 39
+    },
+    "sqrt": {
+      "blocks": 185,
+      "optimal": 168,
+      "r1": 17,
+      "zero": 17
+    },
+    "square": {
+      "blocks": 174,
+      "optimal": 148,
+      "r1": 23,
+      "r2": 3,
+      "zero": 26
+    },
+    "total": {
+      "blocks": 4208,
+      "optimal": 3297,
+      "r1": 811,
+      "r2": 92,
+      "r3": 8,
+      "zero": 911
+    },
+    "voter": {
+      "blocks": 113,
+      "optimal": 112,
+      "r1": 1,
+      "zero": 1
+    }
+  },
+  "32/8": {
+    "adder": {
+      "blocks": 6,
+      "optimal": 6
+    },
+    "arbiter": {
+      "blocks": 101,
+      "optimal": 101
+    },
+    "bar": {
+      "blocks": 48,
+      "optimal": 48
+    },
+    "cavlc": {
+      "blocks": 6,
+      "r1": 5,
+      "r3": 1,
+      "zero": 6
+    },
+    "ctrl": {
+      "blocks": 1,
+      "r1": 1,
+      "zero": 1
+    },
+    "dec": {
+      "blocks": 8,
+      "optimal": 8
+    },
+    "div": {
+      "blocks": 783,
+      "optimal": 694,
+      "r1": 71,
+      "r2": 12,
+      "r3": 6,
+      "zero": 89
+    },
+    "hyp": {
+      "blocks": 1736,
+      "optimal": 1575,
+      "r1": 147,
+      "r2": 11,
+      "r3": 3,
+      "zero": 161
+    },
+    "i2c": {
+      "blocks": 13,
+      "optimal": 3,
+      "r1": 9,
+      "r2": 1,
+      "zero": 10
+    },
+    "int2float": {
+      "blocks": 2,
+      "r1": 2,
+      "zero": 2
+    },
+    "log2": {
+      "blocks": 288,
+      "optimal": 152,
+      "r1": 98,
+      "r2": 35,
+      "r3": 3,
+      "zero": 136
+    },
+    "max": {
+      "blocks": 26,
+      "optimal": 23,
+      "r1": 3,
+      "zero": 3
+    },
+    "mem_ctrl": {
+      "blocks": 435,
+      "optimal": 33,
+      "r1": 379,
+      "r2": 15,
+      "r3": 8,
+      "zero": 402
+    },
+    "multiplier": {
+      "blocks": 220,
+      "optimal": 149,
+      "r1": 53,
+      "r2": 16,
+      "r3": 2,
+      "zero": 71
+    },
+    "priority": {
+      "blocks": 8,
+      "optimal": 8
+    },
+    "router": {
+      "blocks": 2,
+      "r1": 2,
+      "zero": 2
+    },
+    "sin": {
+      "blocks": 53,
+      "optimal": 15,
+      "r1": 25,
+      "r2": 12,
+      "r3": 1,
+      "zero": 38
+    },
+    "sqrt": {
+      "blocks": 185,
+      "optimal": 158,
+      "r1": 27,
+      "zero": 27
+    },
+    "square": {
+      "blocks": 174,
+      "optimal": 139,
+      "r1": 28,
+      "r2": 7,
+      "zero": 35
+    },
+    "total": {
+      "blocks": 4208,
+      "optimal": 3223,
+      "r1": 852,
+      "r2": 109,
+      "r3": 24,
+      "zero": 985
+    },
+    "voter": {
+      "blocks": 113,
+      "optimal": 111,
+      "r1": 2,
+      "zero": 2
+    }
+  },
+  "64/7": {
+    "adder": {
+      "blocks": 3,
+      "optimal": 3
+    },
+    "arbiter": {
+      "blocks": 50,
+      "optimal": 50
+    },
+    "bar": {
+      "blocks": 24,
+      "optimal": 22,
+      "r1": 2,
+      "zero": 2
+    },
+    "cavlc": {
+      "blocks": 3,
+      "r1": 3,
+      "zero": 3
+    },
+    "dec": {
+      "blocks": 4,
+      "optimal": 4
+    },
+    "div": {
+      "blocks": 391,
+      "optimal": 338,
+      "r1": 50,
+      "r2": 3,
+      "zero": 53
+    },
+    "hyp": {
+      "blocks": 868,
+      "optimal": 817,
+      "r1": 48,
+      "r2": 3,
+      "zero": 51
+    },
+    "i2c": {
+      "blocks": 6,
+      "optimal": 1,
+      "r1": 5,
+      "zero": 5
+    },
+    "int2float": {
+      "blocks": 1,
+      "r1": 1,
+      "zero": 1
+    },
+    "log2": {
+      "blocks": 144,
+      "one": 3,
+      "optimal": 53,
+      "r1": 78,
+      "r2": 13,
+      "zero": 88
+    },
+    "max": {
+      "blocks": 13,
+      "optimal": 11,
+      "r1": 2,
+      "zero": 2
+    },
+    "mem_ctrl": {
+      "blocks": 217,
+      "optimal": 7,
+      "r1": 209,
+      "r2": 1,
+      "zero": 210
+    },
+    "multiplier": {
+      "blocks": 110,
+      "one": 4,
+      "optimal": 62,
+      "r1": 40,
+      "r2": 3,
+      "r3": 5,
+      "zero": 44
+    },
+    "priority": {
+      "blocks": 4,
+      "optimal": 4
+    },
+    "router": {
+      "blocks": 1,
+      "r1": 1,
+      "zero": 1
+    },
+    "sin": {
+      "blocks": 26,
+      "optimal": 6,
+      "r1": 18,
+      "r2": 2,
+      "zero": 20
+    },
+    "sqrt": {
+      "blocks": 92,
+      "optimal": 77,
+      "r1": 15,
+      "zero": 15
+    },
+    "square": {
+      "blocks": 87,
+      "optimal": 83,
+      "r1": 4,
+      "zero": 4
+    },
+    "total": {
+      "blocks": 2100,
+      "one": 7,
+      "optimal": 1594,
+      "r1": 476,
+      "r2": 25,
+      "r3": 5,
+      "zero": 499
+    },
+    "voter": {
+      "blocks": 56,
+      "optimal": 56
+    }
+  },
+  "64/8": {
+    "adder": {
+      "blocks": 3,
+      "optimal": 3
+    },
+    "arbiter": {
+      "blocks": 50,
+      "optimal": 50
+    },
+    "bar": {
+      "blocks": 24,
+      "optimal": 24
+    },
+    "cavlc": {
+      "blocks": 3,
+      "r1": 3,
+      "zero": 3
+    },
+    "dec": {
+      "blocks": 4,
+      "optimal": 4
+    },
+    "div": {
+      "blocks": 391,
+      "optimal": 325,
+      "r1": 65,
+      "r2": 1,
+      "zero": 66
+    },
+    "hyp": {
+      "blocks": 868,
+      "optimal": 802,
+      "r1": 58,
+      "r2": 8,
+      "zero": 66
+    },
+    "i2c": {
+      "blocks": 6,
+      "optimal": 1,
+      "r1": 5,
+      "zero": 5
+    },
+    "int2float": {
+      "blocks": 1,
+      "r1": 1,
+      "zero": 1
+    },
+    "log2": {
+      "blocks": 144,
+      "one": 5,
+      "optimal": 50,
+      "r1": 76,
+      "r2": 17,
+      "r3": 1,
+      "zero": 89
+    },
+    "max": {
+      "blocks": 13,
+      "optimal": 11,
+      "r1": 2,
+      "zero": 2
+    },
+    "mem_ctrl": {
+      "blocks": 217,
+      "optimal": 7,
+      "r1": 207,
+      "r2": 3,
+      "zero": 210
+    },
+    "multiplier": {
+      "blocks": 110,
+      "one": 3,
+      "optimal": 65,
+      "r1": 38,
+      "r2": 4,
+      "r3": 3,
+      "zero": 42
+    },
+    "priority": {
+      "blocks": 4,
+      "optimal": 4
+    },
+    "router": {
+      "blocks": 1,
+      "r1": 1,
+      "zero": 1
+    },
+    "sin": {
+      "blocks": 26,
+      "one": 1,
+      "optimal": 6,
+      "r1": 15,
+      "r2": 5,
+      "zero": 19
+    },
+    "sqrt": {
+      "blocks": 92,
+      "optimal": 64,
+      "r1": 28,
+      "zero": 28
+    },
+    "square": {
+      "blocks": 87,
+      "optimal": 82,
+      "r1": 4,
+      "r2": 1,
+      "zero": 5
+    },
+    "total": {
+      "blocks": 2100,
+      "one": 9,
+      "optimal": 1554,
+      "r1": 503,
+      "r2": 39,
+      "r3": 4,
+      "zero": 537
+    },
+    "voter": {
+      "blocks": 56,
+      "optimal": 56
+    }
+  }
+}

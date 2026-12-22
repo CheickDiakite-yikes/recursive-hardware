@@ -1,0 +1,100 @@
+"""Independent adversarial checks on the certificate logic and examples."""
+from itertools import combinations, product
+import json
+import lzma
+import random
+import unittest
+
+from eighth.check import case, verify, impossible, orbit, HERE
+from eighth.census import solve
+from eighth.reprice import verify as reprice
+from eighth.witness import E, V, EXAMPLES, instance
+from seven.coverage import solve as cover
+
+
+class Eighth(unittest.TestCase):
+    def setUp(self):
+        with lzma.open(HERE/'proof.jsonl.xz') as f:
+            self.line = next(f)
+        self.edges, self.states, self.rules = json.loads(self.line)
+
+    def test_one_orbit_is_not_universal(self):
+        self.assertEqual(case(self.edges,self.states,self.rules), (1,5,0))
+        self.assertEqual(orbit(self.edges)[1], 7)
+        with self.assertRaisesRegex(ValueError, 'incomplete'):
+            verify([self.line])
+        with self.assertRaisesRegex(ValueError, 'duplicate orbit'):
+            verify([self.line, self.line])
+
+    def test_prefixes(self):
+        for s, reason in [(259, 'row prefix'), (133,'column prefix'), (134,'missing endpoint')]:
+            with self.assertRaisesRegex(ValueError, reason):
+                case(self.edges,[s]+self.states[1:],self.rules)
+
+    def test_illegal_edges_and_terms(self):
+        with self.assertRaisesRegex(ValueError, 'repeated pair'):
+            case([[0,1]]*2+self.edges[2:],self.states,self.rules)
+        for x in (0, True, -1, 1.0):
+            with self.assertRaisesRegex(ValueError, 'bad term'):
+                case(self.edges,self.states,[[[0,x]]])
+        with self.assertRaisesRegex(ValueError, 'uncovered'):
+            case(self.edges,self.states,self.rules[1:])
+        with lzma.open(HERE/'proof.jsonl.xz') as f:
+            next(f)
+            e, s, _ = json.loads(next(f))
+        with self.assertRaisesRegex(ValueError, 'invalid inequality'):
+            case(e,s,[[[0,1]]])
+
+    def test_refutation_versus_enumeration(self):
+        rng = random.Random(7143)
+        for n in range(1,9):
+            def random_family():
+                return [rng.sample(range(n), rng.randint(1,n)) for _ in range(rng.randrange(16))]
+            for _ in range(80):
+                p,q = random_family(), random_family()
+                feasible = any(all(any(x[j] for j in clause) for clause in p) and
+                               all(not all(x[j] for j in clause) for clause in q)
+                               for x in product([0,1], repeat=n))
+                self.assertEqual(impossible(p,q,n), not feasible)
+
+    def test_seven_needs_a_missing_endpoint(self):
+        # K4 + a disjoint edge. Credit only on the seventh (unused) column.
+        # The first removal cannot have both ends and any credit at once.
+        edges = [*combinations(range(4),2),(4,5)]
+        self.assertTrue(all(not (6 in pair and set(e) <= set(pair))
+                            for pair in combinations(range(7),2) for e in edges))
+
+    def test_leaf_does_not_allow_balanced_split(self):
+        edges = [*combinations(range(4),2),(0,4)]
+        b = [3,3,3,3,15,21,22]
+        best = min(sum(sorted(10*(3-(i in s)-(j in s)) for i,j in edges)[:t])
+                   - sum(b[j] for j in s) for t in range(1,7)
+                   for s in combinations(range(7), t))
+        self.assertEqual(best,5)
+
+    def test_restricted_route_false_alarm(self):
+        # A real-arithmetic solver suggested these values under an incomplete
+        # move restriction. Unrestricted coverage admits a safe path.
+        d = [17332,8840,17452,17276,8702,17300,8646,17292]
+        b = [26520,25860,0,0,96]+[97363]*3
+        rows = [(3*w,V.index(x),V.index(y)) for (x,y),w in zip(E,d)]
+        result = cover(rows,b)
+        self.assertEqual(result['better'],35)
+        self.assertEqual(result['floors'][1], result['start'])
+
+    def test_both_examples_by_independent_census(self):
+        for args in EXAMPLES:
+            words,start,target = instance(*args)
+            block = [word.encode() for word,n in words.items() for _ in range(n)]
+            row = solve(block,8)
+            self.assertEqual((row['status'],row['radius']),('more',8))
+            self.assertEqual(set(row['target'].split()), {w.encode().hex() for w in target})
+
+    def test_circuit_check_rejects_tampering(self):
+        x = [b'ABCD']*7+[b'ABCE']*7+[b'FGHI']*5+[b'FGHJ']*5
+        result = solve(x,2)
+        self.assertEqual(result['status'],'one')
+        reprice(x,2,result)
+        result['trace'][1][0] -= 1
+        with self.assertRaisesRegex(ValueError,'trace price'):
+            reprice(x,2,result)
