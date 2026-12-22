@@ -24,7 +24,8 @@ capacities and the 64-cell partition reuses the 32-cell data.
 [Fixed at 29e5e15](https://github.com/CheickDiakite-yikes/recursive-hardware/commit/29e5e15)
 before opening these endpoints. We had seen other analyses of the same data.
 The first two rows are primary. Columns 1, 2 and 3 count the minimum number
-of changes to any improvement. The last two columns divide the improving
+of entries missing from the original box at a cheaper endpoint, ignoring
+the route. The last two columns divide the improving
 cases by the minimum number of spares.
 
 | Cells | Slots | Cases | Already optimal | 1 | 2 | 3 | Zero spares | One spare |
@@ -34,8 +35,8 @@ cases by the minimum number of spares.
 | 64 | 7 | 2,100 | 1,594 | 476 | 25 | 5 | 499 | 7 |
 | 64 | 8 | 2,100 | 1,554 | 503 | 39 | 4 | 537 | 9 |
 
-In 2,948 cases something cheaper exists. **None** requires even four changes
-for a first saving. Counting 12,616 cases as tests of a seven-change
+In 2,948 cases something cheaper exists within **three entries**.
+Counting 12,616 cases as tests of a seven-entry
 obstruction would be misleading. The sixteen failures with no spare come
 from log2, multiplier and sin. Their starting components have 43 states in
 total. The checker tried every legal exit, including private pieces, swaps
@@ -43,6 +44,49 @@ and deletions. Every path to any cheaper goal must leave that component.
 An optimum is cheaper in those cases, so the one-spare guarantee below
 is sharp. [Case data](blocks.zlib) · [Per design](summary.json) ·
 [Repricing code](reprice.py)
+
+### How many moves until a saving?
+
+The first manuscript could be read as claiming a safe three-move route
+in all 2,948 cases. That reading is false. We asked this follow-up after
+seeing the paths. A saving counts when the spare is back and the bill is
+strictly below its starting value. Every earlier bill must stay at or below
+the start. A swap, an addition and a removal each count as one move.
+
+| Closest cheaper endpoint | Least spares | Moves at minimum space | Moves with one spare allowed | Cases |
+|---:|---:|---:|---:|---:|
+| 1 | 0 | 1 | 1 | 2,642 |
+| 2 | 0 | 2 | 2 | 253 |
+| 2 | 0 | 4 | 3 | 2 |
+| 2 | 1 | 3 | 3 | 10 |
+| 3 | 0 | 3 | 3 | 35 |
+| 3 | 1 | 4 | 4 | 6 |
+
+**Why these are minima.** Distance r requires removing at least r old
+entries. An underfull cheaper box could be filled with old entries for
+free in the distance calculation, so the lower bound still holds.
+If a spare is necessary, some move first increases the size above k.
+That move removes nothing. Hence the lower bound rises to r + 1.
+The [archived paths](blocks.zlib) reach these bounds except in two cases.
+The [checker](moves.py) reprices the paths, proves the distance and
+checks the no-spare components wherever a spare is necessary.
+
+**Two entries away, four moves from home.** In block 65 of log2 (64 cells,
+zero-based) the same detour works at both capacities. With seven places,
+the bill is 166. Swap 00007707 for 7707, 00000080 for 0000, 00000010 for
+000000, then 0000 for 00007707. The first three bills stay at 166. The
+fourth falls to 165. These strings are hexadecimal bytes. With eight places
+subtract six throughout. Breadth-first search over every legal substring
+and deletion, with no spare, reaches 1, 3, 3, 4 new boxes at depths 0 to 3
+for seven places and 1, 13, 29, 25 for eight. Every one ties the start.
+
+With a spare, add 000000, swap 00000010 for 7707, then drop 00000080.
+This reaches the **same endpoint** in three moves, with bills 166, 164,
+162, 165 at seven places. Two moves cannot suffice. Both would have to
+remove an old entry, so neither could use the spare. Six other cases
+still require four moves with a spare. These are counts of cases on
+overlapping inputs, without inference to other designs.
+[Exact counts and routes](moves.json) · `python3 -B -m eighth.moves`
 
 ### A global optimum
 

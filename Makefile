@@ -394,6 +394,7 @@ eighth:
 	python3 -B eighth/check.py
 	python3 -B -m eighth.witness
 	python3 -B -m eighth.reprice
+	python3 -B -m eighth.moves
 
 eighth-test:
 	python3 -B -m unittest discover -s tests -p test_eighth.py -v

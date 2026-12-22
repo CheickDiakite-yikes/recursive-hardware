@@ -12,6 +12,8 @@ from bridge.check import cost_fn, candidates
 from eighth.ties import overlap
 from eighth.optimum import optimum
 from eighth.reprice import verify as reprice
+from eighth.moves import rule_out_shorter, shortcut
+from bridge.check import initial
 from eighth.witness import E, V, EXAMPLES, instance, evaluate
 from seven.coverage import solve as cover
 
@@ -129,3 +131,21 @@ class Eighth(unittest.TestCase):
         result['trace'][1][0] -= 1
         with self.assertRaisesRegex(ValueError,'trace price'):
             reprice(x,2,result)
+
+    def test_shorter_route_is_detected(self):
+        # The whole-word start covers only one AAB prefix.
+        x = [b'AABC', b'AABD', b'AABE']
+        start = initial(x, 1)
+        self.assertEqual(rule_out_shorter(x, start, 1), [1])
+        with self.assertRaisesRegex(ValueError, 'earlier saving at depth 1'):
+            rule_out_shorter(x, start, 2)
+
+    def test_three_move_shortcut(self):
+        x = [b'ABCD']*7 + [b'ABCE']*7 + [b'FGHI']*5 + [b'FGHJ']*5
+        start = initial(x, 2)
+        row = solve(x, 2)
+        self.assertEqual(row['radius'], 2)
+        bills = shortcut(x, start, row)['bills']
+        self.assertEqual(len(bills), 4)
+        self.assertLess(bills[-1], bills[0])
+        self.assertEqual(rule_out_shorter(x, start, 3), [1,0,0])

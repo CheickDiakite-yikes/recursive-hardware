@@ -28,5 +28,9 @@ or the cost of external model assistance.
 A [second clean export](release/events.jsonl) at adcaf05 ran all 125
 repository tests, the new and previous audits, and the demo and paper
 generators. The PDF and HTML each matched the checked-in SHA-256 in
-[the digest inventory](hashes.json). The final audit ran after both were
+[the original digest inventory](manuscript/original.json). The final audit ran after both were
 rebuilt. [Test log](release/tests.err) · [Audit output](release/audit.out).
+
+The [first PDF](manuscript/0d7fab5.pdf) is the edition reviewed in a fresh
+Gemini conversation. The [current inventory](hashes.json) includes the
+original inventory and PDF, as well as the shortest move check.

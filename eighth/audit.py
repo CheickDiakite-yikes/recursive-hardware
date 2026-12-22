@@ -31,6 +31,8 @@ def audit():
     need(all(n+' identical' in lines for n in names),'missing clean regeneration')
     for name,d in json.loads((receipts/'hashes.json').read_bytes()).items():
         need(digest(HERE.parent/name)==d,name)
+    old = json.loads((receipts/'manuscript/original.json').read_bytes())
+    need(digest(receipts/'manuscript/0d7fab5.pdf')==old['output/pdf/eighth.pdf'],'first edition')
     examples=json.loads((HERE/'examples.json').read_bytes())
     r=examples[-1]
     need([p['peak'] for p in r['paths']]==[942,858,852] and r['end']==846,'lower')
@@ -38,7 +40,7 @@ def audit():
     need((HERE/'eighth.html').read_text()==render(),'stale replay')
     with (HERE.parent/'paper/claims.csv').open(newline='') as f:
         rows=[r for r in csv.DictReader(f) if r['evidence'].startswith('eighth/')]
-    need(len(rows)==7 and all((HERE.parent/c['evidence']).is_file() for c in rows),'claims')
+    need(len(rows)==8 and all((HERE.parent/c['evidence']).is_file() for c in rows),'claims')
     for p in HERE.glob('*.md'):
         for url in re.findall(r'\]\(([^)]+)\)',p.read_text()):
             if '://' not in url:

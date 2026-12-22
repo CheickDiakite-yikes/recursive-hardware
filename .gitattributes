@@ -1,2 +1,3 @@
 output/pdf/*.pdf binary
 seven/receipts/**/*.pdf binary
+eighth/receipts/**/*.pdf binary
