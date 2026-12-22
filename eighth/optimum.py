@@ -111,7 +111,7 @@ def run(root, sample):
     sha = sha256(Path(__file__).read_bytes()+(HERE/'protocol.json').read_bytes()).hexdigest()
     rows = []
     for name,tasks in blocks():
-        dest = root/(name+'.json')
+        dest = root/('optimum-'+name+'.json')
         if not sample and dest.exists():
             old,part = json.loads(dest.read_bytes())
             if sha != old:

@@ -407,3 +407,7 @@ eighth-optimum:
 	python3 -B -m eighth.ties
 	python3 -B -m eighth.verify_optimum
 	python3 -B -m eighth.edge
+
+.PHONY: eighth-paper
+eighth-paper:
+	$(REPORT_PY) -B -m eighth.paper

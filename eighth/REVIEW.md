@@ -58,3 +58,9 @@ reconfiguration questions. A reduction from an earlier theorem could
 still narrow the mathematical contribution. The two-shared-vertex margin
 bound is a limit on one proof technique. Optimality of the actual barrier
 for arbitrary row weights is unresolved.
+
+The clean combined rebuild of 931f7b3 stopped at the first optimum
+checkpoint. The two censuses used the same per-design checkpoint names
+in a shared directory. The version guard rejected the mismatch. The
+standalone runs had separate directories. We gave the optimum checkpoints
+a distinct prefix, kept the failure receipt and repeated from a new export.
