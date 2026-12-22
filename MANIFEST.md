@@ -13,6 +13,7 @@ trees and large intermediate files stay in ignored local run folders.
 |---|---|
 | `python3 -B -m edgepulse.audit` | [Primary archive](edgepulse/evidence.zip), [native timings](edgepulse/host.json), [57 forks and all primary scores](edgepulse/results.json) |
 | `python3 -B -m edgepulse.report` | [Packed popcounts](edgepulse/paired.zip), [same-core fast program](edgepulse/race.zip), [two-phase fixed control](edgepulse/serial.zip), [costs](edgepulse/comparison.json) |
+| `python3 -B -m edgepulse.ticks` | [Clock savings in each comparison](edgepulse/ticks.json) from aligned instructions in the original and rewritten programs |
 | `python3 -B -m edgepulse.terminal` | [Fresh final builds](edgepulse/terminal.zip) and [event times, bitstream matches and price sensitivities](edgepulse/terminal.json) |
 | `python3 -B -m edgepulse.horizon` | [G4 program, RAM, states and transcripts](edgepulse/service.zip), [projected payback](edgepulse/horizon.json) |
 | `python3 -B -m edgepulse.separate` | [Separating examples and emulation](edgepulse/EDGES.md) |
@@ -21,7 +22,7 @@ trees and large intermediate files stay in ignored local run folders.
 | `make edgepulse-rebuild TAG=mine` | Rebuild and compare the primary and fixed controls, service and faults under `runs/edge-rebuild-mine`. [Earlier clean comparison](edgepulse/repeat.json) |
 | `make edgepulse-terminal TAG=mine` | Rebuild from the programmable guest's actual last choices under `runs/edge-terminal-mine` |
 | `python3 -B -m edgepulse.lab --write` | [Offline experiment](edgepulse/lab.html) with fault controls and projected service costs |
-| `make edgepulse-paper REPORT_PY=python3` | [Ten-page PDF](output/pdf/pulse-ii.pdf) with rendered data and negative checks |
+| `make edgepulse-paper REPORT_PY=python3` | [Illustrated paper](output/pdf/pulse-ii.pdf), 15 pages with [bundled fonts](edgepulse/fonts/README.md), data checks and one rejected edit per page |
 
 ## Pulse
 

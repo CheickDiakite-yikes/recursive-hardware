@@ -1,273 +1,481 @@
-"""Illustrated research note. Reads the verified archives' derived tables offline."""
+"""Illustrated study of Pulse II. All figures are vector drawings of archived data."""
 import json
 from pathlib import Path
-from reportlab.pdfgen.canvas import Canvas
-from reportlab.lib.colors import HexColor
-from reportlab.lib.utils import simpleSplit
-from tools.record import require,sha
-from .probes import WORDS,table
+from tools.record import require, sha
+from pulse import data_model
+from .run import dataset
+from . import oracle
+from .press import (Press, R,T,I,H,F,M, L,W,X,ink,dim,jade,rust,paper,white,line,
+                    pale,peach,mint,gold,soft,darkline,blue,gray,width)
+from .probes import WORDS, table
 
-root = Path('edgepulse')
-def read(key):
-    return json.loads((root/(key+'.json')).read_bytes())
+ROOT = Path('edgepulse')
+OUT = Path('output/pdf/pulse-ii.pdf')
+OUT.parent.mkdir(exist_ok=True, parents=True)
+repo = 'https://github.com/CheickDiakite-yikes/recursive-hardware'
+src = repo+'/blob/main/edgepulse/'
+demo = repo+'/raw/refs/heads/main/edgepulse/lab.html'
+wilson = 'https://ufdcimages.uflib.ufl.edu/UF/E0/05/59/87/00001/Wilson_D.pdf#page=67'
 
-base,comp,rep = map(read,('results','comparison','repeat'))
-require(all(sha(root/p)==v for p,v in comp['digests'].items()),'rerun the audit')
-D,E = base['data'],comp['data']
-A,B = 'optical','semeion'
-repo = 'https://github.com/CheickDiakite-yikes/recursive-hardware/'
-src = repo+'tree/main/edgepulse/'
-path = Path('output/pdf/pulse-ii.pdf')
-path.parent.mkdir(exist_ok=True,parents=True)
-c = Canvas(str(path),pagesize=(612,792),invariant=1,pdfVersion=(1,7))
-c.setTitle('The blank page got faster, too | Pulse II')
-c.setAuthor('Recursive hardware research project')
-ink,muted,sea,rust,cream,light,rule,peach = ('#122f32','#485d5f','#056458','#a43e1d',
-                                              '#fbfaf5','#e1efe9','#becdc8','#f7e8dc')
-R,I,T,H,F,M = 'Times-Roman','Times-Italic','Times-Bold','Helvetica','Helvetica-Bold','Courier-Bold'
 
-def box(x,y,w,h,color):
-    c.setFillColor(HexColor(color))
-    c.rect(x,792-y-h,w,h,stroke=0,fill=1)
+def read(k):
+    return json.loads((ROOT/(k+'.json')).read_bytes())
 
-def text(x,y,s,f=R,z=14,color=ink,right=False):
-    s = str(s)
-    w = c.stringWidth(s,f,z)
-    if right:
-        x -= w
-    require(38<=x and x+w<=574 and y<775,(n,s,x,w,y))
-    c.setFillColor(HexColor(color))
-    c.setFont(f,z)
-    c.drawString(x,792-y,s)
-    return x+w
 
-def para(y,s,limit,x=48,w=516,z=14,f=R,color=ink):
-    for line in simpleSplit(s,f,z,w):
-        require(y<=limit,(n,y,limit,line))
-        text(x,y,line,f,z,color)
-        y += z*1.3
-    return y
+base,comp,rep,ticks,terminal,horizon = map(read,(
+    'results','comparison','repeat','ticks','terminal','horizon'))
+for sources in [comp['digests'],ticks['inputs'],horizon['inputs'],{'terminal.zip':terminal['archive']}]:
+    require(all(sha(ROOT/k)==v for k,v in sources.items()),'evidence changed')
+a,b,z = cases = ('optical','semeion','zero')
+labels = ('Optical Digits','Semeion','Empty grids')
+dats,fees = base['data'],comp['data']
+prices = {k:v['schedules'][0] for k,v in terminal['data'].items()}
+quality = {k:dats[k]['quality']['stages'] for k in (a,b)}
+times = ticks['programs']
+drawing,answer = dataset(a)[1][0][0]
+eight = data_model.model()[8]
+miss = drawing^eight
+require(answer == 8 and miss.bit_count()==7 and oracle.layer(miss,2)==5,'first drawing')
+p=Press(OUT)
+text,para,box,dot,rule,tag,link = p.text,p.para,p.box,p.dot,p.rule,p.label,p.link
 
-def link(x,y,title,path,size=10):
-    x2=text(x,y,title,F,size,sea)
-    c.linkURL(path if '://' in path else src+path,(x,788-y,x2,792-y+size),relative=0,thickness=0)
-    box(x,y+2,x2-x,.55,sea)
-    return x2+20
 
-def page(number,section,title):
-    global n
-    n=number
-    if n>1:
-        c.showPage()
-    c.bookmarkPage('p'+str(n))
-    c.addOutlineEntry(title,'p'+str(n))
-    box(0,0,612,792,cream)
-    text(48,36,'PULSE   /   II',F,10,sea)
-    text(564,36,section.upper(),F,9,sea,True)
-    box(48,48,516,1,ink)
-    text(48,99,title,R,34)
-    box(48,746,516,.6,rule)
-    text(48,765,'EXPLORATORY TECHNICAL REPORT     /     22 DEC 2026',F,8.5,muted)
-    text(564,765,str(n).zfill(2)+'    /    10',F,9,muted,True)
+def num(n):
+    return f'{n:,}'
 
-def grid(y,xs,labels,rows,h=26,hot=None):
-    for i,(x,v) in enumerate(zip(xs,labels,strict=True)):
-        text(x,y,v,F,9,muted,i>0)
-    box(48,y+8,516,.8,ink)
-    for j,row in enumerate(rows):
-        if j==hot:
-            box(48,y+9+h*j,516,h,light)
-        for i,(x,v) in enumerate(zip(xs,row,strict=True)):
-            text(x,y+h*(j+1),v,F if j==hot or i==0 else H,11,sea if j==hot else ink,i>0)
-        box(48,y+8+h*(j+1),516,.45,rule)
-    return y+len(rows)*h+8
 
-def sub(y,s):
-    text(48,y,s,T,19)
+def hdr(y,s):
+    text(L,y,s,T,19,ink,limit=W)
 
-def fmt(x):
-    return f'{x:,}'
 
-page(1,'The finding','The blank page got faster, too')
-para(136,'On the first page, there were digits written by hand. On the second, we took away the ink, the labels and even the differences between the ten templates the machine kept for comparison.',196,z=16)
-para(220,'Each time we added a layer of wires, the next search saved exactly the same amount of work on both pages.',256,z=16)
-box(48,278,516,115,ink)
-for i,(k,label) in enumerate([(A,'OPTICAL DIGITS'),(B,'SEMEION'),('zero','ALL ZEROS')]):
-    x=64+i*170
-    text(x,301,label,F,9,'#afd8c8')
-    vals=[s['delta'] for s in D[k]['marginals']]
-    require(len(set(vals))==1,'equal increments')
-    text(x,342,fmt(vals[0]),R,33,'#ffffff')
-    text(x,369,'cycles at each of 3 steps',H,10,'#dcf0e8')
-para(424,'The savings were real in the simulated processor. Hardwiring one more layer let the program skip a small loop. We could change the size of the saving by rewriting that loop. We could erase its value by giving the fixed processor a better program.',497)
-sub(532,'A different machine won the race')
-d=E[A]
-para(561,f"Across four rounds on Optical Digits, the rebuilt machine took {d['wired_live_s']:.2f} seconds. One programmable design did the same work in {1000*d['serial_live_s']:.2f} milliseconds. Both chose the same four layers. Each model read two more test digits correctly than it had at the start. On the second collection of handwriting, both missed fourteen more.",651)
-para(683,'These times combine measured Mac tool runs with simulated cycles priced at 25 MHz after startup. The fixed program came later. We tested no physical board.',721,z=12,f=I,color=muted)
-link(48,735,'Try the offline experiment',repo+'raw/refs/heads/main/edgepulse/lab.html')
-link(224,735,'Read the protocol','PROTOCOL.md')
+def note(y,s,end=732):
+    para(y,s,end,z=11.3,f=H,col=dim,lead=15.1)
 
-page(2,'The experiment','One choice becomes a circuit')
-para(132,'A drawing is a square of 64 black or white pixels. The machine compares it with one template for each digit. At first, the digit with the fewest mismatches wins. Now draw a wire between two positions. Charge one extra point if exactly one end is a mismatch.',196)
-box(48,212,516,147,light)
-for k in range(8):
-    x=78+k*60
-    for xor,col in [(2,'#80ada0'),(1,rust)]:
-        b=78+(k^xor)*60
-        c.setLineWidth(1.3 if xor==2 else 2)
-        c.setStrokeColor(HexColor(col))
-        c.bezier(x,792-250,x,792-277,b,792-285,b,792-312)
-    for y in (237,325):
-        c.setFillColor(HexColor(ink))
-        c.circle(x,792-y,11,fill=1,stroke=0)
-        text(x-3,y+4,k,F,10,'#ffffff')
-text(65,351,'ONE ROW PAIR     /     first choice in green, second choice in orange',F,9,sea)
-para(386,'Each layer adds 32 wires in four groups like this one. In layer k, an upper pixel i pairs with lower pixel i XOR k. For example, layer 1 swaps horizontal neighbors. A single ordinary weighted pixel count cannot express that interaction.',453)
-sub(478,'Who chose the wires?')
-para(505,'We supplied eight possible layers. A RISC-V program tried each unused one on 128 labeled drawings and kept the layer that made the most correct predictions. Ties went to the lower layer number. The Mac translated that choice into hardware and checked the result. Each round began with 32 separate classification requests.',595)
-for j,k in enumerate((A,B,'zero')):
-    y=622+28*j
-    text(48,y,['Optical Digits','Semeion','Blank control'][j],F,11)
-    for i,st in enumerate(D[k]['stages']):
-        win=(st['start']^st['after']).bit_length()-1
-        text(207+92*i,y,'Layer '+str(win),M,12,sea)
-para(705,'Every round used a fresh window. The blank control repeated zeros, so every layer tied. The same search program ran on all three inputs.',735,z=11.8,f=I,color=muted)
 
-page(3,'Attribution','What the new wires saved')
-para(133,'We saved the processor just before it chose a path. It could use the new circuit, use the original counting operation, or do the work in software. Each branch gave us the same scores, in the same order, and the same winner.',196)
-d=D[A]
-text(48,223,'OPTICAL DIGITS    /    SIMULATED SEARCH CYCLES',F,10,sea)
+def arrow(x,y,u,col=dim):
+    rule(x,y,u,y,col,1.3)
+    for k in (-1,1):
+        rule(u-5,y+k*4,u,y,col,1.3)
+
+
+def slug(i):
+    return ['G'+str(i)]
+
+
+def layers(k):
+    return [(x^y).bit_length()-1 for x,y in zip(dats[k]['history'],dats[k]['history'][1:])]
+
+
+scores=sorted(((drawing^ref).bit_count()+oracle.layer(drawing^ref,2),digit)
+              for digit,ref in enumerate(data_model.model()))
+require(scores[:2]==[(12,8),(16,5)],'closest digits after pattern 2')
+
+# 01. The first design drawing from each collection, with the cost of the full run.
+p.page('Research report    /    Computer hardware','Building only the final circuit saved time',cover=True)
+text(L,117,'Building only the final',T,46,paper,limit=W)
+text(L,173,'circuit saved time',I,50,mint,limit=W)
+tag(L,216,'Seconds saved by building once instead of after each of four choices',soft)
+rule(L,228,X,228,darkline)
+for j,k in enumerate((a,b)):
+    x=44+272*j
+    bits,truth=dataset(k)[1][0][0]
+    color=mint if not j else gold
+    p.grid(x,251,88,bits,color,darkline,.12,.10)
+    tag(x+102,265,labels[j],color)
+    text(x+102,303,f"{prices[k]['lead_s']:.2f} s",T,31,paper)
+    text(x+102,332,f'Handwritten {truth}',H,10.5,soft)
+rule(306,251,306,339,darkline)
+para(406,'The first drawing Pulse used to test a new rule was an eight. Pulse is a simulated processor. We asked it to find better ways to read handwriting. After each choice, we built a computer model of the circuit it chose.',483,z=15.7,lead=21)
+para(511,'Each of the first three circuits saved about three milliseconds on the next search. Building it took seconds. Could we wait until the final choice to build a circuit?',563,z=14.4,lead=19.5)
+rule(L,581,X,581,ink)
+tag(L,603,'What happened when we waited')
+para(628,'On each collection, a programmable processor chose the same four rules in the same order. It changed a setting after each choice. By building only its final design, we got to the same circuit sooner. Both approaches made exactly the same mistakes.',689,z=13.3,lead=17.5)
+text(L,710,'Estimates after startup combine build times on a Mac with simulated processor time.',H,10.8,dim)
+link(L,732,'How Pulse works',2)
+link(172,732,'Try the experiment',demo)
+link(326,732,'Inspect the methods',9)
+link(480,732,'Sources',15)
+
+# 02. A real worked example. Paired dots below are the actual row-one/five mismatch bits.
+p.page('01    /    A decision','How Pulse reads an eight')
+para(132,'Picture a sheet of squared paper, eight squares across and eight down. Pulse keeps ten reference pictures, one for each digit. It compares the drawing with each picture and counts the squares where they differ. The closest match wins.',197,z=14.7)
+for j,(bits,col,label) in enumerate([(drawing,ink,'The drawing'),(eight,jade,'The reference 8'),(miss,rust,'Seven differences')]):
+    x=53+181*j
+    p.grid(x,218,139,bits,col,gray,.085)
+    text(x+69.5,381,label,F,11.2,col,'center')
+    if j<2:
+        arrow(x+147,287,x+173)
+hdr(431,'One more way to tell two digits apart')
+para(458,'A missing stroke can change several squares at once. Could looking at pairs help? We gave Pulse eight rules for pairing squares. Each pattern adds one point for every pair in which exactly one square differs from the reference.',514)
+box(L,525,W,118,pale)
+for i in range(8):
+    x=68+31*i
+    dst=68+31*(i^2)
+    p.curve(x,557,dst,612,jade if i!=5 else rust,1.3 if i!=5 else 2.7)
+for i in range(8):
+    x=68+31*i
+    for y,index in ((557,i),(612,i+32)):
+        bit=(miss>>index)&1
+        dot(x,y,9.5,rust if bit else white)
+        text(x,y+3.5,str(bit),F,10.5,white if bit else ink,'center')
+tag(317,549,'Rows 1 and 5 in pattern 2')
+para(570,'A 1 marks a difference. The orange line joins a 1 to a 0, so that pair adds one point. Two matching ends add nothing.',628,x=317,w=236,z=11.9,lead=15.4)
+para(677,'Across all 32 pairs, pattern 2 adds five points to the seven differences. That gives the eight a score of 12. Its closest rival, the five, scores 16. The lowest score wins, so Pulse still reads this drawing as an eight.',729,z=13)
+
+# 03. Keep the same scale in both halves. Every mark is one correct design answer.
+p.page('02    /    The search','One correct answer separated the top two')
+para(133,'In the first round, Pulse tried all eight patterns on 128 examples from Optical Digits. Pattern 2 got 91 right. Pattern 3 got 90. What if none of the patterns could help? We replaced every drawing and reference picture with an empty grid.',194,z=14)
+box(L,205,W,250,ink)
+for j,k in enumerate((a,z)):
+    left=65+263*j
+    tag(left,232,['Optical Digits','Empty grids'][j],mint if j==0 else gold)
+    for idx,hits in dats[k]['stages'][0]['scores']:
+        y=255+22*idx
+        text(left,y+3.5,'P'+str(idx),F,10.5,paper)
+        box(left+26,y-4.5,154,9,darkline)
+        col=gold if j==1 else (mint if idx==2 else '#9EBCBD')
+        box(left+26,y-4.5,154*hits/128,9,col)
+        text(left+211,y+3.5,hits,F,10.8,col,'right')
+    text(left,437,['Pattern 2 wins, 91 to 90.','Eight perfect scores.'][j],F,11,paper)
+rule(305,225,305,437,darkline)
+para(489,'We set every correct answer to zero. With all ten digits tied, Pulse always guessed the lowest digit, zero. All eight patterns got perfect scores. Pulse broke the tie by choosing the lowest unused pattern number.',545)
+tag(L,579,'The four choices, in order')
+for j,case in enumerate(cases):
+    y=606+30*j
+    text(L,y,labels[j],F,11.6)
+    for i,k in enumerate(layers(case)):
+        u=232+i*100
+        if i<3:
+            arrow(u+24,y-4,u+76,dim)
+        dot(u,y-4,12,jade if j<2 else rust)
+        text(u,y,k,F,11.7,white,'center')
+note(699,'P2 means pattern 2. Semeion is a second handwriting collection. In each new round Pulse kept the patterns it had chosen and tried adding one more.',732)
+
+# 04. At each boundary the time difference is known from both instruction streams.
+p.page('03    /    The timing test','Why the search got faster')
+para(131,'After each of the first three choices we asked how long the next search took. We ran it twice. The new circuit scored the latest pattern directly. The previous circuit needed extra instructions to do that work.',191,z=14.4)
+tag(L,222,'Clock ticks saved during one search')
+def xcmp(n):
+    return 98+353*n/1280
+def ycmp(n):
+    return 448-n*189/80000
+for mark in [0,20000,40000,60000,80000]:
+    y=ycmp(mark)
+    rule(98,y,451,y)
+    text(87,y+3.4,num(mark),H,10,dim,'right')
+for i in [0,320,640,960,1280]:
+    text(xcmp(i),466,num(i),H,10.2,dim,'center')
+for name,color in [('original',jade),('paired',rust)]:
+    info=times[name]
+    diff=info['saving']
+    require(info['step']*1280==diff==info['last_gap']+info['tail'] and not info['first_gap'],'alignment')
+    end=ycmp(diff)
+    rule(98,448,451,end,color,2.8)
+    for n in [320,640,960,1280]:
+        y=ycmp(n*info['step'])
+        if name=='original':
+            dot(xcmp(n),y,4.1,color)
+        else:
+            box(xcmp(n)-3.6,y-3.6,7.2,7.2,color)
+    text(465,end-3,num(diff),T,18,color)
+    text(465,end+13,'Original program' if name=='original' else 'Revised program',H,10.4,color)
+text(274,487,'Drawing and reference comparisons completed',H,10.6,dim,'center')
+hdr(530,'What a tick tells us')
+para(556,'A tick is one beat of the simulated clock. Pulse compared 128 drawings with ten reference pictures each. In the original program, the latest circuit saved exactly 60 ticks at every comparison. That adds up to 76,800 ticks, just over three milliseconds.',620)
+para(651,'Rewriting a few lines of the program cut the saving to 39 ticks each time. Both results held even when we erased every digit. Skipping a calculation made the search faster whether or not Pulse chose a useful pattern.',714)
+link(L,732,'How we checked the timing',9)
+
+# 05. Identical destinations and relative prices. Time bars start at zero.
+p.page('04    /    The comparison','Two routes to the same circuit')
+para(132,'Pulse chose the patterns inside a simulation. A Mac built and checked each new circuit. Could we leave the wiring alone while Pulse was still choosing?',187,z=14.5)
+box(L,197,W,169,pale)
+tag(60,220,'Optical Digits    /    Pattern chosen in each round')
+for row,(desc,color) in enumerate([('Build each time',rust),('Build at the end',jade)]):
+    y=254+53*row
+    text(60,y+4,desc,F,11.4,color)
+    rule(190,y,464,y,color,1.1)
+    for j,k in enumerate(layers(a)):
+        x=200+j*72
+        if not row or j==3:
+            for t in [-9,0,9]:
+                rule(x+t,y-17,x+t,y+17,color,1.7)
+            box(x-13,y-13,26,26,color,2)
+            text(x,y+4,k,F,12,white,'center')
+        else:
+            dot(x,y,12,white)
+            text(x,y+4,k,F,12,color,'center')
+    p.curve(464,y,490,280,color,1.5,True)
+box(490,252,61,56,ink,3)
+text(520.5,275,'Same',F,11,white,'center')
+text(520.5,290,'circuit',F,11,white,'center')
+text(60,348,'Square = build a processor       Circle = change a setting on the existing processor',H,10.6,dim)
+para(399,'The programmable processor had room for all eight patterns. It chose the same four in the same order and switched them on as needed. When the Mac built that final design, the two files for configuring the chip matched byte for byte.',462)
+tag(L,494,'Time to reach the final circuit    /    seconds after startup')
+for j,k in enumerate((a,b)):
+    y=530+67*j
+    text(L,y,labels[j],F,11.4)
+    for index,(key,title,color) in enumerate([('repeated_s','Four builds',rust),('once_s','One build',jade)]):
+        val=prices[k][key]
+        yy=y-5+21*index
+        text(151,yy+4,title,H,10.7,dim)
+        box(218,yy-5,277*val/90,10,color)
+        text(X,yy+4,f'{val:.2f} s',F,11.5,color,'right')
+para(661,'Suppose another million drawings arrive. Both machines now have the same circuit and program. That work takes the same time on each. On Optical, the machine we rebuilt four times stays 36.34 seconds behind.',716,z=14.2,f=T)
+link(L,733,'What we counted',11)
+
+# 06. Exhaustive change categories and the first example of each in original file order.
+p.page('05    /    Accuracy','Pulse fixed 44 mistakes and made 42 new ones')
+q0,q4=[quality[a][i]['test'] for i in (0,4)]
+sets=[[],[],[]]
+for idx,((bits,truth),first,last) in enumerate(zip(data_model.test(),map(int,q0['predictions']),
+                                               map(int,q4['predictions']),strict=True),1):
+    if first!=last:
+        sets[0 if truth==last else 1 if truth==first else 2].append((idx,bits,truth,first,last))
+require(list(map(len,sets))==[44,42,40],'Optical prediction changes')
+para(132,'Pulse read 1,395 of the 1,797 Optical test drawings correctly at the start. At the end it read 1,397 correctly. That small gain hides 126 changed answers.',191,z=14.7)
+tag(L,211,'Every changed answer    /    One mark per drawing')
+for j,(items,col,meaning) in enumerate(zip(sets,[jade,rust,blue],['Mistakes fixed','New mistakes','Still wrong'],strict=True)):
+    x=42+181*j
+    text(x,258,len(items),T,31,col)
+    text(x,278,meaning,F,11.4,col)
+    for i in range(len(items)):
+        dot(x+5+13.7*(i%11),300+14*(i//11),4.4,col)
+    ix,bits,truth,first,last=items[0]
+    p.grid(x,374,74,bits,ink,gray,.075)
+    text(x+84,389,f'Digit {truth}',F,11.3)
+    text(x+84,410,f'First    {first}',H,10.7)
+    text(x+84,428,f'Last    {last}',F,10.7,col)
+    text(x,470,'Test drawing '+num(ix),H,10.4,dim)
+note(500,'We show the first drawing in each group, in the order they appear in the test file. In the third group, Pulse traded one wrong guess for another.',542)
+rule(L,551,X,551)
+hdr(584,'Would we use the new rules?')
+para(611,'We would keep the original rule. In a separate set of 152 Optical drawings, Pulse went from 128 correct to 127. On Semeion it fell from 230 correct to 216 out of 312. We had required improvement on all three tests.',676)
+para(697,'Both ways of building the circuit gave the same answers, including the same mistakes.',730,z=12.9,f=T)
+
+# 07. Show the advantage over staying programmable on a signed scale.
+p.page('06    /    Payback','Would we ever need a custom circuit?')
+para(131,'What if we kept the programmable processor? It finished all four Optical rounds in 44.33 milliseconds. The custom circuit took longer to build, but it saved 0.186 milliseconds per 128 drawings with the fastest programs we tried.',192,z=14.2)
+h=horizon['data'][a]
+def batch_x(v):
+    return 95+343*v/700000
+def batch_y(v):
+    return 363-v*1.22
+
+tag(L,224,'Optical Digits    /    Seconds saved against staying programmable')
+for mark in (-80,-40,0,40,80):
+    y=batch_y(mark)
+    rule(95,y,438,y,ink if mark==0 else line,1.2 if mark==0 else .65)
+    text(84,y+3,f'{mark:+d}' if mark else '0',F if not mark else H,10,dim,'right')
+for count in (0,200000,400000,600000):
+    x=batch_x(count)
+    rule(x,483,x,488,dim)
+    text(x,503,f'{count//1000}k' if count else '0',H,10.4,dim,'center')
+for key,col,nm in [('once',jade,'Build once'),('repeated',rust,'Build four times')]:
+    v=h['vs_fixed'][key]
+    start=-v['extra_setup_s']
+    end=start+700000*h['savings_s']
+    rule(95,batch_y(start),438,batch_y(end),col,2.5)
+    dot(438,batch_y(end),3.5,col)
+    text(448,batch_y(end)+4,nm,F,10.9,col)
+    x=batch_x(v['batches'])
+    dot(x,363,5.1,col)
+    text(x+(-8 if key=='once' else 8),349 if key=='once' else 383,
+         num(v['batches']),F,11,col,'right' if key=='once' else 'left')
+text(448,367,'Stay programmable',F,10.7,ink)
+text(267,524,'Extra batches of 128 drawings',H,10.7,dim,'center')
+para(563,'Below zero, building has cost more time than it has saved. Above zero, it has paid for itself. The lines stay parallel because both finish with the same circuit.',624)
+para(638,'We timed one batch and projected the rest. Building once would pay off after 273,700 batches. Four builds would take 469,412. With a different way of storing the answers, the programmable processor was faster per batch. In that case neither build schedule would ever catch up.',712)
+link(L,733,'See the program that reversed the result',11)
+
+# 08. Finish the main argument before introducing the audit and separate proof.
+p.page('07    /    Implications','When is it worth rebuilding?',dark=True)
+para(137,'Suppose an AI system designs a faster chip. Its designers show that the new chip helped it design the next one. There is still a question to ask.',206,z=16.5,col=paper,lead=22.5)
+rule(L,228,X,228,darkline)
+text(L,257,'Would they have finished sooner',I,27,mint,limit=W)
+text(L,290,'by waiting to build?',I,27,mint,limit=W)
+for j,(lead,s) in enumerate([
+    ('Compare the actual choices.',
+     'Record which design each machine finds, when it finds it and whether it works. Here the programmable processor made the very same choices sooner once both processors were ready.'),
+    ('Remove the clues.',
+     'When we erased the handwriting, Pulse had no way to tell which pattern would help it read. The search still sped up. We traced the saving to work the program could skip on every drawing.'),
+    ('Measure the work between changes.',
+     'An early circuit has a chance to pay for itself while it is in use. We gave ours just 32 drawings and one more search before replacing it. That was too little work to recover the cost.')]):
+    y=359+110*j
+    text(L,y+3,'0'+str(j+1),T,22,gold)
+    text(96,y,lead,T,16.6,paper)
+    para(y+22,s,y+86,x=96,w=469,z=12.65,f=R,col=soft,lead=16.6)
+rule(L,675,X,675,darkline)
+para(698,'Pulse chose from eight patterns we supplied. We have yet to test a large AI workload or a task with more choices than one programmable chip can hold.',738,z=11.8,f=H,col=paper,lead=15.5)
+
+# 09. Full numerical controls remain available without cluttering the story.
+p.page('Methods    /    Search and prediction','Which comparison answers which question?')
+para(126,'Pulse uses a simulated RISC-V processor. Each round starts with 32 drawing requests without labels. The program then tries each unused pattern on 128 labeled drawings. G0 is the start. G2 means two patterns have been added.',184,z=12.9)
+tag(L,209,'Optical search    /    Simulated clock ticks, lower is faster')
+od=dats[a]
 rows=[]
-for g in range(4):
-    rows.append(['G'+str(g)+' to G'+str(g+1),fmt(d['rebuilt']['software'][g]),fmt(d['fixed']['wired']['search'][g]),
-                 fmt(d['marginals'][g-1]['previous']) if g else 'n/a',fmt(d['rebuilt']['search'][g])])
-grid(251,[48,225,337,448,560],['Search','Software','Original count','Keep prior','Newest'],rows,29,3)
-para(406,'The prior circuit ran separately with the same data and accumulated choices. Compare across a row. Reading down the last column also counts the effect of having one fewer candidate left to test.',469,z=13,f=I,color=muted)
-sub(491,'The first clue was the number 60')
-para(518,'Each search compares 128 drawings with ten templates. The original loop spent 60 cycles per comparison on a missing layer. That explains all 76,800 cycles. We then let the older processor count two missing layers together. The measured advantage fell to 49,920 cycles at every step, including on the blank page.',595)
-para(624,'Only one layer separated adjacent generations. There was no second layer to pack. In each of the three comparisons the older circuit gained 16,417 cycles and the newest lost 10,463. Together these shifts cut the margin by 35 percent.',691)
-x=link(48,725,'Original program','guest.c')
-x=link(x,725,'Packing challenge','paired.py')
-link(x,725,'Saved traces','evidence.zip')
-
-page(4,'Accounting','A bill the savings could not pay')
-para(133,'The machine that changed its wiring saved about three milliseconds on each subsequent search. To earn those milliseconds, the Mac had to generate the design, prove it, fit it onto the chip and pack a new configuration file.',193)
-text(48,220,'FOUR ROUNDS AFTER STARTUP    /    SECONDS',F,10,sea)
+for i in range(4):
+    rows.append([f'G{i} to G{i+1}',num(od['rebuilt']['software'][i]),num(od['fixed']['wired']['search'][i]),
+                 num(od['marginals'][i-1]['previous']) if i else 'n/a',num(od['rebuilt']['search'][i])])
+p.table(232,[L,226,346,460,X],['Search','Software','Basic counter','Previous circuit','Newest circuit'],rows,h=22)
+para(355,'Read across. We restored the same saved state to run software, the basic counting instruction and the newest circuit. We ran the previous circuit separately with the same past choices. Reading down also counts the shrinking list of candidates.',408,z=12.25,lead=16)
+para(439,'We matched instruction times in nine searches per program. Each pair started its first comparison at the same tick. The new circuit gained 60 ticks per comparison, or 39 after the rewrite, before scoring the first unused pattern. We checked all 69,120 candidate calls per program.',496,z=12.25,lead=16)
+tag(L,527,'Correct predictions    /    Pooled means all design examples seen in advance')
 rows=[]
-for k,label in ((A,'Optical Digits'),(B,'Semeion')):
-    v=E[k]
-    rows.append([label,f"{v['wired_target_s']:.4f}",f"{v['pack_only_s']:.3f}",f"{v['wired_live_s']:.2f}",f"{v['serial_live_s']:.5f}"])
-grid(248,[48,228,346,451,560],['Input','Rebuilt CPU only','Packing alone','Rebuilt total','Fixed total'],rows,30)
-para(345,'Give the rebuilt machine free computation, free proofs and free routing. Even the four file-packing jobs alone took longer than the entire programmed alternative. This conclusion applies to full, serial builds on this host.',410)
-sub(446,'The rival got a second chance')
-para(473,'In the original test, the fixed processor returned half the answers per call. On Optical, it finished in 179 ms. A new program compared four answers at once. That brought the same processor to 48 ms. We then gave it a second clock tick per read to deliver the whole score. It needed fewer instructions and finished in 44 ms.',554)
-para(584,'Counting startup too, the Optical totals were %.2f s rebuilt and %.2f s fixed. The later comparison changes both hardware and software. The result above cannot isolate the effect of that extra clock tick.'%(E[A]['wired_cold_s'],E[A]['serial_cold_s']),655)
-para(678,'Each changed processor reloads memory. The fourth receives its image without a fifth search. Physical transfers cost zero in this optimistic model. A faster configuration method or a longer service contract would require a new test.',729,z=12.2,f=I,color=muted)
+for i,(o,s) in enumerate(zip(quality[a],quality[b],strict=True)):
+    rows.append(['G'+str(i),o['validation']['correct'],num(o['test']['correct']),num(o['test']['fixed_correct']),
+                 s['test']['correct'],s['test']['fixed_correct']])
+p.table(548,[L,188,294,361,493,X],['Step','Optical check / 152','Test / 1,797','Pooled','Semeion / 312','Pooled'],rows,h=20,hot=4,z=10.4)
+note(680,'The pooled rival tried all subsets of the same size on 512 design drawings, including 70 four-pattern sets. Five Optical test drawings repeated a design bitmap and one repeated a validation bitmap. Semeion had no design overlap. We cannot infer performance on new writers.')
+link(L,733,'Timing evidence',src+'ticks.py')
+link(177,733,'Saved scores and all predictions',src+'results.json')
 
-page(5,'Evaluation','What two more correct answers hide')
-para(133,'The score rose from 1,395 to 1,397. Only two drawings changed, you might think. The final Optical model got 44 right that the starting model missed. It also missed 42 that the first model had read correctly.',196)
-text(48,222,'CORRECT PREDICTIONS    /    SAME DRAWINGS AT EVERY ROW',F,10,sea)
+# 10. Resource use and cold-start controls.
+p.page('Methods    /    The hardware','Could one processor hold every choice?')
+para(129,'A programmable chip has limited space. We allowed 2,400 logic cells. The first design that could return the whole score and four candidate counts in one clock tick needed 2,729. A second tick let the circuit reuse the counting hardware.',187,z=13.4)
+tag(L,213,'Six whole processors    /    The vertical line marks the cell limit')
+devices=[('Basic counter','wired-00'),('Optical G4','wired-27'),('Semeion G4','wired-69'),
+         ('Full score, one tick','parallel-00'),('Two partial scores','split-00'),('Full score, two ticks',None)]
+text(407,238,'Cells',F,9.5,dim,'right')
+text(477,238,'Registers',F,9.5,dim,'right')
+text(X,238,'Slowest estimate',F,9.5,dim,'right')
+for j,(desc,key) in enumerate(devices):
+    runs=base['boards'][key]['routes'] if key else comp['serial_board']
+    cells=max(r['TRELLIS_COMB'] for r in runs)
+    regs=max(r['TRELLIS_FF'] for r in runs)
+    y=262+j*28
+    col=rust if cells>2400 else (jade if not key else blue)
+    text(L,y,desc,F,10.7,col)
+    box(169,y-9,188*cells/2800,9,col)
+    text(407,y,num(cells),F,10.8,col,'right')
+    text(477,y,regs,H,10.8,ink,'right')
+    text(X,y,'%.1f MHz'%min(r['mhz'] for r in runs),H,10.8,ink,'right')
+u=169+188*2400/2800
+rule(u,239,u,413,ink,1,[3,2])
+text(u,233,'2,400',F,9.3,ink,'center')
+note(435,'We show the lowest clock estimate across three layouts. We ran all comparisons at 25 million ticks per second. Each ECP5-25F design included 32 KiB in 16 memory blocks, used at most 650 registers and used no DSP blocks. Pin locations were hypothetical.',487)
+hdr(522,'How we made the programmable processor faster')
+para(548,'The first programmable design that fit returned two partial scores. It finished the Optical rounds in 179 milliseconds. A program that compared four patterns at once took 48 milliseconds. The two-tick design took 44. We also changed its program and safety checks, so the hardware alone cannot explain the difference.',628,z=12.8)
+para(645,'We tested each circuit against a separate description of its job and required a deliberately faulty version to fail. We simulated the complete processor. We have no physical board timings or proof of the entire chip.',710,z=12.8)
+link(L,733,'Circuit tests',src+'hardware.py')
+link(169,733,'Two-tick design',src+'serial.py')
+link(324,733,'Original test rules',src+'PROTOCOL.md')
+
+# 11. The first two schedules share an endpoint.
+p.page('Methods    /    Time and cost','What did we count as time?')
+para(128,'The first two rows end with the same custom circuit. The third stops with a programmable processor that can keep changing its settings. The right half adds the time to build each starting processor and its program.',182,z=13.2)
+tag(L,208,'Seconds for four rounds    /    Lower is faster')
+for x,what in [(296,'Already running'),(488,'Including startup')]:
+    text(x,239,what,F,11,jade,'center')
+    rule(x-80,246,x+80,246)
 rows=[]
-for i in range(5):
-    a,b=[D[k]['quality']['stages'][i] for k in (A,B)]
-    rows.append(['G'+str(i),a['validation']['correct'],fmt(a['test']['correct']),fmt(a['test']['fixed_correct']),
-                 b['test']['correct'],b['test']['fixed_correct']])
-grid(250,[48,191,287,364,472,560],['Step','Validation / 152','Optical / 1,797','Pooled','Semeion / 312','Pooled'],rows,26,4)
-para(421,'The pooled rival saw all 512 design examples in advance. At each size it tried every possible set, including all 70 sets of four layers. We chose on design accuracy alone. This is a test of model quality with extra information, separate from the timing race.',494,z=13,f=I,color=muted)
-sub(522,'The promise we made before the run')
-para(549,'To count as a success, the final model had to beat the original on each evaluation and stay within two percentage points of the pooled choice. It fell short on validation and on Semeion. We kept both losses in the comparison.',619)
-para(650,'The two collections had already been used in earlier studies. These are counts on particular drawings. We cannot turn them into a prediction for new writers.',697)
-x=link(48,724,'Optical data and license',repo+'tree/main/pulse/data/README.md')
-link(x,724,'Semeion data and license',repo+'tree/main/pulse/data/SEMEION.md')
+for label,one,two in [('Build four times','repeated_s','cold_repeated_s'),('Build once','once_s','cold_once_s'),('Stay programmable','serial_live_s','serial_cold_s')]:
+    data=fees if one=='serial_live_s' else prices
+    rows.append([label]+[f'{data[k][key]:.5f}' for key in (one,two) for k in (a,b)])
+p.table(264,[L,279,375,469,X],['Schedule','Optical','Semeion','Optical','Semeion'],rows,h=21,hot=1)
+para(366,'We added simulated time at 25 million ticks per second to Mac time for generating, checking, mapping and connecting circuits and packing the files. We counted program builds and memory loads. We assumed no overlap and free board transfer. We excluded simulator time, energy and labor.',425,z=12.1,lead=15.7)
+para(450,'We used the same recorded time for identical jobs, with placement seed 7. Timing the one-build route again gave 50.23 and 14.92 seconds after startup. Across three placements, even the smallest lead with startup at the original prices was 28.69 seconds.',502,z=12.1,lead=15.7)
+tag(L,536,'After round four    /    Ticks to read 128 drawings already in memory')
+rows=[]
+for lab,met in [('Save digit in 4 bits','pack4'),('Save digit in 24 bits','pack24'),('Save digit separately','direct')]:
+    rows.append([lab]+[num(horizon['data'][k]['cycles'][met][d]) for k in (a,b) for d in ('wired','serial')])
+p.table(559,[L,267,361,478,X],['Program','Optical custom','Programmable','Semeion custom','Programmable'],rows,h=20,z=10.4)
+note(655,'For each processor we chose its fastest row after seeing the results. That saves the custom circuit 4,642 ticks per Optical batch. Using the 24-bit row for both reverses the result. We counted setup once. The projection excludes new input costs.',711)
+link(L,732,'Timing model and exclusions',src+'TERMINAL.md')
+link(240,732,'Service program',src+'service.c')
+link(389,732,'All three placements',src+'terminal.json')
 
-page(6,'A diagnostic','One read, eight switches')
-para(132,'Our first safety check asked how many switches were on. Turn the right switch off and the wrong one on, and the answer stays the same. We found a way to make the circuit tell us whether it got every switch right.',198)
-sub(225,'When we know what we asked for')
-para(252,'Let M be the eight requested bits, r their count and N the installed set. Feed the circuit one low word with M in its first byte and eight ones in its second. Put a one in the first position of the other word. The ordinary count h is r + 9. Each requested layer costs h - 2, because two ones meet. Every other layer costs h.',333)
-box(48,353,516,84,light)
-text(62,377,'If s requested switches went off and t others came on,',R,15)
-text(62,410,'change in score = (t - s) h + 2s',M,15,sea)
-para(465,'The change can be zero only if no switch moved. Even twice the number missing is less than h. No answer exceeds 137. Tripling the check lets a majority survive one wrong answer. Installation took 112 cycles with one read and 178 with three.',548)
-sub(579,'We can also count exactly how many are wrong')
-para(608,'Use only enough extra ones to make h equal nine. Removing a wanted switch now costs minus seven. Adding an unwanted one costs plus nine. The two changes have the same remainder after division by sixteen. Multiply the change by nine and keep its last four bits. That gives the number wrong, from zero to eight.',688)
-para(707,'Nine possible distances need at least four bits. All 65,536 requested and installed pairs passed in circuit simulation. This separate test leaves the width of the processor bus unchanged.',733,z=11.5,f=I,color=muted)
+# 12. The verification question is about a known order.
+example=table((1<<32)+65281)
+require((example[1],example[2])==(18,20),'switch example')
+p.page('Technical appendix    /    Verification','Did the right switch turn on?')
+para(131,'Each of the eight patterns has an on or off switch. Our first check counted how many were on. Look at these two settings. They pass the same count test, but the processor would use different rules.',191,z=14)
+box(L,210,W,138,pale)
+for i in range(8):
+    x=206+38*i
+    text(x,233,i,F,10,dim,'center')
+    for r in range(2):
+        y=261+48*r
+        color=[jade,rust][r] if i==r else white
+        box(x-13,y-13,26,26,color,3)
+        text(x,y+4,'on' if i==r else 'off',F,10,white if i==r else dim,'center')
+for i,lab in enumerate(['Requested','Installed']):
+    text(60,265+48*i,lab,T,15,ink)
+    text(550,265+48*i,'1 on',F,11,dim,'right')
+hdr(388,'A check that can tell the difference')
+para(415,'For this example, we send the numbers 65,281 and 1. Switch 0 alone gives a score of 18. Switch 1 alone gives 20. If one reply can be wrong, we ask three times and accept the setting only if at least two replies equal 18.',469,z=13)
+for i,(label,values,out) in enumerate([('One false reply',[20,18,20],'Correctly rejected'),('Two false replies',[18,18,20],'Wrongly accepted')]):
+    y=505+36*i
+    text(L,y,label,F,11.3)
+    for j,value in enumerate(values):
+        x=202+j*45
+        box(x-16,y-17,32,24,peach if value==18 else pale,3)
+        text(x,y,value,T,15,rust if value==18 else ink,'center')
+    text(346,y,out,F,11.3,rust if i else jade)
+para(587,'We tried all 65,536 requested and installed pairs in the arithmetic check. In a separate simulation, we changed replies in software after the processor returned them. It made the right decision in all 1,536 trials with one false reply. With two, we forced both kinds of error.',650,z=12.9)
+note(685,'The switches must stay fixed during the check. Here we knew which switches should be on. What if we have lost that information?',720)
+link(L,732,'Check for a known setting',src+'known.h')
+link(221,732,'How to construct the inputs',src+'PROBES.md')
+link(408,732,'Fault experiment',src+'fault.py')
 
-page(7,'Recovery and replication','What if the setting is lost?')
-para(132,'If the order is lost, how can we tell which switches are on? Send these four inputs. Read the score byte each time. Any two of these questions, answered truthfully, give a different pair of answers for every one of the 256 settings.',195)
-grid(219,[48,283,559],['Read','Input in hexadecimal','Eight layer counts'],[
-    [str(i+1),f'{w:016x}','  '.join(str(table(w)[1<<j]-w.bit_count()) for j in range(8))]
-    for i,w in enumerate(WORDS)],23)
-para(348,'With one false reply, the true setting still matches three. Two settings that both matched three would have to agree twice. We tested all 261,120 ways to change one byte. Two bad replies can fool the decoder.',408)
-para(436,'Why can three reads fail? Even if exactly four switches are on, there are 70 settings. All layer counts have the same parity, so four sum to one of only 65 even numbers between 0 and 128. Two settings must agree on the first reply. Answer the next question as one setting and the last as the other. Either could be true with one lie, even if the questions depend on earlier replies.',540)
-para(574,'This proof assumes a stable setting. The guest checks the requested setting. The Python decoder recovers unknown settings. Neither test protects against a persistently broken circuit.',632,z=13,f=I,color=muted)
-box(48,650,516,.7,rule)
-text(48,674,'REPRODUCTION    /    SAME MAC, CLEAN DIRECTORIES',F,9,sea)
-r=rep['counts']
-text(48,697,f"{r['checkpoints']} checkpoints, {r['transcripts']} traces, {r['firmware']} programs and {r['bitstreams']} bitstreams matched byte for byte.",R,13)
-x=link(48,727,'Proof and prior art','PROBES.md')
-x=link(x,727,'Methods and limitations','README.md')
-x=link(x,727,'Internal review','REFEREE.md')
-link(x,727,'Replay commands','README.md#reproduction')
-page(8,'Evidence and limits','The space for all eight')
-para(133,'We gave the machine eight choices. All eight fit into a single programmable design once it was allowed to spend a second clock tick on each read. That fact limits what this experiment can tell us about a more open search.',201)
-text(48,223,'ROUTED WHOLE PROCESSOR    /    LOWEST CLOCK ESTIMATE OF THREE PLACEMENTS',F,9.3,sea)
-def device(label,records):
-    return [label,fmt(records[0]['TRELLIS_COMB']),records[0]['TRELLIS_FF'],
-            '%.1f MHz'%min(x['mhz'] for x in records),
-            'over' if records[0]['TRELLIS_COMB']>2400 else 'fits']
-rows = [device(label,base['boards'][key]['routes']) for label,key in (
-        ('Original count','wired-00'),('Optical G4','wired-27'),('Semeion G4','wired-69'),
-        ('All at once','parallel-00'),('Two partial answers','split-00'))]
-rows.append(device('Two-phase read',comp['serial_board']))
-grid(250,[48,312,389,484,560],['Circuit','Logic cells','Registers','Clock','Budget'],rows,24,5)
-para(430,'Limits were 2,400 combinational cells, 650 registers, 16 memory blocks and no multipliers. Each core used 16 blocks. All met 25 MHz in the routing model. These are estimates for an ECP5-25F with hypothetical pins.',487,z=12.5,f=I,color=muted)
-sub(518,'Two ways we tried to break it')
-para(546,'Keep the very first circuit for all four Optical searches. Now there really are pairs to pack. The new firmware saved 151,428 search cycles over four separate runs. That gain includes changes to the loop itself.',613)
-para(633,'We also made the guest change a reply after the instruction returned. All 1,536 single-error decisions were correct. With setting 1 requested and 2 installed, the true score was 20. Two false replies of 18 made the checker accept the wrong setting.',702)
-x=link(48,727,'Software fault test','fault.py')
-x=link(x,727,'Routed processor','serial.py')
-link(x,727,'Data and assistance','README.md#scope')
+# 13. Constrained queries. The bound holds even when reads are adaptive.
+p.page('Technical appendix    /    Recovery','Which switches are on?')
+para(130,'Suppose we lose the record of the last setting. There are 256 ways to set eight switches. We can only send test inputs and read the last eight bits of the total score, a number from 0 to 255. Two reliable replies identify the setting. If one reply can be wrong, we need four.',196,z=13.5)
+tag(L,225,'The four test inputs    /    One per read')
+rows=[]
+for i,word in enumerate(WORDS,1):
+    values=table(word)
+    rows.append([i,f'{word:016x}',values[0],'   '.join(str(values[1<<j]-values[0]) for j in range(8))])
+p.table(247,[42,238,302,X],['Read','Input in hexadecimal','Base','Points for switches 0 through 7'],rows,h=22,z=11.1)
+para(377,'Start with the base and add the points for each switch that is on. For example, the first reply is 54 if only switch 0 is on. Across all 256 settings, any two rows together give a different pair of answers for every setting.',432,z=12.9)
+para(454,'Our Python program looks for a setting that agrees with at least three replies. Two such settings would have to agree on at least two rows. We just ruled that out. We checked all 1,024 circuit replies in simulation and tested all 261,120 ways to replace a single answer with a wrong one.',523,z=12.9)
+hdr(559,'Why three questions cannot always work')
+para(586,'Consider the 70 ways to turn on four switches. Each pattern counts pairs that differ. Its count has the same parity as the base, since every pair of ones removes two. Four counts together can only sum to an even number from 0 to 128. That gives at most 65 replies once we add the same base.',645,z=12.45,lead=16.2)
+para(670,'Two settings must give the same first reply. Answer the second question as if the first setting were true and the third as if the other were true. Either setting fits with one false reply, even if each question depends on the earlier answers.',719,z=12.45,lead=16.2)
+link(L,733,'Full proof and limits',src+'PROBES.md')
+link(195,733,'Verify all six pairs',src+'probes.py')
+link(371,733,'Circuit simulation',repo+'/blob/main/tests/test_edge_signature_rtl.py')
 
-terminal, horizon = read('terminal'), read('horizon')
-require(sha(root/'terminal.zip') == terminal['archive']
-        and all(sha(root/k) == v for k,v in horizon['inputs'].items()),'follow-up evidence')
-page(9,'Follow-up    /    Service','What if the orders keep coming?')
-para(135,'Suppose the last design stays in use for years. Can the time it saves on each new drawing repay all the time we spent building it?',195,z=16)
-para(206,'We gave both processors the same 128 Optical drawings again, this time with all four layers in place. We tried three ways of keeping track of the winning digit. All gave the same answers. A tiny change in how we wrote down the score switched the winner.',281)
-text(48,300,'SIMULATED CYCLES FOR 128 DRAWINGS    /    LOWER IS BETTER',F,9.3,sea)
-def terminal_rows(case):
-    result=[]
-    for key,name in [('pack4','Leave four bits for the digit'), ('pack24','Leave twenty-four bits'),
-                     ('direct','Remember the digit separately')]:
-        p=horizon['data'][case]['cycles'][key]
-        result.append([name,fmt(p['wired']),fmt(p['serial']),
-                       'Wired' if p['wired'] < p['serial'] else 'Programmable'])
-    return result
-grid(326,[48,320,442,561],['How we stored the answer','Wired','Programmable','Winner'],terminal_rows(A),27)
-para(448,'The wired processor returns the score at the bottom of a register. The programmable one puts it at the top. Moving a number across the register can cost more than waiting one extra clock tick for the circuit.',517)
-sub(550,'A small lead adds up slowly')
-v=horizon['data'][A]
-para(578,f"Picking the fastest program on each side after testing gives the wired processor a lead of {fmt(v['saving_per_batch_cycles'])} cycles per batch. At 25 MHz it would take {fmt(v['vs_fixed']['repeated']['batches'])} such batches to pay for four rebuilds against staying programmable. Use the second row on both, and the rebuilds never pay.",658)
-para(673,'We measured one batch per method. This projection repeats its cost with data in memory and no new work between batches. It tells us nothing about accuracy on new handwriting.',714,z=12,f=I,color=muted)
-x=link(48,727,'Service program','service.c')
-x=link(x,727,'All three comparisons','horizon.json')
-link(x,727,'Cost assumptions','TERMINAL.md')
+# 14. Retain the original stopping rule. Later controls do not redefine the test.
+p.page('Evidence    /    Original test and follow-up','Did the improvements add up?')
+para(131,'We wanted a circuit to make the next discovery cheaper, twice in a row, after paying for each change. We chose that test before running these two sequences. Both failed at the first change.',189,z=14)
+tag(L,207,'Extra seconds spent on a circuit after credit for the next search')
+rows=[[labels[i]]+[f"{-m['net_s']:.2f}" for m in dats[k]['marginals']] for i,k in enumerate((a,b))]
+p.table(232,[L,284,422,X],['Collection','First change','Second change','Third change'],rows,h=24,z=11.4)
+para(321,'Each search saved 0.003072 seconds. Even the cheapest change left us 7.32 seconds behind. The fourth circuit had no further search to speed up. Its cost still counts in the four-round total.',376,z=12.9)
+para(400,'We also required a total time at least 5% below the fastest fixed design and better accuracy than the original rule on every check, within two percentage points of the best set chosen on all 512 design drawings. The fastest fixed design in the original comparison took about 0.179 seconds on each collection. Both requirements failed.',475,z=12.65)
+hdr(505,'What the later experiments added')
+para(531,'We then improved the programmable processor and tried building only its last choice. On each collection, it returned all 128 predictions, 26 scores and four choices earlier, even if we ignored the time for intermediate builds. This comparison starts with both processors ready. It can change during startup.',597,z=12.6)
+para(623,'In a separate test, the Mac itself made the four choices in about six microseconds with the drawings already in memory. For a task this small, we have no practical reason to replace the Mac.',673,z=12.6)
+note(700,'We compared one fixed sequence per collection. We have yet to test which processor would find a better rule by a shared deadline, or how often it would win on new tasks.',727)
+link(L,733,'Original rules',src+'PROTOCOL.md')
+link(177,733,'Order of all 158 results',src+'terminal.json')
+link(372,733,'Mac timing records',src+'host.json')
 
-page(10,'Follow-up    /    When to build','Build only the last one')
-para(135,'There is a third way. Let the programmable processor make all four choices. As soon as it knows the last one, give that order to the builder.',195,z=16)
-para(211,'We did this from scratch. We checked the two routes to the same machine. Every prediction, every candidate score and every choice along the way agreed. The files that program the final chip were identical, down to the last byte.',282)
-text(48,308,'AFTER STARTUP    /    SECONDS TO THE FINAL MEMORY LOAD',F,9.3,sea)
-prices=[terminal['data'][key]['schedules'][0] for key in (A,B)]
-grid(336,[48,315,441,561],['Input','Build four times','Build once','Time saved'],
-     [[label,*[f'{r[k]:.2f}' for k in ['repeated_s','once_s','lead_s']]]
-      for label,r in zip(['Optical Digits','Semeion'],prices,strict=True)],30,0)
-para(435,'We charged identical jobs the same recorded prices. The one-build route also paid to compile the wired program. Both paid to build and load the last circuit. With startup included, building once still won on both collections.',508,z=13,f=I,color=muted)
-box(48,531,516,75,light)
-text(64,561,'Now give both machines another million drawings.',T,17,sea)
-text(64,585,'The same work costs the same on each. The lead stays where it was.',R,14)
-para(624,'The programmable core must fit. Both paths start service on the same fully initialized final machine. We give physical transfers and downtime zero cost. The argument can fail if orders arrive between changes or a future job reuses a circuit only one side kept.',707)
-x=link(48,727,'Build and verify','terminal.py')
-x=link(x,727,'Every output and price','terminal.json')
-link(x,727,'Boundary cases','TERMINAL.md')
-c.save()
-print(path)
+# 15. Pointers are embedded links with readable names in print.
+p.page('Sources    /    Reproduction','How to check this result')
+hdr(135,'What others had already shown')
+para(160,'Engineers have long weighed faster circuits against the time it takes to prepare them. David Wilson’s Seiba let developers try changes on programmable hardware and remove the extra logic for the final design. We asked how much time this approach could save in our experiment.',216,z=12.65)
+link(L,233,'Wilson, University of Florida (2019), ch. 5',wilson)
+link(306,233,'Davidson, Bruneel & Stroobandt, FPL (2012)','https://fp7-faster.eu/_docs/UGENT-SRCS-FPL2012.pdf')
+para(265,'We tested whether using each new circuit to choose its successor justified building it. Our records let another lab trace every saved clock tick, compare choices and check that both routes produced identical files for the final circuit.',316,z=12.55)
+link(L,340,'Related work and alternatives',repo+'/blob/main/research/prior_art.md')
+link(262,340,'Prior work on unreliable answers',src+'PROBES.md#how-we-found-the-four-queries')
+rule(L,357,X,357)
+hdr(389,'Replaying Pulse II')
+para(412,'Start in the repository with Python 3.10 or newer. The first command checks archived runs offline. The second rebuilds this report with ReportLab and checks its text with Poppler. Fresh circuit runs need the hardware tools listed in the repository.',460,z=12.3)
+box(L,470,W,54,ink)
+text(54,491,'make edgepulse',M,11.2,mint)
+text(54,510,'make edgepulse-paper REPORT_PY=python3',M,11.2,paper)
+para(549,'An earlier clean rebuild on the same M4 Pro matched 99 checkpoints, 99 traces, 9 programs and 48 chip configuration files byte for byte. Build times varied. We still need independent replication.',596,z=12.25)
+link(L,615,'Code and build instructions',src+'README.md#reproduction')
+link(244,615,'Rebuild evidence',src+'repeat.json')
+link(395,615,'Study review',src+'REFEREE.md')
+rule(L,630,X,630)
+note(652,'We converted both UCI collections to 8 by 8 grids and fitted a reference for each digit. Figures use transformed data. Optical Digits is by E. Alpaydin and C. Kaynak. Tactile Srl created Semeion.',676)
+link(L,688,'Optical Digits (1998)','https://doi.org/10.24432/C50P49')
+link(196,688,'Semeion (1998)','https://doi.org/10.24432/C5SC8V')
+link(330,688,'CC BY 4.0','https://creativecommons.org/licenses/by/4.0/')
+link(444,688,'Data processing',src+'README.md#sources-and-assistance')
+para(712,'Codex and its subagents designed, ran and checked experiments and wrote this report. Gemini Neon Extra High reviewed earlier drafts and challenged the tests. This study has not been peer reviewed.',735,z=10.6,f=H,col=dim,lead=14)
+p.save()
+print(OUT)

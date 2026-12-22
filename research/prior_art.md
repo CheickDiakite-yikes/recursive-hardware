@@ -265,3 +265,31 @@ hardware build until then preserves later service at a lower entry
 cost on the two histories. [Design, boundaries and evidence](../edgepulse/TERMINAL.md).
 The claim concerns a particular machine and schedule. A design space
 that cannot be covered under the same cap requires another experiment.
+
+### The case for waiting to build
+
+On 22 December 2026 UTC we looked for earlier work on programmable
+development and final specialization, including searches for “FPGA
+overlay final design” and “Seiba David T. Wilson FPGA incremental
+final design”. The closest precedent we checked for that strategy was
+David T. Wilson, [*Overlay Strategies and Optimizations for Rapid FPGA
+Application Development*](https://ufdcimages.uflib.ufl.edu/UF/E0/05/59/87/00001/Wilson_D.pdf#page=67),
+University of Florida doctoral dissertation, 2019, chapter 5.
+
+Seiba allows a developer to try changes using programmable logic and
+remove that extra logic for the finished design (§5.1, Fig. 5-1).
+In the experimental implementation the user specified the changes
+manually (§5.3). Section 5.4 used a subset of the 1995 HLS workshop
+benchmarks and Quartus Prime Pro 17.0 targeting an Arria 10 GX1150
+on a Xeon E5-2643. We checked the dissertation, not a source release.
+We have no code replication of Seiba and make no priority claim for
+postponing specialization.
+
+This is a direct challenge to the interpretation of Pulse II. The
+value of a programmable alternative was already clear in prior work.
+Our evidence concerns what happens when a program on the processor
+itself selects successive changes. We can check which parts of the
+search sped up, whether any choices changed, the time of every result
+and the exact final files under two build schedules. Our fixed
+alternative holds the entire menu. That limits what this test tells us
+about new operations that a single design cannot accommodate.

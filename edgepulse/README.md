@@ -1,29 +1,53 @@
-# Pulse II · The blank page got faster, too
+# Pulse II · Building only the final circuit saved time
 
-[Read the illustrated report](../output/pdf/pulse-ii.pdf) · [Download the offline experiment](https://github.com/CheickDiakite-yikes/recursive-hardware/raw/refs/heads/main/edgepulse/lab.html) · [Inspect a fork](results.json) · [Read the review](REFEREE.md)
+[Read the illustrated report](../output/pdf/pulse-ii.pdf) · [Download the offline experiment](https://github.com/CheickDiakite-yikes/recursive-hardware/raw/refs/heads/main/edgepulse/lab.html) · [Inspect a run](results.json) · [Read the review](REFEREE.md)
 
-The machine chose 32 new connections at a time. Each change cut 76,800
-cycles from the search for its successor. Then we took away every trace
-of handwriting. The machine got exactly the same speedup.
+The first drawing Pulse used to compare new rules was an eight. It
+differed from the reference eight in seven squares. Could a processor
+do a better job of reading handwriting if it looked at pairs of squares
+as well?
 
-There is a simple reason. Each search compares 128 drawings with ten
-templates. The new circuit replaces a loop that took 60 cycles per
-comparison. The processor learned different rules on the two collections
-of digits. The size of the saving tells us nothing about their quality.
+We gave a simulated processor eight ways to pair the squares. It chose
+one new pattern in each of four rounds. The winner of the first round
+got 91 of 128 drawings right, just one more than the runner-up. We built
+a circuit for the winning pattern and let it help choose the next one.
 
-Open `lab.html` locally. Switch from Optical to the blank page and inspect
-each choice, the rejected scores, the cost and the saved processor state
-identifier. Try corrupting a reply to the four-question decoder. The
-search figures are recorded. The decoder runs in your browser.
+### What did we gain by rebuilding?
 
-**The strongest comparison came later.** We let a programmable processor
-do the entire search, then built only its final choice. Its chip files,
-memory, checkpoint and final service trace matched those reached after
-four builds. It arrived 36.34 seconds earlier on Optical and 41.48
-earlier on Semeion under the same prices. Identical future service leaves
-that lead intact. The final dedicated circuit did serve drawings faster
-with the best of three programs on each side. Changing the score layout
-reversed the winner. Try the volume slider and [inspect the follow-up](TERMINAL.md).
+Each new circuit saved 3.072 milliseconds on the next search. Building
+it took seconds. We tried letting a programmable processor change its
+settings after each choice and building only the final circuit. It made
+exactly the same choices in the same order. The files for configuring
+the final chip, memory, saved processor state and record of the final
+run matched byte for byte. Building once saved **36.34 seconds on Optical
+Digits and 41.48 seconds on Semeion** under the same assumptions after startup.
+
+Once both routes reach that identical circuit, a million more drawings
+would take the same time on either one. To earn back its cost, an early
+circuit would have to do enough useful work **before we replace it**.
+We gave it just 32 drawings and one more search.
+
+### Did speed tell us anything about accuracy?
+
+We replaced every drawing and reference picture with an empty grid.
+We set every answer to zero. Every pattern got a perfect score. Even
+though Pulse could no longer tell the patterns apart by accuracy, each
+new circuit still saved exactly 76,800 clock ticks on the next search.
+
+We [checked the timing](ticks.json) of all 1,280 comparisons in each
+search. The new circuit cut out work that took 60 ticks per comparison.
+Rewriting the program reduced that advantage to 39 ticks. We checked
+69,120 matching instructions per program across the nine paired searches.
+The saved time tells us how much work the processor skipped. To tell
+whether it picked better rules, we had to check its answers.
+
+### Would we build even one custom circuit?
+
+Open `lab.html` locally. Compare the real handwriting with empty grids.
+Then use the slider to estimate how many drawings a custom circuit would
+need to read before it saved time over keeping the programmable processor.
+The answer [depends on the program](TERMINAL.md). The demo replays recorded
+searches. You can also change switches and test a faulty reply in your browser.
 
 ## Scope
 
@@ -217,8 +241,10 @@ make edgepulse-terminal TAG=mine
 make edgepulse-paper REPORT_PY=python3
 ```
 
-The PDF writer used ReportLab 4.4.10. To regenerate the interactive file,
-use `python3 -B -m edgepulse.lab --write`. The [manifest](../MANIFEST.md)
+The illustrated paper uses ReportLab 4.4.10 and bundled
+[Source Serif](fonts/README.md). The print check compares the typeset results
+against the evidence and rejects a deliberately altered number on each of the
+15 pages. To regenerate the interactive file, use `python3 -B -m edgepulse.lab --write`. The [manifest](../MANIFEST.md)
 maps the commands to the archives. The [repeat](repeat.json) used clean
 Git exports on the same Mac with existing tool caches. It matched
 16 extensions, 99 checkpoints, 99 transcripts, 9 programs and 48

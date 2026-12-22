@@ -1,26 +1,31 @@
 # Can a processor help design its own successor?
 
-## Pulse II · The blank page got faster, too
+## Pulse II · Building only the final circuit saved time
 
-[Read the paper](output/pdf/pulse-ii.pdf) · [Download the offline demo](https://github.com/CheickDiakite-yikes/recursive-hardware/raw/refs/heads/main/edgepulse/lab.html) · [Methods](edgepulse/README.md) · [One build or four](edgepulse/TERMINAL.md) · [Verification proof](edgepulse/PROBES.md)
+[Read the illustrated paper](output/pdf/pulse-ii.pdf) · [Download the offline demo](https://github.com/CheickDiakite-yikes/recursive-hardware/raw/refs/heads/main/edgepulse/lab.html) · [Methods](edgepulse/README.md) · [One build or four](edgepulse/TERMINAL.md) · [Verification proof](edgepulse/PROBES.md)
 
-A simulated processor chose new connections between pixels. Each change
-saved 76,800 cycles on the next search. Every drawing could be blank
-and the saving would still be there. Rewriting a loop cut it by 35%.
+We asked a simulated processor to improve how it reads handwritten
+digits. After each of four choices, we built a circuit to carry out the
+new rule. **Each of the first three circuits saved about three milliseconds
+on the next search. Building it took seconds.**
 
-**Building only the last choice reached the same specialized processor
-sooner.** A programmable rival made every decision
-sooner on both histories once started. We gave its last choice to the
-hardware tools. The final configurations, initialized memory, checkpoints
-and traces matched byte for byte. Under matched build prices, the one-build
-route arrived 36.34 seconds earlier on Optical and 41.48 on Semeion.
-Any identical service afterward preserves that lead.
+What if we let a programmable processor change a setting after each
+choice and build only the final circuit? On both collections of handwriting
+it made the same choices in the same order. The final chip configuration
+files matched byte for byte. Building once saved **36.34 seconds on Optical
+Digits and 41.48 seconds on Semeion** in our model after startup.
 
-The dedicated circuit did serve drawings faster under the best of three
-programs on each side. Changing the program could reverse the winner.
-The accuracy and paid compounding tests failed. All costs combine local
-tool measurements with simulated execution at 25 MHz and zero board
-transfer time. Run `make edgepulse` to check the archives offline.
+Could the search get faster even when there was nothing to learn?
+We erased every drawing and gave every example the same answer. All the
+rules tied. The search still sped up by exactly the same amount because
+the circuit replaced a calculation on every drawing. On real handwriting
+the new rules fixed some mistakes and introduced others. Accuracy fell on
+two of the three checks.
+
+This exploratory report combines measured build times on a Mac with
+simulated execution at 25 MHz and assumes zero time to transfer files
+to a board. The savings did not compound. Run `make edgepulse` to check
+the archives offline.
 
 ## Pulse · The eight that became a one
 

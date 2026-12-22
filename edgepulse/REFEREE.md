@@ -68,3 +68,39 @@ in memory. The original downstream checks accepted both. The revised
 checks reject both, and all 57 primary checkpoints contain the expected
 non-stack RAM. Matching bytes and checksums cannot authenticate execution
 or establish equivalence of every routed circuit.
+
+## Review of the illustrated report and timing evidence
+
+A review prompted by [Wilson's Seiba](../research/prior_art.md#the-case-for-waiting-to-build)
+removed any suggestion that programmable development followed by one
+specialized build is itself the contribution. The primary result is
+the comparison under a common schedule, including the exact final
+configuration and the earlier outputs. The fact that adding the same
+later work to two totals preserves their difference is elementary.
+
+* The zero-input control kept the labels. Each label was zero. A perfect
+  tie on 128 examples tests the timing interpretation. It tells us
+  nothing about reading handwriting.
+* In the [instruction records](ticks.json), the same 60-tick or 39-tick
+  saving is already present at the first unused pattern of each comparison.
+  A test changes one timestamp while preserving the total. The new
+  checker rejects it. The aligned calls are nested within two observed
+  handwriting histories and a control. Counting calls as trials would
+  overstate precision.
+* The accuracy table is easier to misread than the raw predictions.
+  On Optical, 44 changes fixed mistakes, 42 created mistakes and 40
+  changed one wrong answer to another. We selected the first drawing in
+  file order in each category for the illustration. A correct score of
+  1,397 still falls short of a consistent benefit across the checks.
+* Waiting beats rebuilding repeatedly here. A different comparison asks
+  whether one custom build beats staying programmable. The projection
+  reuses one batch and selects the best of three programs on each side
+  after inspection. Another program reverses which is faster. A lab
+  testing a practical claim needs fresh work arriving over time, an
+  independently chosen program, actual programming costs and independent
+  replication.
+
+Codex subagents checked arguments, examples and readability. Gemini Neon
+Extra High reviewed earlier drafts and challenged the contribution against
+the overlay precedent. These are internal automated reviews. We have yet
+to observe how readers outside the project understand the paper.
