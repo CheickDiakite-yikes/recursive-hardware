@@ -1,0 +1,626 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Pulse · Which rows can we lose?</title>
+<style>
+:root {
+  --paper:#f7f6f1; --ink:#162f32; --muted:#526669; --line:#cdd6d1;
+  --panel:#102e32; --sea:#086754; --mint:#a6f3cd; --fog:#e6f2ec;
+  --orange:#b84621; --warm:#ffab79; --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  --serif:Georgia,"Times New Roman",serif;
+}
+*{box-sizing:border-box}
+body{margin:auto;max-width:1240px;padding:0 clamp(18px,4vw,56px);color:var(--ink);background:var(--paper);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,h3,p,figure,dl,dd{margin:0}
+button,a,summary{color:inherit;touch-action:manipulation}
+button,summary{cursor:pointer}
+button{font:inherit;font-weight:600;background:none;border:none;padding:0;line-height:1.25}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #cc5917;outline-offset:3px;z-index:2}
+button:hover:not(:disabled){filter:brightness(.94)}
+button:disabled{opacity:.55;cursor:default}
+a{text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+small,.note{font-size:13px;line-height:1.45;color:var(--muted)}
+.mono,.overline,.key{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.overline{font-weight:600;font-size:11px;line-height:1.4;letter-spacing:.095em;text-transform:uppercase}
+.spread,.brand,.source,.arrows,.control,.read,.legend,.pick,.jump,header{display:flex;align-items:center}
+.spread,.source,.jump,header{justify-content:space-between;gap:10px}
+header{min-height:74px;border-bottom:1px solid var(--line)}
+.brand{gap:12px}
+.brand strong{font-size:24px;letter-spacing:-1px;font-weight:750}
+.brand span{border-left:1px solid #b1c1bb;padding-left:15px;margin-left:2px;color:var(--muted)}
+header a{font:600 13px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--sea)}
+.hero{display:grid;grid-template-columns:1.4fr 1fr;align-items:center;gap:25px;padding:34px 0}
+h1,h2{font-family:var(--serif);font-weight:400;letter-spacing:-.045em;line-height:1.05}
+h1{font-size:clamp(42px,5vw,62px)}
+h1 i{color:var(--sea)}
+.hero p{font-size:clamp(15px,1.4vw,17px);line-height:1.5;color:#324f50;max-width:50ch}
+.rail{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px 12px 0 0}
+.step{position:relative;display:flex;justify-content:center;gap:15px;align-items:center;background:#fff;padding:14px 3px;text-align:left}
+.step:first-child{border-top-left-radius:11px}.step:last-child{border-top-right-radius:11px}
+.step.exact{box-shadow:inset 3px 0 #cb8e66}
+.step:focus-visible{outline-offset:-4px}
+.step[aria-pressed=true]{background:var(--sea);color:white;box-shadow:inset 0 4px var(--warm)}
+.step b{display:block;font:600 15px/1.35 var(--mono)}
+.step small{font-weight:400;display:block}
+.step[aria-pressed=true] small{color:#d5f5e8}
+.ribbon{display:grid;gap:2px;width:30px}
+.ribbon i{height:3px;background:#4c726d;display:flex}
+.ribbon em{flex:1;display:block}
+.ribbon em.gap{background:#dfe4e1}
+[aria-pressed=true] .ribbon em.gap{background:#074c43}
+.ribbon .off{background:#dfe4e1}
+[aria-pressed=true] .ribbon i{background:var(--mint)}
+[aria-pressed=true] .ribbon .off{background:#074c43}
+.studio{display:grid;grid-template-columns:1.02fr 1fr 1fr;background:white;border:1px solid var(--line);border-top:none;border-radius:0 0 12px 12px}
+.panel{min-width:0;padding:clamp(18px,2.3vw,30px)}
+.input{background:var(--panel);color:#fff;border-radius:0 0 0 11px;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+.input small,.input .note{color:#c1d7d4}
+.input button:focus-visible{outline-color:var(--warm)}
+.control{gap:6px}
+.control button,.arrows button{min-height:36px;padding:6px 11px;color:white;background:#23454a;border:1px solid #4c6b70;border-radius:6px;font-size:13px}
+.input button:hover:not(:disabled){filter:brightness(1.23)}
+.matrix{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;aspect-ratio:1;width:100%;user-select:none;-webkit-user-select:none}
+#pad{margin:0 auto;touch-action:none;max-width:278px;cursor:crosshair;width:calc(100% - 34px)}
+.cell{position:relative;min-width:0;min-height:0;border-radius:3px;cursor:crosshair;background:#284950;touch-action:none;-webkit-tap-highlight-color:transparent}
+.cell[data-row]::before{content:attr(data-row);color:#a9c3c2;font:11px var(--mono);position:absolute;left:-17px;top:50%;transform:translateY(-50%)}
+.cell[aria-pressed=true]{background:var(--mint)}
+.cell.ignored,.hatch{background:repeating-linear-gradient(135deg,#2c4447 0 4px,#476166 4px 5px)}
+.cell.ignored[aria-pressed=true]{background:repeating-linear-gradient(135deg,#617776 0 4px,#374e4f 4px 5px)}
+.cell.ignored::before{color:var(--warm)}
+.cell:hover{box-shadow:inset 0 0 0 2px var(--warm)}
+.cell:focus-visible{outline-offset:0}
+.cell.probe{box-shadow:0 0 0 3px var(--warm)}
+.legend{justify-content:center;gap:17px;font-size:12px;color:#c1d7d4}
+.legend .chip{width:11px;height:11px;background:var(--mint)}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.legend .hatch{outline:1px solid #829497}
+.source{border-top:1px solid #3a585a;padding-top:14px}
+.source b,.source small{display:block}
+.arrows{gap:7px}
+.arrows button{font-size:21px;width:42px;height:40px;padding:0}
+.phone,#paired{display:none}
+.output{display:flex;flex-direction:column;justify-content:space-between;gap:11px}
+.read{gap:17px;min-height:83px}
+#guess{font:normal 84px/.98 var(--serif);color:var(--sea);min-width:43px}
+#result{font-size:16px;line-height:1.35;font-weight:650}
+#result.miss{color:var(--orange)}
+#closest{width:72px;gap:2px;flex:none;margin-left:auto}
+#closest i{background:#e6ecea;border-radius:1px}
+#closest .ink{background:var(--sea)}
+#closest .ignored{opacity:.21}
+.sectionline{border-top:1px solid #e0e5e1;padding-top:16px}
+.sectionline strong{font-size:15px}
+#distances{display:grid;gap:4px}
+.distance{display:grid;align-items:center;grid-template-columns:21px 1fr 27px;gap:7px;line-height:1.25;min-height:21px;font-size:13px;color:var(--muted)}
+.distance strong,.distance span{font:500 14px/1.3 var(--mono)}
+.distance span{text-align:right}
+.track{display:block;height:6px;background:#eef1ef;border-radius:2px;overflow:hidden}
+.track i{display:block;height:100%;background:#9ab0ae;border-radius:2px}
+.best{color:var(--sea)}
+.best span,.best strong{font-weight:bold}
+.best .track i{background:var(--sea)}
+.best .track{background:#dceee7}
+.best strong::after{content:"▪";color:var(--sea)}
+.ledger{border-left:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between;gap:16px;background:#fbfcf9;border-bottom-right-radius:11px}
+.ledger .overline{color:var(--sea)}
+.rate{font:normal clamp(44px,4.5vw,58px)/1.2 var(--serif);letter-spacing:-.04em}
+.small-line{font-size:14px;color:var(--muted)}
+.ledger .small-line strong{color:var(--ink)}
+.pick{align-items:flex-end;gap:5px;min-height:115px;margin:15px 0 0}
+.bar{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:5px}
+.bar b,.bar span{font:12px/1.2 var(--mono)}
+.bar span{color:var(--muted)}
+.bar i{height:72px;width:100%;max-width:25px;display:flex;align-items:flex-end;background:#edf1ee}
+.bar i s{width:100%;background:#a3bbb3;display:block}
+.bar.winner i s{background:var(--orange)}
+.bar.winner b,.bar.winner span{color:var(--orange);font-weight:bold}
+.bar.off i{background:repeating-linear-gradient(135deg,#f3f5f2 0 5px,#e3eae4 5px 6px)}
+.jump{width:100%;background:var(--sea);color:#fff;border-radius:7px;padding:12px 15px;text-align:left;min-height:48px}
+.jump span:last-child{font-size:20px;line-height:1}
+.actions{display:flex;gap:8px}
+#another{font-size:14px;color:var(--sea);min-width:68px;border:1px solid var(--line);border-radius:7px}
+.choices{display:grid;gap:13px;margin-top:18px}
+.compare{display:flex;align-items:center;gap:12px}
+.compare b{font-weight:600;font-size:14px;flex:1}
+.compare .ribbon{gap:1px;width:22px}
+.compare .ribbon i{height:2px}
+.caption{padding-top:14px;display:flex;align-items:baseline;gap:9px}
+.caption::before{content:"";display:block;flex:none;width:8px;height:8px;background:var(--sea);border-radius:50%}
+.caption b{color:var(--ink)}
+.measure{margin:40px 0 0;padding-top:27px;border-top:1px solid #a6b9b3}
+h2{font-size:clamp(32px,3.8vw,46px);margin:7px 0 26px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,6vw,80px)}
+h3{font-size:18px;letter-spacing:-.02em;line-height:1.3;margin-bottom:8px}
+.stats p{max-width:60ch}
+.stats dl{margin:16px 0}
+.stats dl>div{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding:9px 0}
+.stats dl>div:last-child{border-bottom:1px solid var(--line)}
+.stats dd{font:600 15px var(--mono)}
+.stats .track{background:#e4e9e4;flex:1}
+.stats .track i{background:#377c70}
+.stats dt{min-width:136px;font-size:14px}
+.stats .hot{color:var(--orange)}
+.stats .hot .track i{background:var(--orange)}
+.hardware{display:flex;flex-wrap:wrap;gap:4px 14px;padding:10px 0 0;font:13px/1.45 var(--mono);color:var(--sea)}
+.hardware b{font-weight:600}
+details{margin:28px 0 0;border-block:1px solid var(--line);padding:15px 0}
+summary{font-weight:600}
+.details{display:grid;grid-template-columns:1fr 1fr;gap:22px 50px;margin:20px 0 8px;font-size:14px}
+.details p{margin:5px 0;color:#324f50}
+.details code{font-family:var(--mono);font-size:12px;overflow-wrap:anywhere}
+#fault{overflow-wrap:anywhere}
+footer{padding:19px 0 32px}
+footer .note{max-width:96ch}
+@media(max-width:960px){
+ .hero{display:block;padding:24px 0}.hero p{max-width:72ch;margin-top:12px}
+ .studio{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .input{border-radius:0}
+ .ledger{grid-column:span 2;display:grid;grid-template-columns:1fr 1.25fr;grid-template-rows:auto auto;gap:14px 26px;border-radius:0 0 11px 11px;border-left:none;border-top:1px solid var(--line)}
+ .ledger .sectionline{grid-row:span 2;border-top:0;padding:0}.stats{gap:28px}
+ .step{gap:9px}.ribbon{width:22px}
+}
+@media(max-width:690px){
+ body{padding-inline:14px}
+ header{min-height:59px}.brand{gap:8px}.brand strong{font-size:21px}.brand span{font-size:10px;padding-left:10px}
+ .hero h1{font-size:clamp(34px,8.4vw,43px)}.hero{padding:22px 0}.hero p{font-size:15px}
+ .studio,.stats,.details{grid-template-columns:minmax(0,1fr)}
+ .rail{position:sticky;top:0;z-index:4;box-shadow:0 1px 0 var(--line)}
+ .step{padding:12px 0 9px;text-align:center}.step b{font-size:14px}.step small{font-size:11px}.step .ribbon{display:none}
+ .panel{padding:20px}.phone{display:block;font-size:14px;color:var(--mint)}
+ #paired:not([hidden]){display:flex;justify-content:center}
+ #pad{scroll-margin-top:80px}
+ #pad{max-width:255px;gap:3px}
+ .input{gap:14px}.source b{font-size:14px}.source small{font-size:12px}
+ .ledger{display:flex;grid-column:auto;gap:18px}.ledger .sectionline{border-top:1px solid var(--line);padding-top:16px}
+ .stats .track{min-width:8px}.stats dd{font-size:14px}.stats dt{min-width:114px}
+ .measure{margin-top:24px;padding-top:22px;scroll-margin-top:66px}
+ .details{gap:13px}.caption{font-size:12px}
+}
+@media(max-width:385px){.brand span{display:none}.panel{padding:15px}.control button{padding-inline:8px}.bar b{font-size:11px}}
+@media print{body{padding:0}.rail{position:static}button{print-color-adjust:exact}.measure,.panel{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><svg width="34" height="28" viewBox="0 0 34 28" aria-hidden="true"><path fill="none" stroke="#086754" stroke-width="3.8" d="M0 15H7L11 6L17 23L23 6L27 15H34"/><path stroke="#b84621" stroke-width="3" d="M14 2H20"/></svg><strong>Pulse</strong><span class="overline">Recursive Hardware</span></div>
+  <a href="#evidence">See the costs ↓</a>
+</header>
+<main>
+  <div class="hero">
+    <h1>Which rows can we <i>lose?</i></h1>
+    <p>A simulated processor gave up one row of pixels at a time. Move from G0 to G4 to see what it could still read. Then try your own handwriting.</p>
+  </div>
+  <noscript>This offline demonstration needs JavaScript to run the classifier.</noscript>
+  <nav id="stages" class="rail" aria-label="Choose a stage"></nav>
+  <div class="studio">
+    <section class="panel input" aria-label="Draw a digit">
+      <div>
+        <div class="spread">
+          <span class="overline">Draw or erase</span>
+          <div class="control"><button id="reset">Restore</button><button id="clear">Clear</button></div>
+        </div>
+        <p class="note" id="keys">Drag, or use the arrow keys and Space.</p>
+      </div>
+      <div class="matrix" id="pad" role="group" aria-label="Eight by eight input" aria-describedby="keys"></div>
+      <div class="legend"><span><i class="chip"></i>Ink</span><span><i class="hatch"></i>Ignored</span><b class="phone" id="mobile"></b></div>
+      <div class="control" id="paired" hidden><button id="quick">Flip the outlined pixel</button><button id="quick-next">Next pair</button></div>
+      <div class="source">
+        <div><b id="source"></b><small id="sample"></small></div>
+        <div class="arrows"><button id="prev" aria-label="Previous test example">←</button><button id="next" aria-label="Next test example">→</button></div>
+      </div>
+    </section>
+    <section class="panel output" aria-label="Local classification">
+      <div>
+        <div class="spread overline"><span>Prediction</span><span>Template</span></div>
+        <div class="read" role="status" aria-atomic="true">
+          <span id="guess"></span>
+          <div><div id="result"></div><small id="mismatch"></small></div>
+          <div class="matrix" id="closest" aria-hidden="true"></div>
+        </div>
+      </div>
+      <div class="sectionline"><strong>Pixels that disagree</strong>
+        <p class="note">Shortest bar wins. Ties go to the lower digit.</p>
+      </div>
+      <div id="distances" aria-label="Distances to all ten templates"></div>
+    </section>
+    <section class="panel ledger" aria-label="Selected stage">
+      <div>
+        <div class="overline" id="accuracy-title"></div>
+        <div class="rate" id="accuracy"></div>
+        <p class="small-line" id="test"></p>
+        <p class="small-line" id="valid"></p>
+      </div>
+      <div class="sectionline">
+        <strong id="decision"></strong>
+        <p class="note" id="criterion"></p>
+        <div id="scores"></div>
+      </div>
+      <div class="actions">
+        <button class="jump" id="advance"><span id="action"></span><span aria-hidden="true">→</span></button>
+        <button hidden id="another">Next pair</button>
+      </div>
+    </section>
+  </div>
+  <p class="caption note"><span><b>Try the first example at G0 and G4.</b> The gallery includes a change of prediction and a persistent error. <span id="hint"></span> Edits run on your device. The test results stay fixed.</span></p>
+  <section class="measure" id="evidence">
+    <div class="overline">Recorded experiment &nbsp; / &nbsp; One history</div>
+    <h2>What did each change cost?</h2>
+    <div class="stats">
+      <div>
+        <h3 id="search"></h3>
+        <p class="small-line" id="cycle-note"></p>
+        <dl id="cycles"></dl>
+        <p class="note" id="circuit"></p>
+        <div class="hardware"><b id="comb"></b><b id="mhz"></b></div>
+      </div>
+      <div>
+        <h3>The whole run, four changes</h3>
+        <p class="small-line">Search and service at 25 MHz, plus new builds after common startup. The model grants free transfer to the chip.</p>
+        <dl id="timing"></dl>
+        <p id="comparison" class="small-line"></p>
+        <p class="note" style="margin-top:9px">Both chip times are projections. The Mac time comes from a warmed-up native run. No physical board was tested.</p>
+      </div>
+    </div>
+  </section>
+  <details>
+    <summary>How to read the evidence</summary>
+    <div class="details">
+      <section><strong>Inside the classifier</strong>
+        <p>Each original pixel records how much ink fell in one part of a handwritten image. A value of eight or more becomes a lit square. Each digit has a template formed by majority vote over its examples in the first 3,000 training rows.</p>
+        <p>The browser counts differences only on the active rows. Row 1 is at the top, with the least significant bit on the left. You can still draw on hidden rows and recover the ink by moving to an earlier stage.</p>
+      </section>
+      <section><strong>Inside the search</strong>
+        <p>For each change the processor tried removing every remaining row in turn. It kept the choice with the most correct answers on a fresh set of 128 design images. The topmost row wins a tie.</p>
+        <p>One-shot selection tried all 70 four-row masks across the pooled 512 design images. The chart at G4 compares the three test results. This extra search had access to future design examples.</p>
+      </section>
+      <section><strong>What changed in hardware</strong>
+        <p>The writable circuit replaces the mask in a register. The rebuilt circuit connects selected inputs directly to a counting tree. Each still has a separate instruction for counting all bits. Popcount means counting the ones in a binary number.</p>
+        <p>The clock estimates come from three placements of each fixed circuit. They describe one test problem. A sequence of changing masks alone cannot establish compounding improvement.</p>
+      </section>
+      <section><strong>One saved checkpoint · SHA-256</strong>
+        <p><code id="digest"></code></p>
+        <strong>Deliberate fault</strong>
+        <p id="fault"></p>
+      </section>
+    </div>
+  </details>
+</main>
+<footer><p class="note">Data adapted from E. Alpaydin and C. Kaynak (1998), <a href="https://doi.org/10.24432/C50P49">Optical Recognition of Handwritten Digits</a>, UCI Machine Learning Repository, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. We converted pixel counts to bits and learned the ten templates.</p></footer>
+<script type="application/json" id="report">@@REPORT@@</script>
+<script>
+'use strict';
+const data = JSON.parse(document.getElementById('report').textContent);
+const $ = id => document.getElementById(id);
+const text = (id, value) => { $(id).textContent = value; };
+function node(tag, parent, value, cls) {
+  const item = document.createElement(tag);
+  if (value !== undefined) item.textContent = value;
+  if (cls) item.className = cls;
+  parent.append(item);
+  return item;
+}
+const word = hex => BigInt('0x' + hex);
+const bit = i => 1n << BigInt(i);
+const active = (mask, i) => Boolean(mask & bit(i));
+const fmt = value => value.toLocaleString('en-US');
+const rate = right => (right*100/1797).toFixed(1) + '%';
+function count(x) {
+  let n = 0;
+  while (x) { x &= x-1n; n++; }
+  return n;
+}
+function infer(image, centers, mask) {
+  const distances = centers.map(t => count((image ^ t) & mask));
+  const distance = Math.min(...distances);
+  return {digit: distances.indexOf(distance), distance, distances};
+}
+// One synthetic counterexample for each retained bit. Walk from the
+// nearest opposing templates to the decision boundary. Check each pair
+// against both classifiers before presenting it to the reader.
+function probesFor(centers, full, keep) {
+  const examples = [];
+  for (let i=0;i<64;i++) {
+    if (!active(keep,i)) continue;
+    let d = 65, a, b;
+    for (let j=0;j<centers.length;j++) {
+      for (let k=j+1;k<centers.length;k++) {
+        const diff = centers[j] ^ centers[k];
+        const distance = count(diff);
+        if (active(diff,i) && distance < d) { d=distance; a=j; b=k; }
+      }
+    }
+    let x = centers[a], change = x ^ centers[b] ^ bit(i);
+    for (let j=0;j<Math.floor(d/2);j++) {
+      x ^= change & -change;
+      change &= change-1n;
+    }
+    const y = x ^ bit(i);
+    for (const mask of [full,keep]) {
+      if (infer(x,centers,mask).digit!==a || infer(y,centers,mask).digit!==b)
+        throw Error('Unverified pair at pixel '+i);
+    }
+    examples.push({i,x,y,a,b});
+  }
+  return examples;
+}
+function ribbon(target, mask) {
+  const glyph = node('span', target, undefined, 'ribbon');
+  glyph.setAttribute('aria-hidden','true');
+  for (let y=0; y<8; y++) {
+    const row = node('i',glyph);
+    for(let x=0;x<8;x++) node('em',row,undefined,active(mask,8*y+x)?'':'gap');
+  }
+}
+const centers = data.centers.map(word);
+const samples = data.samples.map(([x,y]) => [word(x),y]);
+const views = data.exact ? [...data.stages,data.exact] : data.stages;
+const masks = views.map(s => word(s.mask));
+const costs = data.costs;
+const probes = data.exact ? probesFor(centers,masks[0],masks[5]) : [];
+if (data.exact) text('hint','Exact is a separate compiler pass. Try its one-pixel tests.');
+$('stages').style.gridTemplateColumns = 'repeat('+views.length+',minmax(0,1fr))';
+let stage = 0, sample = 0, image = samples[0][0], cursor = 0, probe = -1;
+const pad = $('pad');
+const keys = [], templates = [];
+const bars = centers.map((_,i) => {
+  const line = node('div', $('distances'), undefined, 'distance');
+  node('strong', line, i);
+  const track = node('i', node('div', line, undefined, 'track'));
+  const value = node('span', line);
+  return {line, track, value};
+});
+const steps = masks.map((mask, index) => {
+  const button = node('button', $('stages'), undefined, 'step');
+  ribbon(button, mask);
+  const label = node('span', button);
+  node('b', label, index===5 ? 'Exact' : 'G'+index);
+  if (index===5) button.classList.add('exact');
+  node('small', label, count(mask)+' pixels');
+  button.addEventListener('click', () => choose(index));
+  return button;
+});
+function read() {
+  const mask = masks[stage], [original, truth] = samples[sample];
+  const edited = probe>=0 || image !== original;
+  const {digit, distance, distances} = infer(image, centers, mask);
+  const size = count(mask);
+  const tied = distances.filter(d => d === distance).length > 1;
+  text('guess', digit);
+  text('mobile', 'Reads '+digit);
+  text('result', probe>=0 ? 'Synthetic' : edited ? 'Your drawing' : digit === truth ? 'Match' : 'Label was '+truth);
+  $('result').classList.toggle('miss', !edited && digit !== truth);
+  text('mismatch', distance+' of '+size+' differ'+(tied ? ' · tie' : ''));
+  text('source', probe>=0 ? 'Synthetic input' : edited ? 'Edited image' : 'True digit '+truth);
+  text('sample', probe>=0 ? 'Pair '+(probe+1)+' of '+probes.length : 'Example '+(sample+1)+' of '+samples.length);
+  $('clear').disabled = !image;
+  $('reset').disabled = !edited;
+  $('paired').hidden = stage!==5 || probe<0;
+  keys.forEach((key, i) => {
+    const hidden = !active(mask,i);
+    const col = (i % 8)+1, row = Math.floor(i/8)+1;
+    key.setAttribute('aria-label','Row '+row+', column '+col+(hidden ? ', ignored' : ''));
+    key.setAttribute('aria-pressed',String(active(image,i)));
+    key.classList.toggle('ignored',hidden);
+    key.classList.toggle('probe',probe>=0 && i===probes[probe].i);
+    templates[i].classList.toggle('ink',active(centers[digit],i));
+    templates[i].classList.toggle('ignored',hidden);
+  });
+  bars.forEach(({line,track,value},i) => {
+    line.classList.toggle('best', i === digit);
+    line.setAttribute('aria-label', 'Digit '+i+', '+distances[i]+' differences');
+    track.style.width = (100 * distances[i] / size) + '%';
+    value.textContent = distances[i];
+  });
+  if (stage===5) exactView(digit,distance);
+}
+function exactView(digit, distance) {
+  const full = infer(image,centers,masks[0]);
+  const constant = 64-count(masks[5]);
+  text('decision','Why the class stays the same');
+  text('criterion','All ten templates agree on '+constant+' pixels. Ignoring those pixels subtracts the same amount from every distance, for every input.');
+  const chart = $('scores');
+  chart.className = 'choices';
+  chart.replaceChildren();
+  for(const [name,m,d,n] of [['G0',masks[0],full.digit,full.distance],['Exact',masks[5],digit,distance]]) {
+    const line = node('div',chart,undefined,'compare');
+    ribbon(line,m);
+    node('b',line,name+' reads '+d);
+    node('span',line,n+' differ','mono');
+  }
+  $('another').hidden = probe<0;
+  if (probe<0) {
+    text('action','Try a one-pixel test');
+    node('p',chart,'Can even one more pixel be left out? Try a synthetic pair for each retained pixel.','note');
+  } else {
+    const {i,a,b} = probes[probe];
+    text('action','Flip row '+(1+Math.floor(i/8))+', column '+(1+i%8));
+    node('p',chart,'The outlined square alone switches the answer between '+a+' and '+b+'. Each pair tests a different pixel.','note');
+  }
+}
+function decision(s) {
+  $('another').hidden = true;
+  if (stage===5) return;
+  const chart = $('scores');
+  chart.replaceChildren();
+  if (s.scores.length) {
+    const values = new Map(s.scores);
+    const removed = s.scores.find(([j]) => !active(masks[stage+1],8*j))[0];
+    text('action','Remove row '+(removed+1));
+    text('decision','Which row goes next?');
+    text('criterion','Correct out of 128 if we drop each row. The processor chose row '+(removed+1)+'.');
+    chart.className = 'pick';
+    for (let j=0;j<8;j++) {
+      const hits = values.get(j);
+      const bar = node('div',chart,undefined,'bar'+(j===removed?' winner':hits===undefined?' off':''));
+      bar.setAttribute('aria-label','Row '+(j+1)+(hits===undefined?', already removed':', '+hits+' correct'));
+      node('b',bar,hits===undefined?'–':hits);
+      node('s',node('i',bar)).style.height = (100*(hits || 0)/128)+'%';
+      node('span',bar,j+1);
+    }
+  } else {
+    text('action','Restore all rows');
+    text('decision','Same test, three designs');
+    text('criterion','The one-shot design tried every way to keep four rows.');
+    chart.className = 'choices';
+    for (const [name, mask, hits] of [['Full input',masks[0],costs.full_test],
+        ['One shot',word(costs.oneshot),costs.oneshot_test],['Four changes',masks[4],s.test]]) {
+      const line = node('div', chart, undefined, 'compare');
+      ribbon(line,mask);
+      node('b',line,name);
+      node('span',line,rate(hits),'mono');
+      line.title = fmt(hits)+' correct, mask 0x'+mask.toString(16).padStart(16,'0');
+    }
+  }
+}
+function evidence(s) {
+  const exact = stage===5, index = Math.min(stage,3), c = data.stages[index].cycles;
+  text('search',(stage>=4 ? 'Last search' : 'Search')+' · G'+index+' → G'+(index+1));
+  text('cycle-note',exact ? 'These are the simulated cycles for the final row choice. The separate Exact pass has no search in this history.' :
+    'Simulated processor cycles to choose the next row, from search through decision. Excludes installation.');
+  const cycleList = $('cycles');
+  cycleList.replaceChildren();
+  const max = Math.max(c.static, c.live, c.generic, c.software);
+  for (const [name,value] of [['Rebuilt circuit',c.static],['Writable mask',c.live],
+       ['Fixed popcount',c.generic],['Software',c.software]]) {
+    const line = node('div', cycleList);
+    node('dt',line,name);
+    const track = document.createElement('i');
+    track.className = 'track';
+    track.setAttribute('aria-hidden','true');
+    node('i',track).style.width = (100*value/max)+'%';
+    line.append(track);
+    node('dd',line,fmt(value));
+  }
+  text('circuit',(exact?'Exact':'G'+stage)+' fixed circuit · whole processor, lowest estimated clock over three routes');
+  text('comb',fmt(s.comb)+' logic cells');
+  text('mhz',s.mhz.toFixed(2)+' MHz');
+}
+function duration(ms) {
+  const [n,unit] = ms>=1000 ? [ms/1000,'s'] : ms>=1 ? [ms,'ms'] :
+                   ms>=.001 ? [ms*1000,'µs'] : [ms*1e6,'ns'];
+  return Number(n.toPrecision(4))+' '+unit;
+}
+function historyCosts() {
+  for (const [name,value] of [['Writable mask',costs.live],['Rebuilt circuit',costs.static],
+                            ['Native Mac',costs.native]]) {
+    const line = node('div',$('timing'));
+    node('dt',line,name);
+    node('dd',line,duration(value));
+  }
+  const ratio = costs.static/costs.live;
+  text('comparison',ratio===1 ? 'The two chip schedules tied.' :
+       (ratio>1 ? 'Rebuilding took ' : 'Updating the register took ') +
+       Math.max(ratio,1/ratio).toLocaleString('en-US',{maximumSignificantDigits:4}) +
+       (ratio>1 ? ' times as long as updating the register.' : ' times as long as rebuilding.'));
+  text('digest',data.fork);
+  text('fault',data.fault);
+}
+function choose(index) {
+  stage = index;
+  const s = views[index];
+  steps.forEach((button,i) => button.setAttribute('aria-pressed',String(index===i)));
+  text('accuracy-title',(index===5?'Exact':'G'+stage)+' · Official test');
+  text('accuracy',rate(s.test));
+  text('test',fmt(s.test)+' of 1,797 digits correct');
+  text('valid',s.valid+' of 152 on validation');
+  decision(s);
+  evidence(s);
+  read();
+}
+function load(index) {
+  probe = -1;
+  sample = (index+samples.length)%samples.length;
+  image = samples[sample][0];
+  read();
+}
+function focusCell(i) {
+  keys[cursor].tabIndex = -1;
+  cursor = i;
+  keys[i].tabIndex = 0;
+  keys[i].focus({preventScroll:true});
+}
+for (let i=0;i<64;i++) {
+  const key = node('button',pad,undefined,'cell');
+  key.tabIndex = i === 0 ? 0 : -1;
+  if (i%8 === 0) key.dataset.row = i/8+1;
+  key.addEventListener('click',event => {
+    // Physical strokes are handled at pointerdown. Keyboard activation
+    // and accessibility clicks have detail zero and need their own toggle.
+    if (event.detail===0) { probe=-1; image ^= bit(i); read(); }
+  });
+  key.addEventListener('keydown',event => {
+    const x = i%8;
+    const next = {ArrowRight:x<7 ? i+1:i, ArrowLeft:x>0 ? i-1:i,
+      ArrowDown:i<56 ? i+8:i, ArrowUp:i>7 ? i-8:i, Home:i-x, End:i-x+7}[event.key];
+    if (next!==undefined) { event.preventDefault(); focusCell(next); }
+  });
+  keys.push(key);
+  templates.push(node('i',$('closest')));
+}
+let stroke = null;
+function locate(event) {
+  const rect = pad.getBoundingClientRect();
+  const x = Math.floor(8*(event.clientX-rect.left)/rect.width);
+  const y = Math.floor(8*(event.clientY-rect.top)/rect.height);
+  return x<0 || x>7 || y<0 || y>7 ? -1 : 8*y+x;
+}
+function paint(i) {
+  const x = stroke.last%8, y = Math.floor(stroke.last/8);
+  const dx = i%8 - x, dy = Math.floor(i/8) - y;
+  const steps = Math.max(Math.abs(dx),Math.abs(dy),1);
+  const before = image;
+  for (let j=1;j<=steps;j++) {
+    const p = bit(8*Math.round(y+j*dy/steps)+Math.round(x+j*dx/steps));
+    image = stroke.erase ? image & ~p : image | p;
+  }
+  stroke.last = i;
+  if (image!==before) { probe = -1; read(); }
+}
+pad.addEventListener('pointerdown', event => {
+  const i = locate(event);
+  if (stroke || event.button!==0 || i<0) return;
+  event.preventDefault();
+  pad.setPointerCapture(event.pointerId);
+  stroke = {id:event.pointerId,erase:active(image,i),last:i};
+  focusCell(i);
+  paint(i);
+});
+pad.addEventListener('pointermove',event => {
+  if (stroke && stroke.id === event.pointerId) {
+    const i = locate(event);
+    if (i>=0 && i!==stroke.last) paint(i);
+  }
+});
+for (const type of ['lostpointercapture','pointerup','pointercancel']) {
+  pad.addEventListener(type, event => {
+    if (stroke && event.pointerId===stroke.id) stroke=null;
+  });
+}
+function nextProbe() {
+  probe = (probe+1)%probes.length;
+  image = probes[probe].x;
+  read();
+  if(window.innerWidth<=690) pad.scrollIntoView({block:'start'});
+}
+$('advance').addEventListener('click', () => {
+  if(stage!==5) return choose((stage+1)%5);
+  if(probe<0) return nextProbe();
+  image ^= bit(probes[probe].i);
+  read();
+});
+$('another').addEventListener('click', nextProbe);
+$('quick').addEventListener('click', () => $('advance').click());
+$('quick-next').addEventListener('click', nextProbe);
+$('prev').addEventListener('click', () => load(sample-1));
+$('next').addEventListener('click', () => load(sample+1));
+$('reset').addEventListener('click', () => load(sample));
+$('clear').addEventListener('click', () => { probe = -1; image = 0n; read(); });
+historyCosts();
+choose(0);
+</script>
+</body>
+</html>
