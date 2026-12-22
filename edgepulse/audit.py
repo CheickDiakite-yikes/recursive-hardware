@@ -39,6 +39,11 @@ class Archive:
                 self.data.setdefault(name,{})[file] = z.read(key)
         for name, files in self.data.items():
             m = self.meta[name] = json.loads(files.pop('complete.json'))
+            if 'generate_ns' in m:
+                require(type(m['generate_ns']) is int and m['generate_ns']>0,'generation time')
+            if 'image.bin' in files or 'state' in files:
+                require('image.bin' in files and 'state' in files and len(files['image.bin'])==32768
+                        and files['image.bin'][:0x7800] in files['state'],'pre-fork RAM')
             raw = m['files']
             allowed = {k.split('/')[-1] for k in raw if include(k.split('/')[-1],False)}
             require(files.keys()==allowed==m['included'].keys(),'incomplete stage '+name)
@@ -76,6 +81,7 @@ def files(paths):
 
 def routes(a,key,m):
     f = a.data[key]
+    require(type(m['generate_ns']) is int and m['generate_ns']>0,'generation time')
     require(m['net']==a.raw_hash(key,'net.json') and len(m['routes'])==len(SEEDS),'missing net or route')
     for seed,item in zip(SEEDS,m['routes'],strict=True):
         raw = json.loads(f[f'route{seed}.json'])
@@ -130,7 +136,7 @@ def validate_fork(a,key):
     seed = LOCK['arm_seed']+('optical','semeion','zero').index(data)*10000+g*100+physical+KINDS.index(kind)
     a.steps(key,['sim'])
     cmd = a.events[key]['sim']['command']
-    require(image==f['image.bin'] and len(f['state'])>=len(image) and seed==p['seed']
+    require(image==f['image.bin'] and image[:0x7800] in f['state'] and seed==p['seed']
             and m['sources']==dict(params=p,processor=a.raw_hash(chip,'obj/Vsystem'),
                                     binary=digest(code),files=files(INPUTS))
             and cmd[0].endswith('/'+chip+'/'+a.meta[chip]['attempt']+'/obj/Vsystem')

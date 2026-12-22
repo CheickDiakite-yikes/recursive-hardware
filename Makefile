@@ -2,6 +2,20 @@ SHELL := /bin/sh
 .DEFAULT_GOAL := env
 export PYTHONDONTWRITEBYTECODE := 1
 TAG ?= local
+.PHONY: edgepulse edgepulse-test edgepulse-rebuild edgepulse-paper
+edgepulse:
+	python3 -B -m edgepulse.report
+	python3 -B -m edgepulse.repeat
+	python3 -B -m edgepulse.fault
+	python3 -B -m edgepulse.separate
+	python3 -B -m edgepulse.lab
+edgepulse-test:
+	. tools/env.sh && python3 -B -m unittest discover -s tests -p 'test_edge*.py' -v
+edgepulse-rebuild:
+	. tools/env.sh && python3 -B -m edgepulse.rebuild $(TAG)
+edgepulse-paper:
+	$(REPORT_PY) -B -m edgepulse.paper
+	python3 -B -m edgepulse.check_paper
 .PHONY: pulse pulse-test pulse-compile pulse-rebuild pulse-paper
 pulse:
 	python3 -B -m pulse.audit

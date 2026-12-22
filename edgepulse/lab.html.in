@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pulse II · The cost of a change</title>
+<style>
+:root{color-scheme:light;--ink:#142f33;--dark:#113337;--faint:#516565;--sea:#046457;--ember:#9e421f;--line:#cdd6d0;--paper:#f7f5ee}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.48 system-ui,sans-serif}
+main{margin:auto;width:min(1080px,92%);padding:0 0 42px}
+header,nav,.line,.tabs,.key{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+header{padding:22px 0 18px;border-bottom:1px solid var(--ink)}
+.brand{display:flex;gap:12px;align-items:center;font:bold 18px Georgia,serif}
+small,.kicker,legend{color:var(--faint);font:bold 11px/1.4 system-ui;letter-spacing:.11em;text-transform:uppercase}
+button,select{font:inherit;font-size:15px;font-weight:550;cursor:pointer;color:var(--ink);border:1px solid #8d9d96;background:transparent;border-radius:6px;min-height:44px;padding:8px 15px}
+button:hover,select:hover{background:#e1ebe3}button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #bd4b21;outline-offset:3px}
+button[aria-pressed=true]{background:var(--dark);color:white;border-color:var(--dark)}
+nav{justify-content:flex-start;gap:5px}nav button{border-color:transparent}
+h1,h2,h3,p{margin:0}
+h1,h2,.big{font:normal clamp(38px,4.7vw,65px)/1.04 Georgia,serif;letter-spacing:-.04em}
+h1{margin:28px 0 13px}
+h2{font-size:30px;line-height:1.16}
+h3{font-size:17px}.deck{max-width:775px;color:var(--faint);font-size:17px;margin-bottom:26px}
+.tabs{justify-content:flex-start;gap:6px}.tabs button{min-width:48px}
+.bar{padding:15px 0;border-top:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:1.12fr 1fr;gap:26px;align-items:stretch}
+.panel{padding:24px;background:white;border:1px solid var(--line);border-radius:12px}
+.board{background:var(--dark);color:#fff;border-color:var(--dark);display:flex;flex-direction:column;justify-content:space-between}
+.board small,.board .kicker{color:#b8dbcf}.board p{font-size:15px;color:#d4e6df}.board strong{color:#ffc182}
+svg{display:block;max-width:100%}.wiring{width:100%;margin:8px 0}
+.mini{font-size:13px;color:var(--faint)}
+.cost{display:grid;grid-template-columns:repeat(3,1fr);gap:25px;padding:22px 0 10px;margin-top:24px;border-top:1px solid var(--ink)}
+.big{display:block;font-size:clamp(32px,3.3vw,48px);color:var(--sea);margin:6px 0 8px;font-variant-numeric:lining-nums tabular-nums}
+.hot,.fault{color:var(--ember)}
+.score{display:grid;grid-template-columns:64px 1fr 50px;align-items:center;gap:10px;margin-top:7px;font-size:14px;font-variant-numeric:tabular-nums}
+.track{background:#eff2ef;height:9px}.fill{background:#83aba0;height:100%}.win{color:var(--ember);font-weight:bold}.win .fill{background:#b84c1f}
+.key{padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}.key b{font-variant-numeric:tabular-nums}
+.box{margin-top:20px;padding:16px 0;border-top:1px solid var(--line)}
+code{font:13px ui-monospace,monospace;overflow-wrap:anywhere}
+.details{font-size:15px;color:var(--faint);max-width:80ch;margin:10px 0}
+a{color:var(--sea)}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;font-size:14px;margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
+.switches{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin:12px 0 23px}
+.switches button{min-width:0;padding:0;font:600 16px/1.4 ui-monospace,monospace;background:#244649;color:#c3d6d2;border-color:#779692}
+.switches button[aria-pressed=true]{background:#ffc182;color:var(--ink);border-color:#ffc182}
+#answers{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:14px 0}
+#answers button{padding:10px 0;font:normal 24px/1.4 Georgia}
+#answers button[aria-pressed=true]{background:#f9e3d7;color:var(--ember);border-color:#b84c1f}
+#answers small{display:block;font-size:10px;letter-spacing:.02em}
+#verdict{font-size:22px;font-family:Georgia,serif;line-height:1.25;margin:20px 0 6px}
+hr{border:0;border-top:1px solid #496765;width:100%;margin:16px 0}
+[hidden]{display:none!important}
+@media(max-width:810px){.grid{grid-template-columns:1fr;gap:14px}.cost{grid-template-columns:1fr;gap:15px}.big{font-size:37px}.wiring{max-height:260px}.cost article{border-bottom:1px solid var(--line);padding-bottom:14px}}
+@media(max-width:530px){.panel{padding:18px 14px}header{padding:16px 0 10px}h1{margin-top:22px}nav button,.tabs button{font-size:14px;padding:7px 11px}.tabs{gap:4px}.tabs button{min-width:42px}.bar select{width:100%}.switches{gap:4px}h2{font-size:26px}.key{font-size:14px}.deck{font-size:16px}.score{grid-template-columns:57px 1fr 38px}#answers{gap:4px}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand"><svg viewBox="0 0 42 24" width="42" aria-hidden="true"><path d="M0 12h8l5-10 9 20 5-10h15" fill="none" stroke="#076754" stroke-width="3"/></svg> Pulse II</div>
+<nav aria-label="Experiment"><button id="replay" aria-pressed="true">Replay the search</button><button id="inspect" aria-pressed="false">Test a fault</button></nav></header>
+<section id="history">
+<h1>What did the next wire buy?</h1>
+<p class="deck">A processor chose which pixels to pair when reading handwritten digits. Each choice changed the circuit that judged the next one. Follow the four changes, then try the same search on a page with nothing on it.</p>
+<div class="line bar">
+<select aria-label="Dataset" id="dataset"><option value="optical">Optical Digits</option><option value="semeion">Semeion</option><option value="zero">Blank inputs and labels</option></select>
+<div class="tabs" id="tabs" role="group" aria-label="Search generation"></div>
+</div>
+<div class="grid">
+<div class="panel board">
+<div><small id="round"></small><h2 id="choice" style="margin-top:8px"></h2></div>
+<svg class="wiring" viewBox="0 0 480 212" role="img" aria-label="One group of eight pairs in the new circuit. Previous wires in green and new wires in orange."></svg>
+<p id="caption"></p></div>
+<div class="panel"><small>Guest choices / 128 drawings</small><h2 style="margin:7px 0 15px">Which layer read the most?</h2>
+<div id="scores"></div>
+<p id="quality" class="details"></p>
+</div></div>
+<div class="cost" aria-live="polite">
+<article><small>Next search / inherited circuit</small><span id="cycles" class="big"></span><p id="saving" class="mini"></p></article>
+<article><small>Cost of building the winner</small><span id="bill" class="big hot"></span><p id="size" class="mini"></p></article>
+<article><small>Same search / fixed processor</small><span id="fixed" class="big"></span><p class="mini">Cycles in the later, optimized program. It packs four comparisons together.</p></article>
+</div>
+<div class="box"><small>All four rounds / modeled at 25 MHz</small><h2 id="end" style="margin:8px 0"></h2>
+<p class="details">Both programs chose the same layers. The second program can change one register between rounds. The comparison includes measured Mac build costs for the rewires and gives physical transfer zero time. Both processors ran in simulation.</p>
+<details><summary>Inspect the shared checkpoint</summary><p class="details">The original branches restored the same saved state. The optimized fixed processor ran separately. Every restored branch returned the same candidate scores and winner.</p>
+<div class="key">Without custom operations <b id="soft"></b></div>
+<div class="key">With the original population count <b id="base"></b></div>
+<div class="key">Custom calls in the inherited search <b id="calls"></b></div>
+<p class="details">SHA-256 of the recorded processor state</p><code id="hash"></code></details></div>
+</section>
+<section id="diagnose" hidden>
+<h1>One bad read. Which wires are on?</h1>
+<p class="deck">Choose a setting. Change the switches behind its back. Pulse can check how many are wrong in one read, or recover an unknown setting from four replies even if one reply lies.</p>
+<div class="grid">
+<div class="panel board"><div><small>Requested layers / G4 from replay</small><h2 id="target" style="margin-top:9px"></h2></div>
+<div><hr><small>Actual switches / tap to change</small><div class="switches" id="switches"></div><p id="actual"></p></div>
+<div><hr><small>One read / reliable reply</small><h2 id="distance" style="margin:10px 0"></h2><p id="formula"></p></div></div>
+<div class="panel"><div class="line"><small>Unknown setting</small><button id="reset">Reset</button></div>
+<h2 style="margin:13px 0 6px">Make a reply lie</h2><p class="details">Tap one number to corrupt it. Tap again to restore it. The reader looks for a setting that agrees at least three times.</p>
+<div id="answers"></div>
+<div aria-live="polite"><p id="verdict"></p><p id="reason" class="mini"></p></div>
+</div></div>
+<div class="box"><h2>Why four?</h2><p class="details">Any two honest answers in this set identify all eight switches. A single bad reply still leaves three honest ones. No other setting can agree three times. Try changing two replies. The guarantee ends there.</p>
+<details><summary>See the inputs to the circuit</summary><div id="words"></div>
+<p class="details">The switches stay fixed during the four reads. The demo calculates replies locally from the checked circuit equations. A stuck circuit or two faulty replies can defeat this test.</p></details></div>
+</section>
+<footer><span>Pulse II &nbsp; / &nbsp; Local replay and mathematical model</span>
+<a href="https://github.com/CheickDiakite-yikes/recursive-hardware/tree/main/edgepulse">Evidence and source</a></footer>
+</main>
+<script>
+'use strict';
+const evidence=@@EVIDENCE@@;
+const el=id=>document.getElementById(id), put=(id,value)=>el(id).textContent=value;
+const num=v=>v.toLocaleString('en-US'), fmt=v=>v.toFixed(2), indices=[0,1,2,3,4,5,6,7];
+const active=(m,k)=>Boolean(m&(1<<k)), layers=m=>indices.filter(k=>active(m,k)), pop=m=>layers(m).length;
+const hex=m=>'0x'+m.toString(16).padStart(2,'0');
+let stage=1,current,requested,installed,err=0;
+function wire(m,k){
+ let svg='';
+ const x=i=>30+60*i;
+ for(let j of [...layers(m),k])for(let i of indices){
+  const a=x(i),b=x(i^j);
+  svg+='<path d="M'+a+' 34 C '+a+' 99 '+b+' 112 '+b+' 178" fill="none" stroke="'+(j===k?'#ffbd77':'#7eb4a6')+'" opacity="'+(j===k?1:.37)+'" stroke-width="'+(j===k?3:1.5)+'"/>';
+ }
+ for(let y of [24,188])for(let i of indices){
+  svg+='<circle cx="'+x(i)+'" cy="'+y+'" r="17" fill="#235056" stroke="#a9cebd"/><text x="'+x(i)+'" y="'+(y+6)+'" fill="#fff" font-size="18" text-anchor="middle" font-family="system-ui">'+i+'</text>';
+ }
+ document.querySelector('.wiring').innerHTML=svg;
+}
+function show(){
+ current=evidence.data[el('dataset').value];
+ let st=current.steps[stage],k=Math.log2(st.mask^st.choice);
+ Array.from(el('tabs').children).forEach((b,i)=>b.setAttribute('aria-pressed',i===stage));
+ put('round','G'+stage+' to G'+(stage+1)+' / one of four groups');
+ put('choice','Add layer '+k);
+ wire(st.mask,k);
+ el('caption').innerHTML='<strong>Orange</strong> shows eight of the 32 new pairs. Each line compares a pixel in the upper half with one in the lower half. '+(stage?'Green shows earlier choices.':'');
+ el('scores').innerHTML=st.scores.map(([i,n])=>'<div class="score '+(i===k?'win':'')+'"><span>Layer '+i+'</span><div class="track"><div class="fill" style="width:'+n*100/128+'%"></div></div><b>'+n+'</b></div>').join('');
+ put('quality',st.correct===null?'All choices tie on blank drawings. The lower layer number wins.':('On the separate evaluation set, the new model read '+num(st.correct)+' of '+(el('dataset').value==='optical'?'1,797':'312')+' correctly.'));
+ put('cycles',num(st.hardware.search));put('fixed',num(current.control[stage]));
+ put('saving',st.prior===null?'This is the starting design. No earlier layer to remove.':num(st.prior-st.hardware.search)+' fewer cycles than keeping the previous circuit for this search.');
+ put('bill',fmt(st.setup)+' s');put('size',num(st.cells)+' logic cells after routing. Timing uses one placement seed.');
+ put('end',fmt(current.static)+' s rebuilt · '+fmt(current.live*1000)+' ms programmable');
+ put('soft',num(st.software.search));put('base',num(st.generic.search));put('calls',num(st.hardware.search_ops));put('hash',st.state);
+ requested=current.steps[3].choice; reset();
+}
+function reset(){installed=requested;err=0;diagnose()}
+function diagnose(){
+ put('target','Layers '+layers(requested).join(', '));
+ Array.from(el('switches').children).forEach((b,i)=>b.setAttribute('aria-pressed',active(installed,i)));
+ put('actual','Installed '+hex(installed)+' / '+(layers(installed).join(', ')||'all off'));
+ const score=9+layers(installed).reduce((n,k)=>n+(active(requested,k)?7:9),0);
+ const d=(9*(score-9-7*pop(requested)))&15;
+ put('distance', d?d+' '+(d===1?'switch differs':'switches differ'):'Exact match');
+ put('formula','The answer is '+score+'. Its last four bits ('+(score&15).toString(2).padStart(4,'0')+') tell us the distance to '+hex(requested)+'.');
+ const replies=evidence.table[installed].map((x,i)=>x^(active(err,i)?1:0));
+ Array.from(el('answers').children).forEach((b,i)=>{b.setAttribute('aria-pressed',active(err,i));b.innerHTML='<small>Read '+(i+1)+'</small>'+replies[i]});
+ const found=evidence.table.findIndex(row=>row.filter((v,i)=>v===replies[i]).length>=3);
+ put('verdict',found<0?'No setting agrees three times.':(found===installed?'Recovered ':'Incorrectly decoded ')+hex(found));
+ put('reason',pop(err)>1?'Two or more replies changed. The reader may fail or return the wrong setting.':(pop(err)?'Three answers agree. One wrong answer is correctable.':'All four replies agree. Try one false answer.'));
+ el('words').innerHTML=evidence.words.map((w,i)=>'<div class="key"><code>'+w+'</code><b>'+replies[i]+'</b></div>').join('');
+}
+function make(id,label,fn){const b=document.createElement('button');b.textContent=label;b.onclick=fn;el(id).append(b);return b}
+for(let i=0;i<4;i++){
+ make('tabs','G'+i,()=>{stage=i;show()});
+ make('answers','',()=>{err^=1<<i;diagnose()});
+}
+for(let i of indices) make('switches',i,()=>{installed^=1<<i;diagnose()}).setAttribute('aria-label','Layer '+i);
+function view(test){el('history').hidden=test;el('diagnose').hidden=!test;el('replay').setAttribute('aria-pressed',!test);el('inspect').setAttribute('aria-pressed',test)}
+el('dataset').onchange=show;el('replay').onclick=()=>view(false);el('inspect').onclick=()=>view(true);el('reset').onclick=reset;show();
+</script>
+</body>
+</html>
