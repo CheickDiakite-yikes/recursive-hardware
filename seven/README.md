@@ -4,7 +4,7 @@
 
 Start with distinct whole four-letter words in a full dictionary. Choose a destination of the same size whose weighted printing cost is no higher. Change one entry at a time. One extra usable slot suffices for **every destination changing up to six entries**. At **seven**, it can be impossible even to reach *any* improvement with one spare, however many detours are allowed.
 
-The upper side combines the [hand proof for up to four changes](../bridge/STAGING.md) with the [five- and six-change calculation](../bridge/stage_solver.py) over arbitrary nonnegative real charges. Both Z3 and cvc5 returned unsatisfiable for obstructions in every legal graph class. Those results depend on the common reduction. The seven-change side below has a stand-alone, integer-only verifier. The breakpoint counts entries changed, not letters in a word, pair support, or the number of operations along a path.
+**Two spares always suffice at seven.** The [full proof](PROOF.md) includes a 16-row argument for the obstruction and a [small certificate](layer.jsonl.xz) covering every case from three to six. Check both sides in about two seconds with `make seven`. The two checkers use only Python 3.10+ and the standard library. They import no project code and need no solver. The breakpoint counts replaced entries, regardless of the number of operations along the path.
 
 ## The seven-entry example
 
@@ -21,7 +21,7 @@ A press prints any single letter or one purchased substring. Words are printed s
 | 17 | DD45 |
 | 18 | DD67, DD89, DDEF |
 
-Start with the seven words in the first four rows. This is the unique set of the seven heaviest words. The only better dictionary holds AA, BB, CC, DD, abcd, efgh, ijkl. The old words lose 646 presses. The other words gain 432 + 215 = 647. The bill falls from 2,082 to 2,081.
+Start with the seven words in the first four rows. This is the unique set of the seven heaviest words. The only better dictionary holds AA, BB, CC, DD, abcd, efgh, ijkl. Printing the old words takes 646 more presses. The other words save 432 + 215 = 647. The bill falls from 2,082 to 2,081.
 
 | Extra slots | Lowest possible peak | Loss above start | States reachable one below the peak |
 |---:|---:|---:|---:|
@@ -36,5 +36,7 @@ For the peak, [cert.json](cert.json) contains three actual paths and two closed 
 ## Check directly
 
 From the repository root, run `python3 -B seven/check.py`. It needs only Python 3.10 or later and the two JSON files in this directory. It checks every one of the 23 words under every subset of its possible pieces against a second segmentation algorithm. Then it checks the endpoints, transitions, both boundaries and the upper paths. It imports no search code. [search.py](search.py) regenerates the evidence using the earlier eight-segmentation evaluator.
+
+Run `make seven-test` for the negative controls. To regenerate the evidence with the original solver, use `make seven-rebuild TAG=fresh` with Z3 4.15.5 on the path. Allow several minutes. Keep the tag to resume an interrupted job and use a new one to start over. [hints.py](hints.py) asks Z3 for small schedule families. [generate.py](generate.py) builds integer certificates using exact pivots. Different solver versions can select different families. The rebuild target tests byte identity on the original stack. A different valid proof can be checked directly with `seven.upper.verify` on the decompressed lines.
 
 This example is a mathematical construction. It uses the exact same rules as the one-spare theorem. It does not measure industrial frequency, physical area, search time or recursive speedup.

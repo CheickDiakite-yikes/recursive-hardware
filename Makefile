@@ -343,3 +343,18 @@ bridge-lemma:
 	cmp bridge/lemma.json runs/bridge-lemma-$(TAG)/lemma.json
 bridge-audit:
 	python3 -B -m bridge.audit
+
+.PHONY: seven seven-test seven-rebuild seven-hints
+seven:
+	python3 -B seven/upper.py
+	python3 -B seven/check.py
+seven-test:
+	python3 -B -m unittest discover -s tests -p test_seven.py -v
+seven-hints:
+	. tools/env.sh && python3 -B -m seven.hints runs/seven-$(TAG)/hints
+seven-rebuild: seven-hints
+	python3 -B -m seven.generate runs/seven-$(TAG)/hints runs/seven-$(TAG)/proof
+	python3 -B -m seven.search runs/seven-$(TAG)/cert.json
+	cmp seven/cert.json runs/seven-$(TAG)/cert.json
+	cmp seven/layer.jsonl.xz runs/seven-$(TAG)/proof/layer.jsonl.xz
+	$(MAKE) seven

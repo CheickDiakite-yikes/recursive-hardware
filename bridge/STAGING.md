@@ -60,7 +60,7 @@ An early attempt allowed five rows using the same two distinct columns. It produ
 
 ### Solver results
 
-Both encodings returned unsatisfiable in **every** legal class. The [digest and verdict ledger](solver.json) covers 173 classes at five (10,428 labeled patterns) and 665 at six (203,770 labeled patterns), for 1,676 solver calls. This is computer-assisted evidence for the extension through **six**, conditional on the reduction, enumeration, encoding and solver correctness. We have no proof of the first size at which a spare can fail. There is no inference from the test to arbitrary size. A timeout in an earlier unpartitioned five-column search motivated grouping by incidence. The two encodings use different solvers. Neither emits independently proof-checked certificates here.
+Both encodings returned unsatisfiable in **every** legal class. The [digest and verdict ledger](solver.json) covers 173 classes at five (10,428 labeled patterns) and 665 at six (203,770 labeled patterns), for 1,676 solver calls. This is computer-assisted evidence for the extension through **six**, conditional on the reduction, enumeration, encoding and solver correctness. A [later result](../seven/PROOF.md) now supplies an integer certificate independent of both solvers, gives the first failure at seven and proves two spares suffice there. The original solver test alone made no inference to arbitrary size. A timeout in an earlier unpartitioned five-column search motivated grouping by incidence. The two encodings use different solvers. Neither emits independently proof-checked certificates here.
 
 ### Correction while drafting
 
