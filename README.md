@@ -1,5 +1,20 @@
 # Can a processor help design its own successor?
 
+**[Read the complete 36-page paper](output/pdf/successor-full.pdf)** · [Evidence and revisions](flagship/EDITION.md) · [Reproduce it](flagship/README.md) · [Storage and recovery](STORAGE.md)
+
+Can a computer use one invention to find the next? In our simulation,
+giving a processor its own shortcut helped it meet two more deadlines
+in 96 searches. A processor built once to run every allowed rule met
+four more than that. The shortcuts helped repeatedly. We found no
+compounding advantage after paying to rebuild.
+
+The full paper follows that result from a ring of eight lights to a
+misread digit and the cost of building a circuit. It includes the
+complete earlier study, the revised scheduling experiment and a separate
+proof about how far a design can have to fall behind before it improves.
+
+## Focused scheduling study
+
 **[When is a faster circuit worth the wait?](output/pdf/when.pdf)** · [Methods and data](journal/README.md) · [Review](journal/REVIEW.md) · [Independent arithmetic checks](output/journal/evidence.zip) · [Figures](output/journal/figures.zip)
 
 A simulated processor chose rules for reading handwriting. Building
@@ -19,9 +34,9 @@ This 13-page article is an exploratory systems study. The long workloads
 are projections. No physical board, outside replication or journal review.
 Run `make journal-audit` for offline replay.
 
-## Earlier program overview
+## Original edition and interactive demonstration
 
-**[Read the full 28-page research paper](output/pdf/successor.pdf)** · [Download the interactive figure](https://github.com/CheickDiakite-yikes/recursive-hardware/raw/refs/heads/main/flagship/figure.html) · [Reproduce the results](flagship/README.md) · [Read the full-paper review](flagship/READER_REVIEW.md)
+**[Read the original 28-page edition](output/pdf/successor.pdf)** · [Download the interactive figure](https://github.com/CheickDiakite-yikes/recursive-hardware/raw/refs/heads/main/flagship/figure.html) · [Reproduce the results](flagship/README.md) · [Read the full-paper review](flagship/READER_REVIEW.md)
 
 A simulated processor chose a circuit that helped it find the next
 one sooner. Across 96 searches, software produced 82 useful answers

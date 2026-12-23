@@ -15,7 +15,7 @@
 
 ## Integrated paper
 
-[Paper](output/pdf/successor.pdf) · [Methods](flagship/README.md) · [Full review](flagship/READER_REVIEW.md) · [Earlier objections](flagship/REVIEW.md) · [Claim ledger](paper/claims.csv)
+[Full paper](output/pdf/successor-full.pdf) · [Edition guide](flagship/EDITION.md) · [Original](output/pdf/successor.pdf) · [Methods](flagship/README.md) · [Full review](flagship/READER_REVIEW.md) · [Earlier objections](flagship/REVIEW.md) · [Claim ledger](paper/claims.csv)
 
 | Command | Outputs and checks |
 |---|---|
@@ -25,7 +25,8 @@
 | `python3 -B -m flagship.matched.check` | Check compiled shifts, timing at each comparison and prediction, and six deliberate faults. |
 | `python3 -B -m flagship.schedules` | Reconstruct every install-or-wait plan in [schedules.json](flagship/schedules.json) and compute the equal-price thresholds. |
 | `python3 -B -m flagship.service` | Check [service.json](flagship/service.json) including the second startup timing, three-gap comparison and unmatched-price reversal. |
-| `make successor-paper REPORT_PY=python3` | Draw [successor.pdf](output/pdf/successor.pdf) from [paper.py](flagship/paper.py) and the saved records. Check 28 pages and deliberate changes. |
+| `make successor-paper REPORT_PY=python3` | Draw [successor-full.pdf](output/pdf/successor-full.pdf) from [paper.py](flagship/paper.py), [new chapters](flagship/extension.py) and the saved records. Check 36 pages and deliberate changes. |
+| `python3 -B -m flagship.certificate` | Reconstruct two 1,440-place examples and verify the two lower bounds from [edges](bridge/hardened.json). |
 | `python3 -B -m flagship.navigation` | Optional inspection of the PDF and pinned Git objects with pypdf and pdfplumber. |
 | `node flagship/figure.test.cjs` | Optional offline tests of 216 schedule states and 180 reading comparisons with Playwright and Chrome. |
 

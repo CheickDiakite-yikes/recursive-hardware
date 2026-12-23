@@ -1,12 +1,12 @@
 # When should a processor build its next circuit?
 
-[Read the 28-page paper](../output/pdf/successor.pdf) · [Download its interactive figure](https://github.com/CheickDiakite-yikes/recursive-hardware/raw/refs/heads/main/flagship/figure.html) · [Full-paper review](READER_REVIEW.md) · [Earlier objections](REVIEW.md)
+[Full 36-page paper](../output/pdf/successor-full.pdf) · [Review and edition guide](EDITION.md) · [Original 28-page edition](../output/pdf/successor.pdf) · [Download its interactive figure](https://github.com/CheickDiakite-yikes/recursive-hardware/raw/refs/heads/main/flagship/figure.html) · [Full-paper review](READER_REVIEW.md) · [Earlier objections](REVIEW.md)
 
 A circuit helped a processor look for another circuit. That same search
 finished sooner on a fixed processor built to handle any of the rules in
-the experiment. Pages 3–5 give the paired experiment. Pages 11–15 and 25
+the experiment. Pages 3–6 give the paired experiment. Pages 12–21 and 33
 ask a new question about the timing of a build. The mathematics starts
-on page 16. It has its own assumptions and proofs.
+on page 22. It has its own assumptions and proofs.
 
 **On review we found an unequal comparison inside the timer.** The
 original custom program prepared lists of missing rules while reading.
@@ -14,11 +14,12 @@ In a [follow-up test](matched/README.md) both processors ran one shared
 program with routines for their different outputs. They made the same
 predictions. With each side's fastest tested routine, the custom circuit
 read faster in all nine batches. Using 24 bits for the digit on both
-made the programmable rival faster in all nine. The projected schedules
-below use the original programs throughout. They cannot establish the
-winner of a complete schedule with the revised routines.
+made the programmable rival faster in all nine. The interactive schedule uses the original programs throughout.
+Pages 17–21 cover the [separate integrated study](../journal/README.md)
+with revised routines and 34 possible schedules. The two studies
+have different finish lines and prices.
 
-The paper links the original 14 reports on page 27. They share inputs,
+The paper links the original 14 reports on page 35. They share inputs,
 methods and decisions. We treat them as a sequence of investigations.
 Only Ring has the specific 96-pair result on the cover and in the opening.
 The new work uses earlier data and fresh reading simulations. Nothing here has received independent peer
@@ -37,7 +38,7 @@ make successor-paper REPORT_PY=python3
 
 The second command additionally needs [ReportLab 4.4.10](https://pypi.org/project/reportlab/4.4.10/)
 in the selected interpreter. It reads the checked records and draws the
-paper, including the charts and the actual digit on page 8. The PDF uses
+paper, including the charts and the actual digit on page 9. The PDF uses
 a fixed timestamp for the report date. For identical bytes use Python
 3.12 with the same ReportLab build and fonts. To audit the live links
 between pages, the local Git objects for the cited files and the text
@@ -48,7 +49,7 @@ Open [figure.html](figure.html) locally. Start with Optical Digits and
 layout 7. Select **Just before the lead changes**, then **At the change**.
 The two processors exchange places between 863 and 864 extra batches
 per gap. Uncheck **Equal work** to vary the three volumes independently.
-The controls use the original price list. The test on page 25 deliberately
+The controls use the original price list. The test on page 33 deliberately
 changes those prices.
 
 Switch to the [single batch view](figure.html#batch). On Optical
@@ -67,14 +68,16 @@ or live images are required.
 
 | Pages | Input and check |
 |---|---|
-| 1–7, 22, 24 | [Search records](search.py) reconstruct the 96 capped pairs and the 20,000-resample interval. [Evidence](evidence.py) checks the whole deadline curve and three placements per listed design. |
-| 7–10, 23 | [Circuit records](circuits.py) check the small sets of effective designs, pixel masks, instruction timings, correctness counts and identical final builds. |
-| 8–9, 23 | [Handwriting audit](handwriting.py) rebuilds the two sets of reference pictures from the UCI tables, checks all choices and tests the effect of excluding repeated binary grids. [Saved numbers](handwriting.json) |
-| 11–14 | [Eight plans](schedules.py) splice measured launches only after validating inputs, choices, predictions, scores and markers. [Prices](schedules.json) include the three layout seeds, the empty-grid control and the fee cutoffs. |
-| 15, 25 | [Service](service.py) compares all ten plans. [Coefficients](service.json) include each of the three gaps separately, two startup conditions, the repeat receipts and the counterexample. |
-| 15, 24 | [Matched programs](matched/study.py) check 54 fresh simulator traces and answers. [Second check](matched/check.py) reads the compiled code, tests timing differences and corrupts six traces. [Reproduction](matched/README.md) |
-| 16–20 | [Printing](moves.py) enumerates the small example, checks paths, compares circuit counts and recomputes the decision intervals. It reads certificates from the larger studies. The full mathematical proofs are linked in the paper. |
-| 26–28 | [Registry](evidence.json) records input hashes, original PDFs and page counts. [PDF checks](check.py) read the printed numbers and test deliberate substitutions. |
+| 1–8, 30, 32 | [Search records](search.py) reconstruct the 96 capped pairs and the 20,000-resample interval. [Evidence](evidence.py) checks the whole deadline curve and three placements per listed design. |
+| 8–11, 31 | [Circuit records](circuits.py) check the small sets of effective designs, pixel masks, instruction timings, correctness counts and identical final builds. |
+| 9–10, 31 | [Handwriting audit](handwriting.py) rebuilds the two sets of reference pictures from the UCI tables, checks all choices and tests the effect of excluding repeated binary grids. [Saved numbers](handwriting.json) |
+| 12–15 | [Eight plans](schedules.py) splice measured launches only after validating inputs, choices, predictions, scores and markers. [Prices](schedules.json) include the three layout seeds, the empty-grid control and the fee cutoffs. |
+| 16, 33 | [Service](service.py) compares all ten plans. [Coefficients](service.json) include each of the three gaps separately, two startup conditions, the repeat receipts and the counterexample. |
+| 16, 32 | [Matched programs](matched/study.py) check 54 fresh simulator traces and answers. [Second check](matched/check.py) reads the compiled code, tests timing differences and corrupts six traces. [Reproduction](matched/README.md) |
+| 17–21, 29 | [Scheduling](../journal/README.md) records 390 primary simulations and 40 timed builds. Run `make journal-audit` for the deeper trace, price and forecast checks. |
+| 24, 29 | [Second certificate calculation](certificate.py) rebuilds the words, charges, costs and finite spectral bound from the edge list for two sets of copy counts. |
+| 22–27 | [Printing](moves.py) enumerates the small example, checks paths, compares circuit counts and recomputes the decision intervals. It reads certificates from the larger studies. The full mathematical proofs are linked in the paper. |
+| 34–36 | [Registry](evidence.json) records input hashes, original PDFs and page counts. [PDF checks](check.py) read the printed numbers and test deliberate substitutions. |
 
 For an intentional update of the derived files, in order, use
 `python3 -B -m flagship.schedules --write`,
@@ -112,7 +115,7 @@ runs the program for the two-phase programmable processor, pays for
 its checks and builds the final circuit once. It also pays for compiling
 the final program. Starting cold, the other plans pay for that same
 binary at the outset. A fresh build of the same program gives identical
-bytes. Comparing page 10 with page 12 requires tracking which processor
+bytes. Comparing page 11 with page 13 requires tracking which processor
 does the waiting.
 
 The times are projections. We use the actual marker offsets in
@@ -179,6 +182,8 @@ The handwriting inputs are derived from UCI [Optical Digits](../pulse/data/READM
 by E. Alpaydin and C. Kaynak and [Semeion](../pulse/data/SEMEION.md)
 by Tactile Srl, under [CC BY 4.0](../pulse/data/CC-BY-4.0.txt).
 The links describe binarization, grouping and row selection.
+[Pen Digits](../journal/inputs/README.md) by E. Alpaydin and F. Alimoglu
+provides 128 additional pen paths for timing under the same license.
 The [EPFL suite](https://github.com/lsils/benchmarks/tree/82d8cc6910419298e713a46644ed59fd3df53038)
 has an MIT license. The [mapping record](../bridge/sources.json)
 pins the inputs. See the [PicoRV32 source notice](../vendor/picorv32.v),

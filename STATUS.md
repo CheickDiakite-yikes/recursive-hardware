@@ -1,34 +1,36 @@
-# Status · 22 December 2026 UTC
+# Status · 23 December 2026 UTC
 
-[Focused manuscript](output/pdf/when.pdf) · [Reproduction](journal/README.md) · [Review](journal/REVIEW.md) · [28-page overview](output/pdf/successor.pdf) · [Manifest](MANIFEST.md)
+[Full 36-page paper](output/pdf/successor-full.pdf) · [Edition guide and audit](flagship/EDITION.md) · [Focused study](output/pdf/when.pdf) · [Manifest](MANIFEST.md) · [Storage](STORAGE.md)
 
-**Strongest result.** With a programmable processor available, two
-jobs with the same present and total demand can require opposite
-immediate upgrades. This holds in a model with one change per gap,
-5–32 s build prices and 99.5–100% overlap, even with equal prices.
-A paid temporary return to the programmable machine removes the
-conflict at recorded prices and full overlap. See page 10 and
+**What we found.** The processor used an earlier invention to find
+its next one sooner. In 96 paired searches it met 84 deadlines versus
+82 in software. The fixed programmable rival met 88. Repeated gains
+did not establish compounding after setup costs. Handwriting accuracy
+failed the acceptance test.
+
+At fixed current and total demand, moving a later delivery can change
+whether to build now. This result holds for one change per gap, 5–32 s
+build prices and 99.5–100% overlap, even with equal prices. A paid
+temporary return to the programmable machine removes the conflict
+at recorded prices and full overlap. See pages 19–21 and the
 [price controls](journal/MECHANISM.md).
 
-Each newly wired rule saved 66,662 simulated ticks in the next search
-versus keeping the previous circuit. The programmed rival finished
-the short job sooner when both starting machines were ready. The
-handwriting quality gate failed. No compounding after costs, measured
-board, implemented overlap controller, outside replication, human
-readability trial or journal submission.
+The [separate printing proof](bridge/HARD.md) gives a 1,440-place
+example with a loss of at least 391 presses before the only saving
+of one. The proof concerns one-at-a-time changes with no extra room.
+Run `python3 -B -m flagship.certificate` to check both weighted examples.
 
-**Run next** `make journal-audit`. From a clean export of `7b454e1`
-this took 87.967 s on the M4 Pro (24 GiB, macOS 26.7.4, arm64).
-`make journal-paper REPORT_PY=python3` with ReportLab 4.4.10 took
-1.669 s. PDF and evidence archive matched byte for byte. Largest
-child RSS was 362,708,992 bytes. Log in `runs/journal/replay-7b454e1.log`.
-`. tools/env.sh && make test` passed 281 tests. The focused audit
-adds 20 unit tests, trace replays and adversarial checks. The original
-64-run recorder used too small an offline decoder. The [bounded
-replay](journal/replay_unequal.py) recovers all 64 saved hashes.
+**Reproduced.** A clean export of `131c08b` without local runs passed
+`make successor` (23.945 s), `make successor-paper REPORT_PY=python3`
+(2.595 s with ReportLab 4.4.10) and `make journal-audit` (118.679 s).
+The full PDF matched byte for byte. Peak child memory was 367,656,960 bytes.
+We checked links and margins with `python3 -B -m flagship.navigation`
+in the full checkout. `. tools/env.sh && make test` passed 290 tests in
+43.648 s. The two earlier PDFs remain available.
 
-The next physical test needs a board and controller that can serve
-batches while a host builds an update. Time the switch back to P,
-including state movement. The present article is ready for author
-review as an exploratory scheduling study. The private Word file
-remains outside Git. Restore disk headroom before new large builds.
+**Run next** `make storage` before a large job. Use `make successor`
+for the offline evidence check. Older raw re-exports may need selective
+restoration. The next physical test needs a controller that can serve
+batches during a build. Measure the cost of returning to the programmable
+processor, including state movement. No board test, outside replication,
+human reader study, peer review or journal submission has taken place.
