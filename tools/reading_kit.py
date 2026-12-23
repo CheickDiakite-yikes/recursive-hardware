@@ -23,6 +23,11 @@ tests/test_returns.py tests/test_cut_bound.py tools/record.py
 edgepulse/fonts/LICENSE.md
 """.split()
 
+WINDOWS = ['journal/windows/'+name for name in """
+PLAN.md README.md BOX.md PARTIAL.md freeze.json box.py pressure.py pressure.json
+partial.py decision.py decision.json results.json
+""".split()] + ['tests/test_partial.py', 'tests/test_price_box.py']
+
 CHECK = '''"""Verify the extracted records, then check both arguments. Python 3.10+."""
 import hashlib
 import json
@@ -45,8 +50,10 @@ for module in ('journal.returns','journal.return_check','flagship.delivery',
 
 def contents(head):
     base = 'https://github.com/CheickDiakite-yikes/recursive-hardware'
+    current=subprocess.run(['git','cat-file','-e',head+':journal/windows/pressure.json'],
+                           stderr=subprocess.DEVNULL).returncode==0
     files = {f:subprocess.check_output(['git','show',head+':'+f])
-             for f in FILES + ['output/pdf/'+k+'.pdf' for k in TARGETS]}
+             for f in FILES + (WINDOWS if current else []) + ['output/pdf/'+k+'.pdf' for k in TARGETS]}
     for name,raw in files.items():
         if not name.endswith('.md'):
             continue
@@ -59,7 +66,12 @@ def contents(head):
                 return m[0]
             return ']('+base+'/blob/'+head+'/'+path+')'
         files[name] = re.sub(r'\]\(([^()\s]+)\)',link,raw.decode()).encode()
-    files['check.py']=CHECK.encode()
+    check=CHECK
+    if current:
+        checks="".join(f"'journal.windows.{m}',\n               "
+                       for m in ('decision','partial','box','pressure'))
+        check=check.replace("'unittest",checks+"'unittest")
+    files['check.py']=check.encode()
     files['START HERE.txt']=f"""Can a processor help design its own successor?
 
 Open output/pdf/successor-full.pdf first. The fourteen original studies
@@ -87,6 +99,19 @@ the original commands, see
 
 {base}/tree/{head}
 """.encode()
+    if current:
+        guide=files['START HERE.txt'].decode()
+        guide=guide[:guide.index('They share data.')]+"""They share data. The full paper includes the follow-up on new drawings.
+
+Open flagship/delivery.html locally. Select New drawings, then Optical 3 · Set 1. Keep
+50,000 batches now and 100,000 at each later break. Compare zero, one
+and two temporary returns. Page 25 explains why the winner changes twice.
+Pages 26 to 28 show where the result breaks. See journal/windows/README.md
+for the proof and calculations. The separate printing proof is in
+bridge/CUT_BOUND.md.
+
+"""+guide[guide.index('To check the new calculations'):]
+        files['START HERE.txt']=guide.replace('these two calculations','these calculations').encode()
     index=dict(commit=head,sha256={f:hashlib.sha256(b).hexdigest() for f,b in files.items()})
     files['files.json']=(json.dumps(index,sort_keys=True,indent=2)+'\n').encode()
     return files

@@ -5,7 +5,7 @@ from edgepulse.press import Press, R, T, I, H, F, M, width
 from tools.record import require
 
 # Reserved binding and footnote margins. Type sizes in points.
-L, X, W, N = 42, 570, 528, 40
+L, X, W, N = 42, 570, 528, 44
 INK, PAPER, WHITE = '#132B40', '#FFFDF7', '#FFFFFF'
 BLUE, TEAL, RED, MUTED = '#204FB1', '#006A58', '#AC391E', '#455F71'
 LIGHT, SEA, ROSE = '#E7EEFB', '#E0F2E9', '#FBE8DE'
@@ -56,9 +56,9 @@ class Book(Press):
             self.label(L,768,'Research synthesis     /     23 December 2026',self.note,z=8.8)
         else:
             self.link(L,768,'Contents',2,9.3,self.note)
-            self.link(116,768,'Methods',34,9.3,self.note)
-            self.link(187,768,'Sources',38,9.3,self.note)
-            self.link(252,768,'All 14 reports',39,9.3,self.note)
+            self.link(116,768,'Methods',38,9.3,self.note)
+            self.link(187,768,'Sources',42,9.3,self.note)
+            self.link(252,768,'All 14 reports',43,9.3,self.note)
         self.text(X,769,f'{self.n:02}    /    {N}',F,9.6,self.fg,'right')
 
     def body(self,y,msg,end,z=13.4,x=L,w=W,face=R,lead=None,col=None):

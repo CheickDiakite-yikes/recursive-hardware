@@ -16,9 +16,9 @@ PDF = 'output/pdf/successor-full.pdf'
 def printed():
     raw = subprocess.check_output(['pdftotext', '-layout', PDF, '-'],timeout=20).decode()
     pages = [' '.join(p.split()) for p in raw.split('\f') if p.strip()]
-    require(len(pages)==40, 'page count')
+    require(len(pages)==44, 'page count')
     for i,p in enumerate(pages,1):
-        require(p.endswith(f'{i:02} / 40') and '�' not in p and len(p)>290,
+        require(p.endswith(f'{i:02} / 44') and '�' not in p and len(p)>290,
                 f'page numbering or text on {i}')
     return pages
 
@@ -238,8 +238,8 @@ def expected():
     require(returns==record('journal/returns.json'),'schedule evidence drift')
     s=returns['summary']
     cut=verify_cut()
-    for k in ('shared','each_gap'):
-        pages[2].append(n(s['guaranteed_build_from'][k]))
+    gain=r['successes']['on']-r['successes']['off']
+    pages[2]+=[f"{100*gain/len(r['pairs']):.2f} percentage points",'Pages 25 to 28']
     pages[22]=['50,000','100,000','200,000','Build now','Wait',
                *[f"{s[k]//1_000_000/1000:.3f}" for k in ('burst_build_ns','split_wait_ns')]]
     pages[23]=['13 plans','32 drawings','140,000','whole job','20 cost tables',
@@ -248,6 +248,39 @@ def expected():
     pages[28]=['320 points',str(cut['cut_min'])+' lines','480 presses',
                n(cut['single_loss_min']+1),n(cut['single_loss_min']),n(cut['proportional_loss_min'])]
     pages[33].append(n(cut['proportional_loss_min']))
+    pages={k+4*(k>=25):v for k,v in pages.items()}
+    from journal.windows.partial import verify as check_overlap
+    partial=check_overlap()
+    data=record('journal/windows/decision.json')
+    runs=record('journal/windows/results.json')
+    controls=record('journal/windows/pressure.json')
+    new=data['new']
+    example=new['rows']['A3-1']['temporary']
+    rows=[item['ns'] for item in example]
+    pages[25]=['50,000','100,000',*[f'{v/1e9:.3f}' for pair in rows for v in pair],
+               *[f'{(rows[0][i]-rows[1][i])/1e9:.2f}' for i in (0,1)]]
+    total=sum(len(rates) for series in runs['rates'].values() for rates in series)
+    require(total==216 and new['summary']['temporary']['signs']=={'BWB':120},'frozen prediction')
+    pages[26]=[str(total)+' whole-processor',n(len(runs['selection']['keep'])), '96 per set',
+               *map(n,new['summary']['strict_range']),str(new['summary']['cases'])+' comparisons']
+    common=controls['followup']['common']
+    for panel in data.values():
+        require(panel['summary']['all_changes']['signs']=={'WWWWB':len(panel['rows'])},'cap')
+    pages[27]=['20 earlier and 120 new','23 of 24','99.5%', '5 to 32 seconds',
+               f"{-common['failed']['A1-8']/1e6:.2f} milliseconds",
+               f"{common['exact_pair']['B1-8'][0]/1e3:.2f} millionths"]
+    pages[28]=[f"{100*float(Fraction(partial['first_fraction'])):.3f}%",
+               *[f"{partial[k]/1e9:.3f}" for k in ('first_required_ns','first_cost_ns')],
+               '10%', '12%', *map(n,controls['previous']['swapped_cutoffs']),
+               *[f"{controls[k]['first_fee_ns']/1e6:.2f} milliseconds" for k in ('previous','followup')]]
+    native=record('ring/tables/summary.json')['deployment']
+    pages[40]+=[f"{native['native_total_s']*1000:.3f} milliseconds",
+                f"{native['on_at25_s']:.3f} seconds"]
+    pages[32]+=['136 selected points','at least 28','at least 56','42 on average']
+    import csv
+    with open('ring/tables/folded.csv') as f:
+        small=next(row for row in csv.DictReader(f) if row['width']=='4')
+    pages[36]+=[n(int(small['TRELLIS_COMB'])),small['wins'],f"{100*float(small['reduction']):.2f}%"]
     return pages
 
 
@@ -269,7 +302,7 @@ def links():
         if '/CheickDiakite-yikes/recursive-hardware/blob/' in url:
             rev,target=url.partition('/blob/')[2].split('/',1)
             require(re.fullmatch('[0-9a-f]{40}',rev) and Path(target).is_file(),url)
-            if p=='39' and target.endswith('.pdf') and target!='output/pdf/when.pdf':
+            if p=='43' and target.endswith('.pdf') and target!='output/pdf/when.pdf':
                 index.append(Path(target).stem)
             checked+=1
     require(index==list(REPORTS),'report link order or missing report')
@@ -279,7 +312,7 @@ def links():
 if __name__=='__main__':
     pages=printed()
     claims=expected()
-    require(sorted(claims)==list(range(1,41)), 'coverage')
+    require(sorted(claims)==list(range(1,45)), 'coverage')
     verify(pages,claims)
     for p,words in claims.items():
         for word in words:

@@ -47,7 +47,7 @@ def loop(p):
     p.body(466,'A light can be off (0) or on (1). Look at the three outlined in blue, from left to right. They read 0, 1, 1. A rule uses this pattern to decide whether to flip the middle light’s state from the previous picture.',558,x=222,w=348,z=13.2)
     p.body(568,'At the very start that previous picture is all zeros. Rule 216 says to flip for 0, 1, 1. The middle light in the next picture will be on.',630,x=222,w=348,z=13.2)
     p.body(654,'Three lights can make eight patterns. Each pattern needs a yes or a no. That gives 2 × 2 × 2 × 2 × 2 × 2 × 2 × 2, or 256 possible rules. A rule number simply records those eight answers.',714,z=13.4,face=T)
-    p.refs(('Check the light patterns',REV+'ring/rules/oracle.py'),('What counted as a useful rule',34))
+    p.refs(('Check the light patterns',REV+'ring/rules/oracle.py'),('What counted as a useful rule',38))
 
 
 def whole_job(p):
@@ -106,7 +106,7 @@ def volume(p):
     p.h(467,'What makes the third lesson different?')
     p.body(495,'After lesson two the new circuit needs 17,358 ticks per batch. The programmable machine needs 18,539. The saving pays for the build. After lesson three, the new circuit also reads faster, but its file took much longer to make. That extra wait cost it the race. Later circuits need not cost more.',569,z=13.3)
     p.body(587,'In this model the same total can favor opposite decisions about building early from 84,832 through 603,744 extra batches. We found those limits by comparing every plan. A second program moved both ends by three batches.',655,z=13.1)
-    p.caption(677,'We split repeated batches across three breaks, requiring both readers and all five sets of prices to agree. The result is sensitive. In one set, saving the programmable machine 180 ticks per batch would reverse the first column’s winner.',720)
+    p.caption(668,'The original program accepted at most three batches per round. A revised one tested up to 103 extra batches in one break. Beyond that we calculated times from short runs, repeating the same drawings in memory.',720)
     p.refs(('Exact limits',J+'intervals.py'),('Second program',J+'longer/README.md'),('What changes the winner',J+'layout.md'))
 
 
@@ -152,7 +152,7 @@ def challenge(p):
 
 def barrier(p):
     p.start('IV    /    A concrete proof','Our first bound was 391 presses')
-    p.body(130,'Starting empty and buying the stamp that saves the most each time avoids the starting box on page 26. We changed the copy counts. Now that strategy fills all 1,440 places with whole words, however it breaks ties.',204,z=13.6)
+    p.body(130,'Starting empty and buying the stamp that saves the most each time avoids the starting box on page 30. We changed the copy counts. Now that strategy fills all 1,440 places with whole words, however it breaks ties.',204,z=13.6)
     p.sub(226,'One order of 2,080 different words    /    Presses to print all copies')
     p.box(L,244,W,132,INK,3)
     for j,(label,value,col,caption) in enumerate([
@@ -177,7 +177,7 @@ def scope(p):
     rows=[
         ('The search','One Optical pair','We looked back at one saved handwriting search. At 300,000 ticks the leading rule had 89 practice answers right with the circuit on and 87 with it off. The programmable rival had finished at 286,470 ticks. We did not test the early choices on new drawings.'),
         ('The schedule','40 timed builds','We timed eight circuits five times each on one Mac. We counted program preparation, proof, building, transfers and restarts. We projected long jobs by repeating batches in memory. The bill omits queues, incoming data, energy and labor. A real machine might pause more often.'),
-        ('The proof','One trade at a time','On page 27 we cut the order by one copy on a single line. Cut one on each of the 480 lines instead and the best box saves 480 presses. Every path to any saving still loses at least 900 first. Neither bound applies to chips in general.')]
+        ('The proof','One trade at a time','On page 31 we cut the order by one copy on a single line. Cut one on each of the 480 lines instead and the best box saves 480 presses. Every path to any saving still loses at least 900 first. Neither bound applies to chips in general.')]
     for j,(title,note,copy) in enumerate(rows):
         y=213+j*130
         p.rule(L,y,X,y,RULE)

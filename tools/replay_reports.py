@@ -23,7 +23,7 @@ TARGETS = {
     'six': ['rewire-all'], 'pulse': ['pulse'], 'pulse-ii': ['edgepulse'],
     'one-slot': ['bridge-audit'], 'seven': ['seven-audit'],
     'eighth': ['eighth-audit'], 'sixteen': ['crossing-audit'],
-    'when': ['journal-audit'], 'successor-full': ['successor'],
+    'when': ['journal-audit'], 'successor-full': ['successor', 'windows-traces'],
 }
 
 

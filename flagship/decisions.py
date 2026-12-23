@@ -50,10 +50,10 @@ def thresholds(p):
         p.box(L,y+9,W,12,'#E0E8E9',2)
         p.box(L,y+9,W*values[key]/140000,12,col,2)
     p.caption(409,'All bars run from zero to 140,000 batches of 32 drawings. These projections assume uninterrupted reading and charge for each transfer and memory load. The processor repeats drawings already in memory.',451)
-    p.h(483,'Why just three deliveries settle the question')
+    p.h(483,'Why the first two bars are equal')
     p.body(511,'Take a plan that waits. Match it with one that builds now and chooses the same machines later. During the second build the plan that waited can read faster. Its flexible processor can use the latest rule.',582,z=13.2)
     p.body(593,'That lead stops growing when the second build ends. The builder can pay to get its flexible processor back. But with only one return, both plans may save it for the third build. The earlier lead then stands.',659,z=13.2)
-    p.caption(677,'For all 13 plans starting on the programmable processor, the proof bounds the effect of any later work. Three ways of delivering a million batches reach the extremes. Put them all after lesson two, all after lesson three or half after each.',719)
+    p.caption(665,'We bounded all 13 plans. The third build gives a return at least as much value as the second. Split a million batches evenly across the later breaks and both plans can save their one return for the last build. This explains the equal bars. We swap those prices on page 28.',719)
     p.refs(('Endpoint proof',PROOF),('All 20 tables',DATA),('Try to break it',SNAP+'tests/test_returns.py'))
 
 
@@ -63,7 +63,7 @@ def limits(p):
     p.label(L,228,'With 50,000 batches now and a return at every break',SKY)
     for i,(v,name,tail) in enumerate([
         ('17.54 ms','Already charged','Transfer the file and load memory.'),
-        ('1.199 s','Room for extra delay','At about this much extra time, two plans tie.')]):
+        ('1.199 s','Extra per temporary return','The first tie if only these returns cost more.')]):
         y=280+i*85
         p.rule(L,y-30,X,y-30,DEEP)
         p.text(L,y+9,v,T,27,GOLD)
@@ -73,7 +73,7 @@ def limits(p):
     p.h(493,'When a few millionths of a second matter')
     p.body(522,'In one test with 24,561 batches waiting, a later delivery changed the answer. The lead for building was just 4.58 millionths of a second in one case. We then charged 33.4 millionths, based on the start of an ordinary run. Both jobs now favored waiting.',602,z=13.15)
     p.body(617,'That extra charge happened to remove the conflict at every whole batch count in each table. Tiny changes in the price of a build brought it back. A prediction that delicate needs a measurement before anyone relies on it.',680,z=13.1)
-    p.caption(698,'So far we could bring the old machine back. What happens when the new design needs its space?',718)
+    p.caption(698,'What if every change carries the extra charge? The answer on page 28 is about half as much.',718)
     p.refs(('Timing assumptions',PROOF),('Ordinary launches',SNAP+'journal/device/results.json'),('Sensitivity check',SNAP+'journal/returns.py'))
 
 
@@ -94,8 +94,8 @@ def cuts(p):
             p.dot(x,y,5,PAPER)
     p.text(280,278,'Follow a red line',T,19,INK)
     p.body(303,'Its two ends disagree. A line has its own pair too. Whether we keep that pair or give it up, it must disagree with one end. That mismatch costs presses.',410,x=280,w=282,z=13.25)
-    p.caption(444,'This small example shows how to count. In the real problem, with 320 points, counting five-step walks forces at least 30 lines across the divide. Either six or more cross on the outer ring or at least 62 cross elsewhere.',486)
+    p.caption(444,'With 160 of 320 points selected, counting five-step walks forces at least 30 lines across the divide. If fewer than six cross on the outer ring, the total must be at least 62.',486)
     p.h(519,'A stronger guarantee for the very same order')
-    p.body(546,f'The proof charges 36 presses per crossing plus six per ring crossing. That gives at least 30 × 36 + 6 × 6 = 1,116 presses. With fewer ring crossings, 62 × 36 costs even more. The one possible saving leaves a loss of at least {info["single_loss_min"]:,}.',614,z=13.2)
-    p.body(632,f'Change the number of copies and the best box can save 480 presses. Even then, every path to any saving loses at least {info["proportional_loss_min"]:,} first. Neither bound tells us the exact smallest loss.',693,z=13.2,face=T)
+    p.body(546,f'Follow the ring in one direction. Each exit costs at least 28 and each entry at least 56. Equal counts give 42 on average, six above the 36 elsewhere. So we pay 30 × 36 + 6 × 6 = 1,116 or more. One press saved leaves at least {info["single_loss_min"]:,}.',614,z=13.2)
+    p.body(632,f'Reduce the order by one copy on every line. Now the best box saves 480 presses. Counting at 136 selected points shows that every path to any saving loses at least {info["proportional_loss_min"]:,} presses on the way. The exact smallest loss remains open.',713,z=13.2,face=T)
     p.refs(('Full argument',CUT),('Check the counts',SNAP+'bridge/cut_bound.py'),('Small cases',SNAP+'tests/test_cut_bound.py'))
