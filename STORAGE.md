@@ -17,6 +17,31 @@ Use a private Drive folder for **finished, immutable copies**.
    unrelated files, personal data and credentials. Leave tools, active
    inputs, the main Git directory and unpublished work alone.
 
+## Read and audit without restoring the run archive
+
+Keep the latest full paper, a compact reading kit and the source bundle
+chain in Drive. The [kit](tools/reading_kit.py) checks the two follow-up
+proofs in a fresh folder. To audit all 16 reports from a committed
+revision, run `make report-replay` on that revision. The
+[runner](tools/replay_reports.py) exports one copy, checks one study at
+a time, saves a log for each, then removes only its own temporary
+directory. Allow at least 2 GB of free space for this check. Measurements
+from the full run are in the [release audit](flagship/REVIEW40.md).
+
+After a release, a Git bundle containing just the new commits avoids a
+second upload of the full history. Use the last **verified and retained**
+snapshot tip for BASE. Keep every prerequisite bundle and its digest.
+
+```sh
+git bundle create tmp/new-release.bundle main ^"$BASE"
+git bundle verify tmp/new-release.bundle
+git bundle list-heads tmp/new-release.bundle
+```
+
+An incremental bundle alone cannot restore the project. Keep the base
+snapshot and apply the increments in order. The private inventory records
+the chain. Verify sizes and checksums after upload.
+
 ## Make a snapshot
 
 Use Python 3.14 or later, including its standard library Zstandard module.

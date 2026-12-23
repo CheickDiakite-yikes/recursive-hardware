@@ -1,6 +1,6 @@
 # Can a processor help design its own successor?
 
-**[Read the complete 36-page paper](output/pdf/successor-full.pdf)** · [Evidence and revisions](flagship/EDITION.md) · [Reproduce it](flagship/README.md) · [Storage and recovery](STORAGE.md)
+**[Read the complete 40-page paper](output/pdf/successor-full.pdf)** · [What we checked](flagship/REVIEW40.md) · [All 14 studies](flagship/STUDIES.md) · [Reproduce it](flagship/README.md) · [Storage and recovery](STORAGE.md)
 
 Can a computer use one invention to find the next? In our simulation,
 giving a processor its own shortcut helped it meet two more deadlines
@@ -12,6 +12,33 @@ The full paper follows that result from a ring of eight lights to a
 misread digit and the cost of building a circuit. It includes the
 complete earlier study, the revised scheduling experiment and a separate
 proof about how far a design can have to fall behind before it improves.
+
+## When does it make sense to build now?
+
+Imagine a scanner with 50,000 batches waiting. Another 200,000 are on
+the way. If they come together, build now. Split them evenly across
+two deliveries and it pays to wait. The reason is a limit on switching.
+The scanner can temporarily return to its programmable processor during
+just one build. It needs that chance most during the last build.
+
+[Try the delivery experiment offline](https://github.com/CheickDiakite-yikes/recursive-hardware/raw/refs/heads/main/flagship/delivery.html).
+Choose **One delivery**, **Split in half**, then **Split, two returns**.
+The amount of work stays fixed. Each batch contains 32 drawings.
+
+The [proof](journal/RETURN.md) covers every possible size and timing of
+the two later deliveries. Starting on the programmable processor, building
+now wins for every delivery in all 20 cost tables from 129,807 batches
+onward with one temporary return, or 24,562 with a return at each build.
+Those numbers assume the processor can keep reading from memory while the Mac
+builds. We include each file transfer and memory load. We have yet to
+measure the cost of switching a working device with live data.
+
+The [printing proof](bridge/CUT_BOUND.md) answers a different question.
+With no spare place, can we reach a better design by changing one piece
+at a time without losing much along the way? In one box of 1,440 stamps,
+every path to saving one press first costs at least 1,115 extra presses
+on the same order. The printer is a mathematical model. Its numbers
+do not predict a processor's speed.
 
 ## Focused scheduling study
 
@@ -28,7 +55,7 @@ The timing of the next delivery can reverse the best decision today,
 even when each circuit takes the same time to build. That example
 assumes nearly all construction can overlap with reading and permits
 one switch per round. Allow an extra return to the programmable
-processor and the conflict disappears at the measured prices.
+processor during each build and that particular conflict disappears at the recorded prices.
 
 This 13-page article is an exploratory systems study. The long workloads
 are projections. No physical board, outside replication or journal review.

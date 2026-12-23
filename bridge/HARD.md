@@ -1,5 +1,7 @@
 # When starting over also fails
 
+[A later proof](CUT_BOUND.md) raises the two finite loss bounds below from 391 to 1,115 presses and from 145 to 900. The original argument and its general family remain here.
+
 We challenged our earlier four-letter examples by filling an empty dictionary, always buying the stamp with the greatest immediate saving. That simple strategy can evade an exchange barrier. Here is a family that forces **every** such greedy run, regardless of ties, to build the very dictionary that is hardest to leave. It gives a tradeoff between the number of entries that can change together and how much extra room is needed during a change.
 
 Use the four-letter rules and notation in [the companion proof](PROOF.md). No computational complexity claim follows. A different offline algorithm can read the construction and write its solution directly.

@@ -2,6 +2,13 @@
 
 [Read the 13-page article](../output/pdf/when.pdf) · [Eight vector figures and captions](../output/journal/figures.zip) · [Arithmetic supplement](../output/journal/evidence.zip) · [Review and limitations](REVIEW.md) · [Highlights](highlights.txt)
 
+**Follow-up in the full paper.** [Pages 22–24](../output/pdf/successor-full.pdf)
+extend the article's two examples to arbitrary future deliveries.
+The [proof, limits and failed check](RETURN.md) distinguish one temporary
+return for the entire job from one during each build.
+Run `make returns` or open the [offline experiment](../flagship/delivery.html).
+The article and its supplement retain the original scope.
+
 A machine that reads handwritten digits can also test a new rule for
 reading them. Every rule it accepts becomes part of the next test.
 Building a circuit for a rule saved about 2.67 milliseconds on that next

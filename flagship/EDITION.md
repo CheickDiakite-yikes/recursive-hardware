@@ -1,6 +1,8 @@
-# What changed in the full paper
+# Archive of the 36-page edition
 
-[Read the 36-page synthesis](../output/pdf/successor-full.pdf) · [Reproduce it](README.md) · [Claim ledger](../paper/claims.csv)
+The [current 40-page paper](../output/pdf/successor-full.pdf) adds a switching proof and a stronger bound on the printing problem. See its [review and page map](REVIEW40.md). The page numbers and checksum below describe the earlier edition.
+
+[Read the 36-page synthesis](https://github.com/CheickDiakite-yikes/recursive-hardware/blob/ae4242f2d23267cb949b35dce17b36647318d6a9/output/pdf/successor-full.pdf) · [Reproduce it](README.md) · [Claim ledger](../paper/claims.csv)
 
 **23 December 2026 UTC.** A simulated processor found a shortcut and used it
 to look for the next one. That helped it finish two more searches in time.

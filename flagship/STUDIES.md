@@ -212,6 +212,8 @@ Run `make crossing-audit`. This check writes results under `runs/`.
 That last choice brings us back to the processor. A cheaper way to switch
 back can change whether it pays to build today. The [two delivery
 schedules](../journal/lookahead/README.md) show exactly when that happened
-in our model. The unresolved hardware question is whether one new circuit
+in our model. The [new proof](../journal/RETURN.md) explains which later deliveries matter even if we allow any number of batches. [Move those deliveries yourself](delivery.html) and compare the two decisions.
+
+The unresolved hardware question is whether one new circuit
 can help find another, repay both changes and deliver more correct work
 than the best fixed machine we can build for the same budget.
