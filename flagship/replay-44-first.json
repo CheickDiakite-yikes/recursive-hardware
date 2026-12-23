@@ -1,0 +1,28 @@
+{
+  "commit": "56f68454e7c2a26aa25d5edb8024d6294ebfa33e",
+  "records": {
+    "when": {
+      "targets": [
+        "journal-audit"
+      ],
+      "exit": 0,
+      "seconds": 162.417,
+      "pdf_sha256": "728851f493becc5c8ba419af681a82d6fa7735030f5c3d551ae10ba90f915e80",
+      "unchanged": true,
+      "log_sha256": "d6bf03d8d16637305f01ce969a2b17862b5a0952459142fefd192c060785d6b0"
+    },
+    "successor-full": {
+      "targets": [
+        "successor",
+        "windows-traces",
+        "successor-paper"
+      ],
+      "exit": 0,
+      "seconds": 78.912,
+      "pdf_sha256": "5746c870245dc77ae2068982571f03362b74b3630dec657e81a23e2279b61948",
+      "unchanged": true,
+      "log_sha256": "b3cec58e76978b1361224e24dd760cbc4154b3f061f73d84a0eecc32f7496726"
+    }
+  },
+  "max_child_rss": 316981248
+}

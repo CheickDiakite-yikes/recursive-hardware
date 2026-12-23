@@ -15,21 +15,24 @@
 
 ## Integrated paper
 
-[Full paper](output/pdf/successor-full.pdf) · [Audit](flagship/REVIEW40.md) · [Study guide](flagship/STUDIES.md) · [Earlier edition](flagship/EDITION.md) · [Original](output/pdf/successor.pdf) · [Methods](flagship/README.md) · [Full review](flagship/READER_REVIEW.md) · [Earlier objections](flagship/REVIEW.md) · [Claim ledger](paper/claims.csv)
+[Full paper](output/pdf/successor-full.pdf) · [Audit](flagship/REVIEW44.md) · [Study guide](flagship/STUDIES.md) · [Earlier edition](flagship/EDITION.md) · [Original](output/pdf/successor.pdf) · [Methods](flagship/README.md) · [Full review](flagship/READER_REVIEW.md) · [Earlier objections](flagship/REVIEW.md) · [Claim ledger](paper/claims.csv)
 
 | Command | Outputs and checks |
 |---|---|
 | `make returns` | [Two independent calculations](journal/RETURN.md) check arbitrary later queues, the shared allowance and price stress tests. Check [offline figure data](flagship/delivery.py). |
 | `make cut-bound` | [Walk and cycle bounds](bridge/CUT_BOUND.md) on the two examples, plus the original certificate and small cases. |
-| `python3 -B -m tools.reading_kit tmp/reading.zip --revision 8438883` | Pack [the reader's copy](tools/reading_kit.py) with 16 reports and verify the two latest calculations in a new directory. |
-| `make report-replay` | [Export a clean commit](tools/replay_reports.py), run checks for 16 reports serially and keep only receipts and logs under tmp. See [rebuild options](flagship/REVIEW40.md). |
+| `python3 -B -m tools.reading_kit tmp/reading.zip --revision c99acc9` | Pack [the reader's copy](tools/reading_kit.py) with 16 reports and verify both scheduling and printing calculations in a new directory. |
+| `make report-replay` | [Export a clean commit](tools/replay_reports.py), run checks for 16 reports serially and keep only receipts and logs under tmp. See [rebuild options](flagship/REVIEW44.md). |
+| `python3 -B -m flagship.pause` | Check the [two-delay figure](flagship/pause.html) against [the proof](journal/windows/JOINT.md). Use `node flagship/pause.test.cjs` for four browser widths. |
+| `make windows` | Recalculate the [fixed job](journal/windows/decision.json), [window bounds](journal/windows/PARTIAL.md), [price ranges](journal/windows/BOX.md) and [counterexamples](journal/windows/pressure.json). |
+| `make windows-traces` | Also decode [216 simulator launches](journal/windows/traces.zip) and recheck them against the [frozen inputs](journal/windows/PLAN.md). |
 | `make successor` | Check 14 reports and 92 original hashed inputs, then verify the new drawing and reading studies, schedule tests, both figure views and printed claims. |
 | `python3 -B -m flagship.handwriting` | Recreate [the digit results](flagship/handwriting.json) from the three raw tables and check choices, ties, pixel witnesses, accuracy and repeated grids. |
 | `python3 -B -m flagship.matched.study` | Check [54 simulator runs](flagship/matched/traces.zip) from three intervals, three datasets, three scoring routines and two processors. See [instructions for new runs](flagship/matched/README.md). |
 | `python3 -B -m flagship.matched.check` | Check compiled shifts, timing at each comparison and prediction, and six deliberate faults. |
 | `python3 -B -m flagship.schedules` | Reconstruct every install-or-wait plan in [schedules.json](flagship/schedules.json) and compute the equal-price thresholds. |
 | `python3 -B -m flagship.service` | Check [service.json](flagship/service.json) including the second startup timing, three-gap comparison and unmatched-price reversal. |
-| `make successor-paper REPORT_PY=python3` | Draw [successor-full.pdf](output/pdf/successor-full.pdf) from [paper.py](flagship/paper.py), [new chapters](flagship/extension.py) and the saved records. Include [the new figures](flagship/decisions.py). Check 40 pages and deliberate changes. |
+| `make successor-paper REPORT_PY=python3` | Draw [successor-full.pdf](output/pdf/successor-full.pdf) from [paper.py](flagship/paper.py), [new chapters](flagship/extension.py) and the saved records. Include [the new figures](flagship/decisions.py). Check 44 pages, including [the new follow-up](flagship/changes.py) and deliberate changes. |
 | `python3 -B -m flagship.certificate` | Reconstruct two 1,440-place examples and verify the two lower bounds from [edges](bridge/hardened.json). |
 | `python3 -B -m flagship.navigation` | Optional inspection of the PDF and pinned Git objects with pypdf and pdfplumber. |
 | `node flagship/figure.test.cjs` | Optional offline tests of 216 schedule states and 180 reading comparisons with Playwright and Chrome. |

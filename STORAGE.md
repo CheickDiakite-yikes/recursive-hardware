@@ -20,13 +20,12 @@ Use a private Drive folder for **finished, immutable copies**.
 ## Read and audit without restoring the run archive
 
 Keep the latest full paper, a compact reading kit and the source bundle
-chain in Drive. The [kit](tools/reading_kit.py) checks the two follow-up
-proofs in a fresh folder. To audit all 16 reports from a committed
+chain in Drive. The [kit](tools/reading_kit.py) checks the switching and printing proofs in a fresh folder. To audit all 16 reports from a committed
 revision, run `make report-replay` on that revision. The
 [runner](tools/replay_reports.py) exports one copy, checks one study at
 a time, saves a log for each, then removes only its own temporary
 directory. Allow at least 2 GB of free space for this check. Measurements
-from the full run are in the [release audit](flagship/REVIEW40.md).
+from the full run are in the [previous audit](flagship/REVIEW40.md). The [current audit](flagship/REVIEW44.md) identifies the two repeated checks.
 
 After a release, a Git bundle containing just the new commits avoids a
 second upload of the full history. Use the last **verified and retained**

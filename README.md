@@ -1,6 +1,6 @@
 # Can a processor help design its own successor?
 
-**[Read the complete 40-page paper](output/pdf/successor-full.pdf)** · [What we checked](flagship/REVIEW40.md) · [All 14 studies](flagship/STUDIES.md) · [Reproduce it](flagship/README.md) · [Storage and recovery](STORAGE.md)
+**[Read the complete 44-page paper](output/pdf/successor-full.pdf)** · [What we checked](flagship/REVIEW44.md) · [All 14 studies](flagship/STUDIES.md) · [Reproduce it](flagship/README.md) · [Storage and recovery](STORAGE.md)
 
 Can a computer use one invention to find the next? In our simulation,
 giving a processor its own shortcut helped it meet two more deadlines
@@ -32,6 +32,21 @@ onward with one temporary return, or 24,562 with a return at each build.
 Those numbers assume the processor can keep reading from memory while the Mac
 builds. We include each file transfer and memory load. We have yet to
 measure the cost of switching a working device with live data.
+
+Hold the deliveries fixed instead. In a [test on 1,152 new drawings](journal/windows/README.md),
+we asked what happens if the machine can borrow the programmable circuit
+zero times, once or twice. The best first choice was to build, then wait,
+then build again. All 120 related calculations agreed at the recorded
+prices. Limiting every circuit change removed the double reversal. A
+[failed prediction at a different price](journal/windows/pressure.json)
+shows why a machine designer needs to measure both delays. The timing
+comes from 216 short simulations. We projected the long jobs.
+
+[Try both delays](https://github.com/CheickDiakite-yikes/recursive-hardware/raw/refs/heads/main/flagship/pause.html)
+from page 28. A pause or two extra switching charges can each leave
+the early builder ahead. Together they can make it lose. The
+[joint proof](journal/windows/JOINT.md) gives an exact test, including
+a later delivery that realizes the worst case in this model.
 
 The [printing proof](bridge/CUT_BOUND.md) answers a different question.
 With no spare place, can we reach a better design by changing one piece

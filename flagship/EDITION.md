@@ -1,6 +1,6 @@
 # Archive of the 36-page edition
 
-The [current 40-page paper](../output/pdf/successor-full.pdf) adds a switching proof and a stronger bound on the printing problem. See its [review and page map](REVIEW40.md). The page numbers and checksum below describe the earlier edition.
+The [40-page edition](https://github.com/CheickDiakite-yikes/recursive-hardware/blob/42799aeaee262de4bbf2f5658ff62eede5764549/output/pdf/successor-full.pdf) adds a switching proof and a stronger bound on the printing problem. See its [review and page map](REVIEW40.md). The page numbers and checksum below describe the earlier edition.
 
 [Read the 36-page synthesis](https://github.com/CheickDiakite-yikes/recursive-hardware/blob/ae4242f2d23267cb949b35dce17b36647318d6a9/output/pdf/successor-full.pdf) · [Reproduce it](README.md) · [Claim ledger](../paper/claims.csv)
 

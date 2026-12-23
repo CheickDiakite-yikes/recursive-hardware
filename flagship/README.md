@@ -1,12 +1,12 @@
 # When should a processor build its next circuit?
 
-[Full 40-page paper](../output/pdf/successor-full.pdf) · [New results and audit](REVIEW40.md) · [All 14 studies](STUDIES.md) · [Previous edition](EDITION.md) · [Original 28-page edition](../output/pdf/successor.pdf) · [Download its interactive figure](https://github.com/CheickDiakite-yikes/recursive-hardware/raw/refs/heads/main/flagship/figure.html) · [Full-paper review](READER_REVIEW.md) · [Earlier objections](REVIEW.md)
+[Full 44-page paper](../output/pdf/successor-full.pdf) · [New results and audit](REVIEW44.md) · [All 14 studies](STUDIES.md) · [40 pages](REVIEW40.md) · [36 pages](EDITION.md) · [Original 28-page edition](../output/pdf/successor.pdf) · [Download its interactive figure](https://github.com/CheickDiakite-yikes/recursive-hardware/raw/refs/heads/main/flagship/figure.html) · [Full-paper review](READER_REVIEW.md) · [Earlier objections](REVIEW.md)
 
 A circuit helped a processor look for another circuit. That same search
 finished sooner on a fixed processor built to handle any of the rules in
-the experiment. Pages 3–6 give the paired experiment. Pages 12–24 and 37
+the experiment. Pages 3–6 give the paired experiment. Pages 12–28 and 41
 ask a new question about the timing of a build. The mathematics starts
-on page 25. It has its own assumptions and proofs.
+on page 29. It has its own assumptions and proofs.
 
 **On review we found an unequal comparison inside the timer.** The
 original custom program prepared lists of missing rules while reading.
@@ -19,7 +19,7 @@ Pages 17–21 cover the [separate integrated study](../journal/README.md)
 with revised routines and 34 possible schedules. The two studies
 have different finish lines and prices.
 
-The paper links the original 14 reports on page 39. They share inputs,
+The paper links the original 14 reports on page 43. They share inputs,
 methods and decisions. We treat them as a sequence of investigations.
 Only Ring has the specific 96-pair result on the cover and in the opening.
 The new work uses earlier data and fresh reading simulations. Nothing here has received independent peer
@@ -49,7 +49,7 @@ Open [figure.html](figure.html) locally. Start with Optical Digits and
 layout 7. Select **Just before the lead changes**, then **At the change**.
 The two processors exchange places between 863 and 864 extra batches
 per gap. Uncheck **Equal work** to vary the three volumes independently.
-The controls use the original price list. The test on page 37 deliberately
+The controls use the original price list. The test on page 41 deliberately
 changes those prices.
 
 Switch to the [single batch view](figure.html#batch). On Optical
@@ -64,8 +64,8 @@ To check changes to the interactive figure run
 and Playwright installed, `node flagship/figure.test.cjs`. No web server
 or live images are required.
 
-Open [the delivery experiment](delivery.html) to test pages 20–24.
-Select **One delivery**, **Split in half**, then **Split, two returns**.
+Open [the delivery experiment](delivery.html) to test pages 20–28.
+To reproduce page 25, use **New drawings**, leave the three queues at 50,000, 100,000 and 100,000 and allow zero, one and two temporary returns in turn.
 The best first action changes twice. Select **A close call** and add
 33,400 nanoseconds to see where the cost tables stop agreeing.
 Each row is the best time after waiting minus the best time after
@@ -73,25 +73,32 @@ building. Download the file before opening it in your browser.
 
 Run `python3 -B -m flagship.delivery` to check the embedded data or add
 `--write` to regenerate it. With Chrome and Playwright installed,
-`node flagship/delivery.test.cjs` checks 3,960 displayed differences
+`node flagship/delivery.test.cjs` checks 11,520 displayed differences
 against Python's direct enumeration, including ties and one-batch changes.
+
+Open [the two-delay example](pause.html) for page 28. Change the usable
+reading time and the extra cost per circuit change. The proof allows
+every later delivery. Run `python3 -B -m flagship.pause` to check the
+data and `node flagship/pause.test.cjs` for the browser test.
 
 ## What was recalculated
 
 | Pages | Input and check |
 |---|---|
-| 1–8, 34, 36 | [Search records](search.py) reconstruct the 96 capped pairs and the 20,000-resample interval. [Evidence](evidence.py) checks the whole deadline curve and three placements per listed design. |
-| 8–11, 35 | [Circuit records](circuits.py) check the small sets of effective designs, pixel masks, instruction timings, correctness counts and identical final builds. |
-| 9–10, 35 | [Handwriting audit](handwriting.py) rebuilds the two sets of reference pictures from the UCI tables, checks all choices and tests the effect of excluding repeated binary grids. [Saved numbers](handwriting.json) |
+| 1–8, 38, 40 | [Search records](search.py) reconstruct the 96 capped pairs and the 20,000-resample interval. [Evidence](evidence.py) checks the whole deadline curve and three placements per listed design. |
+| 8–11, 39 | [Circuit records](circuits.py) check the small sets of effective designs, pixel masks, instruction timings, correctness counts and identical final builds. |
+| 9–10, 39 | [Handwriting audit](handwriting.py) rebuilds the two sets of reference pictures from the UCI tables, checks all choices and tests the effect of excluding repeated binary grids. [Saved numbers](handwriting.json) |
 | 12–15 | [Eight plans](schedules.py) splice measured launches only after validating inputs, choices, predictions, scores and markers. [Prices](schedules.json) include the three layout seeds, the empty-grid control and the fee cutoffs. |
-| 16, 37 | [Service](service.py) compares all ten plans. [Coefficients](service.json) include each of the three gaps separately, two startup conditions, the repeat receipts and the counterexample. |
-| 16, 36 | [Matched programs](matched/study.py) check 54 fresh simulator traces and answers. [Second check](matched/check.py) reads the compiled code, tests timing differences and corrupts six traces. [Reproduction](matched/README.md) |
-| 17–21, 33 | [Scheduling](../journal/README.md) records 390 primary simulations and 40 timed builds. Run `make journal-audit` for the deeper trace, price and forecast checks. |
+| 16, 41 | [Service](service.py) compares all ten plans. [Coefficients](service.json) include each of the three gaps separately, two startup conditions, the repeat receipts and the counterexample. |
+| 16, 40 | [Matched programs](matched/study.py) check 54 fresh simulator traces and answers. [Second check](matched/check.py) reads the compiled code, tests timing differences and corrupts six traces. [Reproduction](matched/README.md) |
+| 17–21, 37 | [Scheduling](../journal/README.md) records 390 primary simulations and 40 timed builds. Run `make journal-audit` for the deeper trace, price and forecast checks. |
 | 22–24 | [Temporary returns](../journal/RETURN.md) covers arbitrary later queues with zero, one or two returns. Run `make returns` for two calculations and deliberate challenges. |
-| 27, 33 | [Second certificate calculation](certificate.py) rebuilds the words, charges, costs and finite spectral bound from the edge list for two sets of copy counts. |
-| 28, 33 | [Stronger finite bounds](../bridge/CUT_BOUND.md) count walks and mismatches. Run `make cut-bound`. |
-| 25–31 | [Printing](moves.py) enumerates the small example, checks paths, compares circuit counts and recomputes the decision intervals. It reads certificates from the larger studies. The full mathematical proofs are linked in the paper. |
-| 38–40 | [Registry](evidence.json) records input hashes, original PDFs and page counts. [PDF checks](check.py) read the printed numbers and test deliberate substitutions. |
+| 25–28 | [New drawings and costs](../journal/windows/README.md) include 216 simulations, every price calculation, an overlap proof and failure cases. Run `make windows-traces`. |
+| 31, 37 | [Second certificate calculation](certificate.py) rebuilds the words, charges, costs and finite spectral bound from the edge list for two sets of copy counts. |
+| 32, 37 | [Stronger finite bounds](../bridge/CUT_BOUND.md) count walks and mismatches. Run `make cut-bound`. |
+| 29–35 | [Printing](moves.py) enumerates the small example, checks paths, compares circuit counts and recomputes the decision intervals. It reads certificates from the larger studies. The full mathematical proofs are linked in the paper. |
+| 36 | [Narrower rivals](../ring/tables/folded.csv) use the same searches. The added timing comparison on page 40 uses the [native benchmark](../ring/results/native.py). |
+| 42–44 | [Registry](evidence.json) records input hashes, original PDFs and page counts. [PDF checks](check.py) read the printed numbers and test deliberate substitutions. |
 
 For an intentional update of the derived files, in order, use
 `python3 -B -m flagship.schedules --write`,
@@ -197,12 +204,12 @@ by E. Alpaydin and C. Kaynak and [Semeion](../pulse/data/SEMEION.md)
 by Tactile Srl, under [CC BY 4.0](../pulse/data/CC-BY-4.0.txt).
 The links describe binarization, grouping and row selection.
 [Pen Digits](../journal/inputs/README.md) by E. Alpaydin and F. Alimoglu
-provides 128 additional pen paths for timing under the same license.
+provides the first 128 timing paths and the later [1,152-drawing test](../journal/windows/PLAN.md) under the same license.
 The [EPFL suite](https://github.com/lsils/benchmarks/tree/82d8cc6910419298e713a46644ed59fd3df53038)
 has an MIT license. The [mapping record](../bridge/sources.json)
 pins the inputs. See the [PicoRV32 source notice](../vendor/picorv32.v),
 [Source Serif license](../edgepulse/fonts/LICENSE.md) and
 [prior work](../research/prior_art.md). The project generated the paper
-and figure with Codex. Gemini Neon Extra High reviewed earlier work. Additional Codex
+and figure with Codex. Gemini Neon Extra High reviewed successive drafts through Antigravity. Additional Codex
 agents challenged the interpretation and the code for this edition. None of those
 checks supplies independent peer review.

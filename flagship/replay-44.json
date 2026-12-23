@@ -1,0 +1,18 @@
+{
+  "commit": "8d275c1f9a24e274182b8893cf9aefa437ea74d0",
+  "records": {
+    "successor-full": {
+      "targets": [
+        "successor",
+        "windows-traces",
+        "successor-paper"
+      ],
+      "exit": 0,
+      "seconds": 71.078,
+      "pdf_sha256": "1a20ebe0675cd397c6a77287c6d527b84980daace9c4ca9192eb65723a7f4e08",
+      "unchanged": true,
+      "log_sha256": "2dc156816ab8aa82f686c5e39359d505ea0b9a241c2ec2ec450dffe8b26f1310"
+    }
+  },
+  "max_child_rss": 366608384
+}

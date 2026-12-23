@@ -2,7 +2,7 @@
 
 **Technical report · 23 December 2026 UTC**
 
-[Full paper](../output/pdf/successor-full.pdf) · [All 14 studies](STUDIES.md) · [Delivery experiment](delivery.html) · [Commands](README.md)
+[Archived 40-page paper](https://github.com/CheickDiakite-yikes/recursive-hardware/blob/42799aeaee262de4bbf2f5658ff62eede5764549/output/pdf/successor-full.pdf) · [Current review](REVIEW44.md) · [All 14 studies](STUDIES.md) · [Delivery experiment](delivery.html) · [Commands](README.md)
 
 A processor found a shortcut, then used it in the search for another.
 A second machine, built just once to handle every allowed rule, finished
