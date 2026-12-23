@@ -1,0 +1,34 @@
+{
+  "files": {
+    "journal/diverse/replay.py": "e86b0f793c24687f8a6d3536f0604b307dab826679f57a9034bb3fb3fe513a4d",
+    "journal/lookahead/check.py": "d7180e9f9389661f8f4adff4c54243de0b315954949a3fc0285497f1b7e482eb",
+    "journal/return_check.py": "bd5c63e215444e0c4c1354d47b3ff0cfc14e304547efaaaaf1b3f23c0550f5e9",
+    "journal/returns.py": "48b17e802e510305c49cdbf1ad8a11b3f5fb95f0e59c8a50518d98e825b67c39",
+    "journal/windows/PLAN.md": "8dc54375e306bb37f39bc0a947583b2590e94f81ac86d94ac9973be5f0964cd3",
+    "journal/windows/study.py": "30dd6a0d9f4a8cd4ede7d5b78b29e0c8fdd2041f02027fcfd7c9a1d6b14ec2cc",
+    "output/journal/evidence.zip": "bfe88844849bfb270b18df5dcb8515269b82566d8eba64263fbcb6ef05aa27e2"
+  },
+  "prior": {
+    "coordinates": "bfd62bc6ad99807ff62d55b9a70c89a301f663dc99a433dd80fdbc190f8d0a54",
+    "earlier": {
+      "freeze.json": "727e1f0cbd77e47b15f54501e93a0191781cb705df3e846b1f666347e8f5d479",
+      "results.json": "5492de1573876046e5aee604a5e67feb0ccff231ba40938b101fea3600c7c426",
+      "traces.zip": "d6d9d67859fa31e3ab59ae813cdb842d99fa4e57d3cf395ff0ea0e4b6714a6cc"
+    },
+    "selection": "34a93925e2cfb7979df477585a11c6ce899bf1f956dc68b4b70ba825c7dec82c",
+    "sources": {
+      "journal/device/replay.py": "dd2d62db7c4646251a46fa331cd185f122d7113d63f27d934dc0147cc0c7aa76",
+      "journal/diverse/PLAN.md": "c9ad3a6b0bbfce721021e766f0e94cee94b1af94fe12200dd5b87fb68f31293c",
+      "journal/diverse/study.py": "7552749ec5dcede029c45ba97ed0e63685f63f25c47c6d0c4c47ccfa30937357",
+      "journal/inputs/batches.json": "6fe7cd1a4b19149741dba8796b37ec14c812b6162b88aec874db389b4a7acd4e",
+      "journal/inputs/build.py": "7eee6d6c9f4df11beb9f3f5a2bd6353157993363e788341cadcb6f9c4c68c0f8"
+    }
+  },
+  "queues": [
+    50000,
+    100000,
+    100000
+  ],
+  "repetitions": 3,
+  "selection": "ca7827c742a17925cfc79839aa64aead454f09d00c9dd36716aba19e9334e197"
+}
