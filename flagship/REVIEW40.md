@@ -120,6 +120,23 @@ python3 -B -m flagship.navigation
 node flagship/delivery.test.cjs
 ```
 
+The [recorded replay](replay-40.json) passed all 16 checks in one
+export on an Apple M4 Pro with 24 GiB, arm64, macOS 26.7.4.
+Elapsed times summed to 389.218 seconds across the 16 targets,
+excluding export and cleanup. The largest reported child RSS was
+498,663,424 bytes. The temporary copy occupied about 384 MiB when
+sampled. It was removed after the run. The other 15 report PDFs
+retained their recorded hashes. Only the 40-page paper was rebuilt.
+These checks replay saved evidence. They did not repeat all underlying
+hardware experiments.
+
+The full PDF's SHA-256 is
+`595ff06bbdba00357bbd508ed19ba0400b3533f0b6a834fbb71efb3c4313e717`.
+The paper also rebuilt identically in a separate two-report export
+of `557ee73`. The unit suite on that checkout passed 302 tests in
+46.884 seconds. Python 3.14.6 ran the checks. Python 3.12.16 with
+ReportLab 4.4.10 drew the paper.
+
 The optional last two commands need pypdf and pdfplumber for PDF
 navigation, and Chrome and Playwright for the browser. The offline
 calculator agreed with Python for 3,960 displayed time differences.
@@ -140,7 +157,12 @@ The packer verifies an extracted copy with Python alone, tests both
 proof calculations, and requires rejection of a changed record. The
 kit includes 16 papers, two browser figures, the new proofs, calculation
 inputs and 12 tests. It omits the large raw simulations. Regeneration
-uses the selected source revision. The separate kit checker runs as
+uses the selected source revision. For this release the ZIP had
+1,396,039 bytes and SHA-256
+`843ff0b12f5411d6de2582604d0cb640abe4171ac072e91876d6ef1fb78095c3`.
+All 16 PDFs inside matched the hashes in the full replay. Different
+versions of the compression library can change the ZIP digest. The
+separate kit checker runs as
 `python3 -B check.py` from the extracted directory.
 
 ## Review status
