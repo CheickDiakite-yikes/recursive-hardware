@@ -1,10 +1,10 @@
 """The integrated research paper. Rebuild offline from the frozen synthesis record."""
-from fractions import Fraction
 import os
 from pathlib import Path
 import json
 from .evidence import read, REPORTS
-from . import extension
+from fractions import Fraction
+from . import extension, decisions
 from .layout import (Book, INK, PAPER, WHITE, BLUE, TEAL, RED, MUTED, LIGHT, SEA, ROSE,
                      RULE, DEEP, COOL, GOLD, SKY, REPO, BASE, TITLE, L, X, W,
                      R, T, I, H, F, M, width, require)
@@ -87,22 +87,22 @@ text(58,546,'Start',H,10,COOL,'center')
 cap(640,'The bottom two runs began at the same saved point. A separate processor ran the top race. This is the first of two rescued deadlines in 96 trials. Software succeeded 82 times, the shortcut 84 and the programmable rival 88. We let the late copy finish. Building time is excluded.',697)
 link(L,725,'Read the findings',2,11.5,SKY)
 link(214,725,'See the experiment',3,11.5,SKY)
-link(409,725,'Check the evidence',35,11.5,SKY)
+link(409,725,'Check the evidence',39,11.5,SKY)
 
 # 02. Abstract and navigation.
 page('Overview    /    Abstract','When is it worth rebuilding a computer?')
 body(134,'A processor carries out the steps in a program. If it keeps repeating a step, a circuit can do that work faster. What if the step it speeds up is part of designing its next circuit?',201,z=15.3,lead=20.3)
 body(227,'We saved a simulated processor just before a search and ran it twice. Using its earlier circuit saved an average of 9.64% of the allotted time across 96 pairs. It found 84 useful answers in time, compared with 82 in software. A programmable rival that could run every rule found 88.',310)
 body(335,'The second circuit helped with the third, too. The programmable rival still won all 264 searches in the sequences that passed three rounds of checks. With handwriting, the search sped up but the rules failed our accuracy test. We found no advantage that grew across generations and paid for rebuilding.',417)
-body(444,'When would we build anyway? In a model where the old machine can keep reading, moving tomorrow’s work one lesson later changed the best decision today. Let the machine switch back during construction and the reason to wait vanished.',528,z=13.8,face=T)
+body(444,'If reading continues throughout a build, how much work makes building now a safe bet? In our model it took 129,807 batches with one temporary return to the programmable machine. Allow a return at each build and it took 24,562.',528,z=13.8,face=T)
 rule(L,549,X,549,RULE)
 sub(573,'Choose a starting point    /    Page links are live')
 for j,(num,title,detail) in enumerate([
     (3,'The experiment','How we tested whether one invention helped with the next'),
     (9,'The handwriting','What the processor gained and what it stopped seeing'),
     (12,'The cost of a build','When does a faster search save time overall?'),
-    (22,'A separate proof','Can a shortage of space force a temporary setback?'),
-    (28,'The implications','What would change our conclusion')]):
+    (25,'A separate proof','Can a shortage of space force a temporary setback?'),
+    (32,'The implications','What would change our conclusion')]):
     y=602+j*28
     text(L,y,f'{num:02}',F,10.5,BLUE)
     link(71,y,title,num,11.1,TEAL)
@@ -131,10 +131,10 @@ for i,(name,mode,hits,word,color) in enumerate([
 dot(154,318,5,PAPER)
 rule(61,395,550,395,DEEP)
 text(61,420,'Same examples. Same order of guesses. Same scores when we let both copies finish.',H,11,COOL)
-body(470,'The processor had to find a missing rule from pictures of the lights at the start and finish. To test 104, for example, it applied 216, then 104, four times in a row. It compared the result with the final picture. We built that repeated use of 216 into every guess.',536)
+body(470,'To test rule 104, the processor applied 216, then 104, and repeated that pair four times in all. It checked the result against the final picture. We deliberately gave it a puzzle where every guess would use 216.',536)
 body(557,'We saved the processor just before the search. One copy could use the circuit. The other did the same calculation in software and tried 221 of 256 guesses before time ran out. Both eventually chose rule 104. It fit the chip and cut two further searches from 666,678 ticks to 552,438.',628)
 cap(664,'The simulated processor chose the rules. A Mac turned each choice into a circuit, checked its logic and prepared a file that could configure a chip. We never ran a physical chip. The ring gave us a way to test reuse. It cannot tell us how often such reuse occurs in other work.',716)
-refs(('Saved runs','ring/tables/work.csv'),('What counted as success',30),('Full study',doc('ring')))
+refs(('Saved runs','ring/tables/work.csv'),('What counted as success',34),('Full study',doc('ring')))
 
 # 05. One glyph per assigned lineage, full denominator including failures.
 page('I    /    The experiment','How often did the shortcut help?')
@@ -167,7 +167,7 @@ h(473,'Twice, the shortcut made the difference')
 body(501,'In 82 pairs both copies gave a useful answer on time. The circuit finished sooner in all 82. The two blue squares mark the searches where only the circuit delivered an acceptable answer by the deadline. One is the example on the cover.',560)
 body(590,'We charged a full 500,000 ticks for a late or rejected answer. Across all 96 pairs, using the circuit saved an average of 9.64% of that budget. Resampling the pairs to gauge uncertainty gave a 95% interval from 8.78% to 10.46%.',656)
 cap(681,'A fast mistake still counts as a failure. In run 10008 the circuit finished in 280,607 ticks, but more than one rule fit equally well and the proposed rule helped too little on the next tests. Both copies received the full charge.',719)
-refs(('Every paired outcome','ring/tables/pairs.csv'),('How we handled ties',30))
+refs(('Every paired outcome','ring/tables/pairs.csv'),('How we handled ties',34))
 
 # 06. All possible integer thresholds from actual traces.
 page('I    /    The experiment','What if we moved the deadline?')
@@ -199,7 +199,7 @@ text(308,508,'Clock ticks allowed',H,10.9,MUTED,'center')
 h(551,'Why did the programmable rival win?')
 body(580,'The blue line shows a processor that could run any of the 256 rules by changing a setting. It sped up the guesses as well as the old rule. It fit the same size limit and finished first in all 91 searches that passed. At 500,000 ticks it had 88 successes, against 84 for the chosen circuit and 82 for software.',654)
 cap(680,'Read up from any time on the bottom axis to see how many answers had arrived. All three lines stop at 91 because five answers failed other checks. We drew the curves from the same completed runs after the test.',717)
-refs(('Recalculate every cutoff','ring/results/deadlines.py'),('Hardware and costs',30))
+refs(('Recalculate every cutoff','ring/results/deadlines.py'),('Hardware and costs',34))
 
 # 07. Planning totals are deliberately paired only within each study.
 page('I    /    Planning','Could one search do the work of three?')
@@ -281,7 +281,7 @@ body(440,'Rule 2 beat rule 3 by one answer. To see if a close contest mattered, 
 h(533,'The next search saved 76,800 ticks either way')
 body(563,'We built a circuit for the selected rule and used it to try the remaining rules. In this original program, on both real and empty grids it saved 60 ticks on each of 1,280 comparisons. Changing how the program did the arithmetic cut the saving to 39 ticks.',620)
 body(644,'After four choices it corrected 44 Optical Digits errors and made 42 new ones. It lost one correct answer on a separate check and fourteen on another collection, Semeion. It failed the accuracy test we set in advance.',708,z=13.15,face=T)
-refs(('Follow the instructions','edgepulse/ticks.py'),('Check the answers',31),('Pulse II',doc('pulse-ii')))
+refs(('Follow the instructions','edgepulse/ticks.py'),('Check the answers',35),('Pulse II',doc('pulse-ii')))
 
 # 11. The matched-terminal comparison with the programmable alternative.
 page('II    /    Handwriting','Four builds or one?')
@@ -312,7 +312,7 @@ for k,lab in zip(cases,names):
     rows.append([lab,*[f'{fees[mtd]:.2f}' for mtd in ('repeated_s','once_s','lead_s')]])
 p.table(546,[L,286,438,X],['Collection','Four builds','Programmable, then one','Time saved'],rows,h=24,z=11.6)
 body(636,'If we only wanted the choices, staying programmable took about 44 milliseconds on either collection. Requiring a final circuit changes the question. Would waiting still win with the original processor and program?',711,z=13.5,face=T)
-refs(('Timing and file comparisons','edgepulse/TERMINAL.md'),('What the clock includes',31))
+refs(('Timing and file comparisons','edgepulse/TERMINAL.md'),('What the clock includes',35))
 
 NEW = REPO + '/blob/dadc4ebd0691035cf55d70bd10d4b8fe6f4ce48d/flagship/'
 q = plans[OPT]
@@ -363,7 +363,7 @@ h(580,'What happened to the time we saved?')
 lead=q['routes'][0]['arrival']['123']
 body(610,f'On Optical Digits, building every round cut {n(lead["ticks_saved"])} ticks, about 24.5 milliseconds. The three early builds took another 36.31 seconds. Across all eight plans, no early build brought even one of the 158 outputs forward.',673)
 cap(687,'Waiting won on both collections and empty grids at all three layouts. Building after round two was next fastest, except on Semeion at layouts 19 and 41, where building after round one came second.',720)
-refs(('All results',NEW+'schedules.json'),('Model and exceptions',31),('Check the arithmetic',32))
+refs(('All results',NEW+'schedules.json'),('Model and exceptions',35),('Check the arithmetic',36))
 
 # 14. Actual units on both scales. An exact tie at each boundary.
 page('III    /    The cost of a build','How fast would a rebuild have to be?')
@@ -392,7 +392,7 @@ cap(456,'The lower strip enlarges the short interval around the red mark. Inside
 h(532,'How far were we from breaking even?')
 body(563,'Building after round two alone saves 402,572 ticks on the processor, or 16.103 milliseconds. The build has to take less time than that to help. Ours took 8.63 seconds, more than 500 times as long.',628)
 body(649,'On Semeion the best two rounds move to two and three. The winning interval for that plan is just 15 ticks wide. An engineer would need a much cheaper way to change circuits before that distinction mattered here.',711)
-refs(('Exact prices and ties',NEW+'schedules.json'),('Which costs change',31))
+refs(('Exact prices and ties',NEW+'schedules.json'),('Which costs change',35))
 
 # 15. Vary time of use rather than total workload.
 page('III    /    The cost of a build','When the work arrives matters')
@@ -419,7 +419,7 @@ for j,(k,name) in enumerate(zip(cases,names)):
     text(x+89,568,name,F,11.4,INK)
 body(605,'Add this many extra batches of 32 drawings in each of the three gaps. At these volumes, building after round two first catches up with waiting on the original processor with restarts. Could it beat the programmable rival too?',666)
 cap(682,'These estimates use layout 7 and the cost of rereading the same drawings held in memory. We have no data about a school’s actual workload. The thresholds depend on the programs that read the digits.',716)
-refs(('Service calculation',NEW+'schedules.py'),('Other ways to run the program',31))
+refs(('Service calculation',NEW+'schedules.py'),('Other ways to run the program',35))
 
 
 # 16. Arbitrary nonnegative amounts in each gap, costs held fixed.
@@ -450,15 +450,18 @@ for j,(lab,val,co) in enumerate(zip(('New circuit','Programmable'),timing['ticks
     box(158,y-9,325*val/20000,10,co)
     text(X,y,n(val),F,11.65,co,'right')
 body(660,'With each machine’s best routine, the new circuit won all nine batches. Those times cover reading alone. We put both routines into one program to see who finished the whole job first.',712,z=13,face=T)
-refs(('Try the figure',FIGURE+'flagship/figure.html'),('Original times',SERVICE+'service.json'),('Reading test',REVIEW+'matched/README.md'),('A second timing',33))
+refs(('Try the figure',FIGURE+'flagship/figure.html'),('Original times',SERVICE+'service.json'),('Reading test',REVIEW+'matched/README.md'),('A second timing',37))
 
 extension.whole_job(p)
 extension.cost(p)
 extension.volume(p)
 extension.forecast(p)
 extension.challenge(p)
+decisions.exits(p)
+decisions.thresholds(p)
+decisions.limits(p)
 
-# 22. A change of model, and a complete hand calculation.
+# 25. A change of model, and a complete hand calculation.
 page('IV    /    A separate proof','Can a better design be out of reach?',dark=True)
 body(130,'The programmable rival had room for every rule we needed. What happens when the next shortcut must displace an old one? We can answer a precise version of that question for a printer.',198,z=14.5)
 body(218,'One press prints a letter or a stamp. A stamp can hold two or more consecutive letters, up to a whole word. Print each word separately in as few presses as possible. Trade one stamp at a time. After each trade, count how many presses the same order would take with the new box.',292)
@@ -481,9 +484,9 @@ for j,t in enumerate(toy['direct']):
 rule(L,566,X,566,DEEP)
 body(596,'At first, fourteen copies take one press each. Ten take four each. Trading ABCD for FGH saves twenty presses on the last two words but costs twenty-one on the first. With ABC and FGH, each word takes two presses. For example, print ABC, then D.',663,z=13.1)
 cap(677,'We checked all 153 two-stamp boxes. Every path to fewer than 54 presses has to go above 54 first. A printer that refused any temporary loss would be stuck. This proof has its own rules. It does not explain the processor timings.',716)
-refs(('Check the boxes',NEW+'moves.py'),('Printing rules','bridge/PROOF.md'),('Spare space',25),('Return to the processors',28))
+refs(('Check the boxes',NEW+'moves.py'),('Printing rules','bridge/PROOF.md'),('Spare space',29),('Return to the processors',32))
 
-# 23. Distinguish the distance to *any* improvement from the price along a path.
+# 26. Distinguish the distance to *any* improvement from the price along a path.
 page('IV    /    Mathematics','How many stamps must we replace?')
 body(131,'Fill the box with the most frequent whole four-letter words. Every order has positive copy counts. Count how many different words contain a particular pair of neighboring letters. Repeating a word does not change that count.',200,z=14)
 sub(231,'Start with the most frequent four-letter words as whole stamps')
@@ -499,18 +502,19 @@ for j,(pair,words,col) in enumerate([('AA',['AAAA','AABB'],BLUE),('AA',['AAAA','
     text(x+42,321,pair,M,16,PAPER,'center')
 cap(405,'The stamp AA can print twice in AAAA. On the left it saves three presses on one copy of each word, the same as a whole-word stamp. A third word makes a fourth saving possible.',440)
 h(462,'If no pair occurs in more than two words')
-body(491,'Whenever a cheaper box exists, one exists that replaces at most two of the starting stamps. We may still have to lose ground along the way. The printer on page 22 needs both replacements.',550)
+body(491,'Whenever a cheaper box exists, one exists that replaces at most two of the starting stamps. We may still have to lose ground along the way. The printer on page 25 needs both replacements.',550)
 h(581,'Allow a third word per pair')
 body(606,'Now there are orders of arbitrarily large size where every cheaper box replaces every stamp. One proof guarantees a 1,440-place example with a loss of at least 79 extra presses somewhere along every path. The next page gives a stronger example.',671,z=12.95)
 cap(680,'Those orders use a growing alphabet and unequal numbers of copies. Give every word the same number of copies and five replacements suffice to find a saving whenever one exists, even without a limit on shared pairs.',716)
-refs(('Full argument','bridge/PROOF.md'),('Other word lengths','bridge/LENGTH.md'),('What changes with space',25))
+refs(('Full argument','bridge/PROOF.md'),('Other word lengths','bridge/LENGTH.md'),('What changes with space',29))
 
 extension.barrier(p)
+decisions.cuts(p)
 
-# 25. Exact thresholds for chosen endpoints.
+# 29. Exact thresholds for chosen endpoints.
 page('IV    /    Mathematics','How much empty space is enough?')
 body(132,'Lend the printer a third place. It can bring in FGH before letting go of ABCD. That one change lets it reach 48 presses without ever exceeding 54.',188,z=14.3)
-sub(212,'The same order as page 22    /    Presses after each move')
+sub(212,'The same order as page 25    /    Presses after each move')
 for a,(name,col,opt) in enumerate([('Two places',RED,'direct'),('One extra place',TEAL,'spare')]):
     y=258+52*a
     text(L,y,name,F,11.8,col)
@@ -531,7 +535,7 @@ cap(622,'The middle columns show the lowest possible peak, including the start. 
 body(659,'The second row adds a condition. In a shortest final printing, no two words we removed use the same two different new stamps, even in reverse order. With that restriction one spare works through seven changes. At eight we can need two. Two suffice.',715,z=12.55)
 refs(('Seven changes','seven/PROOF.md'),('The restriction','eighth/README.md'),('Exact paths',NEW+'moves.py'))
 
-# 26. External engineering data, with distinct units and denominators.
+# 30. External engineering data, with distinct units and denominators.
 page('IV    /    Circuit data','What happened with words from circuits?')
 body(132,'Would these obstacles appear in data supplied by someone else? We took 20 public circuit designs from EPFL and wrote their logic as tables. Four bytes from a table became a four-letter word. Groups of 32 tables made our main orders. We regrouped the same tables in blocks of 64 for a second check.',205,z=13.7)
 cen=m['census']
@@ -561,7 +565,7 @@ for i,(name,seq,co) in enumerate([('Presses, four places',[j['cost'] for j in ba
 body(608,'None of the first 8,425 groups of 16 tables needed a temporary loss. This group of 32 did. A spare stamp shortened the message enough to fit within 695 bits, the original number of zeros and ones. The reader needed 18 more logic cells and one more register. Across 37 cases, reading all updates took 192,054 simulated ticks. Sending just the final versions took 61,527.',714,z=12.85)
 refs(('Circuit census','eighth/RESULTS.md'),('Encoded bits','bridge/PACKED.md'),('Reader traces','bridge/readers.json'))
 
-# 27. Distinguish foresight from learning by identifying what the controller was told.
+# 31. Distinguish foresight from learning by identifying what the controller was told.
 page('IV    /    Decisions over time','When is it wise to turn back?')
 body(131,'So far the order has stayed the same. Now a printer with sixteen stamps gets new work for either 16 or 88 batches. It finds out which at batch 17. Then the old work returns for 24 batches. Each batch allows one trade costing one press. The printer must finish with its original box.',203,z=13.3)
 turn=m['turn']
@@ -586,7 +590,7 @@ body(588,f'In a separate test we planted a clue. A previous order of 28 batches 
 cap(683,'We calculated averages over possible outcomes. The Mac supplied 20 plans. The processor used past orders to estimate the odds and choose among them. A fixed machine could use that clue.',716)
 refs(('Rules and proof','crossing/REVERSAL.md'),('All forecasts','crossing/all_paths.json'),('Learning experiment','crossing/README.md'))
 
-# 28. Discussion and the burden of proof for the next test.
+# 32. Discussion and the burden of proof for the next test.
 page('V    /    Discussion','What would change our conclusion?',dark=True)
 body(136,'A new circuit helped in the next search. We found no growing advantage after costs. Under our limit of 2,400 logic cells, the programmable rival had just 2 to spare for the lights and 97 for handwriting.',231,z=16.6)
 for j,(title,copy) in enumerate([
@@ -603,11 +607,11 @@ for j,(title,copy) in enumerate([
     body(y+31,copy,y+102,x=83,w=487,z=13.2)
 rule(L,626,X,626,DEEP)
 body(654,'The next test needs new tasks whose useful shortcuts cannot all fit at once. Can a processor choose which circuit to replace, use its new circuit to design the next one and finish more correct work by the deadline?',718,z=13.65)
-refs(('Experiment',4),('Schedule comparison',12),('Methods',30),('Evidence archive',35))
+refs(('Experiment',4),('Schedule comparison',12),('Methods',34),('Evidence archive',39))
 
 extension.scope(p)
 
-# 30. Primary design and selection.
+# 34. Primary design and selection.
 page('Methods    /    Search','Which answers counted?')
 body(131,'We set the rules for the ring of lights before testing. We drew 96 different starting rules from 208 available after practice. Each puzzle showed where the lights ended after several steps. We deliberately scrambled some answers so the processor had to cope with errors.',201)
 h(230,'A fair race and a useful result')
@@ -624,7 +628,7 @@ cap(581,'Logic cells compute and registers hold values. We tried three layouts o
 body(642,'We divided the saving in each pair by 500,000 and took the mean. We resampled whole pairs 20,000 times for the middle 95% interval. Its lower end exceeded our 4% target. The interval is approximate because we drew starting rules without replacement. It describes time saved on this puzzle. The later comparisons are exploratory.',719,z=12.55)
 refs(('Frozen rules','ring/protocol/confirmatory.md'),('Machine sizes','ring/tables/routes.csv'),('Analysis',NEW+'search.py'))
 
-# 31. New schedule and checks. Actual costs and projections have different units.
+# 35. New schedule and checks. Actual costs and projections have different units.
 page('Methods    /    Pulse II','Did it read more digits correctly?')
 body(129,'Pulse II had to beat the original reader on all three checks. It also had to finish within two percentage points of a rival that chose four rules at once. It met the second condition. It failed the first.',187,z=13.9)
 rows=[]
@@ -644,7 +648,7 @@ body(624,'We added seconds on the Mac to generate, check and lay out each circui
 cap(699,'Size matters too. Lowering the limit from 2,400 to 2,300 cells after the test leaves all eight plans in play and excludes our 2,303-cell rival. Other fixed designs may fit.',719)
 refs(('Check every drawing',REVIEW+'handwriting.py'),('Who saw which inputs',REVIEW+'handwriting.json'),('Costs',NEW+'schedules.py'))
 
-# 32. State model limitations, a negative result and proof ideas.
+# 36. State model limitations, a negative result and proof ideas.
 page('Methods    /    Two checks','What changed the result?')
 h(134,'On the ring, did the second circuit help with the third?')
 ch=r['chains']
@@ -663,7 +667,7 @@ body(633,'A bit holds a zero or a one. Both devices can store a digit in four bi
 refs(('Ring data','ring/tables/summary.json'),('Reading times',REVIEW+'matched/results.json'),('Program and checks',REVIEW+'matched/README.md'))
 
 
-# 33. A second price list and a deliberate adverse example.
+# 37. A second price list and a deliberate adverse example.
 page('Methods    /    Original programs','How fragile was the timing estimate?')
 body(128,'Here we keep the original programs, including the extra work on page 16. We repeated the programmable startup and the final program build. Before any extra reading, nine of 63 comparisons with early builds changed direction. That is seven plans times three sets of drawings times three layouts.',203,z=13.4)
 h(228,'Which conclusions survived the second timing?')
@@ -679,7 +683,7 @@ cap(586,'In the middle column, everyone pays the same amount of time to prepare 
 body(657,'We chose this example after seeing the times. A different charge for identical work made the early plan win on the right. Two timings cannot tell us how much a fresh build will vary.',716,z=13.7,face=T)
 refs(('Second timing',SERVICE+'service.json'),('Exact comparisons',SERVICE+'service.py'),('Independent test',FIGURE+'tests/test_flagship.py'))
 
-# 34. Selected literature on related but different questions.
+# 38. Selected literature on related but different questions.
 lit = [
     'https://archive.fosdem.org/2023/schedule/event/rv_selfhosting_all_the_way_down/',
     'https://www.vut.cz/www_base/vav_priloha.php?prilohaID=278735&vavID=30754',
@@ -718,7 +722,7 @@ for i,(idx,tag,venue,detail) in enumerate([
     (9,'Lim et al.   /   A Partition Cover Approach to Tokenization','arXiv 2501.06246',
      'Choosing pieces that shorten a text resembles choosing stamps. The printing problem also limits how those pieces can change.'),
     (8,'Ohsaka and Matsuoka   /   Reconfiguration problems','arXiv 2111.14030',
-     'Earlier work studies paths between good solutions under a loss limit. Our thresholds depend on the four-letter printing rules on page 22.'),
+     'Earlier work studies paths between good solutions under a loss limit. Our thresholds depend on the four-letter printing rules on page 25.'),
     (13,'Censor-Hillel et al.   /   Distributed Vertex Cover Reconfiguration','ITCS 2022',
      'Their Theorem 8 allows spare space while every edge stays covered. Our orders can cost more on some words if other savings pay for them.'),
     (14,'Smallwood and Sondik   /   Decisions with partial observations','Operations Research 1973',
@@ -730,11 +734,11 @@ for i,(idx,tag,venue,detail) in enumerate([
     require(end-14<X-width(venue,H,9.95),('citation overlap',tag))
     text(X,y,venue,H,9.95,MUTED,'right')
     body(y+15.6,detail,y+31,z=11.45,lead=13.65)
-refs(('Literature and objections','research/prior_art.md'),('One-bit check','evidence/miter01/result.json'),('Replication notes','fixtures/qimeng-bit88/README.md'))
+refs(('Literature and objections',decisions.SNAP+'research/prior_art.md'),('One-bit check','evidence/miter01/result.json'),('Replication notes','fixtures/qimeng-bit88/README.md'))
 
-# 35. The reports remain individually readable, with one pointer per document.
+# 39. The reports remain individually readable, with one pointer per document.
 page('References    /    Study archive','Fourteen reports behind this paper')
-body(132,'These 14 reports contain 117 pages of experiments and proofs. They share data. Pages 16 and 32 revisit the reading programs. Pages 17 to 21 test them on complete jobs in the companion study linked below.',193,z=13.95)
+body(132,'These 14 reports contain 117 pages of experiments and proofs. They share data. Pages 16 and 37 revisit the reading programs. Pages 17 to 21 test them on complete jobs in the companion study linked below.',193,z=13.95)
 sections = [
     ('First processor experiments','Why a fixed pair could beat repeated search'),
     ('Ring','The saved search and all 96 outcomes'),
@@ -763,9 +767,9 @@ for j,(key,(title,desc)) in enumerate(zip(REPORTS,sections,strict=True)):
     text(X,y,d['reports'][key]['pages'],F,11,INK,'right')
 rule(L,649,X,649,RULE)
 cap(677,'In pilot 693 a circuit met a deadline that software missed. The fixed design finished sooner. The next proposed change failed to qualify. That early result led us to test all three rivals.',715)
-refs(('Companion study',extension.REV+'output/pdf/when.pdf'),('Reading programs',REVIEW+'matched/README.md'),('Pilot record','analysis/pairs.csv'),('Evidence index','MANIFEST.md'))
+refs(('Companion study',extension.REV+'output/pdf/when.pdf'),('Reading programs',REVIEW+'matched/README.md'),('Pilot record','analysis/pairs.csv'),('All 14 studies',decisions.SNAP+'flagship/STUDIES.md'))
 
-# 36. Release and attribution.
+# 40. Release and attribution.
 page('Reproduction    /    Research record','How to check the results',dark=True)
 body(133,'Try the example on the cover first. Then switch the way the processor records a score. Can you make the other processor win?',194,z=14.6)
 for j,(name,file,desc) in enumerate([
@@ -786,7 +790,7 @@ for i,(cmd,desc) in enumerate([('make successor && make journal-audit','Check th
 body(534,'Use Python 3.10 or later and Poppler. We ran the simulations on a Mac with an M4 Pro and 24 GiB of memory. We checked the studies on saved runs. Later experiments added simulations and timed builds. No timing came from a physical board.',599,z=12.7)
 rule(L,610,X,610,DEEP)
 cap(635,'UCI data under CC BY 4.0. We made binary grids from Optical Digits (Alpaydin and Kaynak), Semeion (Tactile Srl) and Pen Digits (Alpaydin and Alimoglu). EPFL supplied the logic designs. The linked records describe the changes and licenses.',677)
-cap(691,'Codex and its agents wrote code, ran tests, analyzed data and drafted the paper. Gemini found an omission on page 24. There was no human reader study and no independent peer review.',717)
+cap(691,'Codex and its agents wrote, tested and reviewed this work. Gemini reviewed an earlier edition. There was no human reader study and no independent peer review.',717)
 refs(('Optical Digits',lit[11]),('Semeion',lit[12]),('Pen Digits',extension.J+'inputs/README.md'),('CC BY 4.0','https://creativecommons.org/licenses/by/4.0/'),('EPFL',lit[10]+'/tree/82d8cc6910419298e713a46644ed59fd3df53038'),('Project',REPO))
 
 if __name__=='__main__':

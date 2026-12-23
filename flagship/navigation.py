@@ -10,7 +10,7 @@ from .check import PDF
 
 def audit():
     pdf=PdfReader(PDF)
-    require([pdf.get_destination_page_number(d) for d in pdf.outline]==list(range(36)),
+    require([pdf.get_destination_page_number(d) for d in pdf.outline]==list(range(40)),
             'missing or out-of-order bookmark')
     refs={p.indirect_reference.idnum:i for i,p in enumerate(pdf.pages,1)}
     links,web=0,0
@@ -35,11 +35,11 @@ def audit():
                     rev,path=match.groups()
                     local.add((rev,path))
         if page==1:
-            require([j for x,j in jumps]==[2,3,35],jumps)
+            require([j for x,j in jumps]==[2,3,39],jumps)
         else:
-            require([j for x,j in jumps[:4]]==[2,30,34,35],(page,jumps))
+            require([j for x,j in jumps[:4]]==[2,34,38,39],(page,jumps))
         if page==2:
-            require([j for x,j in jumps[4:]]==[3,9,12,22,28],jumps)
+            require([j for x,j in jumps[4:]]==[3,9,12,25,32],jumps)
     for rev in {r for r,f in local}:
         files=set(subprocess.check_output(['git','ls-tree','-r','--name-only',rev],timeout=20)
                   .decode().splitlines())
@@ -48,7 +48,7 @@ def audit():
         for i,p in enumerate(book.pages,1):
             require(all(41.8 < ch['x0'] <= ch['x1'] < 570.2 and ch['top']>16 and ch['bottom']<780
                         for ch in p.chars),f'text beyond margins on page {i}')
-    print('36 pages and bookmarks,', links, 'internal links,', web,'web links,',
+    print('40 pages and bookmarks,', links, 'internal links,', web,'web links,',
           len(local),'distinct pinned Git targets. All text within margins.')
 
 

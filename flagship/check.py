@@ -16,9 +16,9 @@ PDF = 'output/pdf/successor-full.pdf'
 def printed():
     raw = subprocess.check_output(['pdftotext', '-layout', PDF, '-'],timeout=20).decode()
     pages = [' '.join(p.split()) for p in raw.split('\f') if p.strip()]
-    require(len(pages)==36, 'page count')
+    require(len(pages)==40, 'page count')
     for i,p in enumerate(pages,1):
-        require(p.endswith(f'{i:02} / 36') and '�' not in p and len(p)>290,
+        require(p.endswith(f'{i:02} / 40') and '�' not in p and len(p)>290,
                 f'page numbering or text on {i}')
     return pages
 
@@ -229,14 +229,34 @@ def expected():
     require(not obstacles('32') and obstacles('64')=={'log2','multiplier','sin'}, 'circuit blocks')
     pages[26]+=[n(cases32),'three designs','blocks of 64']
     pages[29]=['40 timed builds', '300,000', '89 practice', '87 with it off', '286,470', n(cert['proportional_start']-cert['proportional_goal']),
-               n(cert['proportional_loss_min'])]
+               'One Optical pair']
+    # Keep the older studies' numbering intact above the insertion points.
+    pages={k+3*(k>=22)+(k>=25):v for k,v in pages.items()}
+    from bridge.cut_bound import verify as verify_cut
+    from journal.returns import collect
+    returns=collect()
+    require(returns==record('journal/returns.json'),'schedule evidence drift')
+    s=returns['summary']
+    cut=verify_cut()
+    for k in ('shared','each_gap'):
+        pages[2].append(n(s['guaranteed_build_from'][k]))
+    pages[22]=['50,000','100,000','200,000','Build now','Wait',
+               *[f"{s[k]//1_000_000/1000:.3f}" for k in ('burst_build_ns','split_wait_ns')]]
+    pages[23]=['13 plans','32 drawings','140,000','whole job','20 cost tables',
+               *[n(s['guaranteed_build_from'][k])+' batches' for k in ('without','shared','each_gap')]]
+    pages[24]=['17.54 ms',f"{s['surcharge_tie_ns']/1e9:.3f} s",'24,561','4.58','33.4']
+    pages[28]=['320 points',str(cut['cut_min'])+' lines','480 presses',
+               n(cut['single_loss_min']+1),n(cut['single_loss_min']),n(cut['proportional_loss_min'])]
+    pages[33].append(n(cut['proportional_loss_min']))
     return pages
 
 
 def verify(pages,claims):
     for page,words in claims.items():
         for word in words:
-            require(word in pages[page-1],f'page {page} missing {word!r}')
+            # Count both occurrences of the equal cutoffs in the bar chart.
+            needed=words.count(word) if page==23 else 1
+            require(pages[page-1].count(word)>=needed,f'page {page} missing {word!r}')
 
 
 def links():
@@ -249,7 +269,7 @@ def links():
         if '/CheickDiakite-yikes/recursive-hardware/blob/' in url:
             rev,target=url.partition('/blob/')[2].split('/',1)
             require(re.fullmatch('[0-9a-f]{40}',rev) and Path(target).is_file(),url)
-            if p=='35' and target.endswith('.pdf') and target!='output/pdf/when.pdf':
+            if p=='39' and target.endswith('.pdf') and target!='output/pdf/when.pdf':
                 index.append(Path(target).stem)
             checked+=1
     require(index==list(REPORTS),'report link order or missing report')
@@ -259,7 +279,7 @@ def links():
 if __name__=='__main__':
     pages=printed()
     claims=expected()
-    require(sorted(claims)==list(range(1,37)), 'coverage')
+    require(sorted(claims)==list(range(1,41)), 'coverage')
     verify(pages,claims)
     for p,words in claims.items():
         for word in words:
