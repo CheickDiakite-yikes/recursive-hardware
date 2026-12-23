@@ -523,3 +523,15 @@ eighth-audit: eighth eighth-test eighth-optimum eighth-review
 .PHONY: storage
 storage:
 	python3 -B tools/run_budget.py
+
+.PHONY: returns cut-bound report-replay
+returns:
+	python3 -B -m journal.returns
+	python3 -B -m journal.return_check
+	python3 -B -m unittest discover -s tests -p 'test_returns.py' -v
+cut-bound:
+	python3 -B -m flagship.certificate
+	python3 -B -m bridge.cut_bound
+	python3 -B -m unittest discover -s tests -p 'test_cut_bound.py' -v
+report-replay:
+	python3 -B tools/replay_reports.py tmp/checked-$$(date +%s)-$$$$

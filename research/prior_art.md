@@ -367,3 +367,33 @@ depends on this search.
 
 The [review](../journal/REVIEW.md) explains which results change with
 the starting circuit, price, program, overlap and number of switches.
+
+## 23 December 2026 UTC · What is already known about switching?
+
+We searched for “limited switching switching budget”, “multislope ski
+rental switching cost” and “non-backtracking walk adjacency polynomial
+recurrence”. We consulted the following primary texts for definitions
+and methods. These are mathematical comparisons. We used no external
+code or performance estimates.
+
+* [Altschuler and Talwar, COLT 2018, tables 1 and 2](https://proceedings.mlr.press/v75/altschuler18a/altschuler18a.pdf#page=3)
+  already separate the cost per change from a hard cap on changes.
+  Their reference action is fixed in hindsight in an online learning
+  problem. Here we compare schedules with the same first choice, then
+  let them know the remaining deliveries. Our narrow claim is an exact
+  pair of extreme delivery schedules for this four-round cost model.
+* [Lotker, Patt-Shamir and Rawitz, arXiv 0802.2832, section 2](https://arxiv.org/pdf/0802.2832#page=3)
+  allow several choices of initial payment and cost per unit in the
+  multislope ski rental problem. In our case the old machine can process
+  work while the new one is built. The resulting integer cost has an
+  initial flat segment and then rises as the queue grows.
+* [Alon, Benjamini, Lubetzky and Sodin, arXiv math/0610550v1, section 2](https://arxiv.org/pdf/math/0610550#page=6)
+  give the recurrence for counts of walks without immediate reversal.
+  The [new check](../bridge/CUT_BOUND.md) uses it on one pinned cubic
+  graph. Its contribution here is the finite bound after separately
+  accounting for the cycle, matching and asymmetry of printing costs.
+
+The strongest alternative explanation remains scheduling under switching
+costs. No design has to invent anything to exhibit that effect. The
+[fixed-input comparison](../journal/RETURN.md) deliberately prices it
+separately from the saved-state test of successor discovery.

@@ -1,0 +1,1107 @@
+{
+  "challenge": [
+    {
+      "batches": 13292,
+      "margins_ns": [
+        130,
+        -130
+      ],
+      "offset_ns": -412
+    },
+    {
+      "batches": 13293,
+      "margins_ns": [
+        -130,
+        130
+      ],
+      "offset_ns": 11288
+    }
+  ],
+  "records": {
+    "longer_A1": {
+      "a": -68299340,
+      "build_probability": "519883180/1452101753",
+      "c": -50728180,
+      "cutoffs": {
+        "each_gap": {
+          "after_ns": 24660,
+          "before_ns": -22460,
+          "first": 16901
+        },
+        "proxy": {
+          "after_ns": 18300,
+          "before_ns": -28820,
+          "first": 16901
+        },
+        "without": {
+          "after_ns": 10521,
+          "before_ns": -36599,
+          "first": 109352
+        }
+      },
+      "delta_ns": 4373876419,
+      "early_ns": 1559676580,
+      "fee_interval_ns": [
+        4580,
+        51700
+      ],
+      "first_late": 16901,
+      "late_ns": 1559649540,
+      "limited": [
+        {
+          "build": "P12P",
+          "margin_ns": 1559676580,
+          "wait": "PP2P",
+          "winners": [
+            "P12P"
+          ]
+        },
+        {
+          "build": "P12P",
+          "margin_ns": -1932802800,
+          "wait": "PP23",
+          "winners": [
+            "PP23"
+          ]
+        }
+      ],
+      "regret_ns": "1453934268558906420/1452101753",
+      "without_ns": [
+        1559649540,
+        -2796655719
+      ]
+    },
+    "longer_A2": {
+      "a": -68299340,
+      "build_probability": "60402005/248426526",
+      "c": -50728180,
+      "cutoffs": {
+        "each_gap": {
+          "after_ns": 24660,
+          "before_ns": -22460,
+          "first": 24363
+        },
+        "proxy": {
+          "after_ns": 18300,
+          "before_ns": -28820,
+          "first": 24363
+        },
+        "without": {
+          "after_ns": 15420,
+          "before_ns": -31700,
+          "first": 129807
+        }
+      },
+      "delta_ns": 4986101680,
+      "early_ns": 1208067140,
+      "fee_interval_ns": [
+        4580,
+        51700
+      ],
+      "first_late": 24363,
+      "late_ns": 1208040100,
+      "limited": [
+        {
+          "build": "P12P",
+          "margin_ns": 1208067140,
+          "wait": "PP2P",
+          "winners": [
+            "P12P"
+          ]
+        },
+        {
+          "build": "P12P",
+          "margin_ns": -2405328920,
+          "wait": "PP23",
+          "winners": [
+            "PP23"
+          ]
+        }
+      ],
+      "regret_ns": "113570580575646050/124213263",
+      "without_ns": [
+        1208040100,
+        -3760490420
+      ]
+    },
+    "longer_A3": {
+      "a": -68299340,
+      "build_probability": "59933161/240857610",
+      "c": -50728180,
+      "cutoffs": {
+        "each_gap": {
+          "after_ns": 24660,
+          "before_ns": -22460,
+          "first": 24562
+        },
+        "proxy": {
+          "after_ns": 18300,
+          "before_ns": -28820,
+          "first": 24562
+        },
+        "without": {
+          "after_ns": 44300,
+          "before_ns": -2820,
+          "first": 126794
+        }
+      },
+      "delta_ns": 4834723360,
+      "early_ns": 1198690260,
+      "fee_interval_ns": [
+        4580,
+        51700
+      ],
+      "first_late": 24562,
+      "late_ns": 1198663220,
+      "limited": [
+        {
+          "build": "P12P",
+          "margin_ns": 1198690260,
+          "wait": "PP2P",
+          "winners": [
+            "P12P"
+          ]
+        },
+        {
+          "build": "P12P",
+          "margin_ns": -2433393360,
+          "wait": "PP23",
+          "winners": [
+            "PP23"
+          ]
+        }
+      ],
+      "regret_ns": "21686748261506578/24085761",
+      "without_ns": [
+        1198663220,
+        -3618488980
+      ]
+    },
+    "longer_A4": {
+      "a": -68299340,
+      "build_probability": "80114657/220741798",
+      "c": -50728180,
+      "cutoffs": {
+        "each_gap": {
+          "after_ns": 24660,
+          "before_ns": -22460,
+          "first": 15996
+        },
+        "proxy": {
+          "after_ns": 18300,
+          "before_ns": -28820,
+          "first": 15996
+        },
+        "without": {
+          "after_ns": 2860,
+          "before_ns": -44260,
+          "first": 109689
+        }
+      },
+      "delta_ns": 4432407120,
+      "early_ns": 1602320180,
+      "fee_interval_ns": [
+        4580,
+        51700
+      ],
+      "first_late": 15996,
+      "late_ns": 1602293140,
+      "limited": [
+        {
+          "build": "P12P",
+          "margin_ns": 1602320180,
+          "wait": "PP2P",
+          "winners": [
+            "P12P"
+          ]
+        },
+        {
+          "build": "P12P",
+          "margin_ns": -2148662440,
+          "wait": "PP23",
+          "winners": [
+            "PP23"
+          ]
+        }
+      ],
+      "regret_ns": "112662951661056370/110370899",
+      "without_ns": [
+        1602293140,
+        -2812542820
+      ]
+    },
+    "longer_A5": {
+      "a": -68299340,
+      "build_probability": "105691804/305098649",
+      "c": -50728180,
+      "cutoffs": {
+        "each_gap": {
+          "after_ns": 24660,
+          "before_ns": -22460,
+          "first": 16355
+        },
+        "proxy": {
+          "after_ns": 18300,
+          "before_ns": -28820,
+          "first": 16355
+        },
+        "without": {
+          "after_ns": 27805,
+          "before_ns": -19315,
+          "first": 113479
+        }
+      },
+      "delta_ns": 4594050895,
+      "early_ns": 1585404100,
+      "fee_interval_ns": [
+        4580,
+        51700
+      ],
+      "first_late": 16355,
+      "late_ns": 1585377060,
+      "limited": [
+        {
+          "build": "P12P",
+          "margin_ns": 1585404100,
+          "wait": "PP2P",
+          "winners": [
+            "P12P"
+          ]
+        },
+        {
+          "build": "P12P",
+          "margin_ns": -2032171440,
+          "wait": "PP23",
+          "winners": [
+            "PP23"
+          ]
+        }
+      ],
+      "regret_ns": "316135037669975700/305098649",
+      "without_ns": [
+        1585377060,
+        -2991102675
+      ]
+    },
+    "longer_B1": {
+      "a": -68112860,
+      "build_probability": "889049119/1933380798",
+      "c": -50541700,
+      "cutoffs": {
+        "each_gap": {
+          "after_ns": 11158,
+          "before_ns": -37282,
+          "first": 13293
+        },
+        "proxy": {
+          "after_ns": 4798,
+          "before_ns": -43642,
+          "first": 13293
+        },
+        "without": {
+          "after_ns": 21002,
+          "before_ns": -27438,
+          "first": 93119
+        }
+      },
+      "delta_ns": 3884332756,
+      "early_ns": 1778125278,
+      "fee_interval_ns": [
+        -10242,
+        38198
+      ],
+      "first_late": 13293,
+      "late_ns": 1778098238,
+      "limited": [
+        {
+          "build": "P12P",
+          "margin_ns": 1778125278,
+          "wait": "PP2P",
+          "winners": [
+            "P12P"
+          ]
+        },
+        {
+          "build": "P12P",
+          "margin_ns": -1236838942,
+          "wait": "PP23",
+          "winners": [
+            "PP23"
+          ]
+        }
+      ],
+      "regret_ns": "928462159158740801/966690399",
+      "without_ns": [
+        1778098238,
+        -2088663358
+      ]
+    },
+    "longer_B2": {
+      "a": -68112860,
+      "build_probability": "86181715/200383518",
+      "c": -50541700,
+      "cutoffs": {
+        "each_gap": {
+          "after_ns": 42220,
+          "before_ns": -6220,
+          "first": 14418
+        },
+        "proxy": {
+          "after_ns": 35860,
+          "before_ns": -12580,
+          "first": 14418
+        },
+        "without": {
+          "after_ns": 6820,
+          "before_ns": -41620,
+          "first": 97152
+        }
+      },
+      "delta_ns": 4025241520,
+      "early_ns": 1723661340,
+      "fee_interval_ns": [
+        20820,
+        69260
+      ],
+      "first_late": 14418,
+      "late_ns": 1723634300,
+      "limited": [
+        {
+          "build": "P12P",
+          "margin_ns": 1723661340,
+          "wait": "PP2P",
+          "winners": [
+            "P12P"
+          ]
+        },
+        {
+          "build": "P12P",
+          "margin_ns": -1306635200,
+          "wait": "PP23",
+          "winners": [
+            "PP23"
+          ]
+        }
+      ],
+      "regret_ns": "98421072386321450/100191759",
+      "without_ns": [
+        1723634300,
+        -2284036060
+      ]
+    },
+    "longer_B3": {
+      "a": -68112860,
+      "build_probability": "90153795/226880846",
+      "c": -50541700,
+      "cutoffs": {
+        "each_gap": {
+          "after_ns": 42220,
+          "before_ns": -6220,
+          "first": 12778
+        },
+        "proxy": {
+          "after_ns": 35860,
+          "before_ns": -12580,
+          "first": 12778
+        },
+        "without": {
+          "after_ns": 42300,
+          "before_ns": -6140,
+          "first": 106453
+        }
+      },
+      "delta_ns": 4555188080,
+      "early_ns": 1803102940,
+      "fee_interval_ns": [
+        20820,
+        69260
+      ],
+      "first_late": 12778,
+      "late_ns": 1803075900,
+      "limited": [
+        {
+          "build": "P12P",
+          "margin_ns": 1803102940,
+          "wait": "PP2P",
+          "winners": [
+            "P12P"
+          ]
+        },
+        {
+          "build": "P12P",
+          "margin_ns": -976777543,
+          "wait": "PP23",
+          "winners": [
+            "PP23"
+          ]
+        }
+      ],
+      "regret_ns": "123264625268085450/113440423",
+      "without_ns": [
+        1803075900,
+        -2734541020
+      ]
+    },
+    "longer_B4": {
+      "a": -68112860,
+      "build_probability": "96177309/180616142",
+      "c": -50541700,
+      "cutoffs": {
+        "each_gap": {
+          "after_ns": 42220,
+          "before_ns": -6220,
+          "first": 10291
+        },
+        "proxy": {
+          "after_ns": 35860,
+          "before_ns": -12580,
+          "first": 10291
+        },
+        "without": {
+          "after_ns": 35500,
+          "before_ns": -12940,
+          "first": 84864
+        }
+      },
+      "delta_ns": 3629894000,
+      "early_ns": 1923573220,
+      "fee_interval_ns": [
+        20820,
+        69260
+      ],
+      "first_late": 10291,
+      "late_ns": 1923546180,
+      "limited": [
+        {
+          "build": "P12P",
+          "margin_ns": 1923573220,
+          "wait": "PP2P",
+          "winners": [
+            "P12P"
+          ]
+        },
+        {
+          "build": "P12P",
+          "margin_ns": -1021910360,
+          "wait": "PP23",
+          "winners": [
+            "PP23"
+          ]
+        }
+      ],
+      "regret_ns": "81210997330403970/90308071",
+      "without_ns": [
+        1923546180,
+        -1688776660
+      ]
+    },
+    "longer_B5": {
+      "a": -68112860,
+      "build_probability": "1927082300/3787757397",
+      "c": -50541700,
+      "cutoffs": {
+        "each_gap": {
+          "after_ns": 42220,
+          "before_ns": -6220,
+          "first": 10218
+        },
+        "proxy": {
+          "after_ns": 35860,
+          "before_ns": -12580,
+          "first": 10218
+        },
+        "without": {
+          "after_ns": 2183,
+          "before_ns": -46257,
+          "first": 88412
+        }
+      },
+      "delta_ns": 3805328557,
+      "early_ns": 1927109340,
+      "fee_interval_ns": [
+        20820,
+        69260
+      ],
+      "first_late": 10218,
+      "late_ns": 1927082300,
+      "limited": [
+        {
+          "build": "P12P",
+          "margin_ns": 1927109340,
+          "wait": "PP2P",
+          "winners": [
+            "P12P"
+          ]
+        },
+        {
+          "build": "P12P",
+          "margin_ns": -985962880,
+          "wait": "PP23",
+          "winners": [
+            "PP23"
+          ]
+        }
+      ],
+      "regret_ns": "3585674045479483100/3787757397",
+      "without_ns": [
+        1927082300,
+        -1860675097
+      ]
+    },
+    "original_A1": {
+      "a": -68262500,
+      "build_probability": "222812340/622329397",
+      "c": -50691860,
+      "cutoffs": {
+        "each_gap": {
+          "after_ns": 14380,
+          "before_ns": -32740,
+          "first": 16900
+        },
+        "proxy": {
+          "after_ns": 7500,
+          "before_ns": -39620,
+          "first": 16900
+        },
+        "without": {
+          "after_ns": 46841,
+          "before_ns": -279,
+          "first": 109352
+        }
+      },
+      "delta_ns": 4373876419,
+      "early_ns": 1559712900,
+      "fee_interval_ns": [
+        -6220,
+        40900
+      ],
+      "first_late": 16900,
+      "late_ns": 1559686380,
+      "limited": [
+        {
+          "build": "P12P",
+          "margin_ns": 1559712900,
+          "wait": "PP2P",
+          "winners": [
+            "P12P"
+          ]
+        },
+        {
+          "build": "P12P",
+          "margin_ns": -1932802440,
+          "wait": "PP23",
+          "winners": [
+            "PP23"
+          ]
+        }
+      ],
+      "regret_ns": "623121312380583660/622329397",
+      "without_ns": [
+        1559686380,
+        -2796619399
+      ]
+    },
+    "original_A2": {
+      "a": -68262500,
+      "build_probability": "60403847/248426552",
+      "c": -50691860,
+      "cutoffs": {
+        "each_gap": {
+          "after_ns": 14380,
+          "before_ns": -32740,
+          "first": 24362
+        },
+        "proxy": {
+          "after_ns": 7500,
+          "before_ns": -39620,
+          "first": 24362
+        },
+        "without": {
+          "after_ns": 4620,
+          "before_ns": -42500,
+          "first": 129806
+        }
+      },
+      "delta_ns": 4986101680,
+      "early_ns": 1208103460,
+      "fee_interval_ns": [
+        -6220,
+        40900
+      ],
+      "first_late": 24362,
+      "late_ns": 1208076940,
+      "limited": [
+        {
+          "build": "P12P",
+          "margin_ns": 1208103460,
+          "wait": "PP2P",
+          "winners": [
+            "P12P"
+          ]
+        },
+        {
+          "build": "P12P",
+          "margin_ns": -2405328560,
+          "wait": "PP23",
+          "winners": [
+            "PP23"
+          ]
+        }
+      ],
+      "regret_ns": "56786473526730675/62106638",
+      "without_ns": [
+        1208076940,
+        -3760454100
+      ]
+    },
+    "original_A3": {
+      "a": -68262500,
+      "build_probability": "59935003/240857636",
+      "c": -50691860,
+      "cutoffs": {
+        "each_gap": {
+          "after_ns": 14380,
+          "before_ns": -32740,
+          "first": 24561
+        },
+        "proxy": {
+          "after_ns": 7500,
+          "before_ns": -39620,
+          "first": 24561
+        },
+        "without": {
+          "after_ns": 33500,
+          "before_ns": -13620,
+          "first": 126793
+        }
+      },
+      "delta_ns": 4834723360,
+      "early_ns": 1198726580,
+      "fee_interval_ns": [
+        -6220,
+        40900
+      ],
+      "first_late": 24561,
+      "late_ns": 1198700060,
+      "limited": [
+        {
+          "build": "P12P",
+          "margin_ns": 1198726580,
+          "wait": "PP2P",
+          "winners": [
+            "P12P"
+          ]
+        },
+        {
+          "build": "P12P",
+          "margin_ns": -2433393000,
+          "wait": "PP23",
+          "winners": [
+            "PP23"
+          ]
+        }
+      ],
+      "regret_ns": "54217992758114495/60214409",
+      "without_ns": [
+        1198700060,
+        -3618452660
+      ]
+    },
+    "original_A4": {
+      "a": -68262500,
+      "build_probability": "80116499/220741824",
+      "c": -50691860,
+      "cutoffs": {
+        "each_gap": {
+          "after_ns": 14380,
+          "before_ns": -32740,
+          "first": 15995
+        },
+        "proxy": {
+          "after_ns": 7500,
+          "before_ns": -39620,
+          "first": 15995
+        },
+        "without": {
+          "after_ns": 39180,
+          "before_ns": -7940,
+          "first": 109689
+        }
+      },
+      "delta_ns": 4432407120,
+      "early_ns": 1602356500,
+      "fee_interval_ns": [
+        -6220,
+        40900
+      ],
+      "first_late": 15995,
+      "late_ns": 1602329980,
+      "limited": [
+        {
+          "build": "P12P",
+          "margin_ns": 1602356500,
+          "wait": "PP2P",
+          "winners": [
+            "P12P"
+          ]
+        },
+        {
+          "build": "P12P",
+          "margin_ns": -2148662080,
+          "wait": "PP23",
+          "winners": [
+            "PP23"
+          ]
+        }
+      ],
+      "regret_ns": "56332043548685875/55185456",
+      "without_ns": [
+        1602329980,
+        -2812506500
+      ]
+    },
+    "original_A5": {
+      "a": -68262500,
+      "build_probability": "317082780/915296051",
+      "c": -50691860,
+      "cutoffs": {
+        "each_gap": {
+          "after_ns": 14380,
+          "before_ns": -32740,
+          "first": 16354
+        },
+        "proxy": {
+          "after_ns": 7500,
+          "before_ns": -39620,
+          "first": 16354
+        },
+        "without": {
+          "after_ns": 17005,
+          "before_ns": -30115,
+          "first": 113478
+        }
+      },
+      "delta_ns": 4594050895,
+      "early_ns": 1585440420,
+      "fee_interval_ns": [
+        -6220,
+        40900
+      ],
+      "first_late": 16354,
+      "late_ns": 1585413900,
+      "limited": [
+        {
+          "build": "P12P",
+          "margin_ns": 1585440420,
+          "wait": "PP2P",
+          "winners": [
+            "P12P"
+          ]
+        },
+        {
+          "build": "P12P",
+          "margin_ns": -2032171080,
+          "wait": "PP23",
+          "winners": [
+            "PP23"
+          ]
+        }
+      ],
+      "regret_ns": "948415635007866900/915296051",
+      "without_ns": [
+        1585413900,
+        -2991066355
+      ]
+    },
+    "original_B1": {
+      "a": -68075860,
+      "build_probability": "889067619/1933381058",
+      "c": -50505220,
+      "cutoffs": {
+        "each_gap": {
+          "after_ns": 48158,
+          "before_ns": -282,
+          "first": 13293
+        },
+        "proxy": {
+          "after_ns": 41278,
+          "before_ns": -7162,
+          "first": 13293
+        },
+        "without": {
+          "after_ns": 9042,
+          "before_ns": -39398,
+          "first": 93118
+        }
+      },
+      "delta_ns": 3884332756,
+      "early_ns": 1778161758,
+      "fee_interval_ns": [
+        26238,
+        74678
+      ],
+      "first_late": 13293,
+      "late_ns": 1778135238,
+      "limited": [
+        {
+          "build": "P12P",
+          "margin_ns": 1778161758,
+          "wait": "PP2P",
+          "winners": [
+            "P12P"
+          ]
+        },
+        {
+          "build": "P12P",
+          "margin_ns": -1236838422,
+          "wait": "PP23",
+          "winners": [
+            "PP23"
+          ]
+        }
+      ],
+      "regret_ns": "928465262701431741/966690529",
+      "without_ns": [
+        1778135238,
+        -2088626878
+      ]
+    },
+    "original_B2": {
+      "a": -68075860,
+      "build_probability": "86183565/200383544",
+      "c": -50505220,
+      "cutoffs": {
+        "each_gap": {
+          "after_ns": 30780,
+          "before_ns": -17660,
+          "first": 14417
+        },
+        "proxy": {
+          "after_ns": 23900,
+          "before_ns": -24540,
+          "first": 14417
+        },
+        "without": {
+          "after_ns": 43300,
+          "before_ns": -5140,
+          "first": 97152
+        }
+      },
+      "delta_ns": 4025241520,
+      "early_ns": 1723697820,
+      "fee_interval_ns": [
+        8860,
+        57300
+      ],
+      "first_late": 14417,
+      "late_ns": 1723671300,
+      "limited": [
+        {
+          "build": "P12P",
+          "margin_ns": 1723697820,
+          "wait": "PP2P",
+          "winners": [
+            "P12P"
+          ]
+        },
+        {
+          "build": "P12P",
+          "margin_ns": -1306634680,
+          "wait": "PP23",
+          "winners": [
+            "PP23"
+          ]
+        }
+      ],
+      "regret_ns": "49210806565725675/50095886",
+      "without_ns": [
+        1723671300,
+        -2283999580
+      ]
+    },
+    "original_B3": {
+      "a": -68075860,
+      "build_probability": "90155645/226880872",
+      "c": -50505220,
+      "cutoffs": {
+        "each_gap": {
+          "after_ns": 30780,
+          "before_ns": -17660,
+          "first": 12777
+        },
+        "proxy": {
+          "after_ns": 23900,
+          "before_ns": -24540,
+          "first": 12777
+        },
+        "without": {
+          "after_ns": 30340,
+          "before_ns": -18100,
+          "first": 106452
+        }
+      },
+      "delta_ns": 4555188080,
+      "early_ns": 1803139420,
+      "fee_interval_ns": [
+        8860,
+        57300
+      ],
+      "first_late": 12777,
+      "late_ns": 1803112900,
+      "limited": [
+        {
+          "build": "P12P",
+          "margin_ns": 1803139420,
+          "wait": "PP2P",
+          "winners": [
+            "P12P"
+          ]
+        },
+        {
+          "build": "P12P",
+          "margin_ns": -976777023,
+          "wait": "PP23",
+          "winners": [
+            "PP23"
+          ]
+        }
+      ],
+      "regret_ns": "61632755139782075/56720218",
+      "without_ns": [
+        1803112900,
+        -2734504540
+      ]
+    },
+    "original_B4": {
+      "a": -68075860,
+      "build_probability": "96179159/180616168",
+      "c": -50505220,
+      "cutoffs": {
+        "each_gap": {
+          "after_ns": 30780,
+          "before_ns": -17660,
+          "first": 10290
+        },
+        "proxy": {
+          "after_ns": 23900,
+          "before_ns": -24540,
+          "first": 10290
+        },
+        "without": {
+          "after_ns": 23540,
+          "before_ns": -24900,
+          "first": 84863
+        }
+      },
+      "delta_ns": 3629894000,
+      "early_ns": 1923609700,
+      "fee_interval_ns": [
+        8860,
+        57300
+      ],
+      "first_late": 10290,
+      "late_ns": 1923583180,
+      "limited": [
+        {
+          "build": "P12P",
+          "margin_ns": 1923609700,
+          "wait": "PP2P",
+          "winners": [
+            "P12P"
+          ]
+        },
+        {
+          "build": "P12P",
+          "margin_ns": -1021909840,
+          "wait": "PP23",
+          "winners": [
+            "PP23"
+          ]
+        }
+      ],
+      "regret_ns": "40605402570477155/45154042",
+      "without_ns": [
+        1923583180,
+        -1688740180
+      ]
+    },
+    "original_B5": {
+      "a": -68075860,
+      "build_probability": "1927119300/3787757917",
+      "c": -50505220,
+      "cutoffs": {
+        "each_gap": {
+          "after_ns": 30780,
+          "before_ns": -17660,
+          "first": 10217
+        },
+        "proxy": {
+          "after_ns": 23900,
+          "before_ns": -24540,
+          "first": 10217
+        },
+        "without": {
+          "after_ns": 38663,
+          "before_ns": -9777,
+          "first": 88412
+        }
+      },
+      "delta_ns": 3805328557,
+      "early_ns": 1927145820,
+      "fee_interval_ns": [
+        8860,
+        57300
+      ],
+      "first_late": 10217,
+      "late_ns": 1927119300,
+      "limited": [
+        {
+          "build": "P12P",
+          "margin_ns": 1927145820,
+          "wait": "PP2P",
+          "winners": [
+            "P12P"
+          ]
+        },
+        {
+          "build": "P12P",
+          "margin_ns": -985962360,
+          "wait": "PP23",
+          "winners": [
+            "PP23"
+          ]
+        }
+      ],
+      "regret_ns": "3585672589146008100/3787757917",
+      "without_ns": [
+        1927119300,
+        -1860638617
+      ]
+    }
+  },
+  "sources": {
+    "journal/device/results.json": "5492de1573876046e5aee604a5e67feb0ccff231ba40938b101fea3600c7c426",
+    "journal/longer/results.json": "7818bc8dc5f493ff52449db807b4d3b1b827b14c63541c5d659cd4b97bf5c849",
+    "journal/lookahead/check.py": "d7180e9f9389661f8f4adff4c54243de0b315954949a3fc0285497f1b7e482eb",
+    "output/journal/evidence.zip": "bfe88844849bfb270b18df5dcb8515269b82566d8eba64263fbcb6ef05aa27e2"
+  },
+  "summary": {
+    "burst_build_ns": 1198690260,
+    "fee_interval_ns": [
+      26238,
+      38198
+    ],
+    "guaranteed_build_from": {
+      "each_gap": 24562,
+      "proxy": 24562,
+      "without": 129807
+    },
+    "ordinary_return_ns": 1198663220,
+    "split_wait_ns": 976777023,
+    "surcharge_tie_ns": 1198690260,
+    "without_regret_ns": [
+      "40605402570477155/45154042",
+      "61632755139782075/56720218"
+    ]
+  }
+}
