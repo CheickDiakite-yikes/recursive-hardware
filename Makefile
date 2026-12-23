@@ -528,6 +528,7 @@ storage:
 returns:
 	python3 -B -m journal.returns
 	python3 -B -m journal.return_check
+	python3 -B -m flagship.delivery
 	python3 -B -m unittest discover -s tests -p 'test_returns.py' -v
 cut-bound:
 	python3 -B -m flagship.certificate

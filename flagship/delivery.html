@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When should we build? · Recursive hardware</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fffdf7;color:#132b40;font:16px/1.45 system-ui,sans-serif}
+main{max-width:1020px;margin:auto;padding:30px 4% 55px}header{border-bottom:1px solid #92acb6;padding-bottom:16px}
+header,small,.tag{font-size:.76rem;letter-spacing:.08em;font-weight:700;text-transform:uppercase;color:#204fb1}
+h1,h2,h3{font: bold 2.6rem/1.12 Georgia,serif;margin:.65em 0 .45em}h2{font-size:2.1rem}h3{font-size:1.28rem}
+p{margin:.65em 0}p.intro{font:1.19rem/1.5 Georgia,serif;max-width:750px}
+.controls,.plot{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:24px}
+.buttons{display:flex;gap:6px;flex-wrap:wrap;margin:20px 0}
+button,input,select{font:inherit;color:inherit;border-radius:4px;border:1px solid #8ba3ae;background:white;max-width:100%;padding:.48em}
+input,select{display:block;width:100%;font-variant-numeric:tabular-nums;margin-top:4px;min-width:0}
+label{display:block;font-weight:630;min-width:0;margin:10px 0;font-size:.94rem}
+button{cursor:pointer;color:#163f93;font-size:.88rem;font-weight:600;padding:.7em}button:hover{background:#e7eefb}
+:focus-visible{outline:3px solid #b45720;outline-offset:2px}input:invalid{border-color:#ac391e}
+.controls>*,.plot>*{min-width:0}.pair{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+.result{background:#132b40;color:white;border-radius:5px;padding:25px}small{color:#98e7dd}
+#explain{font-size:.98rem;color:#d9e4f3}.axis{display:flex;justify-content:space-between;font-size:.83rem;gap:10px;margin-top:12px}
+.axis b{font-variant-numeric:tabular-nums}#plot i{display:block;height:12px;background:#98e7dd}
+.track{background:#30506b;margin-top:5px}#plot .first{background:#ffd269}
+.note{color:#455f71;font-size:.93rem}details{margin:18px 0;padding-top:14px;border-top:1px solid #c7d4d6}
+summary{cursor:pointer;font-weight:650;color:#204fb1}table{border-collapse:collapse;width:100%;font-size:.92rem}
+td,th{padding:9px 3px;border-bottom:1px solid #c7d4d6;text-align:left}th:last-child,td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+footer{font-size:.85rem;color:#455f71;margin-top:18px}
+@media(max-width:720px){.controls,.plot{grid-template-columns:100%;gap:9px}main{padding:22px 5%}h1{font-size:2.05rem}.result{padding:20px}table{font-size:.8rem}.pair{grid-template-columns:100%;gap:0}.result{grid-row:1}}
+</style>
+<main>
+<header>Recursive hardware &nbsp; / &nbsp; The delivery experiment &nbsp; · &nbsp; pp. 20–24</header>
+<h1>Should we build a circuit today?</h1>
+<p class="intro">A processor reads handwriting and learns a rule after each round. Wiring in the first rule can save time now. When it learns a second rule, the old wiring will need help from slower software. Would you build now or wait?</p>
+<p>Start with a programmable processor. Each batch contains 32 drawings. Compare one delivery with two equal deliveries. The amount of work stays the same. Then allow a second temporary return to the programmable processor.</p>
+<div class="buttons">
+<button id="one">One delivery</button><button id="split">Split in half</button><button id="twice">Split, two returns</button><button id="edge">A close call</button>
+</div>
+<div class="controls">
+<section><div class="tag">Choose the workload</div>
+<label>Extra batches waiting now<input id="x" type="number" min="0" max="1000000" value="50000" required></label>
+<div class="pair"><label>After lesson 2<input id="y" type="number" min="0" max="1000000" value="200000" required></label>
+<label>After lesson 3<input id="z" type="number" min="0" max="1000000" value="0" required></label></div>
+<label>Temporary returns during construction<select id="budget">
+<option value="0">None</option><option value="1" selected>One for the entire job</option><option value="2">One at each later build</option>
+</select></label>
+<label>Extra delay per return in nanoseconds<input id="h" type="number" min="0" max="2000000000" value="0" required></label>
+<p class="note">Each return already costs 17,544,120 nanoseconds to transfer the file and load memory. Try an extra 33,400 in the close call. We estimated that delay from an ordinary start.</p>
+</section>
+<section class="result" aria-live="polite" aria-atomic="true">
+<small>Best first decision &nbsp; / &nbsp; Model</small><h2 id="result"></h2>
+<p id="explain"></p>
+<div id="plot"></div>
+<p class="note" style="color:#d9e4f3" id="axis"></p>
+</section>
+</div>
+<details><summary>See all 20 comparisons</summary>
+<p>Each row uses one set of build times, one set of lessons and one program. A positive difference means building now saves time. The five timing sets for each reader are reused across the two programs.</p>
+<table><thead><tr><th scope="col">Cost table</th><th scope="col">Wait minus build in seconds</th></tr></thead><tbody id="rows"></tbody></table></details>
+<div class="plot">
+<section><h3>Why the answer can change</h3><p>During construction the programmable processor can immediately use a new rule. A machine with older wiring can temporarily reload the programmable design. If there is only one chance to do this, saving it for the last build can be worth more.</p></section>
+<section><h3>What stays fixed</h3><p>Both sides see the remaining work after their first choice. We price all 13 schedules starting on the programmable machine. A batch repeats 32 drawings in memory. We assume reading continues during construction and pauses during transfers.</p></section>
+</div>
+<footer>The costs combine simulated processor ticks and measured build times. These projections say nothing about handwriting accuracy. No physical processor ran this schedule. This file works offline.</footer>
+<noscript>Enable JavaScript to compare schedules.</noscript></main>
+<script>
+const data={"fee":17544120,"tables":[{"base":{"P111":12011711988,"P113":31663754645,"P11P":11999307948,"P122":20587476907,"P123":40242318724,"P12P":20577872027,"P1P3":31649374125,"P1PP":11967356788,"PP22":9074593549,"PP23":28729435366,"PP2P":9064988669,"PPP3":20118920127,"PPPP":436902790},"build":{"1":11462191498,"2":8564678419,"3":19640923957},"name":"Optical 1 \u00b7 Original","rate":{"10":1631680,"11":694760,"1P":741880,"20":2125320,"21":1631240,"22":694320,"2P":741560,"30":2736240,"31":2125680,"32":1631600,"33":694680,"3P":742720}},{"base":{"P111":17548026157,"P113":35330857732,"P11P":17535622117,"P122":27322728617,"P123":45108359352,"P12P":27313123737,"P1P3":35316477212,"P1PP":17503670957,"PP22":10273531090,"PP23":28059161825,"PP2P":10263926210,"PPP3":18249709045,"PPPP":436902790},"build":{"1":16998505667,"2":9763615960,"3":17771712875},"name":"Optical 2 \u00b7 Original","rate":{"10":1631680,"11":694760,"1P":741880,"20":2125320,"21":1631240,"22":694320,"2P":741560,"30":2736240,"31":2125680,"32":1631600,"33":694680,"3P":742720}},{"base":{"P111":17695383076,"P113":35189025443,"P11P":17682979036,"P122":27174185617,"P123":44670627144,"P12P":27164580737,"P1P3":35174644923,"P1PP":17651027876,"PP22":9977631171,"PP23":27474072698,"PP2P":9968026291,"PPP3":17960519837,"PPPP":436902790},"build":{"1":17145862586,"2":9467716041,"3":17482523667},"name":"Optical 3 \u00b7 Original","rate":{"10":1631680,"11":694760,"1P":741880,"20":2125320,"21":1631240,"22":694320,"2P":741560,"30":2736240,"31":2125680,"32":1631600,"33":694680,"3P":742720}},{"base":{"P111":11340299989,"P113":26995914397,"P11P":11327895949,"P122":20031053155,"P123":35689466723,"P12P":20021448275,"P1P3":26981533877,"P1PP":11295944789,"PP22":9189581796,"PP23":24847995364,"PP2P":9179976916,"PPP3":16122491878,"PPPP":436902790},"build":{"1":10790779499,"2":8679666666,"3":15644495708},"name":"Optical 4 \u00b7 Original","rate":{"10":1631680,"11":694760,"1P":741880,"20":2125320,"21":1631240,"22":694320,"2P":741560,"30":2736240,"31":2125680,"32":1631600,"33":694680,"3P":742720}},{"base":{"P111":11606629031,"P113":29324777063,"P11P":11594224991,"P122":20614056906,"P123":38335004098,"P12P":20604452026,"P1P3":29310396543,"P1PP":11562273831,"PP22":9506256505,"PP23":27227203697,"PP2P":9496651625,"PPP3":18185025502,"PPPP":436902790},"build":{"1":11057108541,"2":8996341375,"3":17707029332},"name":"Optical 5 \u00b7 Original","rate":{"10":1631680,"11":694760,"1P":741880,"20":2125320,"21":1631240,"22":694320,"2P":741560,"30":2736240,"31":2125680,"32":1631600,"33":694680,"3P":742720}},{"base":{"P111":9381652152,"P113":36871442197,"P11P":9368712912,"P122":17021843288,"P123":44514432933,"P12P":17011703648,"P1P3":36856466637,"P1PP":9336166712,"PP22":8139533566,"PP23":35632123211,"PP2P":8129393926,"PPP3":27956586275,"PPPP":436286350},"build":{"1":8831804502,"2":7629114916,"3":27478610625},"name":"Semeion 1 \u00b7 Original","rate":{"10":1631520,"11":694600,"1P":743040,"20":2125560,"21":1631480,"22":694560,"2P":742960,"30":2735680,"31":2125120,"32":1631040,"33":694120,"3P":742640}},{"base":{"P111":10217534816,"P113":37472845402,"P11P":10204595576,"P122":18134534162,"P123":45392644348,"P12P":18124394522,"P1P3":37457869842,"P1PP":10172049376,"PP22":8416341776,"PP23":35674451962,"PP2P":8406202136,"PPP3":27722106816,"PPPP":436286350},"build":{"1":9667687166,"2":7905923126,"3":27244131166},"name":"Semeion 2 \u00b7 Original","rate":{"10":1631520,"11":694600,"1P":743040,"20":2125560,"21":1631480,"22":694560,"2P":742960,"30":2735680,"31":2125120,"32":1631040,"33":694120,"3P":742640}},{"base":{"P111":8998776149,"P113":40087215986,"P11P":8985836909,"P122":17956747704,"P123":49047987141,"P12P":17946608064,"P1P3":40072240426,"P1PP":8953290709,"PP22":9457313985,"PP23":40548553422,"PP2P":9447174345,"PPP3":31555236067,"PPPP":436286350},"build":{"1":8448928499,"2":8946895335,"3":31077260417},"name":"Semeion 3 \u00b7 Original","rate":{"10":1631520,"11":694600,"1P":743040,"20":2125560,"21":1631480,"22":694560,"2P":742960,"30":2735680,"31":2125120,"32":1631040,"33":694120,"3P":742640}},{"base":{"P111":7150596152,"P113":35703941030,"P11P":7137656912,"P122":14290881246,"P123":42847025724,"P12P":14280741606,"P1P3":35688965470,"P1PP":7105110712,"PP22":7639627524,"PP23":36195772002,"PP2P":7629487884,"PPP3":29020141108,"PPPP":436286350},"build":{"1":6600748502,"2":7129208874,"3":28542165458},"name":"Semeion 4 \u00b7 Original","rate":{"10":1631520,"11":694600,"1P":743040,"20":2125560,"21":1631480,"22":694560,"2P":742960,"30":2735680,"31":2125120,"32":1631040,"33":694120,"3P":742640}},{"base":{"P111":7096549900,"P113":36145915569,"P11P":7083610660,"P122":14581638037,"P123":43633803306,"P12P":14571498397,"P1P3":36130940009,"P1PP":7051064460,"PP22":7984430567,"PP23":37036595836,"PP2P":7974290927,"PPP3":29516161899,"PPPP":436286350},"build":{"1":6546702250,"2":7474011917,"3":29038186249},"name":"Semeion 5 \u00b7 Original","rate":{"10":1631520,"11":694600,"1P":743040,"20":2125560,"21":1631480,"22":694560,"2P":742960,"30":2735680,"31":2125120,"32":1631040,"33":694120,"3P":742640}},{"base":{"P111":12011683788,"P113":31663726965,"P11P":11999244308,"P122":20587449227,"P123":40242291564,"P12P":20577808907,"P1P3":31649311165,"P1PP":11967257348,"PP22":9074529549,"PP23":28729371886,"PP2P":9064889229,"PPP3":20118820327,"PPPP":436766510},"build":{"1":11462191498,"2":8564678419,"3":19640923957},"name":"Optical 1 \u00b7 Longer","rate":{"10":1631680,"11":694760,"1P":741880,"20":2125320,"21":1631240,"22":694320,"2P":741560,"30":2736240,"31":2125680,"32":1631600,"33":694680,"3P":742720}},{"base":{"P111":17547997957,"P113":35330830052,"P11P":17535558477,"P122":27322700937,"P123":45108332192,"P12P":27313060617,"P1P3":35316414252,"P1PP":17503571517,"PP22":10273467090,"PP23":28059098345,"PP2P":10263826770,"PPP3":18249609245,"PPPP":436766510},"build":{"1":16998505667,"2":9763615960,"3":17771712875},"name":"Optical 2 \u00b7 Longer","rate":{"10":1631680,"11":694760,"1P":741880,"20":2125320,"21":1631240,"22":694320,"2P":741560,"30":2736240,"31":2125680,"32":1631600,"33":694680,"3P":742720}},{"base":{"P111":17695354876,"P113":35188997763,"P11P":17682915396,"P122":27174157937,"P123":44670599984,"P12P":27164517617,"P1P3":35174581963,"P1PP":17650928436,"PP22":9977567171,"PP23":27474009218,"PP2P":9967926851,"PPP3":17960420037,"PPPP":436766510},"build":{"1":17145862586,"2":9467716041,"3":17482523667},"name":"Optical 3 \u00b7 Longer","rate":{"10":1631680,"11":694760,"1P":741880,"20":2125320,"21":1631240,"22":694320,"2P":741560,"30":2736240,"31":2125680,"32":1631600,"33":694680,"3P":742720}},{"base":{"P111":11340271789,"P113":26995886717,"P11P":11327832309,"P122":20031025475,"P123":35689439563,"P12P":20021385155,"P1P3":26981470917,"P1PP":11295845349,"PP22":9189517796,"PP23":24847931884,"PP2P":9179877476,"PPP3":16122392078,"PPPP":436766510},"build":{"1":10790779499,"2":8679666666,"3":15644495708},"name":"Optical 4 \u00b7 Longer","rate":{"10":1631680,"11":694760,"1P":741880,"20":2125320,"21":1631240,"22":694320,"2P":741560,"30":2736240,"31":2125680,"32":1631600,"33":694680,"3P":742720}},{"base":{"P111":11606600831,"P113":29324749383,"P11P":11594161351,"P122":20614029226,"P123":38334976938,"P12P":20604388906,"P1P3":29310333583,"P1PP":11562174391,"PP22":9506192505,"PP23":27227140217,"PP2P":9496552185,"PPP3":18184925702,"PPPP":436766510},"build":{"1":11057108541,"2":8996341375,"3":17707029332},"name":"Optical 5 \u00b7 Longer","rate":{"10":1631680,"11":694760,"1P":741880,"20":2125320,"21":1631240,"22":694320,"2P":741560,"30":2736240,"31":2125680,"32":1631600,"33":694680,"3P":742720}},{"base":{"P111":9381623952,"P113":36871414517,"P11P":9368649272,"P122":17021815608,"P123":44514405773,"P12P":17011640528,"P1P3":36856403517,"P1PP":9336067112,"PP22":8139469406,"PP23":35632059571,"PP2P":8129294326,"PPP3":27956486155,"PPPP":436149750},"build":{"1":8831804502,"2":7629114916,"3":27478610625},"name":"Semeion 1 \u00b7 Longer","rate":{"10":1631520,"11":694600,"1P":743040,"20":2125560,"21":1631480,"22":694560,"2P":742960,"30":2735680,"31":2125120,"32":1631040,"33":694120,"3P":742640}},{"base":{"P111":10217506616,"P113":37472817722,"P11P":10204531936,"P122":18134506482,"P123":45392617188,"P12P":18124331402,"P1P3":37457806722,"P1PP":10171949776,"PP22":8416277616,"PP23":35674388322,"PP2P":8406102536,"PPP3":27722006696,"PPPP":436149750},"build":{"1":9667687166,"2":7905923126,"3":27244131166},"name":"Semeion 2 \u00b7 Longer","rate":{"10":1631520,"11":694600,"1P":743040,"20":2125560,"21":1631480,"22":694560,"2P":742960,"30":2735680,"31":2125120,"32":1631040,"33":694120,"3P":742640}},{"base":{"P111":8998747949,"P113":40087188306,"P11P":8985773269,"P122":17956720024,"P123":49047959981,"P12P":17946544944,"P1P3":40072177306,"P1PP":8953191109,"PP22":9457249825,"PP23":40548489782,"PP2P":9447074745,"PPP3":31555135947,"PPPP":436149750},"build":{"1":8448928499,"2":8946895335,"3":31077260417},"name":"Semeion 3 \u00b7 Longer","rate":{"10":1631520,"11":694600,"1P":743040,"20":2125560,"21":1631480,"22":694560,"2P":742960,"30":2735680,"31":2125120,"32":1631040,"33":694120,"3P":742640}},{"base":{"P111":7150567952,"P113":35703913350,"P11P":7137593272,"P122":14290853566,"P123":42846998564,"P12P":14280678486,"P1P3":35688902350,"P1PP":7105011112,"PP22":7639563364,"PP23":36195708362,"PP2P":7629388284,"PPP3":29020040988,"PPPP":436149750},"build":{"1":6600748502,"2":7129208874,"3":28542165458},"name":"Semeion 4 \u00b7 Longer","rate":{"10":1631520,"11":694600,"1P":743040,"20":2125560,"21":1631480,"22":694560,"2P":742960,"30":2735680,"31":2125120,"32":1631040,"33":694120,"3P":742640}},{"base":{"P111":7096521700,"P113":36145887889,"P11P":7083547020,"P122":14581610357,"P123":43633776146,"P12P":14571435277,"P1P3":36130876889,"P1PP":7050964860,"PP22":7984366407,"PP23":37036532196,"PP2P":7974191327,"PPP3":29516061779,"PPPP":436149750},"build":{"1":6546702250,"2":7474011917,"3":29038186249},"name":"Semeion 5 \u00b7 Longer","rate":{"10":1631520,"11":694600,"1P":743040,"20":2125560,"21":1631480,"22":694560,"2P":742960,"30":2735680,"31":2125120,"32":1631040,"33":694120,"3P":742640}}]};
+const byId=id=>document.getElementById(id);
+const fields=['x','y','z','budget','h'].map(byId);
+const integer=n=>n.toLocaleString('en-US');
+function service(n,u,v,b){
+  if(!b)return n*Math.min(u,v);
+  const m=Math.min(n,Math.floor(b/u));
+  return Math.min((n-m)*v,m<n?(m+1)*u-b+(n-m-1)*v:Infinity);
+}
+function margin(t,q,budget,h){
+  let wait=Infinity,build=Infinity;
+  for(const [p,base] of Object.entries(t.base)){
+    let cost=base;
+    const savings=[];
+    for(let g=1;g<4;g++){
+      const old=p[g-1], next=p[g], b=next===String(g)?t.build[g]:0, v=t.rate[g+next];
+      const value=service(q[g-1],t.rate[g+old],v,b);
+      cost+=value;
+      if(b && old!=='P')savings.push(Math.max(0,value-service(q[g-1],t.rate[g+'P'],v,b)-data.fee-h));
+    }
+    cost-=savings.sort((a,b)=>b-a).slice(0,budget).reduce((a,b)=>a+b,0);
+    if(!Number.isSafeInteger(cost))throw Error('Out of bounds');
+    if(p[1]==='1')build=Math.min(build,cost);else wait=Math.min(wait,cost);
+  }
+  return wait-build;
+}
+function show(){
+  const [x,y,z,b,h]=fields.map(i=>Number(i.value)), q=[x,y,z];
+  byId('h').disabled=b===0;
+  byId('plot').replaceChildren();byId('rows').replaceChildren();byId('axis').textContent='';
+  if(fields.some(i=>!i.checkValidity())){
+    byId('result').textContent='Check the numbers';
+    byId('explain').textContent='Use whole batches between 0 and 1,000,000. Extra delay can be 0 to 2,000,000,000 nanoseconds.';
+    return;
+  }
+  const values=data.tables.map(t=>margin(t,q,b,b===0?0:h));
+  const yes=values.filter(v=>v>0).length,no=values.filter(v=>v<0).length;
+  byId('result').textContent=yes===20?'Build now':no===20?'Wait':yes+no===0?'A tie':'The answer varies';
+  const min=Math.min(...values.map(Math.abs));
+  const amount=min>=1000000?(Math.floor(min/1000000)/1000).toFixed(3)+' seconds':integer(min)+' nanoseconds';
+  byId('explain').textContent=yes===20||no===20?
+    'All 20 cost tables agree. Choosing the other action adds at least '+amount+' to this job.':
+    yes+' favor building now, '+no+' favor waiting and '+(20-yes-no)+' give a tie. See the individual comparisons below.';
+  for(let i=0;i<values.length;i++){
+    const row=byId('rows').insertRow();
+    row.insertCell().textContent=data.tables[i].name;
+    row.insertCell().textContent=(values[i]/1e9).toFixed(9);
+  }
+  const scale=Math.max(...q,200000);
+  q.forEach((v,i)=>{
+    const label=['Now','After lesson 2','After lesson 3'][i];
+    byId('plot').insertAdjacentHTML('beforeend','<div class="axis"><span>'+label+'</span><b>'+integer(v)+'</b></div><div class="track"><i class="'+(i?'later':'first')+'" style="width:'+100*v/scale+'%"></i></div>');
+  });
+  byId('axis').textContent=integer(x+y+z)+' extra batches in total. Each bar runs from 0 to '+integer(scale)+' batches.';
+}
+function setJob(values){fields.forEach((f,i)=>f.value=values[i]);show()}
+for(const [id,job] of Object.entries({one:[50000,200000,0,1,0],split:[50000,100000,100000,1,0],twice:[50000,100000,100000,2,0],edge:[24561,100000,0,2,0]})){
+  byId(id).onclick=()=>setJob(job);
+}
+fields.forEach(f=>f.addEventListener('input',show));
+show();
+</script></html>

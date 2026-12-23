@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When should we build? · Recursive hardware</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fffdf7;color:#132b40;font:16px/1.45 system-ui,sans-serif}
+main{max-width:1020px;margin:auto;padding:30px 4% 55px}header{border-bottom:1px solid #92acb6;padding-bottom:16px}
+header,small,.tag{font-size:.76rem;letter-spacing:.08em;font-weight:700;text-transform:uppercase;color:#204fb1}
+h1,h2,h3{font: bold 2.6rem/1.12 Georgia,serif;margin:.65em 0 .45em}h2{font-size:2.1rem}h3{font-size:1.28rem}
+p{margin:.65em 0}p.intro{font:1.19rem/1.5 Georgia,serif;max-width:750px}
+.controls,.plot{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:24px}
+.buttons{display:flex;gap:6px;flex-wrap:wrap;margin:20px 0}
+button,input,select{font:inherit;color:inherit;border-radius:4px;border:1px solid #8ba3ae;background:white;max-width:100%;padding:.48em}
+input,select{display:block;width:100%;font-variant-numeric:tabular-nums;margin-top:4px;min-width:0}
+label{display:block;font-weight:630;min-width:0;margin:10px 0;font-size:.94rem}
+button{cursor:pointer;color:#163f93;font-size:.88rem;font-weight:600;padding:.7em}button:hover{background:#e7eefb}
+:focus-visible{outline:3px solid #b45720;outline-offset:2px}input:invalid{border-color:#ac391e}
+.controls>*,.plot>*{min-width:0}.pair{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+.result{background:#132b40;color:white;border-radius:5px;padding:25px}small{color:#98e7dd}
+#explain{font-size:.98rem;color:#d9e4f3}.axis{display:flex;justify-content:space-between;font-size:.83rem;gap:10px;margin-top:12px}
+.axis b{font-variant-numeric:tabular-nums}#plot i{display:block;height:12px;background:#98e7dd}
+.track{background:#30506b;margin-top:5px}#plot .first{background:#ffd269}
+.note{color:#455f71;font-size:.93rem}details{margin:18px 0;padding-top:14px;border-top:1px solid #c7d4d6}
+summary{cursor:pointer;font-weight:650;color:#204fb1}table{border-collapse:collapse;width:100%;font-size:.92rem}
+td,th{padding:9px 3px;border-bottom:1px solid #c7d4d6;text-align:left}th:last-child,td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+footer{font-size:.85rem;color:#455f71;margin-top:18px}
+@media(max-width:720px){.controls,.plot{grid-template-columns:100%;gap:9px}main{padding:22px 5%}h1{font-size:2.05rem}.result{padding:20px}table{font-size:.8rem}.pair{grid-template-columns:100%;gap:0}.result{grid-row:1}}
+</style>
+<main>
+<header>Recursive hardware &nbsp; / &nbsp; The delivery experiment &nbsp; · &nbsp; pp. 20–24</header>
+<h1>Should we build a circuit today?</h1>
+<p class="intro">A processor reads handwriting and learns a rule after each round. Wiring in the first rule can save time now. When it learns a second rule, the old wiring will need help from slower software. Would you build now or wait?</p>
+<p>Start with a programmable processor. Each batch contains 32 drawings. Compare one delivery with two equal deliveries. The amount of work stays the same. Then allow a second temporary return to the programmable processor.</p>
+<div class="buttons">
+<button id="one">One delivery</button><button id="split">Split in half</button><button id="twice">Split, two returns</button><button id="edge">A close call</button>
+</div>
+<div class="controls">
+<section><div class="tag">Choose the workload</div>
+<label>Extra batches waiting now<input id="x" type="number" min="0" max="1000000" value="50000" required></label>
+<div class="pair"><label>After lesson 2<input id="y" type="number" min="0" max="1000000" value="200000" required></label>
+<label>After lesson 3<input id="z" type="number" min="0" max="1000000" value="0" required></label></div>
+<label>Temporary returns during construction<select id="budget">
+<option value="0">None</option><option value="1" selected>One for the entire job</option><option value="2">One at each later build</option>
+</select></label>
+<label>Extra delay per return in nanoseconds<input id="h" type="number" min="0" max="2000000000" value="0" required></label>
+<p class="note">Each return already costs 17,544,120 nanoseconds to transfer the file and load memory. Try an extra 33,400 in the close call. We estimated that delay from an ordinary start.</p>
+</section>
+<section class="result" aria-live="polite" aria-atomic="true">
+<small>Best first decision &nbsp; / &nbsp; Model</small><h2 id="result"></h2>
+<p id="explain"></p>
+<div id="plot"></div>
+<p class="note" style="color:#d9e4f3" id="axis"></p>
+</section>
+</div>
+<details><summary>See all 20 comparisons</summary>
+<p>Each row uses one set of build times, one set of lessons and one program. A positive difference means building now saves time. The five timing sets for each reader are reused across the two programs.</p>
+<table><thead><tr><th scope="col">Cost table</th><th scope="col">Wait minus build in seconds</th></tr></thead><tbody id="rows"></tbody></table></details>
+<div class="plot">
+<section><h3>Why the answer can change</h3><p>During construction the programmable processor can immediately use a new rule. A machine with older wiring can temporarily reload the programmable design. If there is only one chance to do this, saving it for the last build can be worth more.</p></section>
+<section><h3>What stays fixed</h3><p>Both sides see the remaining work after their first choice. We price all 13 schedules starting on the programmable machine. A batch repeats 32 drawings in memory. We assume reading continues during construction and pauses during transfers.</p></section>
+</div>
+<footer>The costs combine simulated processor ticks and measured build times. These projections say nothing about handwriting accuracy. No physical processor ran this schedule. This file works offline.</footer>
+<noscript>Enable JavaScript to compare schedules.</noscript></main>
+<script>
+const data=@DATA@;
+const byId=id=>document.getElementById(id);
+const fields=['x','y','z','budget','h'].map(byId);
+const integer=n=>n.toLocaleString('en-US');
+function service(n,u,v,b){
+  if(!b)return n*Math.min(u,v);
+  const m=Math.min(n,Math.floor(b/u));
+  return Math.min((n-m)*v,m<n?(m+1)*u-b+(n-m-1)*v:Infinity);
+}
+function margin(t,q,budget,h){
+  let wait=Infinity,build=Infinity;
+  for(const [p,base] of Object.entries(t.base)){
+    let cost=base;
+    const savings=[];
+    for(let g=1;g<4;g++){
+      const old=p[g-1], next=p[g], b=next===String(g)?t.build[g]:0, v=t.rate[g+next];
+      const value=service(q[g-1],t.rate[g+old],v,b);
+      cost+=value;
+      if(b && old!=='P')savings.push(Math.max(0,value-service(q[g-1],t.rate[g+'P'],v,b)-data.fee-h));
+    }
+    cost-=savings.sort((a,b)=>b-a).slice(0,budget).reduce((a,b)=>a+b,0);
+    if(!Number.isSafeInteger(cost))throw Error('Out of bounds');
+    if(p[1]==='1')build=Math.min(build,cost);else wait=Math.min(wait,cost);
+  }
+  return wait-build;
+}
+function show(){
+  const [x,y,z,b,h]=fields.map(i=>Number(i.value)), q=[x,y,z];
+  byId('h').disabled=b===0;
+  byId('plot').replaceChildren();byId('rows').replaceChildren();byId('axis').textContent='';
+  if(fields.some(i=>!i.checkValidity())){
+    byId('result').textContent='Check the numbers';
+    byId('explain').textContent='Use whole batches between 0 and 1,000,000. Extra delay can be 0 to 2,000,000,000 nanoseconds.';
+    return;
+  }
+  const values=data.tables.map(t=>margin(t,q,b,b===0?0:h));
+  const yes=values.filter(v=>v>0).length,no=values.filter(v=>v<0).length;
+  byId('result').textContent=yes===20?'Build now':no===20?'Wait':yes+no===0?'A tie':'The answer varies';
+  const min=Math.min(...values.map(Math.abs));
+  const amount=min>=1000000?(Math.floor(min/1000000)/1000).toFixed(3)+' seconds':integer(min)+' nanoseconds';
+  byId('explain').textContent=yes===20||no===20?
+    'All 20 cost tables agree. Choosing the other action adds at least '+amount+' to this job.':
+    yes+' favor building now, '+no+' favor waiting and '+(20-yes-no)+' give a tie. See the individual comparisons below.';
+  for(let i=0;i<values.length;i++){
+    const row=byId('rows').insertRow();
+    row.insertCell().textContent=data.tables[i].name;
+    row.insertCell().textContent=(values[i]/1e9).toFixed(9);
+  }
+  const scale=Math.max(...q,200000);
+  q.forEach((v,i)=>{
+    const label=['Now','After lesson 2','After lesson 3'][i];
+    byId('plot').insertAdjacentHTML('beforeend','<div class="axis"><span>'+label+'</span><b>'+integer(v)+'</b></div><div class="track"><i class="'+(i?'later':'first')+'" style="width:'+100*v/scale+'%"></i></div>');
+  });
+  byId('axis').textContent=integer(x+y+z)+' extra batches in total. Each bar runs from 0 to '+integer(scale)+' batches.';
+}
+function setJob(values){fields.forEach((f,i)=>f.value=values[i]);show()}
+for(const [id,job] of Object.entries({one:[50000,200000,0,1,0],split:[50000,100000,100000,1,0],twice:[50000,100000,100000,2,0],edge:[24561,100000,0,2,0]})){
+  byId(id).onclick=()=>setJob(job);
+}
+fields.forEach(f=>f.addEventListener('input',show));
+show();
+</script></html>
