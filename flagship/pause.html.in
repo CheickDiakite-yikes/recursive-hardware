@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When two delays cost the lead · Recursive hardware</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fffdf7;color:#132b40;font:16px/1.5 system-ui,sans-serif}
+main{max-width:982px;margin:auto;padding:36px 32px}
+header{display:flex;justify-content:space-between;gap:10px;color:#204fb1;font:bold 12px/1.5 system-ui;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid #c7d4d6;padding-bottom:14px}
+h1,h2,.intro{font-family:Georgia,serif}h1{margin:25px 0 10px;font-size:clamp(2rem,5vw,3.2rem);line-height:1.08;letter-spacing:-.025em}
+.intro{max-width:46em;font-size:1.22rem;line-height:1.42;margin:.8em 0 1em}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0}
+button{border:1px solid #204fb1;color:#204fb1;background:transparent;font:600 .93rem system-ui;cursor:pointer;padding:11px 15px;border-radius:5px}
+button[aria-pressed=true]{background:#204fb1;color:white}button:hover{box-shadow:0 0 0 2px #bdd6f4}
+:focus-visible{outline:3px solid #d37910;outline-offset:4px}
+section{display:grid;grid-template-columns:1fr 1.2fr;gap:38px}
+label{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;font-weight:650}
+output{color:#204fb1;font-variant-numeric:tabular-nums}input{width:100%;margin:5px 0;accent-color:#204fb1;height:32px}
+.controls p,footer{color:#455f71;font-size:.92rem;margin:0 0 24px}
+.controls{padding-top:7px}
+.result{min-width:0;background:#132b40;color:#fffdf7;border-radius:6px;padding:23px 26px}
+small{color:#98e7dd;font-weight:bold;letter-spacing:.08em;text-transform:uppercase}
+h2{text-wrap:balance;font-size:1.9rem;line-height:1.12;color:#ffd269;margin:8px 0 20px}
+#graph{height:18px;background:#316578;display:flex;position:relative;margin:10px 0 17px}
+#lost{background:#a4c6ff}#charges{background:#ffd269}#left{background:#98e7dd}
+#barrier{position:absolute;top:-7px;bottom:-7px;border-right:2px dashed white}
+table{border-collapse:collapse;font-size:.95rem;width:100%}
+tr{border-top:1px solid #416078}td{padding:6px 0}td+td{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr:last-child{color:#98e7dd;font-weight:bold}#readout{margin-bottom:0;font-size:.94rem;color:#e4edf7}
+h3{font:700 1.5rem Georgia,serif;margin-bottom:0}article{max-width:52em}footer{border-top:1px solid #c7d4d6;padding-top:18px}
+@media(max-width:730px){main{padding:20px 5%}section{grid-template-columns:1fr;gap:13px}.result{padding:17px}h2{font-size:1.5rem}.controls p{margin-bottom:14px}button{font-size:.87rem;padding:10px 11px}nav{display:grid;grid-template-columns:1fr 1fr}header{font-size:.65rem}td{font-size:.87rem}}
+</style>
+<main>
+<header><span>Recursive hardware</span><span>Page 28 &nbsp; / &nbsp; Cost model</span></header>
+<h1>When two delays cost the lead</h1>
+<p class="intro">A scanner has 50,000 batches of handwriting to read. It can build a faster circuit now or wait. Can it afford to pause during construction and pay for each circuit change?</p>
+<nav aria-label="Compare the four cases in the paper">
+<button id="clear">No extra delays</button><button id="pause">Pause alone</button><button id="switch">Switch delay alone</button><button id="both">Both delays</button></nav>
+<section>
+<div class="controls">
+<label for="time">Time left for reading <output id="t"></output></label>
+<input type="range" id="time" min="900" max="1000" value="950" step="1">
+<p>At 95%, reading pauses for 5% of the time it takes to prepare the first circuit.</p>
+<label for="delay">Extra per circuit change <output id="q"></output></label>
+<input type="range" id="delay" min="0" max="580" value="200" step="1">
+<p>This delay applies to every change. File transfers and memory loads are already in the bill. One millisecond is a thousandth of a second.</p>
+</div>
+<div class="result" aria-live="polite">
+<small>Hardest case for building now</small>
+<h2 id="title"></h2>
+<div id="graph" aria-hidden="true"><div id="lost"></div><div id="charges"></div><div id="left"></div><div id="barrier"></div></div>
+<table aria-label="Where the time goes"><tbody>
+<tr><td>Initial lead</td><td id="lead"></td></tr>
+<tr><td>Lead lost to pause</td><td id="lostTime"></td></tr>
+<tr><td>Two extra changes</td><td id="charge"></td></tr>
+<tr><td>Lead after delays</td><td id="net"></td></tr>
+</tbody></table>
+<p id="readout"></p></div>
+</section>
+<article><h3>Why two extra changes?</h3>
+<p>Imagine no extra batches arrive after the second lesson and 850,000 arrive after the third. Both plans build the last circuit and keep reading while it is made. The early builder also installs the first circuit and later puts the programmable one back. Those two extra changes cost it twice the delay you chose.</p>
+<p>We tried all 120 combinations of drawings, lessons and prices. Of all the ways the later work could arrive, this one gives the early builder its smallest lead. The dashed line marks the original lead for the limiting combination. The blue and gold bars spend it. Green shows what remains.</p></article>
+<footer>These are projections from short simulations and measured build times. The model permits a temporary return during each later build and repeats batches held in memory. The bars compare time. They tell us nothing about accuracy. See the joint proof linked on page 28.</footer>
+<noscript>Enable JavaScript to run this offline experiment.</noscript>
+</main>
+<script>
+const records=@TABLES@;
+const el=s=>document.getElementById(s), modes={clear:[1000,0],pause:[950,0],switch:[1000,200],both:[950,200]};
+function lead(row,t){
+  const [,b,u,v,a]=row, available=Math.floor(b*t/1000);
+  const n=50000, k=Math.min(n,Math.floor(available/u));
+  const remainder=Math.min((n-k)*v,k<n?(k+1)*u-available+(n-k-1)*v:Infinity);
+  return n*u-b-remainder+a;
+}
+function show(){
+  const t=Number(el('time').value),q=Number(el('delay').value);
+  el('t').textContent=(t/10).toFixed(1)+'%';
+  el('q').textContent=q+' ms';
+  el('time').setAttribute('aria-valuetext',el('t').textContent);
+  el('delay').setAttribute('aria-valuetext',el('q').textContent);
+  for(const [id,[r,h]] of Object.entries(modes))el(id).setAttribute('aria-pressed',t===r&&q===h);
+  const worst=records.reduce((a,b)=>lead(a,t)<=lead(b,t)?a:b);
+  const start=lead(worst,1000),before=lead(worst,t),loss=start-before,fee=q*2000000,net=before-fee;
+  const fmt=v=>(Math.abs(v)<10000&&v!==0?v.toLocaleString('en-US')+' ns':(v/1e6).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' ms');
+  const scale=Math.max(start,loss+fee)*1.03;
+  el('title').textContent=net===0?'Both plans tie':(net>0?'Build':'Wait')+' wins by '+fmt(Math.abs(net)).replace(' ','\u00a0');
+  for(const [id,v] of Object.entries({lead:start,lostTime:-loss||0,charge:-fee||0,net}))el(id).textContent=fmt(v);
+  for(const [id,v] of Object.entries({lost:loss,charges:fee,left:Math.max(0,net)}))el(id).style.width=100*v/scale+'%';
+  el('barrier').style.left=100*start/scale+'%';
+  const [key,set]=worst[0].split('-');
+  el('readout').textContent='Set '+set+', '+(key[0]==='A'?'Optical':'Semeion')+' lessons, price list '+key[1]+'. '+(net>0?'Building now wins for every later delivery in this model.':net<0?'At least one delivery makes waiting faster.':'One later delivery produces a tie.');
+  return net;
+}
+for(const [id,[t,h]] of Object.entries(modes))el(id).onclick=()=>{el('time').value=t;el('delay').value=h;show()};
+for(const id of ['time','delay'])el(id).oninput=show;
+show();
+</script></html>

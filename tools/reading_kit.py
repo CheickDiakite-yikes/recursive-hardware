@@ -56,6 +56,11 @@ def contents(head):
              for f in FILES + (WINDOWS if current else []) + ['output/pdf/'+k+'.pdf' for k in TARGETS]}
     joint='journal/windows/JOINT.md' in subprocess.check_output(
         ['git','ls-tree','--name-only','-r',head,'journal/windows/JOINT.md'],text=True)
+    pause=subprocess.run(['git','cat-file','-e',head+':flagship/pause.html'],
+                         stderr=subprocess.DEVNULL).returncode==0
+    if pause:
+        for f in ['flagship/pause.py','flagship/pause.html.in','flagship/pause.html']:
+            files[f]=subprocess.check_output(['git','show',head+':'+f])
     if joint:
         for f in ['journal/windows/'+x for x in ('JOINT.md','joint.py','joint.json')]+['tests/test_joint.py']:
             files[f]=subprocess.check_output(['git','show',head+':'+f])
@@ -75,6 +80,8 @@ def contents(head):
     if current:
         checks="".join(f"'journal.windows.{m}',\n               "
                        for m in ['decision','partial','box','pressure']+(['joint'] if joint else []))
+        if pause:
+            checks+="'flagship.pause',\n               "
         check=check.replace("'unittest",checks+"'unittest")
     files['check.py']=check.encode()
     files['START HERE.txt']=f"""Can a processor help design its own successor?
@@ -117,6 +124,9 @@ for the proof and calculations. The separate printing proof is in
 bridge/CUT_BOUND.md.
 
 """+guide[guide.index('To check the new calculations'):]
+        if pause:
+            guide=guide.replace('To check the new calculations',
+                'Open flagship/pause.html for page 28. Compare each delay alone and both together.\n\nTo check the new calculations')
         files['START HERE.txt']=guide.replace('these two calculations','these calculations').encode()
     index=dict(commit=head,sha256={f:hashlib.sha256(b).hexdigest() for f,b in files.items()})
     files['files.json']=(json.dumps(index,sort_keys=True,indent=2)+'\n').encode()
