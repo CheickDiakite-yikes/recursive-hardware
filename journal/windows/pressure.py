@@ -28,15 +28,15 @@ def every_change(p, x=50_000):
         require(switches(companion)-switches(path)+int(make)==2,'switch difference')
     require(p.c-FEE >= p.a,'wrong limiting class')
     lower=p.ends(x)[0]
-    require(lower>0 and lower%2==0,'expected integral charge')
-    fee=lower//2
+    require(lower>0,'initial build must win')
+    fee=Fraction(lower,2)
     # At this price, and one ns either side, directly price all plans.
-    for h in (fee-1,fee,fee+1):
+    for h in ((lower-1)//2,fee,lower//2+1):
         totals={s:p.direct(s,(x,0,850_000),2,h)+switches(s)*h for s in p.base}
         r=d.optimum(totals)
         require(r['paths']==[['PPP3'],['P1P3']] and r['margin']==lower-2*h,
                 'late witness')
-    return fee
+    return int(fee) if fee.denominator==1 else fee
 
 
 def inverted(p):
@@ -118,15 +118,39 @@ def exact_common(p):
     return min((a-b-residual(x,left)+residual(x,right),x) for x in points)
 
 
+def lost_witnesses(panel,seconds):
+    """Where does the later delivery cease to attain the pairing bound?"""
+    failed=[]
+    for key,p in panel.items():
+        other=copy(p)
+        b=seconds*10**9
+        other.base={s:v+(b-p.b[3])*int(s[3]=='3') for s,v in p.base.items()}
+        other.b={**p.b,3:b}
+        other.check_suffixes()
+        try:
+            every_change(other)
+        except ValueError as exc:
+            if str(exc)!='late witness':
+                raise
+            failed.append(key)
+    return failed
+
+
+def serial(fee):
+    return str(fee) if isinstance(fee,Fraction) else fee
+
+
 def collect():
     out={}
     for new,label in [(False,'previous'),(True,'followup')]:
         panel=dict((k,p) for k,p,_ in d.samples(new))
         fees={k:every_change(p) for k,p in panel.items()}
-        out[label]=dict(first_fee_ns=min(fees.values()),fees=fees)
+        out[label]=dict(first_fee_ns=serial(min(fees.values())),
+                        fees={k:serial(v) for k,v in fees.items()})
+        swapped=[inverted(p) for p in panel.values()]
+        out[label]['swapped_cutoffs']=[max(v) for v in zip(*swapped)]
         if not new:
-            swapped=[inverted(p) for p in panel.values()]
-            out[label]['swapped_cutoffs']=[max(v) for v in zip(*swapped)]
+            out[label]['lost_witnesses']={str(b):lost_witnesses(panel,b) for b in (5,1)}
             continue
         for name,scenario,seconds,parts in [
             ('common',box.COMMON,(5,5,5),(995,995,995)),

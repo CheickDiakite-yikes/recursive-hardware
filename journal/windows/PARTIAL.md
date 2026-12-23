@@ -14,6 +14,10 @@ With 50,000 extra batches waiting now, we found two different effects.
 * With one return for the job, giving the processor more time to read
   during the **last** build can make **waiting today** the better choice.
   Both plans can get faster. The one that waited can gain more.
+  Here the first two builds allow uninterrupted reading. The 11.51%
+  crossing varies the last window alone. It gives no common percentage
+  across all three builds. Optimizing the later windows separately
+  generally gives only a sufficient condition for a shared percentage.
 
 These statements concern a cost model. They do not give a board speed or
 a measured overlap. The 20 tables reuse two handwriting histories, five

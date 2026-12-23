@@ -129,8 +129,11 @@ the differences are D+a−2q and D+c−f−2q. The former is smaller because
 c−f ≥ a, checked for all five waiting plans including PP22. Thus the
 first tie cannot be earlier than (D+a)/2. At zero extra batches after
 lesson 2 and 850,000 after lesson 3, direct minimization over all plans
-selects PPP3 and P1P3, attaining this bound. We verify both adjacent
-integer prices. We make no claim about all higher charges.
+selects PPP3 and P1P3, attaining this bound. We check the exact rational tie and both neighboring integer prices.
+We make no claim about all higher charges or other construction prices.
+When we shorten the final build alone to 5 seconds the witness still
+works for all 20 original tables. At 1 second it fails in 16. This invalidates
+that shortcut for finding a tie, leaving the actual thresholds open there.
 
 **Swap the last two build times.** In the earlier tables the third
 window is valuable enough to take the only available return. Exchange
@@ -139,7 +142,9 @@ credits. The three strict queue guarantees become 339,061, 129,574 and
 24,562. The middle one now differs from the first. The
 [partial-window lower bound](PARTIAL.md) applies by the same pairings.
 For these fixed windows the checker confirms attainment with empty or
-850,000-batch later queues on either side of every cutoff.
+850,000-batch later queues on either side of every cutoff. Repeating
+the exchange with the new read times gives 342,129, 131,844 and 24,591.
+Both calculations leave the original transfer sizes in place.
 
 **Try other build prices on the new inputs.** The [continuous test](BOX.md)
 succeeds on the original tables. A common build price of 5 seconds and

@@ -28,11 +28,33 @@ class NewInputs(TestCase):
         self.assertEqual(json.loads(pressure.OUT.read_bytes()),data)
         self.assertEqual(data['previous']['swapped_cutoffs'],[339061,129574,24562])
         self.assertEqual(data['previous']['first_fee_ns'],599331610)
+        self.assertEqual({b:len(v) for b,v in data['previous']['lost_witnesses'].items()},
+                         {'5':0,'1':16})
         r=data['followup']
         self.assertEqual(r['first_fee_ns'],586443790)
+        self.assertEqual(r['swapped_cutoffs'],[342129,131844,24591])
         self.assertEqual(set(r['common']['failed'].values()),{-24364160})
         self.assertEqual(set(k.split('-')[1] for k in r['independent']['failed']),{'8','11'})
         self.assertEqual(r['common']['exact_pair']['B1-8'],[71760,4975160000])
+
+    def test_half_nanosecond_and_short_final_build(self):
+        _,p,_=next(decision.samples(False))
+        old=pressure.every_change(p)
+        # One extra ns on every immediate build shifts the first tie by 0.5 ns.
+        p.base={s:v+int(s[1]=='1') for s,v in p.base.items()}
+        p.check_suffixes()
+        self.assertEqual(2*pressure.every_change(p),2*old-1)
+        # The pairing bound is not automatically attained under arbitrary prices.
+        for seconds in (5,1):
+            b=seconds*10**9
+            p.base={s:v+(b-p.b[3])*int(s[3]=='3') for s,v in p.base.items()}
+            p.b[3]=b
+            p.check_suffixes()
+            if seconds==5:
+                self.assertEqual(2*pressure.every_change(p),2*old-1)
+            else:
+                with self.assertRaisesRegex(ValueError,'late witness'):
+                    pressure.every_change(p)
 
     def test_first_eligible(self):
         rows=study.selection()
