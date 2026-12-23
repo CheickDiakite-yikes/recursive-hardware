@@ -40,7 +40,7 @@ journal-paper:
 	python3 -B -m journal.verify
 
 .PHONY: successor successor-paper
-successor:
+successor: returns cut-bound
 	python3 -B -m flagship.evidence
 	python3 -B -m flagship.handwriting
 	python3 -B -m unittest discover -s tests -p 'test_handwriting_review.py' -v

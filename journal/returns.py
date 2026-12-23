@@ -116,6 +116,31 @@ class Panel:
         penalty = self.delta if h is INFINITE else min(self.delta,FEE+h)
         return d+self.a, d+self.c-penalty
 
+    def shared_ends(self, x, h=0):
+        """At most one temporary return over the entire schedule."""
+        late, early = self.ends(x, h)
+        split = self.ends(x, INFINITE)[1]
+        return min(late, split), max(late, early)
+
+    def shared_certificate(self):
+        q = X, TAIL//2, TAIL//2
+        gaps = {}
+        for g in (2, 3):
+            u, w, v = (self.r[g,k] for k in ('P',str(g-1),str(g)))
+            require(q[g-1]*u > self.b[g], 'insufficient work for full credit')
+            gaps[g] = credit(u,v,self.b[g])-credit(w,v,self.b[g])
+        require(gaps[3] > gaps[2] == self.delta, 'third gap must be more valuable')
+        # Compare the winner with NO temporary service to each rival with
+        # the cheapest possible return. The margin survives any surcharge.
+        slack = min(self.direct(p,q,1)-self.direct(w,q,0)
+                    for w in ('PP23','P123') for p in self.base
+                    if p[1]==w[1] and p!=w)
+        require(slack>0, 'split witness changes path')
+        for h in (0, 33_400, self.delta-FEE, gaps[3]-FEE, gaps[3]):
+            row = self.race(q,1,h)
+            require(row['margin_ns']==self.ends(X,INFINITE)[1], 'split endpoint')
+        return dict(delta3_ns=gaps[3], slack_ns=slack)
+
     def report(self):
         late, early = self.ends(X)
         # At y=0 the second build cannot beat P for either starting action.
@@ -136,13 +161,17 @@ class Panel:
             x = first_positive(lambda n:min(self.ends(n,h)))
             limits[label] = dict(first=x, before_ns=min(self.ends(x-1,h)),
                                  after_ns=min(self.ends(x,h)))
+        k1 = first_positive(lambda n:self.shared_ends(n)[0])
+        require(k1==limits['without']['first'], 'shared threshold')
+        limits['shared'] = dict(first=k1, before_ns=self.shared_ends(k1-1)[0],
+                                after_ns=self.shared_ends(k1)[0])
         budget = [self.race((X,y,200_000-y),1) for y in (200_000,100_000)]
         require([s['winners'] for s in budget]==[['P12P'],['PP23']], 'one return per job')
         # Exact minimax loss with first action randomized before later queues
         # are known and the optimal continuation free to use that information.
         lo, hi = sorted(self.ends(X,INFINITE))
         require(lo < 0 < hi, 'no conflict in no-return witness')
-        return dict(a=self.a,c=self.c,delta_ns=self.delta,late_ns=late,early_ns=early,
+        return dict(shared=self.shared_certificate(),a=self.a,c=self.c,delta_ns=self.delta,late_ns=late,early_ns=early,
                     without_ns=[hi,lo], first_late=k, fee_interval_ns=[below,above],
                     cutoffs=limits, limited=budget, regret_ns=str(Fraction(-lo*hi,hi-lo)),
                     build_probability=str(Fraction(hi,hi-lo)))
@@ -185,9 +214,10 @@ def collect():
     high = min(r['fee_interval_ns'][1] for r in rows)
     require(low < 33400 < high, 'proxy outside no-reversal range')
     totals = {k:max(r['cutoffs'][k]['first'] for r in rows)
-              for k in ['without','each_gap','proxy']}
+              for k in ['without','shared','each_gap','proxy']}
     loss = [Fraction(r['regret_ns']) for r in rows]
-    summary = dict(guaranteed_build_from=totals, fee_interval_ns=[low,high],
+    summary = dict(guaranteed_build_from=totals,
+                   shared_slack_ns=min(r['shared']['slack_ns'] for r in rows), fee_interval_ns=[low,high],
                    ordinary_return_ns=min(r['late_ns'] for r in rows),
                    surcharge_tie_ns=min(r['early_ns'] for r in rows),
                    split_wait_ns=min(-r['limited'][1]['margin_ns'] for r in rows),

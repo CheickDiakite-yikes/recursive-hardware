@@ -18,6 +18,8 @@ class ReturnTests(TestCase):
         self.assertEqual(len(all_data['records']), independent['panels'])
         self.assertEqual(summary['guaranteed_build_from']['without'], independent['no_return_batches'])
         self.assertEqual(summary['guaranteed_build_from']['each_gap'], independent['repeated_return_batches'])
+        self.assertEqual(summary['guaranteed_build_from']['shared'], independent['shared_batches'])
+        self.assertEqual(summary['shared_slack_ns'], independent['shared_slack_ns'])
         self.assertEqual(summary['fee_interval_ns'], [independent['window_lower_ns'],
                                                      independent['window_upper_ns']])
         for key, other in [('ordinary_return_ns','ordinary_return_ns'),
@@ -52,6 +54,14 @@ class ReturnTests(TestCase):
                     v = panel.race((x,y,z), 0 if h is None else 2, h or 0)['margin_ns']
                     self.assertLessEqual(lo,v)
                     self.assertLessEqual(v,hi)
+                    if h is not None:
+                        l1,h1 = panel.shared_ends(x,h)
+                        middle = panel.race((x,y,z),1,h)['margin_ns']
+                        self.assertLessEqual(l1,middle)
+                        self.assertLessEqual(middle,h1)
+                        values = [panel.race((x,t,s.TAIL-t),1,h)['margin_ns']
+                                  for t in (0,s.TAIL//2,s.TAIL)]
+                        self.assertEqual((l1,h1),(min(values),max(values)))
 
     def test_one_budget_is_different(self):
         panel = s.Panel('A3',s.model.changes())

@@ -52,7 +52,7 @@ Section 2 proves
 For 1 ≤ x ≤ 160 this implies G ≤ 3x/2 − 55c/2 < 0. At x = 0 we have
 c = 2y and G ≤ 0. Therefore **every** strict improvement requires more
 than 160 point pairs. Each trade changes x by at most one. Every path
-from the starting box must visit both x = 136 and x = 160, even if it
+from the starting box to a strict improvement must visit both x = 136 and x = 160, even if it
 backtracks or uses private fragments. We chose these two stages to
 tighten the bound for each example after inspecting the graph.
 

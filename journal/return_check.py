@@ -165,6 +165,25 @@ class Panel:
                       'fee endpoint', x, h)
         return lower, upper, right
 
+    def shared(self, delta):
+        q = FIRST, TAIL//2, TAIL//2
+        # The 21 starts on device 0 are already dominated at equal prices.
+        # Among P starts test the winner even at a price disadvantage.
+        slack = min(self.price(p,q,1)-self.price(w,q,0)
+                    for w in ('PP23','P123') for p in self.fixed
+                    if p[0]=='P' and p[1]==w[1] and p!=w)
+        check(slack > 0, 'split slack')
+        gain = []
+        for g in (2,3):
+            v, t = self.r[g, str(g)], self.b[str(g)]
+            def cost(h):
+                u = self.r[g, h]
+                check(q[g-1]*u>t, 'unsaturated', h)
+                return elapsed(q[g-1],u,v,t)
+            gain.append(cost(str(g-1))-cost('P'))
+        check(gain[1]>gain[0]==delta, 'wrong choice of return')
+        return slack
+
     def certificate(self):
         """Reduce each action to two pairs of matched suffixes.
 
@@ -212,7 +231,8 @@ def verify():
     longer = table('longer')
     check([row['pass'] for row in bills] == [1, 2, 3, 4, 5], 'price blocks')
     check(len(set(paths())) == 34, 'path count')
-    cutoffs = {0: [], 3: []}
+    cutoffs = {0: [], 1: [], 3: []}
+    shared_slack = []
     immediate, temporary, split, burst, ready, stress = [], [], [], [], [], []
     lower, upper = [], []
     # Original one-round P launches have a measured first-service marker.
@@ -230,6 +250,7 @@ def verify():
             for times in bills:
                 d = Panel(devices[name]['history'], times, rates, work)
                 a, b, delta, zero = d.certificate()
+                shared_slack.append(d.shared(delta))
                 lo, hi, crossing = d.window(proxy)
                 panel = (name, variant, times['pass'])
                 lower.append((lo, panel, crossing-1))
@@ -254,6 +275,15 @@ def verify():
                     for n in (x-1, x):
                         low = min(d.lead((n, 0, TAIL), budget), d.lead((n, TAIL, 0), budget))
                         check((low > 0) == (n == x), 'boundary', n)
+                k = cutoffs[0][-1]
+                for x in (FIRST,k-1,k):
+                    target = d.lead((x,TAIL,0),0)
+                    for h in (0,proxy,10**12):
+                        mixed = d.lead((x,TAIL//2,TAIL//2),1,h,pair=('PP23','P123'))
+                        check(mixed==target, 'equal-total split', x, h)
+                        if x!=FIRST:
+                            check((min(mixed,d.lead((x,0,TAIL),1,h))>0)==(x==k), 'shared cutoff')
+                cutoffs[1].append(k)
                 # Extra surcharge applies only to the temporary reloads.
                 fee_limit = temporary[-1]
                 for h in (fee_limit-1, fee_limit, fee_limit+1):
@@ -286,6 +316,7 @@ def verify():
     result = dict(panels=len(ready), ready_advantage_ns=min(ready),
                   window_lower_ns=max(lower)[0], window_upper_ns=min(upper)[0],
                   launch_proxy_ns=proxy,
+                  shared_batches=max(cutoffs[1]), shared_slack_ns=min(shared_slack),
                   no_return_batches=max(cutoffs[0]), repeated_return_batches=max(cutoffs[3]),
                   ordinary_return_ns=min(immediate), temporary_surcharge_ns=min(temporary),
                   one_return_split_ns=min(split), one_return_burst_ns=min(burst),
@@ -293,6 +324,7 @@ def verify():
     check(result == dict(panels=20, ready_advantage_ns=38_503_760,
                          window_lower_ns=26_238, window_upper_ns=38_198,
                          launch_proxy_ns=33_400,
+                         shared_batches=129_807, shared_slack_ns=1_846_127_740,
                          no_return_batches=129_807, repeated_return_batches=24_562,
                          ordinary_return_ns=1_198_663_220, temporary_surcharge_ns=1_198_690_260,
                          one_return_split_ns=976_777_023, one_return_burst_ns=1_198_690_260,

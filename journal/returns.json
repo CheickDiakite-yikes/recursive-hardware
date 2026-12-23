@@ -33,6 +33,11 @@
           "before_ns": -28820,
           "first": 16901
         },
+        "shared": {
+          "after_ns": 10521,
+          "before_ns": -36599,
+          "first": 109352
+        },
         "without": {
           "after_ns": 10521,
           "before_ns": -36599,
@@ -66,6 +71,10 @@
         }
       ],
       "regret_ns": "1453934268558906420/1452101753",
+      "shared": {
+        "delta3_ns": 10008225160,
+        "slack_ns": 8361466041
+      },
       "without_ns": [
         1559649540,
         -2796655719
@@ -85,6 +94,11 @@
           "after_ns": 18300,
           "before_ns": -28820,
           "first": 24363
+        },
+        "shared": {
+          "after_ns": 15420,
+          "before_ns": -31700,
+          "first": 129807
         },
         "without": {
           "after_ns": 15420,
@@ -119,6 +133,10 @@
         }
       ],
       "regret_ns": "113570580575646050/124213263",
+      "shared": {
+        "delta3_ns": 9055757195,
+        "slack_ns": 8822625425
+      },
       "without_ns": [
         1208040100,
         -3760490420
@@ -138,6 +156,11 @@
           "after_ns": 18300,
           "before_ns": -28820,
           "first": 24562
+        },
+        "shared": {
+          "after_ns": 44300,
+          "before_ns": -2820,
+          "first": 126794
         },
         "without": {
           "after_ns": 44300,
@@ -172,6 +195,10 @@
         }
       ],
       "regret_ns": "21686748261506578/24085761",
+      "shared": {
+        "delta3_ns": 8908284240,
+        "slack_ns": 9140164260
+      },
       "without_ns": [
         1198663220,
         -3618488980
@@ -191,6 +218,11 @@
           "after_ns": 18300,
           "before_ns": -28820,
           "first": 15996
+        },
+        "shared": {
+          "after_ns": 2860,
+          "before_ns": -44260,
+          "first": 109689
         },
         "without": {
           "after_ns": 2860,
@@ -225,6 +257,10 @@
         }
       ],
       "regret_ns": "112662951661056370/110370899",
+      "shared": {
+        "delta3_ns": 7971989308,
+        "slack_ns": 10597674432
+      },
       "without_ns": [
         1602293140,
         -2812542820
@@ -244,6 +280,11 @@
           "after_ns": 18300,
           "before_ns": -28820,
           "first": 16355
+        },
+        "shared": {
+          "after_ns": 27805,
+          "before_ns": -19315,
+          "first": 113479
         },
         "without": {
           "after_ns": 27805,
@@ -278,6 +319,10 @@
         }
       ],
       "regret_ns": "316135037669975700/305098649",
+      "shared": {
+        "delta3_ns": 9023040332,
+        "slack_ns": 9251572553
+      },
       "without_ns": [
         1585377060,
         -2991102675
@@ -297,6 +342,11 @@
           "after_ns": 4798,
           "before_ns": -43642,
           "first": 13293
+        },
+        "shared": {
+          "after_ns": 21002,
+          "before_ns": -27438,
+          "first": 93119
         },
         "without": {
           "after_ns": 21002,
@@ -331,6 +381,10 @@
         }
       ],
       "regret_ns": "928462159158740801/966690399",
+      "shared": {
+        "delta3_ns": 13989433945,
+        "slack_ns": 4584285759
+      },
       "without_ns": [
         1778098238,
         -2088663358
@@ -350,6 +404,11 @@
           "after_ns": 35860,
           "before_ns": -12580,
           "first": 14418
+        },
+        "shared": {
+          "after_ns": 6820,
+          "before_ns": -41620,
+          "first": 97152
         },
         "without": {
           "after_ns": 6820,
@@ -384,6 +443,10 @@
         }
       ],
       "regret_ns": "98421072386321450/100191759",
+      "shared": {
+        "delta3_ns": 13870240086,
+        "slack_ns": 4577903174
+      },
       "without_ns": [
         1723634300,
         -2284036060
@@ -403,6 +466,11 @@
           "after_ns": 35860,
           "before_ns": -12580,
           "first": 12778
+        },
+        "shared": {
+          "after_ns": 42300,
+          "before_ns": -6140,
+          "first": 106453
         },
         "without": {
           "after_ns": 42300,
@@ -437,6 +505,10 @@
         }
       ],
       "regret_ns": "123264625268085450/113440423",
+      "shared": {
+        "delta3_ns": 15821652903,
+        "slack_ns": 1846127740
+      },
       "without_ns": [
         1803075900,
         -2734541020
@@ -456,6 +528,11 @@
           "after_ns": 35860,
           "before_ns": -12580,
           "first": 10291
+        },
+        "shared": {
+          "after_ns": 35500,
+          "before_ns": -12940,
+          "first": 84864
         },
         "without": {
           "after_ns": 35500,
@@ -490,6 +567,10 @@
         }
       ],
       "regret_ns": "81210997330403970/90308071",
+      "shared": {
+        "delta3_ns": 14530941898,
+        "slack_ns": 4227735922
+      },
       "without_ns": [
         1923546180,
         -1688776660
@@ -509,6 +590,11 @@
           "after_ns": 35860,
           "before_ns": -12580,
           "first": 10218
+        },
+        "shared": {
+          "after_ns": 2183,
+          "before_ns": -46257,
+          "first": 88412
         },
         "without": {
           "after_ns": 2183,
@@ -543,6 +629,10 @@
         }
       ],
       "regret_ns": "3585674045479483100/3787757397",
+      "shared": {
+        "delta3_ns": 14783538849,
+        "slack_ns": 3767293054
+      },
       "without_ns": [
         1927082300,
         -1860675097
@@ -562,6 +652,11 @@
           "after_ns": 7500,
           "before_ns": -39620,
           "first": 16900
+        },
+        "shared": {
+          "after_ns": 46841,
+          "before_ns": -279,
+          "first": 109352
         },
         "without": {
           "after_ns": 46841,
@@ -596,6 +691,10 @@
         }
       ],
       "regret_ns": "623121312380583660/622329397",
+      "shared": {
+        "delta3_ns": 10008225160,
+        "slack_ns": 8361502001
+      },
       "without_ns": [
         1559686380,
         -2796619399
@@ -615,6 +714,11 @@
           "after_ns": 7500,
           "before_ns": -39620,
           "first": 24362
+        },
+        "shared": {
+          "after_ns": 4620,
+          "before_ns": -42500,
+          "first": 129806
         },
         "without": {
           "after_ns": 4620,
@@ -649,6 +753,10 @@
         }
       ],
       "regret_ns": "56786473526730675/62106638",
+      "shared": {
+        "delta3_ns": 9055757195,
+        "slack_ns": 8822661385
+      },
       "without_ns": [
         1208076940,
         -3760454100
@@ -668,6 +776,11 @@
           "after_ns": 7500,
           "before_ns": -39620,
           "first": 24561
+        },
+        "shared": {
+          "after_ns": 33500,
+          "before_ns": -13620,
+          "first": 126793
         },
         "without": {
           "after_ns": 33500,
@@ -702,6 +815,10 @@
         }
       ],
       "regret_ns": "54217992758114495/60214409",
+      "shared": {
+        "delta3_ns": 8908284240,
+        "slack_ns": 9140200220
+      },
       "without_ns": [
         1198700060,
         -3618452660
@@ -721,6 +838,11 @@
           "after_ns": 7500,
           "before_ns": -39620,
           "first": 15995
+        },
+        "shared": {
+          "after_ns": 39180,
+          "before_ns": -7940,
+          "first": 109689
         },
         "without": {
           "after_ns": 39180,
@@ -755,6 +877,10 @@
         }
       ],
       "regret_ns": "56332043548685875/55185456",
+      "shared": {
+        "delta3_ns": 7971989308,
+        "slack_ns": 10597710392
+      },
       "without_ns": [
         1602329980,
         -2812506500
@@ -774,6 +900,11 @@
           "after_ns": 7500,
           "before_ns": -39620,
           "first": 16354
+        },
+        "shared": {
+          "after_ns": 17005,
+          "before_ns": -30115,
+          "first": 113478
         },
         "without": {
           "after_ns": 17005,
@@ -808,6 +939,10 @@
         }
       ],
       "regret_ns": "948415635007866900/915296051",
+      "shared": {
+        "delta3_ns": 9023040332,
+        "slack_ns": 9251608513
+      },
       "without_ns": [
         1585413900,
         -2991066355
@@ -827,6 +962,11 @@
           "after_ns": 41278,
           "before_ns": -7162,
           "first": 13293
+        },
+        "shared": {
+          "after_ns": 9042,
+          "before_ns": -39398,
+          "first": 93118
         },
         "without": {
           "after_ns": 9042,
@@ -861,6 +1001,10 @@
         }
       ],
       "regret_ns": "928465262701431741/966690529",
+      "shared": {
+        "delta3_ns": 13989433945,
+        "slack_ns": 4584321719
+      },
       "without_ns": [
         1778135238,
         -2088626878
@@ -880,6 +1024,11 @@
           "after_ns": 23900,
           "before_ns": -24540,
           "first": 14417
+        },
+        "shared": {
+          "after_ns": 43300,
+          "before_ns": -5140,
+          "first": 97152
         },
         "without": {
           "after_ns": 43300,
@@ -914,6 +1063,10 @@
         }
       ],
       "regret_ns": "49210806565725675/50095886",
+      "shared": {
+        "delta3_ns": 13870240086,
+        "slack_ns": 4577939134
+      },
       "without_ns": [
         1723671300,
         -2283999580
@@ -933,6 +1086,11 @@
           "after_ns": 23900,
           "before_ns": -24540,
           "first": 12777
+        },
+        "shared": {
+          "after_ns": 30340,
+          "before_ns": -18100,
+          "first": 106452
         },
         "without": {
           "after_ns": 30340,
@@ -967,6 +1125,10 @@
         }
       ],
       "regret_ns": "61632755139782075/56720218",
+      "shared": {
+        "delta3_ns": 15821652903,
+        "slack_ns": 1846163700
+      },
       "without_ns": [
         1803112900,
         -2734504540
@@ -986,6 +1148,11 @@
           "after_ns": 23900,
           "before_ns": -24540,
           "first": 10290
+        },
+        "shared": {
+          "after_ns": 23540,
+          "before_ns": -24900,
+          "first": 84863
         },
         "without": {
           "after_ns": 23540,
@@ -1020,6 +1187,10 @@
         }
       ],
       "regret_ns": "40605402570477155/45154042",
+      "shared": {
+        "delta3_ns": 14530941898,
+        "slack_ns": 4227771882
+      },
       "without_ns": [
         1923583180,
         -1688740180
@@ -1039,6 +1210,11 @@
           "after_ns": 23900,
           "before_ns": -24540,
           "first": 10217
+        },
+        "shared": {
+          "after_ns": 38663,
+          "before_ns": -9777,
+          "first": 88412
         },
         "without": {
           "after_ns": 38663,
@@ -1073,6 +1249,10 @@
         }
       ],
       "regret_ns": "3585672589146008100/3787757917",
+      "shared": {
+        "delta3_ns": 14783538849,
+        "slack_ns": 3767329014
+      },
       "without_ns": [
         1927119300,
         -1860638617
@@ -1094,9 +1274,11 @@
     "guaranteed_build_from": {
       "each_gap": 24562,
       "proxy": 24562,
+      "shared": 129807,
       "without": 129807
     },
     "ordinary_return_ns": 1198663220,
+    "shared_slack_ns": 1846127740,
     "split_wait_ns": 976777023,
     "surcharge_tie_ns": 1198690260,
     "without_regret_ns": [

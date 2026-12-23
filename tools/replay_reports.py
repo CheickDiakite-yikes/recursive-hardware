@@ -66,10 +66,14 @@ def main():
     parser.add_argument('directory', type=Path)
     parser.add_argument('--only', nargs='+', choices=TARGETS)
     parser.add_argument('--timeout', type=int, default=420)
+    parser.add_argument('--rebuild-full', action='store_true',
+                        help='also rebuild the full paper and require byte equality (set REPORT_PY)')
     args = parser.parse_args()
     names = args.only or list(TARGETS)
     if len(set(names)) != len(names) or args.timeout <= 0:
         parser.error('use unique reports and a positive per-report timeout')
+    if args.rebuild_full and 'successor-full' not in names:
+        parser.error('--rebuild-full needs successor-full')
     out = args.directory.resolve()
     out.mkdir(parents=True, exist_ok=False)
     head = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
@@ -84,9 +88,12 @@ def main():
             paper = work/'output/pdf'/(name+'.pdf')
             initial = digest(paper)
             start = time.monotonic()
-            status = check(work, log, TARGETS[name], args.timeout)
+            targets = list(TARGETS[name])
+            if args.rebuild_full and name=='successor-full':
+                targets.append('successor-paper')
+            status = check(work, log, targets, args.timeout)
             elapsed = round(time.monotonic()-start, 3)
-            rows[name] = dict(targets=TARGETS[name], exit=status, seconds=elapsed,
+            rows[name] = dict(targets=targets, exit=status, seconds=elapsed,
                               pdf_sha256=initial, unchanged=digest(paper)==initial,
                               log_sha256=digest(log))
             receipt = dict(commit=head, records=rows,

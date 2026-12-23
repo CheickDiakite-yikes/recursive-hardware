@@ -5,15 +5,16 @@ on the desk. Would knowing the size and timing of the next delivery
 change whether we should build a circuit now?
 
 For the four-round job, we can answer that question **without listing
-every possible delivery**. We prove that two deliveries give the largest
-and smallest possible advantage of building now. Both have a million
-extra batches left to read. One puts them all after the second decision,
-the other after the third. These are mathematical witnesses. We did
+every possible delivery**. At most three deliveries suffice to find the largest
+and smallest possible advantage of building now. Each has a million
+extra batches left to read. Put them all after the second decision,
+all after the third, or split them evenly. These are mathematical witnesses. We did
 not run either queue on a board.
 
 | Temporary return to the programmable processor | First queue that makes building strictly best for every later queue in all 20 comparisons |
 |---|---:|
 | Never | 129,807 batches |
+| Once for the whole job, any nonnegative surcharge | 129,807 batches |
 | Available before each later build, transfer and RAM load charged | 24,562 batches |
 
 These are inclusive cutoffs for the recorded costs. Each batch has 32
@@ -126,7 +127,8 @@ The difference of minima is at least min(L,J) since Jᵧ ≥ J.
 
 For the upper bound, when δ(y) = Δ the paired differences are L and J
 and the conclusion follows immediately. Otherwise y ≤ floor(B₂/u)
-because P has not reached its full overlap credit. The wait path that
+because δ(y) < Δ implies yv < Rₚ. Indeed Rₚ ≤ B₂v/u since
+max(0, v+r−u) ≤ rv/u. The wait path that
 skips build 2 can choose the same last device as the path that builds
 it, has a cheaper fixed bill, and can serve at least as fast in the
 third break. Hence W₂ − W₀ ≥ B₂ − yu ≥ 0. Also
@@ -139,7 +141,8 @@ The overall margin is at most max(L,J).
 
 At y=0 and z=1,000,000 the best pair is PPP3 and P1P3. At y=1,000,000
 and z=0 it is PP2P and P12P. Both programs and all prices passed direct
-checks. The first pair has no useful temporary return. In the second
+checks. The first pair has no useful temporary return and already wins within
+each action at h=0. Making returns dearer cannot displace it. In the second
 case P12P wins among first builders even when the extra return is
 forbidden, and allowing it can only improve that class. The last queue
 is empty so no other return can help. Changing x adds the same amount
@@ -160,7 +163,7 @@ common threshold. The witnesses demonstrate necessity as well as sufficiency.
 | Return in each gap, h=0 | Optical 3, longer | 24,561 at −22,460 ns | 24,562 at +24,660 ns |
 
 At x=50,000 and h=0 the smallest advantage is 1.198663220 s. The
-first tie as h increases occurs at **1.198690260 s** of additional cost
+first tie between actions as h increases occurs at **1.198690260 s** of additional cost
 per temporary return, beyond the transfer and RAM load. Above that,
 at least one table has opposite answers for two allocations.
 J decreases as h rises to Δ−f and then stays flat. Beyond that
@@ -175,7 +178,7 @@ At x=50,000 even this optimal lottery loses between 0.899 and 1.087 s
 across the tables. This prices missing information about the first
 decision only. It does not assume random arrivals.
 
-### A single return for the entire job breaks the proof
+### A single return changes which deliveries matter
 
 In PP23 a return is available when building circuit 3. In P123 the
 controller might have spent it while building circuit 2. The cancellation
@@ -187,6 +190,41 @@ have equal current and total work. Each winner is unique in every table.
 |---:|---:|---|---:|
 | 200,000 | 0 | P12P, build now | 1.198690260 s |
 | 100,000 | 100,000 | PP23, wait | 0.976777023 s |
+
+**Exact result for a shared allowance.** Write J∞ = D + c − Δ.
+With at most one temporary return the smallest possible margin is
+min(L,J∞) and the largest is max(L,J). These are attainable even with
+the later total fixed at one million. In particular the guaranteed
+first queue is identical to the no-return case for every h ≥ 0.
+
+For the upper bound, a plan that waits can use at most one temporary
+return anyway. It still has P when the second build starts. Giving the
+first builder two returns can only increase its advantage. The preceding
+upper bound applies, and its two witnesses use at most one useful return
+each. For the lower bound match the best waiting plan's last two devices.
+The builder reserves its return for the last break and can therefore
+copy any service choice there. It loses at most Δ in the second break.
+The margin is at least L if the matched plan skips the second build,
+and at least J∞ otherwise.
+
+The all-late witness still attains L. To attain J∞ set y = z = 500,000.
+PP23 and P123 win within their respective actions. Among the 13 plans
+starting on P, even denying these two any temporary return and allowing
+each rival one at h=0 leaves a gap of at least 1,846,127,740 ns in
+all tables. As before, changing x shifts each class uniformly. The
+21 other starts are dominated **at equal prices**, as proved above.
+Both breaks have enough work to use the full overlap credit. Define
+Δ₃ = R(u₃,v₃,B₃) − R(w₃,v₃,B₃), where w₃ is circuit 2's service time
+and u₃ is P's. Both calculations check Δ₃ > Δ in every table.
+Therefore the best saving from the single return for **both** plans
+is max(0, Δ₃ − f − h). It cancels from the margin, leaving J∞.
+
+Our first check incorrectly required the price disadvantage test to
+hold even against a copy of the same plan that starts on device 0.
+That stronger test failed. The proof only uses equal-price dominance
+to reduce the 34 plans to 13, then uses the disadvantage test on those
+13. The second calculator also checks the witnesses over all 34 at
+equal prices. This extension followed the initial analysis.
 
 ### A narrow cancellation we would not design around
 
