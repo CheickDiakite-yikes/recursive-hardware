@@ -519,3 +519,7 @@ eighth-review:
 
 eighth-audit: eighth eighth-test eighth-optimum eighth-review
 	python3 -B -m eighth.audit
+
+.PHONY: storage
+storage:
+	python3 -B tools/run_budget.py
