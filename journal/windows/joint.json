@@ -1,0 +1,74 @@
+{
+  "earlier": {
+    "q_max_ns": 599331611,
+    "rows": [
+      {
+        "margin_ns": 1198663220,
+        "percent": 100,
+        "table": "A3-2",
+        "with_200ms_ns": 798663220
+      },
+      {
+        "margin_ns": 1038089314,
+        "percent": 99,
+        "table": "A3-2",
+        "with_200ms_ns": 638089314
+      },
+      {
+        "margin_ns": 716967754,
+        "percent": 97,
+        "table": "A3-2",
+        "with_200ms_ns": 316967754
+      },
+      {
+        "margin_ns": 395840810,
+        "percent": 95,
+        "table": "A3-2",
+        "with_200ms_ns": -4159190
+      },
+      {
+        "margin_ns": 74692998,
+        "percent": 93,
+        "table": "A3-2",
+        "with_200ms_ns": -325307002
+      }
+    ],
+    "tables": 20
+  },
+  "new": {
+    "q_max_ns": 586443791,
+    "rows": [
+      {
+        "margin_ns": 1172887580,
+        "percent": 100,
+        "table": "A3-10",
+        "with_200ms_ns": 772887580
+      },
+      {
+        "margin_ns": 1012091914,
+        "percent": 99,
+        "table": "A3-10",
+        "with_200ms_ns": 612091914
+      },
+      {
+        "margin_ns": 690525874,
+        "percent": 97,
+        "table": "A3-10",
+        "with_200ms_ns": 290525874
+      },
+      {
+        "margin_ns": 368955410,
+        "percent": 95,
+        "table": "A3-10",
+        "with_200ms_ns": -31044590
+      },
+      {
+        "margin_ns": 47364078,
+        "percent": 93,
+        "table": "A3-10",
+        "with_200ms_ns": -352635922
+      }
+    ],
+    "tables": 120
+  }
+}

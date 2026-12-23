@@ -543,6 +543,8 @@ windows:
 	python3 -B -m journal.windows.partial
 	python3 -B -m journal.windows.box
 	python3 -B -m journal.windows.pressure
+	python3 -B -m journal.windows.joint
+	python3 -B -m unittest discover -s tests -p 'test_joint.py' -v
 	python3 -B -m unittest discover -s tests -p 'test_windows.py' -v
 	python3 -B -m unittest discover -s tests -p 'test_partial.py' -v
 	python3 -B -m unittest discover -s tests -p 'test_price_box.py' -v

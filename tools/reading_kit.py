@@ -54,6 +54,11 @@ def contents(head):
                            stderr=subprocess.DEVNULL).returncode==0
     files = {f:subprocess.check_output(['git','show',head+':'+f])
              for f in FILES + (WINDOWS if current else []) + ['output/pdf/'+k+'.pdf' for k in TARGETS]}
+    joint='journal/windows/JOINT.md' in subprocess.check_output(
+        ['git','ls-tree','--name-only','-r',head,'journal/windows/JOINT.md'],text=True)
+    if joint:
+        for f in ['journal/windows/'+x for x in ('JOINT.md','joint.py','joint.json')]+['tests/test_joint.py']:
+            files[f]=subprocess.check_output(['git','show',head+':'+f])
     for name,raw in files.items():
         if not name.endswith('.md'):
             continue
@@ -69,7 +74,7 @@ def contents(head):
     check=CHECK
     if current:
         checks="".join(f"'journal.windows.{m}',\n               "
-                       for m in ('decision','partial','box','pressure'))
+                       for m in ['decision','partial','box','pressure']+(['joint'] if joint else []))
         check=check.replace("'unittest",checks+"'unittest")
     files['check.py']=check.encode()
     files['START HERE.txt']=f"""Can a processor help design its own successor?
@@ -103,7 +108,8 @@ the original commands, see
         guide=files['START HERE.txt'].decode()
         guide=guide[:guide.index('They share data.')]+"""They share data. The full paper includes the follow-up on new drawings.
 
-Open flagship/delivery.html locally. Select New drawings, then Optical 3 · Set 1. Keep
+Open flagship/delivery.html locally. Select New drawings and open
+See each comparison. Find Optical 3 · Set 1 for the page 25 example. Keep
 50,000 batches now and 100,000 at each later break. Compare zero, one
 and two temporary returns. Page 25 explains why the winner changes twice.
 Pages 26 to 28 show where the result breaks. See journal/windows/README.md

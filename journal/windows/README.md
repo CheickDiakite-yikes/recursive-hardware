@@ -13,7 +13,7 @@ which first decision benefited more.**
 
 [Try the experiment](../../flagship/delivery.html) · [Plan](PLAN.md) ·
 [Prices by schedule](decision.json) · [Stress tests](pressure.json) ·
-[Partial overlap proof](PARTIAL.md) · [Continuous price ranges](BOX.md)
+[Two simultaneous delays](JOINT.md) · [Partial overlap proof](PARTIAL.md) · [Continuous price ranges](BOX.md)
 
 ## A worked example
 
