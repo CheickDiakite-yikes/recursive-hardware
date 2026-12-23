@@ -27,22 +27,24 @@ footer{font-size:.85rem;color:#455f71;margin-top:18px}
 @media(max-width:720px){.controls,.plot{grid-template-columns:100%;gap:9px}main{padding:22px 5%}h1{font-size:2.05rem}.result{padding:20px}table{font-size:.8rem}.pair{grid-template-columns:100%;gap:0}.result{grid-row:1}}
 </style>
 <main>
-<header>Recursive hardware &nbsp; / &nbsp; The delivery experiment &nbsp; · &nbsp; pp. 20–24</header>
+<header>Recursive hardware &nbsp; / &nbsp; The delivery experiment &nbsp; · &nbsp; pp. 20–28</header>
 <h1>Should we build a circuit today?</h1>
 <p class="intro">A processor reads handwriting and learns a rule after each round. Wiring in the first rule can save time now. When it learns a second rule, the old wiring will need help from slower software. Would you build now or wait?</p>
-<p>Start with a programmable processor. Each batch contains 32 drawings. Compare one delivery with two equal deliveries. The amount of work stays the same. Then allow a second temporary return to the programmable processor.</p>
+<p>Start with a programmable processor. Each batch contains 32 drawings. Keep the work fixed. Allow zero, one and then two temporary returns to that processor during construction. Watch the best first decision change twice.</p>
 <div class="buttons">
-<button id="one">One delivery</button><button id="split">Split in half</button><button id="twice">Split, two returns</button><button id="edge">A close call</button>
+<button id="none">No returns</button><button id="split">One return</button><button id="twice">Two returns</button><button id="one">One delivery</button><button id="edge">A close call</button>
 </div>
 <div class="controls">
 <section><div class="tag">Choose the workload</div>
+<label>Timing evidence<select id="series"><option value="earlier">Earlier study · 20 cost tables</option><option value="new">New drawings · 120 comparisons</option></select></label>
 <label>Extra batches waiting now<input id="x" type="number" min="0" max="1000000" value="50000" required></label>
-<div class="pair"><label>After lesson 2<input id="y" type="number" min="0" max="1000000" value="200000" required></label>
-<label>After lesson 3<input id="z" type="number" min="0" max="1000000" value="0" required></label></div>
+<div class="pair"><label>After lesson 2<input id="y" type="number" min="0" max="1000000" value="100000" required></label>
+<label>After lesson 3<input id="z" type="number" min="0" max="1000000" value="100000" required></label></div>
 <label>Temporary returns during construction<select id="budget">
 <option value="0">None</option><option value="1" selected>One for the entire job</option><option value="2">One at each later build</option>
 </select></label>
-<label>Extra delay per return in nanoseconds<input id="h" type="number" min="0" max="2000000000" value="0" required></label>
+<label>Charge extra delay on<select id="rule"><option value="temporary">Temporary returns only</option><option value="every">Every change of circuit</option></select></label>
+<label>Extra delay per change in nanoseconds<input id="h" type="number" min="0" max="2000000000" value="0" required></label>
 <p class="note">Each return already costs 17,544,120 nanoseconds to transfer the file and load memory. Try an extra 33,400 in the close call. We estimated that delay from an ordinary start.</p>
 </section>
 <section class="result" aria-live="polite" aria-atomic="true">
@@ -52,8 +54,8 @@ footer{font-size:.85rem;color:#455f71;margin-top:18px}
 <p class="note" style="color:#d9e4f3" id="axis"></p>
 </section>
 </div>
-<details><summary>See all 20 comparisons</summary>
-<p>Each row uses one set of build times, one set of lessons and one program. A positive difference means building now saves time. The five timing sets for each reader are reused across the two programs.</p>
+<details><summary>See each comparison</summary>
+<p>Each row uses one set of build times, one set of lessons and one program. A positive difference means building now saves time. The earlier data reuse five timing sets across two programs. The new data reuse them across twelve sets of drawings with the original program.</p>
 <table><thead><tr><th scope="col">Cost table</th><th scope="col">Wait minus build in seconds</th></tr></thead><tbody id="rows"></tbody></table></details>
 <div class="plot">
 <section><h3>Why the answer can change</h3><p>During construction the programmable processor can immediately use a new rule. A machine with older wiring can temporarily reload the programmable design. If there is only one chance to do this, saving it for the last build can be worth more.</p></section>
@@ -82,6 +84,7 @@ function margin(t,q,budget,h){
       cost+=value;
       if(b && old!=='P')savings.push(Math.max(0,value-service(q[g-1],t.rate[g+'P'],v,b)-data.fee-h));
     }
+    if(byId('rule').value==='every')for(let g=1;g<=3;g++)if(p[g-1]!==p[g])cost+=h;
     cost-=savings.sort((a,b)=>b-a).slice(0,budget).reduce((a,b)=>a+b,0);
     if(!Number.isSafeInteger(cost))throw Error('Out of bounds');
     if(p[1]==='1')build=Math.min(build,cost);else wait=Math.min(wait,cost);
@@ -90,24 +93,25 @@ function margin(t,q,budget,h){
 }
 function show(){
   const [x,y,z,b,h]=fields.map(i=>Number(i.value)), q=[x,y,z];
-  byId('h').disabled=b===0;
+  const every=byId('rule').value==='every', tables=data[byId('series').value], count=tables.length;
+  byId('h').disabled=b===0&&!every;
   byId('plot').replaceChildren();byId('rows').replaceChildren();byId('axis').textContent='';
   if(fields.some(i=>!i.checkValidity())){
     byId('result').textContent='Check the numbers';
     byId('explain').textContent='Use whole batches between 0 and 1,000,000. Extra delay can be 0 to 2,000,000,000 nanoseconds.';
     return;
   }
-  const values=data.tables.map(t=>margin(t,q,b,b===0?0:h));
+  const values=tables.map(t=>margin(t,q,b,b===0&&!every?0:h));
   const yes=values.filter(v=>v>0).length,no=values.filter(v=>v<0).length;
-  byId('result').textContent=yes===20?'Build now':no===20?'Wait':yes+no===0?'A tie':'The answer varies';
+  byId('result').textContent=yes===count?'Build now':no===count?'Wait':yes+no===0?'A tie':'The answer varies';
   const min=Math.min(...values.map(Math.abs));
   const amount=min>=1000000?(Math.floor(min/1000000)/1000).toFixed(3)+' seconds':integer(min)+' nanoseconds';
-  byId('explain').textContent=yes===20||no===20?
-    'All 20 cost tables agree. Choosing the other action adds at least '+amount+' to this job.':
-    yes+' favor building now, '+no+' favor waiting and '+(20-yes-no)+' give a tie. See the individual comparisons below.';
+  byId('explain').textContent=yes===count||no===count?
+    'All '+count+' cost tables agree. Choosing the other action adds at least '+amount+' to this job.':
+    yes+' favor building now, '+no+' favor waiting and '+(count-yes-no)+' give a tie. See the individual comparisons below.';
   for(let i=0;i<values.length;i++){
     const row=byId('rows').insertRow();
-    row.insertCell().textContent=data.tables[i].name;
+    row.insertCell().textContent=tables[i].name;
     row.insertCell().textContent=(values[i]/1e9).toFixed(9);
   }
   const scale=Math.max(...q,200000);
@@ -118,9 +122,9 @@ function show(){
   byId('axis').textContent=integer(x+y+z)+' extra batches in total. Each bar runs from 0 to '+integer(scale)+' batches.';
 }
 function setJob(values){fields.forEach((f,i)=>f.value=values[i]);show()}
-for(const [id,job] of Object.entries({one:[50000,200000,0,1,0],split:[50000,100000,100000,1,0],twice:[50000,100000,100000,2,0],edge:[24561,100000,0,2,0]})){
+for(const [id,job] of Object.entries({none:[50000,100000,100000,0,0],one:[50000,200000,0,1,0],split:[50000,100000,100000,1,0],twice:[50000,100000,100000,2,0],edge:[24561,100000,0,2,0]})){
   byId(id).onclick=()=>setJob(job);
 }
-fields.forEach(f=>f.addEventListener('input',show));
+[...fields,byId('series'),byId('rule')].forEach(f=>f.addEventListener('input',show));
 show();
 </script></html>

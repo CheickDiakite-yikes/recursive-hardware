@@ -536,3 +536,16 @@ cut-bound:
 	python3 -B -m unittest discover -s tests -p 'test_cut_bound.py' -v
 report-replay:
 	python3 -B tools/replay_reports.py tmp/checked-$$(date +%s)-$$$$
+
+.PHONY: windows windows-traces
+windows:
+	python3 -B -m journal.windows.decision
+	python3 -B -m journal.windows.partial
+	python3 -B -m journal.windows.box
+	python3 -B -m journal.windows.pressure
+	python3 -B -m unittest discover -s tests -p 'test_windows.py' -v
+	python3 -B -m unittest discover -s tests -p 'test_partial.py' -v
+	python3 -B -m unittest discover -s tests -p 'test_price_box.py' -v
+
+windows-traces: windows
+	python3 -B -m journal.windows.study

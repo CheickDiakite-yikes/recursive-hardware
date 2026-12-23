@@ -397,3 +397,38 @@ The strongest alternative explanation remains scheduling under switching
 costs. No design has to invent anything to exhibit that effect. The
 [fixed-input comparison](../journal/RETURN.md) deliberately prices it
 separately from the saved-state test of successor discovery.
+
+## 23 December 2026 UTC · What changes when a second return is allowed?
+
+We searched for “configuration prefetch FPGA scheduling reconfiguration
+overlap switching costs reuse”, “FPGA ski rental online reconfiguration
+scheduling” and “可重构 动态重构 预取 调度 重构开销”. We checked the following
+primary texts for scope. No comparison uses their reported speeds.
+
+* [Configuration Prefetch for Single Context Reconfigurable Coprocessors,
+  sections 2–3](https://www.cecs.uci.edu/~papers/compendium94-03/papers/1998/fpga98/pdffiles/03_3.pdf)
+  already considers the cost of displacing a configuration the machine
+  may need again. It overlaps configuration with other computation using
+  a host and reconfigurable coprocessor. Here file production can overlap
+  reading, while loading a file blocks it.
+* [Lifa, Eles and Peng, Execution Time Minimization Based on
+  Hardware/Software Partitioning and Speculative Prefetch, abstract and
+  introduction](https://www.ida.liu.se/labs/eslab/publications/pap/db/adrli_TR_CIS12.pdf#page=3)
+  design speculative prefetch and software placement together for
+  expected time. Our comparisons give both sides full future information
+  after fixing the first action. Their objective is different.
+* [Chen Zhi, 可重构计算的任务在线调度与放置策略研究,
+  Hunan University, Chinese abstract](https://esnl.hnu.edu.cn/info/1052/1151.htm)
+  studies scheduling and placement with limited concurrency. The available
+  abstract discusses balancing overhead against total work time. We did
+  not evaluate its implementation or obtain code from this record.
+
+The strongest objection is that an optimizer can change its first choice
+when a resource cap changes. That is ordinary constrained optimization.
+Our [additional result](../journal/windows/README.md) identifies exactly
+which lost service time determines a decision under three allowances in
+one four-round model, supplies a test on previously untimed handwriting,
+and exhibits a failure when the budget counts all changes. Its proof
+uses the specific ordering of service and fixed costs in these tables.
+We make no claim to have discovered switching costs, prefetch, or the
+first instance of a nonmonotone optimal action.

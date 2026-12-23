@@ -42,7 +42,20 @@ const {chromium}=require('playwright');
       return Array.from(document.querySelectorAll('#rows tr'),row=>Math.round(Number(row.cells[1].textContent)*1e9));
     }),cases);
     for(let i=0;i<cases.length;i++)assert.deepEqual(display[i],cases[i][1],String(cases[i][0]));
+    const extra=JSON.parse(execFileSync('python3',['-B','-m','flagship.delivery','--extra']));
+    const actual=await p.evaluate(extra=>extra.map(([name,rule,job])=>{
+      byId('series').value=name;
+      byId('rule').value=rule;
+      setJob(job);
+      return Array.from(document.querySelectorAll('#rows tr'),row=>Math.round(Number(row.cells[1].textContent)*1e9));
+    }),extra);
+    for(let i=0;i<extra.length;i++)assert.deepEqual(actual[i],extra[i][3],String(extra[i][2]));
+    for(const [id,title] of [['none','Build now'],['split','Wait'],['twice','Build now']]){
+      await p.click('#'+id);
+      assert.equal(await p.innerText('#result'),title);
+      await fits();
+    }
     assert.deepEqual(errors,[]);
-    console.log('Verified',cases.length*20,'individual time differences, all presets, invalid input and four screen widths.');
+    console.log('Verified',cases.length*20+actual.flat().length,'individual time differences, all presets, invalid input and four screen widths.');
   }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
