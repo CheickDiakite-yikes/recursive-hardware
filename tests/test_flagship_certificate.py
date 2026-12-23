@@ -16,6 +16,18 @@ class CertificateTests(unittest.TestCase):
             proportional_start=1_791_520, proportional_goal=1_791_040,
             crossings_min=14, peak_loss_min=391, proportional_loss_min=145))
 
+    def test_full_order_needs_the_other_words(self):
+        primary, spare = c.prices(self.large['edges'], False)
+        self.assertEqual((len(primary), len(spare)), (1440, 640))
+        self.assertEqual(set(spare.values()), {400})
+        self.assertEqual(sum(primary.values()), 767999)
+        self.assertEqual(3*sum(spare.values()), 768000)
+        self.assertEqual(3*sum(spare.values()) - sum(primary.values()), 1)
+        # Without the additional 640 words the starting box already
+        # prints every copy in a single press. Reject that truncated order.
+        with self.assertRaisesRegex(ValueError, "slot counts"):
+            c.bills(primary, {})
+
     def test_one_walk_missing(self):
         self.data['walk']['trace'] -= 1
         with self.assertRaisesRegex(ValueError, 'walk trace'):

@@ -10,15 +10,15 @@ from tools.record import require
 from .evidence import read, REPORTS
 from .figure import measurements
 
-PDF = 'output/pdf/successor.pdf'
+PDF = 'output/pdf/successor-full.pdf'
 
 
 def printed():
     raw = subprocess.check_output(['pdftotext', '-layout', PDF, '-'],timeout=20).decode()
     pages = [' '.join(p.split()) for p in raw.split('\f') if p.strip()]
-    require(len(pages)==28, 'page count')
+    require(len(pages)==36, 'page count')
     for i,p in enumerate(pages,1):
-        require(p.endswith(f'{i:02} / 28') and '�' not in p and len(p)>290,
+        require(p.endswith(f'{i:02} / 36') and '�' not in p and len(p)>290,
                 f'page numbering or text on {i}')
     return pages
 
@@ -182,7 +182,55 @@ def expected():
     require(len(margins)==63 and min(margins)>0,'second timing')
     vals[25] += [f'{min(margins):.3f} seconds','original programs','the new code']
     vals[26] += ['Wilson','Smallwood and Sondik','Censor-Hillel','Purohit']
-    return vals
+    # Keep the earlier study numbers above tied to their original release.
+    # Map them to the new pages and require evidence for each inserted page.
+    pages = {k+(k>=3)+5*(k>=16)+(k>=18)+(k>=22):v for k,v in vals.items()}
+    from .certificate import verify as verify_graph
+    from journal.verify import data as verify_journal
+    from ring.rules.oracle import cellword
+    from statistics import median
+    verify_journal()
+    require(cellword(216, 0b11)&1, "lamp pattern 011")
+    pages[3]=['simulated processor'.upper(), 'THE MAC', '0, 1, 1', 'Rule 216', '256 possible rules']
+    pages[10].extend([str(opt['pulse2']['test']['gain'])+' Optical', str(opt['pulse2']['test']['loss'])+' new'])
+    pages[17]=['34 different schedules','Pen Digits','32 drawings','128 labeled','choose four rules']
+    panels=record('journal/comparison.json')['cases']
+    tables=panels['pen_optical']['scenarios']
+    require(len(panels['pen_optical']['plans'])==34,'missing schedule')
+    saved=record('journal/decision.json')['savings']['pen_optical']
+    require(saved==[66662]*3,'wrong savings')
+    pages[18]=[n(saved[0]), f'{saved[0]/25000:.2f} milliseconds','390 simulation runs',
+               *[f'{median(b["costs"][path]["total_s"] for b in tables[mode]):.3f} s'
+                 for mode in ['cold','ready'] for path in ['0000','PPPP','0123']],
+               *[n(sum(panels['pen_optical']['plans'][path]['ticks'].values())) for path in ['PPPP','0123']]]
+    old=record('journal/intervals.json')['common']
+    revised=record('journal/robust.json')['cold_longer']
+    require(all(revised[k]==old[k]+3 for k in ['first','last']), 'price boundary')
+    bill=tables['cold'][0]['costs']
+    pages[19]=[n(old['first']),n(old['last']),'100,000 batches',
+               *[n(round(bill[k]['extra_us'][1]*25)) for k in ('0022','PPPP')],
+               *[f'{bill[k]["total_s"]+0.1*bill[k]["extra_us"][g]:.2f} s'
+                 for g in (1,2) for k in ('0022','PPPP','0003')]]
+    examples=record('journal/lookahead/results.json')['tests']
+    pages[20]=['50,000','100,000','Keep it','Build first','Build first two','Build all three']
+    for k,q0 in [('PP2P',[50000,100000,0]), ('P1P3',[50000,0,100000])]:
+        require(examples[k]['q']==q0, 'delivery timing')
+        pages[20].append(f"{examples[k]['tests']['overlap']['different_action_ns']//10**7/100:.2f} seconds")
+    pages[21]=['8,193','17,000 extra','99.5%','5 to 32 seconds','Build now Build now','Keep it Build now']
+    cert=verify_graph()
+    pages[24]=[n(cert[k]) for k in ['k','goal','start','peak_loss_min','crossings_min']]
+    pages[24].extend([n(cert['start']+cert['peak_loss_min']),'320 points','480 lines','lower bound',
+                      '2,080 DIFFERENT WORDS','640 other words', '800 pairs', '767,999', '768,000', '12.8'])
+    census=record('eighth/summary.json')
+    cases32=sum(census['32/'+str(k)]['total']['blocks'] for k in (7,8))
+    def obstacles(width):
+        return {key for prefix,items in census.items() if prefix.startswith(width)
+                for key,v in items.items() if key!='total' and v.get('one')}
+    require(not obstacles('32') and obstacles('64')=={'log2','multiplier','sin'}, 'circuit blocks')
+    pages[26]+=[n(cases32),'three designs','blocks of 64']
+    pages[29]=['40 timed builds', '300,000', '89 practice', '87 with it off', '286,470', n(cert['proportional_start']-cert['proportional_goal']),
+               n(cert['proportional_loss_min'])]
+    return pages
 
 
 def verify(pages,claims):
@@ -201,7 +249,7 @@ def links():
         if '/CheickDiakite-yikes/recursive-hardware/blob/' in url:
             rev,target=url.partition('/blob/')[2].split('/',1)
             require(re.fullmatch('[0-9a-f]{40}',rev) and Path(target).is_file(),url)
-            if p=='27' and target.endswith('.pdf'):
+            if p=='35' and target.endswith('.pdf') and target!='output/pdf/when.pdf':
                 index.append(Path(target).stem)
             checked+=1
     require(index==list(REPORTS),'report link order or missing report')
@@ -211,15 +259,16 @@ def links():
 if __name__=='__main__':
     pages=printed()
     claims=expected()
-    require(sorted(claims)==list(range(1,29)), 'coverage')
+    require(sorted(claims)==list(range(1,37)), 'coverage')
     verify(pages,claims)
     for p,words in claims.items():
-        altered=pages[:]
-        altered[p-1]=altered[p-1].replace(words[0],'incorrect')
-        try:
-            verify(altered,claims)
-        except ValueError:
-            continue
-        raise ValueError(f'altered page {p} escaped')
+        for word in words:
+            altered = pages[:]
+            altered[p-1] = altered[p-1].replace(word, 'incorrect')
+            try:
+                verify(altered, claims)
+            except ValueError:
+                continue
+            raise ValueError(f'altered text {word!r} on page {p} escaped')
     print(f'{sum(map(len,claims.values()))} text checks on {len(pages)} pages, '
-          f'{links()} repository links, one deliberate text change rejected per page')
+          f'{links()} repository links, a deletion test passed for every checked phrase')
