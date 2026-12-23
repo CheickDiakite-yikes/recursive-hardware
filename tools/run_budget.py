@@ -31,7 +31,7 @@ def main():
         totals[path] = size
         print(f'{size/1e9:8.3f} {count:9,d}  {path}')
     print(f'{free/1e9:.2f} GB available on the project volume.')
-    if sum(totals.get(p,0) for p in targets[:3]) >= 2_000_000_000 or free < 10_000_000_000:
+    if sum(totals.get(p,0) for p in targets[:3]) >= 4_000_000_000 or free < 10_000_000_000:
         print('Review completed runs before the next large job. See STORAGE.md.')
     print('Read only. No automatic uploads or deletions.')
 

@@ -9,7 +9,8 @@ Use a private Drive folder for **finished, immutable copies**.
 
 1. From the repository root run `make storage`. It reports file allocation,
    which can differ from actual free space on a volume with shared blocks.
-   The 2 GB scratch and 10 GB free-space reminders are advisory.
+   The 4 GB scratch and 10 GB free-space reminders are advisory. The
+   scratch threshold allows for about 2.5 GB of retained dependencies.
 2. Choose a fresh tag. Keep one large build active. Record the commit,
    inputs, time, hashes and failures. Keep the verifier's inputs too.
 3. After a release, group only completed runs. Check for open files, links,
