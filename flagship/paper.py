@@ -795,7 +795,7 @@ for i,(cmd,desc) in enumerate([('make successor windows-traces journal-audit','C
 body(534,'Use Python 3.10 or later and Poppler. We ran the simulations on a Mac with an M4 Pro and 24 GiB of memory. We checked the studies on saved runs. Later experiments added simulations and timed builds. No timing came from a physical board.',599,z=12.7)
 rule(L,610,X,610,DEEP)
 cap(635,'UCI data under CC BY 4.0. We made binary grids from Optical Digits (Alpaydin and Kaynak), Semeion (Tactile Srl) and Pen Digits (Alpaydin and Alimoglu). EPFL supplied the logic designs. The linked records describe the changes and licenses.',677)
-cap(691,'Codex and its agents wrote and tested this work. Gemini Neon Extra High reviewed the 40-page draft and challenged the new analysis. We had no reader study and no independent peer review.',717)
+cap(691,'Codex and its agents wrote and tested this work. Gemini Neon Extra High reviewed drafts and prompted the joint test on page 28. We had no reader study and no independent peer review.',717)
 refs(('Optical Digits',lit[11]),('Semeion',lit[12]),('Pen Digits',extension.J+'inputs/README.md'),('CC BY 4.0','https://creativecommons.org/licenses/by/4.0/'),('EPFL',lit[10]+'/tree/82d8cc6910419298e713a46644ed59fd3df53038'),('Project',REPO))
 
 if __name__=='__main__':

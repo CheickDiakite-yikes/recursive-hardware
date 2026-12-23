@@ -269,9 +269,16 @@ def expected():
     pages[27]=['20 earlier and 120 new','23 of 24','99.5%', '5 to 32 seconds',
                f"{-common['failed']['A1-8']/1e6:.2f} milliseconds",
                f"{common['exact_pair']['B1-8'][0]/1e3:.2f} millionths"]
-    pages[28]=[f"{100*float(Fraction(partial['first_fraction'])):.3f}%",
-               *[f"{partial[k]/1e9:.3f}" for k in ('first_required_ns','first_cost_ns')],
-               '10%', '12%', *map(n,controls['previous']['swapped_cutoffs']),
+    zero,one,two=map(n,controls['previous']['swapped_cutoffs'])
+    pages[23].append(f'{zero}, {one} and {two} batches')
+    pages[27].append('22 of 24')
+    from journal.windows.joint import collect as combined
+    joint=combined()
+    require(joint==record('journal/windows/joint.json'),'combined charges')
+    pages[28]=[f"{100*float(Fraction(partial['first_fraction'])):.3f}%",'850,000 batches',
+               '200 milliseconds','95%', '5%', '31.04 milliseconds','368.96 milliseconds',
+               *[f"{abs(row[k])/1e6:,.2f}" for row in joint['new']['rows'] if row['percent'] in (100,95)
+                 for k in ('margin_ns','with_200ms_ns')],
                *[f"{controls[k]['first_fee_ns']/1e6:.2f} milliseconds" for k in ('previous','followup')]]
     native=record('ring/tables/summary.json')['deployment']
     pages[40]+=[f"{native['native_total_s']*1000:.3f} milliseconds",

@@ -5,7 +5,7 @@ import json
 from .layout import (L, X, W, H, T, F, BLUE, TEAL, RED, INK, PAPER, GOLD, SKY,
                      RULE, DEEP, SEA, ROSE, MUTED, REPO)
 
-SNAP = REPO+'/blob/effdb3eef63558c9c031636d9f22b7d1c16509b3/'
+SNAP = REPO+'/blob/792e13895e8db686ba9ebb9b4629ec3c281eca5f/'
 J = SNAP+'journal/windows/'
 RUNS = json.loads(Path('journal/windows/decision.json').read_bytes())['new']
 
@@ -26,8 +26,8 @@ def example(p):
             p.text(296+130*j,y,f'{t/1e9:.3f}',T,18,GOLD if j==best else PAPER,'right')
         p.text(X,y,('Wait','Build')[best],F,14,GOLD,'right')
     p.h(470,'Why does the answer change twice?')
-    p.body(500,'With one return, the side that waited saves 3.61 seconds. The side that built saves only 0.52. Waiting takes the lead.',556,z=14)
-    p.body(566,'The side that waited still has the programmable circuit at the second lesson. One return covers its only later need. The other side can use both returns. The second one saves it another 3.61 seconds. It finishes first again.',653,z=14)
+    p.body(500,'Without a return, the early builder skips the second build. One return makes that build worthwhile and saves 0.52 seconds. The side that waited uses its return during the third build and saves 3.61 seconds.',559,z=13.2)
+    p.body(579,'The side that waited still has the programmable circuit at the second lesson. One return covers its only later need. The other side can use both returns. The second one saves it another 3.61 seconds. It finishes first again.',655,z=13.15)
     p.caption(677,'Each column gets its best legal plan. Neither column gets slower as the allowance grows. The figures use the first new set of drawings, the Optical lessons and the third set of build times.',716)
     p.refs(('Try all three choices',SNAP+'flagship/delivery.html'),('Schedules and proof',J+'README.md'),('All times',J+'decision.json'))
 
@@ -68,21 +68,22 @@ def challenge(p):
     p.box(L,552,W,93,ROSE,3)
     p.text(L+14,582,'Set 8, Optical lessons',T,17,RED)
     p.body(606,'At 5 seconds and 99.5% overlap, waiting won by 24.36 milliseconds even with no temporary return. The three decisions became wait, wait, build.',640,z=12.6,x=L+14,w=W-28)
-    p.caption(669,'With Semeion lessons the same set kept the pattern by as little as 71.76 millionths of a second. We checked every point where the calculation changes slope. We chose these price tests after seeing the earlier results.',719)
+    p.caption(662,'With Semeion lessons the same set kept the pattern by as little as 71.76 millionths of a second. We checked each change of slope. A separate test varied each price and shifted the deliveries. Only 22 of 24 kept the pattern. Both tests were exploratory.',719)
     p.refs(('Earlier work on limits','https://proceedings.mlr.press/v75/altschuler18a/altschuler18a.pdf#page=3'),('All changes',J+'decision.json'),('Price ranges',J+'BOX.md'),('Exact checks',J+'pressure.py'),('Failures',J+'pressure.json'))
 
 
 def overlap(p):
-    p.start('III    /    From a model to a test','When can the scanner keep working?')
-    p.body(131,'A scanner cannot always read while a computer prepares its new circuit. We asked how much of that time it could lose. We started with 50,000 batches and considered every possible later delivery in the original 20 tables.',210,z=14.2)
-    p.sub(231,'One return at each later build    /    Time available for reading in build one')
-    p.box(L,252,W,24,ROSE,2)
-    p.box(L,252,W*.92535,24,TEAL,2)
-    p.text(L+9,269,'92.535% needed in the limiting case',F,11.6,PAPER)
-    p.body(306,'In the tightest case, building now needs about 15.866 seconds of reading time during a 17.146-second build. Meet that requirement and it wins even if the scanner cannot read during either later build.',375,z=13.15)
-    p.h(407,'What happens with just one return?')
-    p.body(435,'Let reading continue through the first two builds. At 10% of the last build, starting now still wins for every delivery. At 12%, waiting can win. More reading time at the end makes it more valuable to save the return for later.',518,z=13.2)
-    p.body(531,'The equal bars on page 23 also depend on the prices. Swap the last two build times. The three thresholds become 339,061, 129,574 and 24,562 batches. A single return now helps.',592,z=13.15)
-    p.rule(L,611,X,611,RULE)
-    p.body(639,'Charge the same extra delay for every circuit change. With full overlap and both returns available, the first tie falls to 599.33 milliseconds per change. On the new inputs it is 586.44 milliseconds. A board test needs to time every change.',712,z=13.05,face=T,col=TEAL)
-    p.refs(('Overlap proof',J+'PARTIAL.md'),('Check the limits',J+'partial.py'),('All charges',J+'README.md'),('Swap the prices',J+'pressure.json'))
+    p.start('III    /    A prediction to test on a device','Two delays use up the same saving')
+    p.body(131,'A scanner may have to pause while the computer builds its next circuit. It also takes time to change circuits. Can a machine afford both delays? We tried a pause and a charge that each looked safe on its own.',205,z=14.2)
+    p.sub(228,'50,000 batches now    /    Both returns allowed    /    New drawings')
+    p.caption(251,'We looked for the later deliveries and reading times least favorable to building now. We added the same charge to every change, on top of transfer and memory costs. All times below are projections.',299)
+    result=json.loads(Path('journal/windows/joint.json').read_bytes())['new']['rows']
+    p.table(316,[L,314,439,X],['Reading during first build','Extra per change','Best first choice','Lead in ms'],[
+        [str(result[i]['percent'])+'%',str(fee)+' ms','Build' if m>0 else 'Wait',f'{abs(m)/1e6:,.2f}']
+        for i,fee in [(0,0),(0,200),(3,0),(3,200)]
+        for m in [result[i]['with_200ms_ns' if fee else 'margin_ns']]],h=27,z=11.8,head=10.2,hot=3)
+    p.h(471,'Where did the lead go?')
+    p.body(501,'Take set 10, Optical lessons and the third set of prices. Send no extra work after lesson two, then 850,000 batches after lesson three. Let reading continue through the last build. Losing 5% of the first build leaves a lead of 368.96 milliseconds.',577,z=13.1)
+    p.body(588,'The early builder must make two extra circuit changes. Two charges of 200 milliseconds use up that lead and put waiting ahead by 31.04 milliseconds. A board test has to measure both delays together.',650,z=13.15,face=T,col=TEAL)
+    p.caption(670,'With uninterrupted reading, the first tie is at 599.33 milliseconds per change on the earlier tables and 586.44 milliseconds on the new inputs. With no extra charge, the earlier tables require about 92.535% of the first build for reading. Each limit assumes the other delay is zero.',721)
+    p.refs(('Joint proof',J+'JOINT.md'),('All four cases',J+'joint.json'),('Partial overlap',J+'PARTIAL.md'),('Price checks',J+'pressure.json'))

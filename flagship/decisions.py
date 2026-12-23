@@ -53,8 +53,8 @@ def thresholds(p):
     p.h(483,'Why the first two bars are equal')
     p.body(511,'Take a plan that waits. Match it with one that builds now and chooses the same machines later. During the second build the plan that waited can read faster. Its flexible processor can use the latest rule.',582,z=13.2)
     p.body(593,'That lead stops growing when the second build ends. The builder can pay to get its flexible processor back. But with only one return, both plans may save it for the third build. The earlier lead then stands.',659,z=13.2)
-    p.caption(665,'We bounded all 13 plans. The third build gives a return at least as much value as the second. Split a million batches evenly across the later breaks and both plans can save their one return for the last build. This explains the equal bars. We swap those prices on page 28.',719)
-    p.refs(('Endpoint proof',PROOF),('All 20 tables',DATA),('Try to break it',SNAP+'tests/test_returns.py'))
+    p.caption(665,'We bounded all 13 plans. Here the third build gives a return at least as much value as the second. Swap the last two build times and the three thresholds become 339,061, 129,574 and 24,562 batches. A single return now helps.',719)
+    p.refs(('Endpoint proof',PROOF),('All 20 tables',DATA),('Try to break it',SNAP+'tests/test_returns.py'),('Price swap',REPO+'/blob/792e13895e8db686ba9ebb9b4629ec3c281eca5f/journal/windows/pressure.json'))
 
 
 def limits(p):
