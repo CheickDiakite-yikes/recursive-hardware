@@ -2,6 +2,8 @@
 
 **[Read the complete 44-page paper](output/pdf/successor-full.pdf)** · [What we checked](flagship/REVIEW44.md) · [All 14 studies](flagship/STUDIES.md) · [Reproduce it](flagship/README.md) · [Storage and recovery](STORAGE.md)
 
+**[New five-page study](output/pdf/compound.pdf)** · [Evidence and limits](compound/README.md) · [Reproduce the predictions](compound/REPLAY.md)
+
 Can a computer use one invention to find the next? In our simulation,
 giving a processor its own shortcut helped it meet two more deadlines
 in 96 searches. A processor built once to run every allowed rule met

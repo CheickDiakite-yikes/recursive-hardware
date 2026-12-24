@@ -1,5 +1,15 @@
 # Reproduction manifest
 
+## Do two shortcuts make each other faster?
+
+[Note](output/pdf/compound.pdf) · [Protocol](compound/PLAN.md) · [Compiler control](compound/BARRIER.md) · [New test](compound/FORECAST.md) · [Full commands](compound/REPLAY.md)
+
+Run `make compound` to reconstruct the timing comparisons, candidate
+decisions, 49,344 predictions and cost bounds from public archives.
+Run `make compound-proof` for the 288 circuit comparisons and two
+counterexamples. Run `make compound-paper` with ReportLab 4.4.10 to
+build the illustrated note. These additions preserve the 44-page paper.
+
 ## When is a faster circuit worth the wait?
 
 [Article](output/pdf/when.pdf) · [Study and protocols](journal/README.md) · [Price controls](journal/MECHANISM.md) · [Adversarial review](journal/REVIEW.md)
