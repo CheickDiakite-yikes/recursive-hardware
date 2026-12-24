@@ -1,0 +1,31 @@
+{
+  "revision": "5765d7d82fb0168d5c0e1b55ebe9830bf96bd81d",
+  "export": "git archive HEAD | tar -xf -",
+  "checks": [
+    {
+      "command": "make compound",
+      "exit": 0,
+      "seconds": 13.28,
+      "stdout_sha256": "8e4869b1438c5ad95bfb0f11d35b2ca01d6f358ab4ff982144746e02304fc8e0"
+    },
+    {
+      "command": "make compound-proof",
+      "exit": 0,
+      "seconds": 26.94,
+      "stdout_sha256": "ac7756af417df7609885ccb3bb7aca0ca41f1701077d8fccc582fc2bf5cec4af"
+    },
+    {
+      "command": "python3 -B -m compound.paper",
+      "exit": 0,
+      "seconds": 0.22,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "factorial.csv": "709da4655eb63081a375e479afcc658068c0e95a1a3dd43dbcc3c4b531fe8c2d",
+  "factorial.json": "854ae5e3ec615a5a1a50339bc8e104034d2f5b0a6df9d3f06b321d042cbec52d",
+  "prices.json": "dc94f8d3dd74ae96a634ba99a9665e1bcbdd0c775580a355c9df4fb849e8340c",
+  "others.json": "d8d391d00bac2bccfaa01404b166afd6cf1bd08893f32543e6275341a47c776a",
+  "proof.json": "167a6c5b489e3416d63cc9ba7c8a44508b0f453e84f689ea1ab5116357c48fea",
+  "forecast.json": "a8ba02dcc3a7857c6bd0daf83a6685b73313346e8a5c51ae3befc95520964ce0",
+  "compound.pdf": "acbaac0df5eeec5e76881f861432303c2af506d67ae34287f4d4168caf93c1d8"
+}
