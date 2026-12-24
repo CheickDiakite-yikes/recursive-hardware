@@ -124,7 +124,7 @@ def record(read,task,gold,core,old,variant):
     return result,events
 
 
-def rows(variant,old,ref,replay=None):
+def rows(variant,old,ref,replay=None,jobs=192):
     events=[]
     rows=[]
     path=Path(replay) if replay else HERE/(variant+'.zip')
@@ -148,7 +148,7 @@ def rows(variant,old,ref,replay=None):
             rec,launch=record(read,task,gold,core,old,variant)
             rows.append(rec)
             events.extend(launch)
-    require(len(rows)==192 and len(events)==1729,'coverage')
+    require(len(rows)==jobs and len(events)==jobs*9+1,'coverage')
     return rows,dict(processes=len(events),peak_child_bytes=max(e['peak_rss_bytes'] for e in events),
                      host_s_by_stage={k:round(sum(e['wall_s'] for e in events if e['stage']==k),6)
                                       for k in sorted({e['stage'] for e in events})})

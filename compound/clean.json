@@ -1,0 +1,23 @@
+{
+  "revision": "19e56774c39bc161c2d6285a91906499ccd7f047",
+  "export": "git archive HEAD | tar -xf -",
+  "checks": [
+    {
+      "command": "make compound",
+      "exit": 0,
+      "seconds": 5.57,
+      "stdout_sha256": "474a24e36364364fd3c7bbc3ed432a74465c6f046be3437dbc9c84070e5a1b56"
+    },
+    {
+      "command": "make compound-proof",
+      "exit": 0,
+      "seconds": 14.89,
+      "stdout_sha256": "ac7756af417df7609885ccb3bb7aca0ca41f1701077d8fccc582fc2bf5cec4af"
+    }
+  ],
+  "factorial.csv": "709da4655eb63081a375e479afcc658068c0e95a1a3dd43dbcc3c4b531fe8c2d",
+  "factorial.json": "854ae5e3ec615a5a1a50339bc8e104034d2f5b0a6df9d3f06b321d042cbec52d",
+  "prices.json": "dc94f8d3dd74ae96a634ba99a9665e1bcbdd0c775580a355c9df4fb849e8340c",
+  "others.json": "d8d391d00bac2bccfaa01404b166afd6cf1bd08893f32543e6275341a47c776a",
+  "proof.json": "167a6c5b489e3416d63cc9ba7c8a44508b0f453e84f689ea1ab5116357c48fea"
+}

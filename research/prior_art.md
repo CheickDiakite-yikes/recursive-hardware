@@ -432,3 +432,26 @@ and exhibits a failure when the budget counts all changes. Its proof
 uses the specific ordering of service and fixed costs in these tables.
 We make no claim to have discovered switching costs, prefetch, or the
 first instance of a nonmonotone optimal action.
+
+## 24 December 2026 UTC · Does a measured speedup show an interaction?
+
+Search terms included `Coz causal profiling Curtsinger speedup effect
+optimization performance` and `optimizing compilers benchmarking bias
+layout producing wrong data doing nothing`. The most useful methodological
+comparison here was Curtsinger and Berger, [Coz, arXiv:1608.03676,
+August 2016](https://arxiv.org/abs/1608.03676), especially
+[sections 2–4.1](https://arxiv.org/pdf/1608.03676). Their profiler
+varied the relative speed of selected code through delays in other threads
+and measured progress. Their experiments used a four-socket 64-core
+AMD Opteron system, Linux 3.14 and GCC 4.9.1. The researchers supplied
+the profiler. Its software targets did not design a successor circuit.
+[Source](https://github.com/plasma-umass/coz) is available. We did not
+use it or replicate those measurements.
+
+The pertinent objection is that an apparent benefit from optimizing a
+part of a program can have a different cause than the one attributed to it.
+Our [paired test](../compound/README.md) changed calls to two instructions
+independently and checked an alternative compilation. The integer identity
+is elementary. The contribution we claim here is a reproducible diagnostic
+for one specific design experiment, with its failures and a conditional
+circuit comparison. This lookup cannot establish priority.

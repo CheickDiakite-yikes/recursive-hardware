@@ -556,6 +556,7 @@ windows-traces: windows
 compound: compound-audit
 compound-audit:
 	python3 -B -m compound.evidence
+	python3 -B -m compound.check_forecast
 	python3 -B -m compound.prices
 	python3 -B -m compound.others
 	python3 -B -m unittest discover -s tests -p 'test_compound*.py' -v

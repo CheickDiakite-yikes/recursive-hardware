@@ -1,0 +1,3379 @@
+{
+  "bundles": [
+    {
+      "resources": {
+        "host_s_by_stage": {
+          "bank": 5.949869,
+          "boot": 0.549098,
+          "both": 7.157578,
+          "compile": 13.050078,
+          "extract": 1.358478,
+          "first": 8.325483,
+          "neither": 9.687618,
+          "second": 8.665024,
+          "sham": 7.06878,
+          "verilate": 4.357683
+        },
+        "peak_child_bytes": 238862336,
+        "processes": 433
+      },
+      "sha256": "da876380e79281669d7dc7d54b26c3ffd7b6c2ba8e36e033bb1a0850774e12d7"
+    },
+    {
+      "resources": {
+        "host_s_by_stage": {
+          "bank": 5.98627,
+          "boot": 0.545869,
+          "both": 7.262641,
+          "compile": 12.752936,
+          "extract": 1.450273,
+          "first": 8.748015,
+          "neither": 10.030706,
+          "second": 8.605053,
+          "sham": 7.348753,
+          "verilate": 4.764341
+        },
+        "peak_child_bytes": 223821824,
+        "processes": 433
+      },
+      "sha256": "5bfdfd3ac9dcf9ea51336aed38a7f6a691427112e88604b924dd9dbc82b25dca"
+    },
+    {
+      "resources": {
+        "host_s_by_stage": {
+          "bank": 6.242187,
+          "boot": 0.566711,
+          "both": 7.697469,
+          "compile": 13.901192,
+          "extract": 1.537746,
+          "first": 9.396193,
+          "neither": 10.786781,
+          "second": 9.310334,
+          "sham": 7.707809,
+          "verilate": 5.929986
+        },
+        "peak_child_bytes": 222134272,
+        "processes": 433
+      },
+      "sha256": "ab49e17bedce1614bdfd59622bd971135207d7435a827a77b634860239a2b937"
+    },
+    {
+      "resources": {
+        "host_s_by_stage": {
+          "bank": 6.345371,
+          "boot": 0.541739,
+          "both": 7.844632,
+          "compile": 14.057891,
+          "extract": 1.554243,
+          "first": 9.434808,
+          "neither": 10.990086,
+          "second": 9.357568,
+          "sham": 7.823025,
+          "verilate": 5.762139
+        },
+        "peak_child_bytes": 189235200,
+        "processes": 433
+      },
+      "sha256": "5b424f8fa65131b52d8b96af409c2a8f73e25debdbd8efdac97fa43fe346d0ca"
+    }
+  ],
+  "calibration": {
+    "isolated 0 0": 96,
+    "ordinary 0 0": 83,
+    "ordinary 24 -264": 1,
+    "ordinary 4 -44": 1,
+    "ordinary 4 0": 9,
+    "ordinary 8 0": 2
+  },
+  "jobs": [
+    {
+      "actual": 0,
+      "bank_lead": 56270,
+      "calls": 11,
+      "depth": 1,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 912,
+      "repeat": false,
+      "runner_up": 912,
+      "seed": 10001,
+      "winner": 119
+    },
+    {
+      "actual": 0,
+      "bank_lead": 370102,
+      "calls": 11315,
+      "depth": 7,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 840,
+      "repeat": false,
+      "runner_up": 864,
+      "seed": 10001,
+      "winner": 142
+    },
+    {
+      "actual": 0,
+      "bank_lead": 51150,
+      "calls": 11,
+      "depth": 1,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 872,
+      "repeat": false,
+      "runner_up": 872,
+      "seed": 10002,
+      "winner": 132
+    },
+    {
+      "actual": 0,
+      "bank_lead": 343866,
+      "calls": 10529,
+      "depth": 7,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 784,
+      "repeat": false,
+      "runner_up": 848,
+      "seed": 10002,
+      "winner": 44
+    },
+    {
+      "actual": 44,
+      "bank_lead": 55506,
+      "calls": 11,
+      "depth": 1,
+      "errors": [],
+      "expected": 44,
+      "fit": [
+        4,
+        0
+      ],
+      "loss": 880,
+      "repeat": false,
+      "runner_up": 880,
+      "seed": 10003,
+      "winner": 248
+    },
+    {
+      "actual": 45884,
+      "bank_lead": 374974,
+      "calls": 11471,
+      "depth": 7,
+      "errors": [],
+      "expected": 45884,
+      "fit": [
+        4,
+        0
+      ],
+      "loss": 872,
+      "repeat": false,
+      "runner_up": 872,
+      "seed": 10003,
+      "winner": 146
+    },
+    {
+      "actual": 0,
+      "bank_lead": 54470,
+      "calls": 11,
+      "depth": 1,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 864,
+      "repeat": false,
+      "runner_up": 864,
+      "seed": 10004,
+      "winner": 238
+    },
+    {
+      "actual": 0,
+      "bank_lead": 359714,
+      "calls": 11021,
+      "depth": 7,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 832,
+      "repeat": false,
+      "runner_up": 840,
+      "seed": 10004,
+      "winner": 34
+    },
+    {
+      "actual": 0,
+      "bank_lead": 55374,
+      "calls": 11,
+      "depth": 1,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 928,
+      "repeat": false,
+      "runner_up": 928,
+      "seed": 10005,
+      "winner": 31
+    },
+    {
+      "actual": 0,
+      "bank_lead": 354674,
+      "calls": 10847,
+      "depth": 7,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 840,
+      "repeat": false,
+      "runner_up": 840,
+      "seed": 10005,
+      "winner": 7
+    },
+    {
+      "actual": 0,
+      "bank_lead": 54958,
+      "calls": 11,
+      "depth": 1,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 888,
+      "repeat": false,
+      "runner_up": 888,
+      "seed": 10006,
+      "winner": 110
+    },
+    {
+      "actual": 0,
+      "bank_lead": 378698,
+      "calls": 11573,
+      "depth": 7,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 840,
+      "repeat": false,
+      "runner_up": 864,
+      "seed": 10006,
+      "winner": 183
+    },
+    {
+      "actual": 0,
+      "bank_lead": 52610,
+      "calls": 11,
+      "depth": 1,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 904,
+      "repeat": false,
+      "runner_up": 920,
+      "seed": 10007,
+      "winner": 18
+    },
+    {
+      "actual": 0,
+      "bank_lead": 346834,
+      "calls": 10607,
+      "depth": 7,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 816,
+      "repeat": false,
+      "runner_up": 864,
+      "seed": 10007,
+      "winner": 181
+    },
+    {
+      "actual": 0,
+      "bank_lead": 49726,
+      "calls": 11,
+      "depth": 1,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        24,
+        -264
+      ],
+      "loss": 864,
+      "repeat": false,
+      "runner_up": 864,
+      "seed": 10008,
+      "winner": 129
+    },
+    {
+      "actual": 278640,
+      "bank_lead": 379118,
+      "calls": 11621,
+      "depth": 7,
+      "errors": [],
+      "expected": 278640,
+      "fit": [
+        24,
+        -264
+      ],
+      "loss": 856,
+      "repeat": false,
+      "runner_up": 872,
+      "seed": 10008,
+      "winner": 86
+    },
+    {
+      "actual": 0,
+      "bank_lead": 54758,
+      "calls": 11,
+      "depth": 1,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 904,
+      "repeat": false,
+      "runner_up": 904,
+      "seed": 10009,
+      "winner": 131
+    },
+    {
+      "actual": 0,
+      "bank_lead": 378166,
+      "calls": 11573,
+      "depth": 7,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 872,
+      "repeat": false,
+      "runner_up": 872,
+      "seed": 10009,
+      "winner": 30
+    },
+    {
+      "actual": 44,
+      "bank_lead": 54702,
+      "calls": 11,
+      "depth": 1,
+      "errors": [],
+      "expected": 44,
+      "fit": [
+        4,
+        0
+      ],
+      "loss": 920,
+      "repeat": false,
+      "runner_up": 920,
+      "seed": 10010,
+      "winner": 99
+    },
+    {
+      "actual": 44612,
+      "bank_lead": 365342,
+      "calls": 11153,
+      "depth": 7,
+      "errors": [],
+      "expected": 44612,
+      "fit": [
+        4,
+        0
+      ],
+      "loss": 840,
+      "repeat": false,
+      "runner_up": 848,
+      "seed": 10010,
+      "winner": 25
+    },
+    {
+      "actual": 0,
+      "bank_lead": 53130,
+      "calls": 11,
+      "depth": 1,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 904,
+      "repeat": false,
+      "runner_up": 904,
+      "seed": 10011,
+      "winner": 11
+    },
+    {
+      "actual": 0,
+      "bank_lead": 365146,
+      "calls": 11177,
+      "depth": 7,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 832,
+      "repeat": false,
+      "runner_up": 872,
+      "seed": 10011,
+      "winner": 161
+    },
+    {
+      "actual": 0,
+      "bank_lead": 54446,
+      "calls": 11,
+      "depth": 1,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 904,
+      "repeat": false,
+      "runner_up": 904,
+      "seed": 10012,
+      "winner": 133
+    },
+    {
+      "actual": 0,
+      "bank_lead": 386902,
+      "calls": 11825,
+      "depth": 7,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 896,
+      "repeat": false,
+      "runner_up": 896,
+      "seed": 10012,
+      "winner": 67
+    },
+    {
+      "actual": 0,
+      "bank_lead": 50458,
+      "calls": 11,
+      "depth": 1,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 856,
+      "repeat": false,
+      "runner_up": 872,
+      "seed": 10013,
+      "winner": 49
+    },
+    {
+      "actual": 0,
+      "bank_lead": 364530,
+      "calls": 11159,
+      "depth": 7,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 832,
+      "repeat": false,
+      "runner_up": 856,
+      "seed": 10013,
+      "winner": 254
+    },
+    {
+      "actual": 44,
+      "bank_lead": 52722,
+      "calls": 11,
+      "depth": 1,
+      "errors": [],
+      "expected": 44,
+      "fit": [
+        4,
+        0
+      ],
+      "loss": 872,
+      "repeat": false,
+      "runner_up": 872,
+      "seed": 10014,
+      "winner": 55
+    },
+    {
+      "actual": 47924,
+      "bank_lead": 391998,
+      "calls": 11981,
+      "depth": 7,
+      "errors": [],
+      "expected": 47924,
+      "fit": [
+        4,
+        0
+      ],
+      "loss": 872,
+      "repeat": false,
+      "runner_up": 880,
+      "seed": 10014,
+      "winner": 193
+    },
+    {
+      "actual": 0,
+      "bank_lead": 54518,
+      "calls": 11,
+      "depth": 1,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 872,
+      "repeat": false,
+      "runner_up": 872,
+      "seed": 10015,
+      "winner": 105
+    },
+    {
+      "actual": 0,
+      "bank_lead": 367526,
+      "calls": 11225,
+      "depth": 7,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 840,
+      "repeat": false,
+      "runner_up": 864,
+      "seed": 10015,
+      "winner": 241
+    },
+    {
+      "actual": 0,
+      "bank_lead": 47794,
+      "calls": 11,
+      "depth": 1,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 816,
+      "repeat": false,
+      "runner_up": 832,
+      "seed": 10016,
+      "winner": 65
+    },
+    {
+      "actual": 0,
+      "bank_lead": 380182,
+      "calls": 11615,
+      "depth": 7,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 880,
+      "repeat": false,
+      "runner_up": 888,
+      "seed": 10016,
+      "winner": 77
+    },
+    {
+      "actual": 0,
+      "bank_lead": 52190,
+      "calls": 11,
+      "depth": 1,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 888,
+      "repeat": false,
+      "runner_up": 888,
+      "seed": 10017,
+      "winner": 40
+    },
+    {
+      "actual": 0,
+      "bank_lead": 362514,
+      "calls": 11105,
+      "depth": 7,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 816,
+      "repeat": false,
+      "runner_up": 832,
+      "seed": 10017,
+      "winner": 175
+    },
+    {
+      "actual": 0,
+      "bank_lead": 53062,
+      "calls": 11,
+      "depth": 1,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 904,
+      "repeat": false,
+      "runner_up": 904,
+      "seed": 10018,
+      "winner": 19
+    },
+    {
+      "actual": 0,
+      "bank_lead": 372762,
+      "calls": 11405,
+      "depth": 7,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 848,
+      "repeat": false,
+      "runner_up": 864,
+      "seed": 10018,
+      "winner": 154
+    },
+    {
+      "actual": 0,
+      "bank_lead": 56958,
+      "calls": 11,
+      "depth": 1,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 904,
+      "repeat": false,
+      "runner_up": 920,
+      "seed": 10019,
+      "winner": 214
+    },
+    {
+      "actual": 0,
+      "bank_lead": 384438,
+      "calls": 11741,
+      "depth": 7,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 888,
+      "repeat": false,
+      "runner_up": 888,
+      "seed": 10019,
+      "winner": 157
+    },
+    {
+      "actual": 0,
+      "bank_lead": 53838,
+      "calls": 11,
+      "depth": 1,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 880,
+      "repeat": false,
+      "runner_up": 896,
+      "seed": 10020,
+      "winner": 193
+    },
+    {
+      "actual": 0,
+      "bank_lead": 366854,
+      "calls": 11213,
+      "depth": 7,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 824,
+      "repeat": false,
+      "runner_up": 856,
+      "seed": 10020,
+      "winner": 213
+    },
+    {
+      "actual": 0,
+      "bank_lead": 49222,
+      "calls": 11,
+      "depth": 1,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 832,
+      "repeat": false,
+      "runner_up": 848,
+      "seed": 10021,
+      "winner": 66
+    },
+    {
+      "actual": 0,
+      "bank_lead": 384970,
+      "calls": 11771,
+      "depth": 7,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 856,
+      "repeat": false,
+      "runner_up": 880,
+      "seed": 10021,
+      "winner": 224
+    },
+    {
+      "actual": 0,
+      "bank_lead": 54754,
+      "calls": 11,
+      "depth": 1,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 896,
+      "repeat": false,
+      "runner_up": 896,
+      "seed": 10022,
+      "winner": 128
+    },
+    {
+      "actual": 0,
+      "bank_lead": 372958,
+      "calls": 11393,
+      "depth": 7,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 856,
+      "repeat": false,
+      "runner_up": 872,
+      "seed": 10022,
+      "winner": 227
+    },
+    {
+      "actual": 0,
+      "bank_lead": 54274,
+      "calls": 11,
+      "depth": 1,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 928,
+      "repeat": false,
+      "runner_up": 928,
+      "seed": 10023,
+      "winner": 1
+    },
+    {
+      "actual": 0,
+      "bank_lead": 372594,
+      "calls": 11387,
+      "depth": 7,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 856,
+      "repeat": false,
+      "runner_up": 864,
+      "seed": 10023,
+      "winner": 81
+    },
+    {
+      "actual": 0,
+      "bank_lead": 58050,
+      "calls": 11,
+      "depth": 1,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 944,
+      "repeat": false,
+      "runner_up": 944,
+      "seed": 10024,
+      "winner": 65
+    },
+    {
+      "actual": 0,
+      "bank_lead": 352882,
+      "calls": 10799,
+      "depth": 7,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 840,
+      "repeat": false,
+      "runner_up": 848,
+      "seed": 10024,
+      "winner": 70
+    },
+    {
+      "actual": 0,
+      "bank_lead": 55618,
+      "calls": 11,
+      "depth": 1,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 912,
+      "repeat": false,
+      "runner_up": 912,
+      "seed": 10025,
+      "winner": 118
+    },
+    {
+      "actual": 0,
+      "bank_lead": 341850,
+      "calls": 10463,
+      "depth": 7,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 776,
+      "repeat": false,
+      "runner_up": 840,
+      "seed": 10025,
+      "winner": 72
+    },
+    {
+      "actual": 0,
+      "bank_lead": 52138,
+      "calls": 11,
+      "depth": 1,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 888,
+      "repeat": false,
+      "runner_up": 888,
+      "seed": 10026,
+      "winner": 42
+    },
+    {
+      "actual": 0,
+      "bank_lead": 363074,
+      "calls": 11105,
+      "depth": 7,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 848,
+      "repeat": false,
+      "runner_up": 872,
+      "seed": 10026,
+      "winner": 3
+    },
+    {
+      "actual": 0,
+      "bank_lead": 53022,
+      "calls": 11,
+      "depth": 1,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 912,
+      "repeat": false,
+      "runner_up": 912,
+      "seed": 10027,
+      "winner": 0
+    },
+    {
+      "actual": 0,
+      "bank_lead": 375786,
+      "calls": 11483,
+      "depth": 7,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 856,
+      "repeat": false,
+      "runner_up": 864,
+      "seed": 10027,
+      "winner": 210
+    },
+    {
+      "actual": 0,
+      "bank_lead": 55666,
+      "calls": 11,
+      "depth": 1,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 936,
+      "repeat": false,
+      "runner_up": 936,
+      "seed": 10028,
+      "winner": 11
+    },
+    {
+      "actual": 0,
+      "bank_lead": 374610,
+      "calls": 11453,
+      "depth": 7,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 872,
+      "repeat": false,
+      "runner_up": 880,
+      "seed": 10028,
+      "winner": 150
+    },
+    {
+      "actual": 0,
+      "bank_lead": 47714,
+      "calls": 11,
+      "depth": 1,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 824,
+      "repeat": false,
+      "runner_up": 856,
+      "seed": 10029,
+      "winner": 18
+    },
+    {
+      "actual": 0,
+      "bank_lead": 375758,
+      "calls": 11489,
+      "depth": 7,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 856,
+      "repeat": false,
+      "runner_up": 864,
+      "seed": 10029,
+      "winner": 50
+    },
+    {
+      "actual": 0,
+      "bank_lead": 53946,
+      "calls": 11,
+      "depth": 1,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 888,
+      "repeat": false,
+      "runner_up": 888,
+      "seed": 10030,
+      "winner": 163
+    },
+    {
+      "actual": 0,
+      "bank_lead": 375730,
+      "calls": 11495,
+      "depth": 7,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 864,
+      "repeat": false,
+      "runner_up": 872,
+      "seed": 10030,
+      "winner": 183
+    },
+    {
+      "actual": 88,
+      "bank_lead": 56022,
+      "calls": 11,
+      "depth": 1,
+      "errors": [],
+      "expected": 88,
+      "fit": [
+        8,
+        0
+      ],
+      "loss": 920,
+      "repeat": false,
+      "runner_up": 920,
+      "seed": 10031,
+      "winner": 92
+    },
+    {
+      "actual": 92152,
+      "bank_lead": 377102,
+      "calls": 11519,
+      "depth": 7,
+      "errors": [],
+      "expected": 92152,
+      "fit": [
+        8,
+        0
+      ],
+      "loss": 880,
+      "repeat": false,
+      "runner_up": 880,
+      "seed": 10031,
+      "winner": 93
+    },
+    {
+      "actual": 0,
+      "bank_lead": 53170,
+      "calls": 11,
+      "depth": 1,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 904,
+      "repeat": false,
+      "runner_up": 904,
+      "seed": 10032,
+      "winner": 12
+    },
+    {
+      "actual": 0,
+      "bank_lead": 374442,
+      "calls": 11459,
+      "depth": 7,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 864,
+      "repeat": false,
+      "runner_up": 872,
+      "seed": 10032,
+      "winner": 113
+    },
+    {
+      "actual": 44,
+      "bank_lead": 52622,
+      "calls": 11,
+      "depth": 1,
+      "errors": [],
+      "expected": 44,
+      "fit": [
+        4,
+        0
+      ],
+      "loss": 872,
+      "repeat": false,
+      "runner_up": 872,
+      "seed": 10033,
+      "winner": 193
+    },
+    {
+      "actual": 45764,
+      "bank_lead": 373518,
+      "calls": 11441,
+      "depth": 7,
+      "errors": [],
+      "expected": 45764,
+      "fit": [
+        4,
+        0
+      ],
+      "loss": 856,
+      "repeat": false,
+      "runner_up": 864,
+      "seed": 10033,
+      "winner": 212
+    },
+    {
+      "actual": 88,
+      "bank_lead": 46126,
+      "calls": 11,
+      "depth": 1,
+      "errors": [],
+      "expected": 88,
+      "fit": [
+        8,
+        0
+      ],
+      "loss": 800,
+      "repeat": false,
+      "runner_up": 800,
+      "seed": 10034,
+      "winner": 17
+    },
+    {
+      "actual": 87112,
+      "bank_lead": 355262,
+      "calls": 10889,
+      "depth": 7,
+      "errors": [],
+      "expected": 87112,
+      "fit": [
+        8,
+        0
+      ],
+      "loss": 824,
+      "repeat": false,
+      "runner_up": 856,
+      "seed": 10034,
+      "winner": 16
+    },
+    {
+      "actual": 0,
+      "bank_lead": 50834,
+      "calls": 11,
+      "depth": 1,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 872,
+      "repeat": false,
+      "runner_up": 888,
+      "seed": 10035,
+      "winner": 36
+    },
+    {
+      "actual": 0,
+      "bank_lead": 381806,
+      "calls": 11657,
+      "depth": 7,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 864,
+      "repeat": false,
+      "runner_up": 880,
+      "seed": 10035,
+      "winner": 118
+    },
+    {
+      "actual": 0,
+      "bank_lead": 50518,
+      "calls": 11,
+      "depth": 1,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 832,
+      "repeat": false,
+      "runner_up": 832,
+      "seed": 10036,
+      "winner": 118
+    },
+    {
+      "actual": 0,
+      "bank_lead": 372874,
+      "calls": 11399,
+      "depth": 7,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 792,
+      "repeat": false,
+      "runner_up": 840,
+      "seed": 10036,
+      "winner": 253
+    },
+    {
+      "actual": 0,
+      "bank_lead": 54890,
+      "calls": 11,
+      "depth": 1,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 864,
+      "repeat": false,
+      "runner_up": 864,
+      "seed": 10037,
+      "winner": 177
+    },
+    {
+      "actual": 0,
+      "bank_lead": 371530,
+      "calls": 11357,
+      "depth": 7,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 840,
+      "repeat": false,
+      "runner_up": 856,
+      "seed": 10037,
+      "winner": 97
+    },
+    {
+      "actual": 0,
+      "bank_lead": 53534,
+      "calls": 11,
+      "depth": 1,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 896,
+      "repeat": false,
+      "runner_up": 896,
+      "seed": 10038,
+      "winner": 32
+    },
+    {
+      "actual": 0,
+      "bank_lead": 343082,
+      "calls": 10499,
+      "depth": 7,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 792,
+      "repeat": false,
+      "runner_up": 808,
+      "seed": 10038,
+      "winner": 138
+    },
+    {
+      "actual": 0,
+      "bank_lead": 55262,
+      "calls": 11,
+      "depth": 1,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 912,
+      "repeat": false,
+      "runner_up": 912,
+      "seed": 10039,
+      "winner": 106
+    },
+    {
+      "actual": 0,
+      "bank_lead": 372818,
+      "calls": 11411,
+      "depth": 7,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 840,
+      "repeat": false,
+      "runner_up": 864,
+      "seed": 10039,
+      "winner": 107
+    },
+    {
+      "actual": 0,
+      "bank_lead": 51682,
+      "calls": 11,
+      "depth": 1,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 864,
+      "repeat": false,
+      "runner_up": 864,
+      "seed": 10040,
+      "winner": 100
+    },
+    {
+      "actual": 0,
+      "bank_lead": 351398,
+      "calls": 10769,
+      "depth": 7,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 816,
+      "repeat": false,
+      "runner_up": 840,
+      "seed": 10040,
+      "winner": 102
+    },
+    {
+      "actual": 0,
+      "bank_lead": 51378,
+      "calls": 11,
+      "depth": 1,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 880,
+      "repeat": false,
+      "runner_up": 896,
+      "seed": 10041,
+      "winner": 37
+    },
+    {
+      "actual": 0,
+      "bank_lead": 373602,
+      "calls": 11435,
+      "depth": 7,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 856,
+      "repeat": false,
+      "runner_up": 864,
+      "seed": 10041,
+      "winner": 254
+    },
+    {
+      "actual": 0,
+      "bank_lead": 58954,
+      "calls": 11,
+      "depth": 1,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 944,
+      "repeat": false,
+      "runner_up": 944,
+      "seed": 10042,
+      "winner": 120
+    },
+    {
+      "actual": 0,
+      "bank_lead": 365902,
+      "calls": 11195,
+      "depth": 7,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 840,
+      "repeat": false,
+      "runner_up": 848,
+      "seed": 10042,
+      "winner": 131
+    },
+    {
+      "actual": 0,
+      "bank_lead": 54730,
+      "calls": 11,
+      "depth": 1,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 912,
+      "repeat": false,
+      "runner_up": 912,
+      "seed": 10043,
+      "winner": 169
+    },
+    {
+      "actual": 0,
+      "bank_lead": 378194,
+      "calls": 11573,
+      "depth": 7,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 872,
+      "repeat": false,
+      "runner_up": 880,
+      "seed": 10043,
+      "winner": 115
+    },
+    {
+      "actual": 0,
+      "bank_lead": 51670,
+      "calls": 11,
+      "depth": 1,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 872,
+      "repeat": false,
+      "runner_up": 872,
+      "seed": 10044,
+      "winner": 148
+    },
+    {
+      "actual": 0,
+      "bank_lead": 368982,
+      "calls": 11285,
+      "depth": 7,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 848,
+      "repeat": false,
+      "runner_up": 848,
+      "seed": 10044,
+      "winner": 64
+    },
+    {
+      "actual": 0,
+      "bank_lead": 46890,
+      "calls": 11,
+      "depth": 1,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 800,
+      "repeat": false,
+      "runner_up": 816,
+      "seed": 10045,
+      "winner": 13
+    },
+    {
+      "actual": 0,
+      "bank_lead": 359350,
+      "calls": 10997,
+      "depth": 7,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 824,
+      "repeat": false,
+      "runner_up": 840,
+      "seed": 10045,
+      "winner": 142
+    },
+    {
+      "actual": 0,
+      "bank_lead": 50334,
+      "calls": 11,
+      "depth": 1,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 856,
+      "repeat": false,
+      "runner_up": 856,
+      "seed": 10046,
+      "winner": 58
+    },
+    {
+      "actual": 0,
+      "bank_lead": 377326,
+      "calls": 11549,
+      "depth": 7,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 880,
+      "repeat": false,
+      "runner_up": 880,
+      "seed": 10046,
+      "winner": 65
+    },
+    {
+      "actual": 0,
+      "bank_lead": 55162,
+      "calls": 11,
+      "depth": 1,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 920,
+      "repeat": false,
+      "runner_up": 920,
+      "seed": 10047,
+      "winner": 52
+    },
+    {
+      "actual": 0,
+      "bank_lead": 374834,
+      "calls": 11459,
+      "depth": 7,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 816,
+      "repeat": false,
+      "runner_up": 872,
+      "seed": 10047,
+      "winner": 239
+    },
+    {
+      "actual": 0,
+      "bank_lead": 49050,
+      "calls": 11,
+      "depth": 1,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 856,
+      "repeat": false,
+      "runner_up": 872,
+      "seed": 10048,
+      "winner": 34
+    },
+    {
+      "actual": 0,
+      "bank_lead": 368506,
+      "calls": 11267,
+      "depth": 7,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 824,
+      "repeat": false,
+      "runner_up": 864,
+      "seed": 10048,
+      "winner": 111
+    },
+    {
+      "actual": 44,
+      "bank_lead": 52554,
+      "calls": 11,
+      "depth": 1,
+      "errors": [],
+      "expected": 44,
+      "fit": [
+        4,
+        0
+      ],
+      "loss": 896,
+      "repeat": false,
+      "runner_up": 896,
+      "seed": 10049,
+      "winner": 20
+    },
+    {
+      "actual": 45356,
+      "bank_lead": 371026,
+      "calls": 11339,
+      "depth": 7,
+      "errors": [],
+      "expected": 45356,
+      "fit": [
+        4,
+        0
+      ],
+      "loss": 824,
+      "repeat": false,
+      "runner_up": 832,
+      "seed": 10049,
+      "winner": 236
+    },
+    {
+      "actual": 0,
+      "bank_lead": 51498,
+      "calls": 11,
+      "depth": 1,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        4,
+        -44
+      ],
+      "loss": 872,
+      "repeat": false,
+      "runner_up": 872,
+      "seed": 10050,
+      "winner": 69
+    },
+    {
+      "actual": 45960,
+      "bank_lead": 376318,
+      "calls": 11501,
+      "depth": 7,
+      "errors": [],
+      "expected": 45960,
+      "fit": [
+        4,
+        -44
+      ],
+      "loss": 872,
+      "repeat": false,
+      "runner_up": 888,
+      "seed": 10050,
+      "winner": 122
+    },
+    {
+      "actual": 0,
+      "bank_lead": 54406,
+      "calls": 11,
+      "depth": 1,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 872,
+      "repeat": false,
+      "runner_up": 888,
+      "seed": 10051,
+      "winner": 119
+    },
+    {
+      "actual": 0,
+      "bank_lead": 377214,
+      "calls": 11543,
+      "depth": 7,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 872,
+      "repeat": false,
+      "runner_up": 888,
+      "seed": 10051,
+      "winner": 81
+    },
+    {
+      "actual": 0,
+      "bank_lead": 54170,
+      "calls": 11,
+      "depth": 1,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 856,
+      "repeat": false,
+      "runner_up": 856,
+      "seed": 10052,
+      "winner": 150
+    },
+    {
+      "actual": 0,
+      "bank_lead": 348878,
+      "calls": 10667,
+      "depth": 7,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 816,
+      "repeat": false,
+      "runner_up": 824,
+      "seed": 10052,
+      "winner": 2
+    },
+    {
+      "actual": 44,
+      "bank_lead": 59174,
+      "calls": 11,
+      "depth": 1,
+      "errors": [],
+      "expected": 44,
+      "fit": [
+        4,
+        0
+      ],
+      "loss": 928,
+      "repeat": false,
+      "runner_up": 928,
+      "seed": 10053,
+      "winner": 212
+    },
+    {
+      "actual": 46100,
+      "bank_lead": 377102,
+      "calls": 11525,
+      "depth": 7,
+      "errors": [],
+      "expected": 46100,
+      "fit": [
+        4,
+        0
+      ],
+      "loss": 880,
+      "repeat": false,
+      "runner_up": 888,
+      "seed": 10053,
+      "winner": 149
+    },
+    {
+      "actual": 0,
+      "bank_lead": 51642,
+      "calls": 11,
+      "depth": 1,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 880,
+      "repeat": false,
+      "runner_up": 880,
+      "seed": 10054,
+      "winner": 85
+    },
+    {
+      "actual": 0,
+      "bank_lead": 384550,
+      "calls": 11759,
+      "depth": 7,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 880,
+      "repeat": false,
+      "runner_up": 888,
+      "seed": 10054,
+      "winner": 211
+    },
+    {
+      "actual": 0,
+      "bank_lead": 58198,
+      "calls": 11,
+      "depth": 1,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 912,
+      "repeat": false,
+      "runner_up": 912,
+      "seed": 10055,
+      "winner": 136
+    },
+    {
+      "actual": 0,
+      "bank_lead": 371390,
+      "calls": 11357,
+      "depth": 7,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 864,
+      "repeat": false,
+      "runner_up": 888,
+      "seed": 10055,
+      "winner": 134
+    },
+    {
+      "actual": 0,
+      "bank_lead": 56034,
+      "calls": 11,
+      "depth": 1,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 888,
+      "repeat": false,
+      "runner_up": 904,
+      "seed": 10056,
+      "winner": 241
+    },
+    {
+      "actual": 0,
+      "bank_lead": 373686,
+      "calls": 11435,
+      "depth": 7,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 840,
+      "repeat": false,
+      "runner_up": 872,
+      "seed": 10056,
+      "winner": 243
+    },
+    {
+      "actual": 0,
+      "bank_lead": 54390,
+      "calls": 11,
+      "depth": 1,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 872,
+      "repeat": false,
+      "runner_up": 888,
+      "seed": 10057,
+      "winner": 185
+    },
+    {
+      "actual": 0,
+      "bank_lead": 375450,
+      "calls": 11501,
+      "depth": 7,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 848,
+      "repeat": false,
+      "runner_up": 872,
+      "seed": 10057,
+      "winner": 77
+    },
+    {
+      "actual": 0,
+      "bank_lead": 50442,
+      "calls": 11,
+      "depth": 1,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 824,
+      "repeat": false,
+      "runner_up": 840,
+      "seed": 10058,
+      "winner": 119
+    },
+    {
+      "actual": 0,
+      "bank_lead": 384914,
+      "calls": 11777,
+      "depth": 7,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 880,
+      "repeat": false,
+      "runner_up": 896,
+      "seed": 10058,
+      "winner": 76
+    },
+    {
+      "actual": 0,
+      "bank_lead": 54422,
+      "calls": 11,
+      "depth": 1,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 904,
+      "repeat": false,
+      "runner_up": 904,
+      "seed": 10059,
+      "winner": 105
+    },
+    {
+      "actual": 0,
+      "bank_lead": 383598,
+      "calls": 11723,
+      "depth": 7,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 832,
+      "repeat": false,
+      "runner_up": 880,
+      "seed": 10059,
+      "winner": 218
+    },
+    {
+      "actual": 0,
+      "bank_lead": 49758,
+      "calls": 11,
+      "depth": 1,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 840,
+      "repeat": false,
+      "runner_up": 856,
+      "seed": 10060,
+      "winner": 109
+    },
+    {
+      "actual": 0,
+      "bank_lead": 371026,
+      "calls": 11345,
+      "depth": 7,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 856,
+      "repeat": false,
+      "runner_up": 856,
+      "seed": 10060,
+      "winner": 149
+    },
+    {
+      "actual": 0,
+      "bank_lead": 51094,
+      "calls": 11,
+      "depth": 1,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 832,
+      "repeat": false,
+      "runner_up": 832,
+      "seed": 10061,
+      "winner": 220
+    },
+    {
+      "actual": 0,
+      "bank_lead": 385446,
+      "calls": 11813,
+      "depth": 7,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 872,
+      "repeat": false,
+      "runner_up": 872,
+      "seed": 10061,
+      "winner": 144
+    },
+    {
+      "actual": 0,
+      "bank_lead": 49566,
+      "calls": 11,
+      "depth": 1,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 808,
+      "repeat": false,
+      "runner_up": 840,
+      "seed": 10062,
+      "winner": 158
+    },
+    {
+      "actual": 0,
+      "bank_lead": 356270,
+      "calls": 10889,
+      "depth": 7,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 832,
+      "repeat": false,
+      "runner_up": 832,
+      "seed": 10062,
+      "winner": 4
+    },
+    {
+      "actual": 0,
+      "bank_lead": 50894,
+      "calls": 11,
+      "depth": 1,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 864,
+      "repeat": false,
+      "runner_up": 880,
+      "seed": 10063,
+      "winner": 85
+    },
+    {
+      "actual": 0,
+      "bank_lead": 365006,
+      "calls": 11153,
+      "depth": 7,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 848,
+      "repeat": false,
+      "runner_up": 848,
+      "seed": 10063,
+      "winner": 14
+    },
+    {
+      "actual": 0,
+      "bank_lead": 46530,
+      "calls": 11,
+      "depth": 1,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 792,
+      "repeat": false,
+      "runner_up": 808,
+      "seed": 10064,
+      "winner": 66
+    },
+    {
+      "actual": 0,
+      "bank_lead": 377382,
+      "calls": 11519,
+      "depth": 7,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 832,
+      "repeat": false,
+      "runner_up": 840,
+      "seed": 10064,
+      "winner": 151
+    },
+    {
+      "actual": 0,
+      "bank_lead": 50686,
+      "calls": 11,
+      "depth": 1,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 848,
+      "repeat": false,
+      "runner_up": 864,
+      "seed": 10065,
+      "winner": 172
+    },
+    {
+      "actual": 0,
+      "bank_lead": 380798,
+      "calls": 11651,
+      "depth": 7,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 872,
+      "repeat": false,
+      "runner_up": 872,
+      "seed": 10065,
+      "winner": 95
+    },
+    {
+      "actual": 0,
+      "bank_lead": 46538,
+      "calls": 11,
+      "depth": 1,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 808,
+      "repeat": false,
+      "runner_up": 808,
+      "seed": 10066,
+      "winner": 96
+    },
+    {
+      "actual": 0,
+      "bank_lead": 356774,
+      "calls": 10919,
+      "depth": 7,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 816,
+      "repeat": false,
+      "runner_up": 840,
+      "seed": 10066,
+      "winner": 63
+    },
+    {
+      "actual": 0,
+      "bank_lead": 50466,
+      "calls": 11,
+      "depth": 1,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 848,
+      "repeat": false,
+      "runner_up": 864,
+      "seed": 10067,
+      "winner": 164
+    },
+    {
+      "actual": 0,
+      "bank_lead": 367470,
+      "calls": 11261,
+      "depth": 7,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 824,
+      "repeat": false,
+      "runner_up": 832,
+      "seed": 10067,
+      "winner": 248
+    },
+    {
+      "actual": 0,
+      "bank_lead": 53642,
+      "calls": 11,
+      "depth": 1,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 896,
+      "repeat": false,
+      "runner_up": 896,
+      "seed": 10068,
+      "winner": 66
+    },
+    {
+      "actual": 0,
+      "bank_lead": 380714,
+      "calls": 11621,
+      "depth": 7,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 848,
+      "repeat": false,
+      "runner_up": 872,
+      "seed": 10068,
+      "winner": 235
+    },
+    {
+      "actual": 44,
+      "bank_lead": 51618,
+      "calls": 11,
+      "depth": 1,
+      "errors": [],
+      "expected": 44,
+      "fit": [
+        4,
+        0
+      ],
+      "loss": 880,
+      "repeat": false,
+      "runner_up": 880,
+      "seed": 10069,
+      "winner": 148
+    },
+    {
+      "actual": 44300,
+      "bank_lead": 362122,
+      "calls": 11075,
+      "depth": 7,
+      "errors": [],
+      "expected": 44300,
+      "fit": [
+        4,
+        0
+      ],
+      "loss": 832,
+      "repeat": false,
+      "runner_up": 856,
+      "seed": 10069,
+      "winner": 235
+    },
+    {
+      "actual": 0,
+      "bank_lead": 49094,
+      "calls": 11,
+      "depth": 1,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 840,
+      "repeat": false,
+      "runner_up": 856,
+      "seed": 10070,
+      "winner": 108
+    },
+    {
+      "actual": 0,
+      "bank_lead": 367414,
+      "calls": 11225,
+      "depth": 7,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 840,
+      "repeat": false,
+      "runner_up": 848,
+      "seed": 10070,
+      "winner": 115
+    },
+    {
+      "actual": 0,
+      "bank_lead": 50458,
+      "calls": 11,
+      "depth": 1,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 856,
+      "repeat": false,
+      "runner_up": 872,
+      "seed": 10071,
+      "winner": 148
+    },
+    {
+      "actual": 0,
+      "bank_lead": 375310,
+      "calls": 11465,
+      "depth": 7,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 872,
+      "repeat": false,
+      "runner_up": 872,
+      "seed": 10071,
+      "winner": 184
+    },
+    {
+      "actual": 0,
+      "bank_lead": 53138,
+      "calls": 11,
+      "depth": 1,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 904,
+      "repeat": false,
+      "runner_up": 904,
+      "seed": 10072,
+      "winner": 20
+    },
+    {
+      "actual": 0,
+      "bank_lead": 378726,
+      "calls": 11579,
+      "depth": 7,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 848,
+      "repeat": false,
+      "runner_up": 872,
+      "seed": 10072,
+      "winner": 172
+    },
+    {
+      "actual": 0,
+      "bank_lead": 51814,
+      "calls": 11,
+      "depth": 1,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 880,
+      "repeat": false,
+      "runner_up": 896,
+      "seed": 10073,
+      "winner": 45
+    },
+    {
+      "actual": 0,
+      "bank_lead": 379314,
+      "calls": 11585,
+      "depth": 7,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 848,
+      "repeat": false,
+      "runner_up": 872,
+      "seed": 10073,
+      "winner": 205
+    },
+    {
+      "actual": 0,
+      "bank_lead": 48798,
+      "calls": 11,
+      "depth": 1,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 848,
+      "repeat": false,
+      "runner_up": 848,
+      "seed": 10074,
+      "winner": 38
+    },
+    {
+      "actual": 0,
+      "bank_lead": 360554,
+      "calls": 11045,
+      "depth": 7,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 848,
+      "repeat": false,
+      "runner_up": 864,
+      "seed": 10074,
+      "winner": 129
+    },
+    {
+      "actual": 0,
+      "bank_lead": 57898,
+      "calls": 11,
+      "depth": 1,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 944,
+      "repeat": false,
+      "runner_up": 944,
+      "seed": 10075,
+      "winner": 76
+    },
+    {
+      "actual": 0,
+      "bank_lead": 366714,
+      "calls": 11183,
+      "depth": 7,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 808,
+      "repeat": false,
+      "runner_up": 872,
+      "seed": 10075,
+      "winner": 117
+    },
+    {
+      "actual": 0,
+      "bank_lead": 52066,
+      "calls": 11,
+      "depth": 1,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 888,
+      "repeat": false,
+      "runner_up": 888,
+      "seed": 10076,
+      "winner": 60
+    },
+    {
+      "actual": 0,
+      "bank_lead": 363830,
+      "calls": 11123,
+      "depth": 7,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 832,
+      "repeat": false,
+      "runner_up": 848,
+      "seed": 10076,
+      "winner": 74
+    },
+    {
+      "actual": 0,
+      "bank_lead": 50438,
+      "calls": 11,
+      "depth": 1,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 848,
+      "repeat": false,
+      "runner_up": 848,
+      "seed": 10077,
+      "winner": 148
+    },
+    {
+      "actual": 0,
+      "bank_lead": 369430,
+      "calls": 11309,
+      "depth": 7,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 856,
+      "repeat": false,
+      "runner_up": 888,
+      "seed": 10077,
+      "winner": 106
+    },
+    {
+      "actual": 0,
+      "bank_lead": 52874,
+      "calls": 11,
+      "depth": 1,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 912,
+      "repeat": false,
+      "runner_up": 912,
+      "seed": 10078,
+      "winner": 2
+    },
+    {
+      "actual": 0,
+      "bank_lead": 371362,
+      "calls": 11363,
+      "depth": 7,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 840,
+      "repeat": false,
+      "runner_up": 848,
+      "seed": 10078,
+      "winner": 169
+    },
+    {
+      "actual": 0,
+      "bank_lead": 52510,
+      "calls": 11,
+      "depth": 1,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 912,
+      "repeat": false,
+      "runner_up": 912,
+      "seed": 10079,
+      "winner": 2
+    },
+    {
+      "actual": 0,
+      "bank_lead": 384802,
+      "calls": 11783,
+      "depth": 7,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 848,
+      "repeat": false,
+      "runner_up": 864,
+      "seed": 10079,
+      "winner": 238
+    },
+    {
+      "actual": 0,
+      "bank_lead": 52586,
+      "calls": 11,
+      "depth": 1,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 904,
+      "repeat": false,
+      "runner_up": 904,
+      "seed": 10080,
+      "winner": 40
+    },
+    {
+      "actual": 0,
+      "bank_lead": 374806,
+      "calls": 11471,
+      "depth": 7,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 864,
+      "repeat": false,
+      "runner_up": 872,
+      "seed": 10080,
+      "winner": 135
+    },
+    {
+      "actual": 0,
+      "bank_lead": 57034,
+      "calls": 11,
+      "depth": 1,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 944,
+      "repeat": false,
+      "runner_up": 944,
+      "seed": 10081,
+      "winner": 3
+    },
+    {
+      "actual": 0,
+      "bank_lead": 369738,
+      "calls": 11303,
+      "depth": 7,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 824,
+      "repeat": false,
+      "runner_up": 872,
+      "seed": 10081,
+      "winner": 134
+    },
+    {
+      "actual": 0,
+      "bank_lead": 57322,
+      "calls": 11,
+      "depth": 1,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 928,
+      "repeat": false,
+      "runner_up": 928,
+      "seed": 10082,
+      "winner": 204
+    },
+    {
+      "actual": 0,
+      "bank_lead": 366854,
+      "calls": 11219,
+      "depth": 7,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 864,
+      "repeat": false,
+      "runner_up": 872,
+      "seed": 10082,
+      "winner": 136
+    },
+    {
+      "actual": 0,
+      "bank_lead": 55634,
+      "calls": 11,
+      "depth": 1,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 888,
+      "repeat": false,
+      "runner_up": 888,
+      "seed": 10083,
+      "winner": 183
+    },
+    {
+      "actual": 0,
+      "bank_lead": 356326,
+      "calls": 10901,
+      "depth": 7,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 832,
+      "repeat": false,
+      "runner_up": 840,
+      "seed": 10083,
+      "winner": 128
+    },
+    {
+      "actual": 0,
+      "bank_lead": 54434,
+      "calls": 11,
+      "depth": 1,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 912,
+      "repeat": false,
+      "runner_up": 912,
+      "seed": 10084,
+      "winner": 133
+    },
+    {
+      "actual": 0,
+      "bank_lead": 381694,
+      "calls": 11669,
+      "depth": 7,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 864,
+      "repeat": false,
+      "runner_up": 896,
+      "seed": 10084,
+      "winner": 157
+    },
+    {
+      "actual": 0,
+      "bank_lead": 56162,
+      "calls": 11,
+      "depth": 1,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 904,
+      "repeat": false,
+      "runner_up": 904,
+      "seed": 10085,
+      "winner": 107
+    },
+    {
+      "actual": 0,
+      "bank_lead": 374526,
+      "calls": 11447,
+      "depth": 7,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 840,
+      "repeat": false,
+      "runner_up": 880,
+      "seed": 10085,
+      "winner": 127
+    },
+    {
+      "actual": 44,
+      "bank_lead": 53382,
+      "calls": 11,
+      "depth": 1,
+      "errors": [],
+      "expected": 44,
+      "fit": [
+        4,
+        0
+      ],
+      "loss": 840,
+      "repeat": false,
+      "runner_up": 840,
+      "seed": 10086,
+      "winner": 100
+    },
+    {
+      "actual": 45692,
+      "bank_lead": 373546,
+      "calls": 11423,
+      "depth": 7,
+      "errors": [],
+      "expected": 45692,
+      "fit": [
+        4,
+        0
+      ],
+      "loss": 856,
+      "repeat": false,
+      "runner_up": 872,
+      "seed": 10086,
+      "winner": 143
+    },
+    {
+      "actual": 44,
+      "bank_lead": 50658,
+      "calls": 11,
+      "depth": 1,
+      "errors": [],
+      "expected": 44,
+      "fit": [
+        4,
+        0
+      ],
+      "loss": 864,
+      "repeat": false,
+      "runner_up": 864,
+      "seed": 10087,
+      "winner": 22
+    },
+    {
+      "actual": 47060,
+      "bank_lead": 385446,
+      "calls": 11765,
+      "depth": 7,
+      "errors": [],
+      "expected": 47060,
+      "fit": [
+        4,
+        0
+      ],
+      "loss": 888,
+      "repeat": false,
+      "runner_up": 888,
+      "seed": 10087,
+      "winner": 30
+    },
+    {
+      "actual": 0,
+      "bank_lead": 52494,
+      "calls": 11,
+      "depth": 1,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 872,
+      "repeat": false,
+      "runner_up": 872,
+      "seed": 10088,
+      "winner": 128
+    },
+    {
+      "actual": 0,
+      "bank_lead": 368842,
+      "calls": 11279,
+      "depth": 7,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 808,
+      "repeat": false,
+      "runner_up": 832,
+      "seed": 10088,
+      "winner": 170
+    },
+    {
+      "actual": 0,
+      "bank_lead": 49074,
+      "calls": 11,
+      "depth": 1,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 848,
+      "repeat": false,
+      "runner_up": 864,
+      "seed": 10089,
+      "winner": 43
+    },
+    {
+      "actual": 0,
+      "bank_lead": 354814,
+      "calls": 10859,
+      "depth": 7,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 832,
+      "repeat": false,
+      "runner_up": 848,
+      "seed": 10089,
+      "winner": 17
+    },
+    {
+      "actual": 0,
+      "bank_lead": 54998,
+      "calls": 11,
+      "depth": 1,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 856,
+      "repeat": false,
+      "runner_up": 856,
+      "seed": 10090,
+      "winner": 202
+    },
+    {
+      "actual": 0,
+      "bank_lead": 382758,
+      "calls": 11681,
+      "depth": 7,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 872,
+      "repeat": false,
+      "runner_up": 888,
+      "seed": 10090,
+      "winner": 84
+    },
+    {
+      "actual": 0,
+      "bank_lead": 54582,
+      "calls": 11,
+      "depth": 1,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 920,
+      "repeat": false,
+      "runner_up": 920,
+      "seed": 10091,
+      "winner": 42
+    },
+    {
+      "actual": 0,
+      "bank_lead": 370578,
+      "calls": 11327,
+      "depth": 7,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 848,
+      "repeat": false,
+      "runner_up": 872,
+      "seed": 10091,
+      "winner": 105
+    },
+    {
+      "actual": 0,
+      "bank_lead": 57806,
+      "calls": 11,
+      "depth": 1,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 920,
+      "repeat": false,
+      "runner_up": 920,
+      "seed": 10092,
+      "winner": 204
+    },
+    {
+      "actual": 0,
+      "bank_lead": 395302,
+      "calls": 12077,
+      "depth": 7,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 888,
+      "repeat": false,
+      "runner_up": 904,
+      "seed": 10092,
+      "winner": 188
+    },
+    {
+      "actual": 0,
+      "bank_lead": 51722,
+      "calls": 11,
+      "depth": 1,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 880,
+      "repeat": false,
+      "runner_up": 880,
+      "seed": 10093,
+      "winner": 161
+    },
+    {
+      "actual": 0,
+      "bank_lead": 376766,
+      "calls": 11519,
+      "depth": 7,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 856,
+      "repeat": false,
+      "runner_up": 864,
+      "seed": 10093,
+      "winner": 192
+    },
+    {
+      "actual": 0,
+      "bank_lead": 51598,
+      "calls": 11,
+      "depth": 1,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 880,
+      "repeat": false,
+      "runner_up": 880,
+      "seed": 10094,
+      "winner": 64
+    },
+    {
+      "actual": 0,
+      "bank_lead": 362122,
+      "calls": 11093,
+      "depth": 7,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 856,
+      "repeat": false,
+      "runner_up": 864,
+      "seed": 10094,
+      "winner": 19
+    },
+    {
+      "actual": 0,
+      "bank_lead": 63846,
+      "calls": 11,
+      "depth": 1,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 896,
+      "repeat": false,
+      "runner_up": 896,
+      "seed": 10095,
+      "winner": 248
+    },
+    {
+      "actual": 0,
+      "bank_lead": 369430,
+      "calls": 11297,
+      "depth": 7,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 840,
+      "repeat": false,
+      "runner_up": 872,
+      "seed": 10095,
+      "winner": 122
+    },
+    {
+      "actual": 0,
+      "bank_lead": 53218,
+      "calls": 11,
+      "depth": 1,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 904,
+      "repeat": false,
+      "runner_up": 920,
+      "seed": 10096,
+      "winner": 43
+    },
+    {
+      "actual": 0,
+      "bank_lead": 367442,
+      "calls": 11231,
+      "depth": 7,
+      "errors": [],
+      "expected": 0,
+      "fit": [
+        0,
+        0
+      ],
+      "loss": 816,
+      "repeat": true,
+      "runner_up": 840,
+      "seed": 10096,
+      "winner": 183
+    }
+  ],
+  "predictions": "28102bc75377be978d2737ac276b00a2dffc6ad49b62096d09430211939d0e30",
+  "summary": {
+    "1": {
+      "bad": 0,
+      "failed_jobs": 0,
+      "min_gap": 46126,
+      "min_loss": 792,
+      "n": 96,
+      "points": 24672,
+      "positive": 11,
+      "strict_wins": 96,
+      "ties": 70
+    },
+    "7": {
+      "bad": 0,
+      "failed_jobs": 0,
+      "min_gap": 341850,
+      "min_loss": 776,
+      "n": 96,
+      "points": 24672,
+      "positive": 13,
+      "strict_wins": 96,
+      "ties": 15
+    }
+  }
+}
