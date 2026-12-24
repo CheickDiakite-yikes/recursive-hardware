@@ -1,0 +1,234 @@
+{
+  "archives": {
+    "edgepulse/comparison.json": "8b69a00ad0bc7a5f2d0be6945d0a07dee96d03e8a6c8a35db8986a6c8daa56b6",
+    "edgepulse/results.json": "247dc23afcc48b4fcebb907911432fce6d1d29e4727c361ad82d947f2e8b8ab3",
+    "journal/device/traces.zip": "d6d9d67859fa31e3ab59ae813cdb842d99fa4e57d3cf395ff0ea0e4b6714a6cc",
+    "rewire/evidence.zip": "97697e03bea30c17969d70127eeadbbc868f2728d51d3033ba992601a4c1ea66"
+  },
+  "clock": {
+    "fastest_programmable_hz": 56009857,
+    "fastest_wired_hz": 76300934,
+    "minimum_lead_case": "zero",
+    "minimum_lead_ns": 1469697,
+    "minimum_necessary_wired_hz": 88058936,
+    "slowest_fixed_hz": 53538925
+  },
+  "pulse": {
+    "optical": {
+      "fixed_max_ticks": 1210957,
+      "margin_ticks_by_min_wired": {
+        "1": 394437,
+        "2": 1103867,
+        "3": 1940495,
+        "4": 2910888
+      },
+      "programmable_max_launch": [
+        284541,
+        323754,
+        320512,
+        308718
+      ],
+      "programmable_min_search": [
+        256915,
+        258905,
+        255648,
+        243848
+      ],
+      "wired_min_search": [
+        1227308,
+        1095533,
+        965078,
+        833926
+      ]
+    },
+    "pen_optical": {
+      "fixed_max_ticks": 1210959,
+      "margin_ticks_by_min_wired": {
+        "1": 394435,
+        "2": 1103865,
+        "3": 1940493,
+        "4": 2910886
+      },
+      "programmable_max_launch": [
+        284549,
+        323751,
+        320470,
+        308757
+      ],
+      "programmable_min_search": [
+        256915,
+        258905,
+        255648,
+        243848
+      ],
+      "wired_min_search": [
+        1227308,
+        1095533,
+        965078,
+        833926
+      ]
+    },
+    "pen_semeion": {
+      "fixed_max_ticks": 1195672,
+      "margin_ticks_by_min_wired": {
+        "1": 407605,
+        "2": 1131930,
+        "3": 1964680,
+        "4": 2925451
+      },
+      "programmable_max_launch": [
+        294021,
+        327468,
+        305762,
+        294989
+      ],
+      "programmable_min_search": [
+        266365,
+        262535,
+        240835,
+        230086
+      ],
+      "wired_min_search": [
+        1227136,
+        1095285,
+        965160,
+        833542
+      ]
+    },
+    "semeion": {
+      "fixed_max_ticks": 1195551,
+      "margin_ticks_by_min_wired": {
+        "1": 407726,
+        "2": 1132051,
+        "3": 1964801,
+        "4": 2925572
+      },
+      "programmable_max_launch": [
+        293999,
+        327426,
+        305726,
+        294968
+      ],
+      "programmable_min_search": [
+        266365,
+        262535,
+        240835,
+        230086
+      ],
+      "wired_min_search": [
+        1227136,
+        1095285,
+        965160,
+        833542
+      ]
+    },
+    "zero": {
+      "fixed_max_ticks": 1306577,
+      "margin_ticks_by_min_wired": {
+        "1": 365962,
+        "2": 1060316,
+        "3": 1886693,
+        "4": 2845109
+      },
+      "programmable_max_launch": [
+        305284,
+        342651,
+        342621,
+        342589
+      ],
+      "programmable_min_search": [
+        277585,
+        277571,
+        277541,
+        277509
+      ],
+      "wired_min_search": [
+        1236001,
+        1103948,
+        971895,
+        839842
+      ]
+    }
+  },
+  "rewire": {
+    "cheapest_measured_build_ns": 3627034162,
+    "fixed_ns": 3166360,
+    "histories": {
+      "0": {
+        "bytes_min_total": 495163,
+        "complete": true,
+        "fixed_ticks": 78154,
+        "one_route_min_ns_total": 11105223907,
+        "search_gains": [
+          46,
+          72,
+          85
+        ],
+        "staged_ticks": 69803
+      },
+      "1": {
+        "bytes_min_total": 496467,
+        "complete": true,
+        "fixed_ticks": 78922,
+        "one_route_min_ns_total": 11746559410,
+        "search_gains": [
+          60,
+          77,
+          57
+        ],
+        "staged_ticks": 70580
+      },
+      "2": {
+        "bytes_min_total": 494868,
+        "complete": false,
+        "fixed_ticks": 59359,
+        "one_route_min_ns_total": 11100263702,
+        "search_gains": [
+          65,
+          88
+        ],
+        "staged_ticks": 53774
+      },
+      "3": {
+        "bytes_min_total": 495969,
+        "complete": true,
+        "fixed_ticks": 77959,
+        "one_route_min_ns_total": 11554294787,
+        "search_gains": [
+          51,
+          90,
+          51
+        ],
+        "staged_ticks": 69619
+      },
+      "4": {
+        "bytes_min_total": 497302,
+        "complete": true,
+        "fixed_ticks": 79159,
+        "one_route_min_ns_total": 11524408033,
+        "search_gains": [
+          96,
+          72,
+          55
+        ],
+        "staged_ticks": 70788
+      },
+      "5": {
+        "bytes_min_total": 497060,
+        "complete": true,
+        "fixed_ticks": 77112,
+        "one_route_min_ns_total": 11748479534,
+        "search_gains": [
+          78,
+          56,
+          45
+        ],
+        "staged_ticks": 68785
+      }
+    },
+    "ideal_transfer_only_loss_ns": 13290340,
+    "minimum_integer_bytes_per_s_to_win": 51973560,
+    "setup_fraction_to_tie": "1583180/1813517081",
+    "smallest_image_bytes": 164567
+  }
+}
