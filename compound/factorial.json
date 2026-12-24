@@ -1,0 +1,742 @@
+{
+  "changes": {
+    "absolute": [
+      416988,
+      0
+    ],
+    "bank": {
+      "max": 0,
+      "min": 0,
+      "negative": 0,
+      "positive": 0,
+      "total": 0,
+      "zero": 192
+    },
+    "both": {
+      "max": 0,
+      "min": 0,
+      "negative": 0,
+      "positive": 0,
+      "total": 0,
+      "zero": 192
+    },
+    "first": {
+      "max": 0,
+      "min": -26757,
+      "negative": 6,
+      "positive": 0,
+      "total": -64524,
+      "zero": 186
+    },
+    "interaction": {
+      "max": 0,
+      "min": -132120,
+      "negative": 26,
+      "positive": 0,
+      "total": -416988,
+      "zero": 166
+    },
+    "neither": {
+      "max": 105363,
+      "min": -6760,
+      "negative": 2,
+      "positive": 24,
+      "total": 352464,
+      "zero": 166
+    },
+    "second": {
+      "max": 0,
+      "min": 0,
+      "negative": 0,
+      "positive": 0,
+      "total": 0,
+      "zero": 192
+    },
+    "sham": {
+      "max": 0,
+      "min": 0,
+      "negative": 0,
+      "positive": 0,
+      "total": 0,
+      "zero": 192
+    },
+    "signs": {
+      "0 to 0": 166,
+      "1 to 0": 26
+    }
+  },
+  "isolated": {
+    "fresh": {
+      "all": {
+        "arithmetic_only": 96,
+        "bank_lead": {
+          "max": 103750,
+          "min": 44470,
+          "negative": 0,
+          "positive": 96,
+          "total": 7588536,
+          "zero": 0
+        },
+        "cycles": {
+          "bank": 26059820,
+          "both": 33648356,
+          "first": 42356744,
+          "neither": 51126092,
+          "second": 42417704,
+          "sham": 33648356
+        },
+        "explained_at_four": 96,
+        "extra_from_first": {
+          "max": 116816,
+          "min": 50028,
+          "negative": 0,
+          "positive": 96,
+          "total": 8769348,
+          "zero": 0
+        },
+        "extra_from_second": {
+          "max": 116424,
+          "min": 1912,
+          "negative": 0,
+          "positive": 96,
+          "total": 8708388,
+          "zero": 0
+        },
+        "interaction": {
+          "max": 0,
+          "min": 0,
+          "negative": 0,
+          "positive": 0,
+          "total": 0,
+          "zero": 96
+        },
+        "n": 96,
+        "nearest_bank": 10016,
+        "product": {
+          "max": 13026112848,
+          "min": 168959616,
+          "negative": 0,
+          "positive": 96,
+          "total": 811837920864,
+          "zero": 0
+        },
+        "retired_interaction": {
+          "max": 0,
+          "min": 0,
+          "negative": 0,
+          "positive": 0,
+          "total": 0,
+          "zero": 96
+        },
+        "unique_true": 96
+      },
+      "prior_admitted": {
+        "arithmetic_only": 91,
+        "bank_lead": {
+          "max": 103750,
+          "min": 44470,
+          "negative": 0,
+          "positive": 91,
+          "total": 7153114,
+          "zero": 0
+        },
+        "cycles": {
+          "bank": 24580760,
+          "both": 31733874,
+          "first": 40029818,
+          "neither": 48312002,
+          "second": 40016058,
+          "sham": 31733874
+        },
+        "explained_at_four": 91,
+        "extra_from_first": {
+          "max": 116816,
+          "min": 50028,
+          "negative": 0,
+          "positive": 91,
+          "total": 8282184,
+          "zero": 0
+        },
+        "extra_from_second": {
+          "max": 116424,
+          "min": 55640,
+          "negative": 0,
+          "positive": 91,
+          "total": 8295944,
+          "zero": 0
+        },
+        "interaction": {
+          "max": 0,
+          "min": 0,
+          "negative": 0,
+          "positive": 0,
+          "total": 0,
+          "zero": 91
+        },
+        "n": 91,
+        "nearest_bank": 10016,
+        "product": {
+          "max": 13026112848,
+          "min": 2783557920,
+          "negative": 0,
+          "positive": 91,
+          "total": 770737501968,
+          "zero": 0
+        },
+        "retired_interaction": {
+          "max": 0,
+          "min": 0,
+          "negative": 0,
+          "positive": 0,
+          "total": 0,
+          "zero": 91
+        },
+        "unique_true": 91
+      }
+    },
+    "original": {
+      "admitted": {
+        "arithmetic_only": 88,
+        "bank_lead": {
+          "max": 139014,
+          "min": 27926,
+          "negative": 0,
+          "positive": 88,
+          "total": 4638304,
+          "zero": 0
+        },
+        "cycles": {
+          "bank": 19968886,
+          "both": 24607190,
+          "first": 29551498,
+          "neither": 34475342,
+          "second": 29531034,
+          "sham": 24607190
+        },
+        "explained_at_four": 88,
+        "extra_from_first": {
+          "max": 149792,
+          "min": 30912,
+          "negative": 0,
+          "positive": 88,
+          "total": 4923844,
+          "zero": 0
+        },
+        "extra_from_second": {
+          "max": 134856,
+          "min": 31824,
+          "negative": 0,
+          "positive": 88,
+          "total": 4944308,
+          "zero": 0
+        },
+        "interaction": {
+          "max": 0,
+          "min": 0,
+          "negative": 0,
+          "positive": 0,
+          "total": 0,
+          "zero": 88
+        },
+        "n": 88,
+        "nearest_bank": 10058,
+        "product": {
+          "max": 20200349952,
+          "min": 1011239424,
+          "negative": 0,
+          "positive": 88,
+          "total": 297552891440,
+          "zero": 0
+        },
+        "retired_interaction": {
+          "max": 0,
+          "min": 0,
+          "negative": 0,
+          "positive": 0,
+          "total": 0,
+          "zero": 88
+        },
+        "unique_true": 88
+      },
+      "all": {
+        "arithmetic_only": 96,
+        "bank_lead": {
+          "max": 206422,
+          "min": 27926,
+          "negative": 0,
+          "positive": 96,
+          "total": 5750656,
+          "zero": 0
+        },
+        "cycles": {
+          "bank": 24213993,
+          "both": 29964649,
+          "first": 35849505,
+          "neither": 41874441,
+          "second": 35989585,
+          "sham": 29964649
+        },
+        "explained_at_four": 96,
+        "extra_from_first": {
+          "max": 199824,
+          "min": 30912,
+          "negative": 0,
+          "positive": 96,
+          "total": 6024936,
+          "zero": 0
+        },
+        "extra_from_second": {
+          "max": 222080,
+          "min": 7296,
+          "negative": 0,
+          "positive": 96,
+          "total": 5884856,
+          "zero": 0
+        },
+        "interaction": {
+          "max": 0,
+          "min": 0,
+          "negative": 0,
+          "positive": 0,
+          "total": 0,
+          "zero": 96
+        },
+        "n": 96,
+        "nearest_bank": 10058,
+        "product": {
+          "max": 44376913920,
+          "min": 1011239424,
+          "negative": 0,
+          "positive": 96,
+          "total": 447072070912,
+          "zero": 0
+        },
+        "retired_interaction": {
+          "max": 0,
+          "min": 0,
+          "negative": 0,
+          "positive": 0,
+          "total": 0,
+          "zero": 96
+        },
+        "unique_true": 92
+      },
+      "prior_admitted": {
+        "arithmetic_only": 91,
+        "bank_lead": {
+          "max": 139014,
+          "min": 27926,
+          "negative": 0,
+          "positive": 91,
+          "total": 4819954,
+          "zero": 0
+        },
+        "cycles": {
+          "bank": 20736747,
+          "both": 25556701,
+          "first": 30688769,
+          "neither": 35796549,
+          "second": 30664481,
+          "sham": 25556701
+        },
+        "explained_at_four": 91,
+        "extra_from_first": {
+          "max": 149792,
+          "min": 30912,
+          "negative": 0,
+          "positive": 91,
+          "total": 5107780,
+          "zero": 0
+        },
+        "extra_from_second": {
+          "max": 134856,
+          "min": 31824,
+          "negative": 0,
+          "positive": 91,
+          "total": 5132068,
+          "zero": 0
+        },
+        "interaction": {
+          "max": 0,
+          "min": 0,
+          "negative": 0,
+          "positive": 0,
+          "total": 0,
+          "zero": 91
+        },
+        "n": 91,
+        "nearest_bank": 10058,
+        "product": {
+          "max": 20200349952,
+          "min": 1011239424,
+          "negative": 0,
+          "positive": 91,
+          "total": 309271722544,
+          "zero": 0
+        },
+        "retired_interaction": {
+          "max": 0,
+          "min": 0,
+          "negative": 0,
+          "positive": 0,
+          "total": 0,
+          "zero": 91
+        },
+        "unique_true": 91
+      }
+    },
+    "resources": {
+      "host_s_by_stage": {
+        "bank": 9.967964,
+        "boot": 1.968133,
+        "both": 12.208639,
+        "compile": 58.698161,
+        "extract": 7.306555,
+        "first": 13.911236,
+        "neither": 16.146684,
+        "second": 14.245231,
+        "sham": 12.174955,
+        "verilate": 4.034683
+      },
+      "peak_child_bytes": 238206976,
+      "processes": 1729
+    }
+  },
+  "ordinary": {
+    "fresh": {
+      "all": {
+        "arithmetic_only": 83,
+        "bank_lead": {
+          "max": 103750,
+          "min": 44470,
+          "negative": 0,
+          "positive": 96,
+          "total": 7588536,
+          "zero": 0
+        },
+        "cycles": {
+          "bank": 26059820,
+          "both": 33648356,
+          "first": 42384083,
+          "neither": 50965159,
+          "second": 42417704,
+          "sham": 33648356
+        },
+        "explained_at_four": 96,
+        "extra_from_first": {
+          "max": 116816,
+          "min": 50028,
+          "negative": 0,
+          "positive": 96,
+          "total": 8769348,
+          "zero": 0
+        },
+        "extra_from_second": {
+          "max": 116424,
+          "min": 12391,
+          "negative": 0,
+          "positive": 96,
+          "total": 8735727,
+          "zero": 0
+        },
+        "interaction": {
+          "max": 58680,
+          "min": 0,
+          "negative": 0,
+          "positive": 13,
+          "total": 188272,
+          "zero": 83
+        },
+        "n": 96,
+        "nearest_bank": 10016,
+        "product": {
+          "max": 22007874408,
+          "min": 2783557920,
+          "negative": 0,
+          "positive": 96,
+          "total": 879608166732,
+          "zero": 0
+        },
+        "retired_interaction": {
+          "max": 14670,
+          "min": 0,
+          "negative": 0,
+          "positive": 13,
+          "total": 47068,
+          "zero": 83
+        },
+        "unique_true": 96
+      },
+      "prior_admitted": {
+        "arithmetic_only": 81,
+        "bank_lead": {
+          "max": 103750,
+          "min": 44470,
+          "negative": 0,
+          "positive": 91,
+          "total": 7153114,
+          "zero": 0
+        },
+        "cycles": {
+          "bank": 24580760,
+          "both": 31733874,
+          "first": 40046678,
+          "neither": 48219838,
+          "second": 40016058,
+          "sham": 31733874
+        },
+        "explained_at_four": 91,
+        "extra_from_first": {
+          "max": 116816,
+          "min": 50028,
+          "negative": 0,
+          "positive": 91,
+          "total": 8282184,
+          "zero": 0
+        },
+        "extra_from_second": {
+          "max": 116424,
+          "min": 55640,
+          "negative": 0,
+          "positive": 91,
+          "total": 8312804,
+          "zero": 0
+        },
+        "interaction": {
+          "max": 19488,
+          "min": 0,
+          "negative": 0,
+          "positive": 10,
+          "total": 109024,
+          "zero": 81
+        },
+        "n": 91,
+        "nearest_bank": 10016,
+        "product": {
+          "max": 17334595488,
+          "min": 2783557920,
+          "negative": 0,
+          "positive": 91,
+          "total": 809008147884,
+          "zero": 0
+        },
+        "retired_interaction": {
+          "max": 4872,
+          "min": 0,
+          "negative": 0,
+          "positive": 10,
+          "total": 27256,
+          "zero": 81
+        },
+        "unique_true": 91
+      }
+    },
+    "original": {
+      "admitted": {
+        "arithmetic_only": 78,
+        "bank_lead": {
+          "max": 139014,
+          "min": 27926,
+          "negative": 0,
+          "positive": 88,
+          "total": 4638304,
+          "zero": 0
+        },
+        "cycles": {
+          "bank": 19968886,
+          "both": 24607190,
+          "first": 29561926,
+          "neither": 34423462,
+          "second": 29531034,
+          "sham": 24607190
+        },
+        "explained_at_four": 88,
+        "extra_from_first": {
+          "max": 149792,
+          "min": 30912,
+          "negative": 0,
+          "positive": 88,
+          "total": 4923844,
+          "zero": 0
+        },
+        "extra_from_second": {
+          "max": 134856,
+          "min": 31824,
+          "negative": 0,
+          "positive": 88,
+          "total": 4954736,
+          "zero": 0
+        },
+        "interaction": {
+          "max": 12496,
+          "min": 0,
+          "negative": 0,
+          "positive": 10,
+          "total": 62308,
+          "zero": 78
+        },
+        "n": 88,
+        "nearest_bank": 10058,
+        "product": {
+          "max": 20200349952,
+          "min": 1011239424,
+          "negative": 0,
+          "positive": 88,
+          "total": 314129336176,
+          "zero": 0
+        },
+        "retired_interaction": {
+          "max": 3124,
+          "min": 0,
+          "negative": 0,
+          "positive": 10,
+          "total": 15577,
+          "zero": 78
+        },
+        "unique_true": 88
+      },
+      "all": {
+        "arithmetic_only": 83,
+        "bank_lead": {
+          "max": 206422,
+          "min": 27926,
+          "negative": 0,
+          "positive": 96,
+          "total": 5750656,
+          "zero": 0
+        },
+        "cycles": {
+          "bank": 24213993,
+          "both": 29964649,
+          "first": 35886690,
+          "neither": 41682910,
+          "second": 35989585,
+          "sham": 29964649
+        },
+        "explained_at_four": 96,
+        "extra_from_first": {
+          "max": 199824,
+          "min": 30912,
+          "negative": 0,
+          "positive": 96,
+          "total": 6024936,
+          "zero": 0
+        },
+        "extra_from_second": {
+          "max": 222080,
+          "min": 31824,
+          "negative": 0,
+          "positive": 96,
+          "total": 5922041,
+          "zero": 0
+        },
+        "interaction": {
+          "max": 132120,
+          "min": 0,
+          "negative": 0,
+          "positive": 13,
+          "total": 228716,
+          "zero": 83
+        },
+        "n": 96,
+        "nearest_bank": 10058,
+        "product": {
+          "max": 134403455664,
+          "min": 1011239424,
+          "negative": 0,
+          "positive": 96,
+          "total": 623029258192,
+          "zero": 0
+        },
+        "retired_interaction": {
+          "max": 33030,
+          "min": 0,
+          "negative": 0,
+          "positive": 13,
+          "total": 57179,
+          "zero": 83
+        },
+        "unique_true": 92
+      },
+      "prior_admitted": {
+        "arithmetic_only": 81,
+        "bank_lead": {
+          "max": 139014,
+          "min": 27926,
+          "negative": 0,
+          "positive": 91,
+          "total": 4819954,
+          "zero": 0
+        },
+        "cycles": {
+          "bank": 20736747,
+          "both": 25556701,
+          "first": 30699197,
+          "neither": 35744669,
+          "second": 30664481,
+          "sham": 25556701
+        },
+        "explained_at_four": 91,
+        "extra_from_first": {
+          "max": 149792,
+          "min": 30912,
+          "negative": 0,
+          "positive": 91,
+          "total": 5107780,
+          "zero": 0
+        },
+        "extra_from_second": {
+          "max": 134856,
+          "min": 31824,
+          "negative": 0,
+          "positive": 91,
+          "total": 5142496,
+          "zero": 0
+        },
+        "interaction": {
+          "max": 12496,
+          "min": 0,
+          "negative": 0,
+          "positive": 10,
+          "total": 62308,
+          "zero": 81
+        },
+        "n": 91,
+        "nearest_bank": 10058,
+        "product": {
+          "max": 20200349952,
+          "min": 1011239424,
+          "negative": 0,
+          "positive": 91,
+          "total": 325848167280,
+          "zero": 0
+        },
+        "retired_interaction": {
+          "max": 3124,
+          "min": 0,
+          "negative": 0,
+          "positive": 10,
+          "total": 15577,
+          "zero": 81
+        },
+        "unique_true": 91
+      }
+    },
+    "resources": {
+      "host_s_by_stage": {
+        "bank": 10.656454,
+        "boot": 2.251538,
+        "both": 13.518188,
+        "compile": 71.759731,
+        "extract": 8.052998,
+        "first": 15.191259,
+        "neither": 16.895645,
+        "second": 14.87639,
+        "sham": 12.753941,
+        "verilate": 6.06895
+      },
+      "peak_child_bytes": 239534080,
+      "processes": 1729
+    }
+  }
+}

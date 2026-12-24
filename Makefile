@@ -551,3 +551,15 @@ windows:
 
 windows-traces: windows
 	python3 -B -m journal.windows.study
+
+.PHONY: compound compound-audit compound-proof compound-paper
+compound: compound-audit
+compound-audit:
+	python3 -B -m compound.evidence
+	python3 -B -m compound.prices
+	python3 -B -m compound.others
+	python3 -B -m unittest discover -s tests -p 'test_compound*.py' -v
+compound-proof:
+	python3 -B -m compound.proof
+compound-paper:
+	python3 -B -m compound.paper
